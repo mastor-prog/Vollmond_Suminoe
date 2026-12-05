@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>フォルモント住之江 101 | Vollmond Suminoe 101 - Guest Guide</title>
   <meta name="description" content="フォルモント住之江 101号室 宿泊ゲスト専用ポータルサイト。アクセス、チェックイン方法、Wi-Fi、周辺情報、ハウスルールをご案内します。">
+  <meta name="theme-color" content="#0f141c">
+  <meta property="og:title" content="フォルモント住之江 101 | Vollmond Suminoe 101 - Official Guest Guide">
+  <meta property="og:description" content="アクセス、入室手順、Wi-Fi、粉浜商店街お散歩マップ、関西路線図をまとめた宿泊ゲスト専用ポータルサイト。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/kohama_arcade.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f141c' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='34' font-weight='800' fill='%23d4af37'%3EV%3C/text%3E%3C/svg%3E">
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1876,6 +1883,175 @@
         font-size: 0.84rem;
       }
     }
+
+    /* Interactive Check-out Checklist */
+    .co-progress-wrap {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .co-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.82rem;
+    }
+
+    .co-progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .co-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-gold), #34d399);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .co-reset-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .co-reset-btn:hover {
+      color: #fff;
+      border-color: var(--accent-gold);
+    }
+
+    .co-checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .co-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      user-select: none;
+    }
+
+    .co-check-item:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .co-check-item.checked {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--text-muted);
+    }
+
+    .co-check-item.checked .co-step-text {
+      text-decoration: line-through;
+      opacity: 0.8;
+    }
+
+    .co-check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: transparent;
+      transition: var(--transition);
+    }
+
+    .co-check-item.checked .co-check-box {
+      background: #10b981;
+      border-color: #10b981;
+      color: #032419;
+    }
+
+    .co-done-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .co-done-banner.show {
+      display: block;
+    }
+
+    /* Point-and-Show Japanese Phrase Modal */
+    .phrase-modal-card {
+      max-width: 560px;
+      max-height: 86vh;
+      overflow-y: auto;
+      text-align: left;
+      padding: 22px 20px;
+    }
+
+    .phrase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .phrase-card {
+      background: #0b1017;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+
+    .phrase-jp {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-gold-light);
+      line-height: 1.35;
+    }
+
+    .phrase-romaji {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .phrase-trans {
+      font-size: 0.84rem;
+      color: #fff;
+      margin-top: 4px;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -1931,6 +2107,50 @@
       </div>
       <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:15px;" data-i18n="stationModalNote">※急行・空港急行・ラピートは通過するため、必ず「普通（LOCAL）」にご乗車ください。</p>
       <button class="btn btn-primary" onclick="toggleStationModal(false)" data-i18n="viewerCloseBtn">✕ 閉じる</button>
+    </div>
+  </div>
+
+  <!-- Modal: Point-and-Show Japanese Phrase Card for Shops & Restaurants -->
+  <div id="phraseModal" class="modal-overlay" onclick="if(event.target===this)togglePhraseModal(false)">
+    <div class="modal-card phrase-modal-card">
+      <button class="modal-close" onclick="togglePhraseModal(false)">&times;</button>
+      <h3 style="color:#fff; margin-bottom:4px;" data-i18n="phraseModalTitle">🗣️ お店・商店街で使える指差し日本語カード</h3>
+      <p style="color:var(--text-sub); font-size:0.84rem;" data-i18n="phraseModalDesc">粉浜商店街や飲食店で店員さんにそのまま見せてお使いいただけます。</p>
+      <div class="phrase-list">
+        <div class="phrase-card">
+          <div class="phrase-jp">持ち帰り（テイクアウト）できますか？</div>
+          <div class="phrase-romaji">Mochikaeri (teikuauto) dekimasu ka?</div>
+          <div class="phrase-trans" data-i18n="phrase1Trans">持ち帰り（テイクアウト）できますか？</div>
+        </div>
+        <div class="phrase-card">
+          <div class="phrase-jp">クレジットカードやICカードは使えますか？</div>
+          <div class="phrase-romaji">Kurejitto kādo ya IC kādo wa tsukaemasu ka?</div>
+          <div class="phrase-trans" data-i18n="phrase2Trans">クレジットカードやICカードは使えますか？</div>
+        </div>
+        <div class="phrase-card">
+          <div class="phrase-jp">これを1つお願いします。</div>
+          <div class="phrase-romaji">Kore o hitotsu onegaishimasu.</div>
+          <div class="phrase-trans" data-i18n="phrase3Trans">これを1つお願いします。</div>
+        </div>
+        <div class="phrase-card">
+          <div class="phrase-jp">おすすめは何ですか？</div>
+          <div class="phrase-romaji">Osusume wa nan desu ka?</div>
+          <div class="phrase-trans" data-i18n="phrase4Trans">おすすめは何ですか？</div>
+        </div>
+        <div class="phrase-card">
+          <div class="phrase-jp">食べ物のアレルギーがあります（食べられません）。</div>
+          <div class="phrase-romaji">Tabemono no arerugī ga arimasu (taberaremasen).</div>
+          <div class="phrase-trans" data-i18n="phrase5Trans">食べ物のアレルギーがあります（食べられません）。</div>
+        </div>
+        <div class="phrase-card">
+          <div class="phrase-jp">お会計をお願いします。</div>
+          <div class="phrase-romaji">Okaikei o onegaishimasu.</div>
+          <div class="phrase-trans" data-i18n="phrase6Trans">お会計をお願いします。</div>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <button type="button" class="btn btn-primary" onclick="togglePhraseModal(false)" data-i18n="viewerCloseBtn">✕ 閉じる</button>
+      </div>
     </div>
   </div>
 
@@ -2006,6 +2226,7 @@
           <li><a href="#amenities" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 2h1.5v3l1.5-1.5 1.5 1.5V5H17v6h-5V5zm-5 2h3v2H7V7zm0 4h3v2H7v-2zm0 4h10v2H7v-2z"/></svg><span data-i18n="navAmenities">備品・アメニティ</span></a></li>
           <li><a href="#rules" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg><span data-i18n="navRules">ハウスルール</span></a></li>
           <li><a href="#nearby" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span data-i18n="navNearby">周辺検索・マップ</span></a></li>
+          <li><a href="kohama_map.html" class="nav-link" style="color:var(--accent-gold-light);"><svg viewBox="0 0 24 24"><path d="M18.36 9l.6 3H5.04l.6-3h12.72M20 4H4v2h16V4zm0 3H4l-1 5v2h1v6h10v-6h4v6h2v-6h1v-2l-1-5zM6 18v-4h6v4H6z"/></svg><span data-i18n="navKohamaMap">🏮 粉浜商店街マップ</span></a></li>
           <li><a href="#routemap" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg><span data-i18n="navRouteMap">観光・路線マップ</span></a></li>
 
           <li class="nav-category-title" data-i18n="catCheckout">🚪 ご退室 & ヘルプ</li>
@@ -2477,10 +2698,37 @@
         </div>
 
         <div style="margin-bottom:16px;">
-          <a href="https://www.google.com/maps/d/edit?mid=1ecykRepVrF3c70rMMnysMfFFW7lS5jw&usp=sharing" target="_blank" class="btn btn-primary" style="width:100%;">
+          <a href="https://www.google.com/maps/d/viewer?mid=1ecykRepVrF3c70rMMnysMfFFW7lS5jw&usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
             <span data-i18n="btnGoogleMyMap">周辺エリアおすすめマップを開く (Google My Maps)</span>
           </a>
+        </div>
+
+        <!-- Kohama Shopping Street Feature & Map Card -->
+        <div class="route-map-box" style="margin-top:0; margin-bottom:18px; border-color:var(--accent-gold);">
+          <div class="route-map-header">
+            <div style="flex:1; min-width:220px;">
+              <h4 style="color:var(--accent-gold-light); font-size:1.05rem; margin-bottom:4px;" data-i18n="kohamaFeatureTitle">🏮 徒歩2分！「粉浜商店街」お散歩＆グルメマップ</h4>
+              <p style="font-size:0.85rem; color:var(--text-sub); line-height:1.55;" data-i18n="kohamaFeatureDesc">宿から東へ歩いて約2分、屋根付きアーケードの「粉浜商店街（3番街）」すぐ横に出られます。お惣菜の部屋食・食べ歩き・木曜営業中の店舗がひと目でわかる専用マップをご用意しました。</p>
+            </div>
+            <a href="kohama_map.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background: linear-gradient(135deg, var(--accent-gold), #b8860b); color:#000; font-weight:700;">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+              <span data-i18n="btnOpenKohamaMap">商店街マップを開く ↗</span>
+            </a>
+          </div>
+          <a href="kohama_map.html" target="_blank" rel="noopener noreferrer" class="route-map-preview" style="max-height:240px;">
+            <img src="assets/kohama_arcade.jpg" alt="Kohama Shopping Street Walking Map" loading="lazy" style="max-height:240px; object-fit:cover;">
+            <div class="route-map-badge">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <span data-i18n="kohamaMapTapBadge">タップして粉浜商店街お散歩マップを開く</span>
+            </div>
+          </a>
+          <div style="margin-top:10px; font-size:0.8rem; color:var(--text-sub); background:rgba(0,0,0,0.32); border:1px solid var(--border-subtle); border-radius:8px; padding:9px 11px; line-height:1.5;" data-i18n="kohamaFeatureTips">
+            💡 <strong>ローカルTips：</strong>個人店は<strong>木曜定休</strong>が多めです（木曜は BaFIT・やろく・近商ストア等が営業）。また<strong>現金払い</strong>のみのお店が多いため、お散歩前に小銭や現金のご用意がおすすめです（雨の日は玄関の無料傘もどうぞ）。
+          </div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-outline" style="width:100%;" onclick="togglePhraseModal(true)" data-i18n="btnOpenPhraseCard">🗣️ お店・商店街で使える「指差し日本語カード」を見る</button>
+          </div>
         </div>
 
         <!-- Host Recommended Morning Walk Course (#8) -->
@@ -2586,6 +2834,23 @@
             <a href="https://www.google.com/maps/search/%E3%83%80%E3%82%A4%E3%82%B3%E3%82%AF%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0+%E7%B2%89%E6%B5%9C%E9%A7%85%E5%89%8D%E5%BA%97/@34.6128,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnSearchDrug">「ダイコクドラッグ」の地図を見る ↗</a>
           </div>
 
+          <div class="place-card" data-category="shop sight food">
+            <div>
+              <div class="place-header">
+                <span class="place-emoji">☔</span>
+                <div>
+                  <div class="place-name" data-i18n="placeArcadeTitle">屋根付き「粉浜商店街」</div>
+                  <span class="place-tag" data-i18n="placeArcadeTag">商店街・雨の日安心・下町散策</span>
+                </div>
+              </div>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeArcadeDesc">粉浜駅〜住吉大社駅を結ぶ屋根付きアーケード商店街（1番街〜5番街）。雨の日でも濡れずに買い物や食べ歩き、お惣菜めぐりが楽しめます。（徒歩約2分 ※木曜定休の店舗多め）</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="kohama_map.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1; background:linear-gradient(135deg, var(--accent-gold), #b8860b); color:#000; font-weight:700;" data-i18n="btnOpenArcadeMap">お散歩マップ ↗</a>
+              <a href="https://www.google.com/maps/search/%E7%B2%89%E6%B5%9C%E5%95%86%E5%BA%97%E8%A1%97/@34.614,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="flex:1;" data-i18n="btnSearchArcade">地図を見る ↗</a>
+            </div>
+          </div>
+
           <div class="place-card extra-place extra-item-collapsed" data-category="food">
             <div>
               <div class="place-header">
@@ -2642,6 +2907,104 @@
             <a href="https://www.google.com/maps/search/%E5%96%AB%E8%8C%B6%E3%82%B5%E3%83%B3%E3%83%AD%E3%83%BC%E3%82%BA+%E7%B2%89%E6%B5%9C/@34.614,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnSearchCafe">「喫茶サンローズ」の地図を見る ↗</a>
           </div>
 
+          <div class="place-card extra-place extra-item-collapsed" data-category="food">
+            <div>
+              <div class="place-header">
+                <span class="place-emoji">🍱</span>
+                <div>
+                  <div class="place-name" data-i18n="placeJunTitle">手作りお惣菜「おかずのじゅん」</div>
+                  <span class="place-tag" data-i18n="placeJunTag">3番街・お惣菜・部屋食に最適</span>
+                </div>
+              </div>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeJunDesc">米油100%の揚げ物や家庭的な手作りお惣菜が揃う地元で人気のおかず屋さん。お部屋の電子レンジで温めて部屋食にぴったり！（営業時間 10:30〜18:00頃 ／ 木曜定休 ／ 徒歩約2分）</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%8B%E3%81%9A%E3%81%AE%E3%81%98%E3%82%85%E3%82%93+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-9-26" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnSearchJun">「おかずのじゅん」の地図を見る ↗</a>
+          </div>
+
+          <div class="place-card extra-place extra-item-collapsed" data-category="food">
+            <div>
+              <div class="place-header">
+                <span class="place-emoji">🐟</span>
+                <div>
+                  <div class="place-name" data-i18n="placeUogenTitle">海鮮定食・居酒屋「魚源水産」</div>
+                  <span class="place-tag" data-i18n="placeUogenTag">3番街・鮮魚直営・夜23時まで</span>
+                </div>
+              </div>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeUogenDesc">鮮魚店直営の新鮮なお刺身定食やマグロ料理が楽しめる人気店。夜23時まで営業しており、宿近くでの夕食にも便利です。（営業時間 11:00〜14:00, 17:00〜23:00 ／ 木曜定休 ／ 徒歩約2分）</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E9%AD%9A%E6%BA%90%E6%B0%B4%E7%94%A3+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-8-7" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnSearchUogen">「魚源水産」の地図を見る ↗</a>
+          </div>
+
+          <div class="place-card extra-place extra-item-collapsed" data-category="food">
+            <div>
+              <div class="place-header">
+                <span class="place-emoji">🍠</span>
+                <div>
+                  <div class="place-name" data-i18n="placeImoyoshiTitle">お芋スイーツ「芋よし 住吉大社店」</div>
+                  <span class="place-tag" data-i18n="placeImoyoshiTag">1番街・食べ歩き・甘味</span>
+                </div>
+              </div>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeImoyoshiDesc">なめらかなお芋ペーストの「芋んぶらん」や大学芋が人気の専門店。住吉大社参拝の行き帰りの食べ歩きにぴったりです。（営業時間 10:00〜18:00 ／ 木曜定休 ／ 徒歩約4分）</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E8%8A%8B%E3%82%88%E3%81%97+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-16-5" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnSearchImoyoshi">「芋よし」の地図を見る ↗</a>
+          </div>
+
+          <div class="place-card extra-place extra-item-collapsed" data-category="food shop">
+            <div>
+              <div class="place-header">
+                <span class="place-emoji">🥔</span>
+                <div>
+                  <div class="place-name" data-i18n="placeUchiyamaTitle">コロッケ・お惣菜「すし工房 内山」</div>
+                  <span class="place-tag" data-i18n="placeUchiyamaTag">5番街・揚げたてコロッケ・巻き寿司</span>
+                </div>
+              </div>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeUchiyamaDesc">商店街の定番・揚げたてサクサクのコロッケや巻き寿司、お惣菜が揃う人気店。食べ歩きやお部屋での軽食に◎（営業時間 9:30〜17:30頃 ／ 木曜定休※不定休あり ／ 徒歩約4分）</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%AD%E3%83%83%E3%82%B1+%E3%81%99%E3%81%97%E5%B7%A5%E6%88%BF+%E5%86%85%E5%B1%B1+%E7%B2%89%E6%B5%9C" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnSearchUchiyama">「内山」の地図を見る ↗</a>
+          </div>
+
+          <div class="place-card extra-place extra-item-collapsed" data-category="food shop">
+            <div>
+              <div class="place-header">
+                <span class="place-emoji">🧈</span>
+                <div>
+                  <div class="place-name" data-i18n="placeIgawaTitle">老舗豆腐店「井川とうふ店」</div>
+                  <span class="place-tag" data-i18n="placeIgawaTag">2番街・朝7時〜・厚揚げ・豆腐</span>
+                </div>
+              </div>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeIgawaDesc">朝早くから開いている老舗の豆腐店。名物の厚揚げや手づくり豆腐は地元の人にも評判です。（営業時間 7:00〜19:00頃 ／ 木曜定休 ／ 徒歩約3分）</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E4%BA%95%E5%B7%9D%E3%81%A8%E3%81%86%E3%81%B5%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnSearchIgawa">「井川とうふ店」の地図を見る ↗</a>
+          </div>
+
+          <div class="place-card extra-place extra-item-collapsed" data-category="food shop">
+            <div>
+              <div class="place-header">
+                <span class="place-emoji">🍵</span>
+                <div>
+                  <div class="place-name" data-i18n="placeTeradaTitle">老舗茶舗「寺田園茶舗」</div>
+                  <span class="place-tag" data-i18n="placeTeradaTag">1番街・日本茶・お土産</span>
+                </div>
+              </div>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeTeradaDesc">戦前から続く老舗のお茶屋さん。香り高い日本茶のお土産やテイクアウトの和ドリンクが人気です。（営業時間 10:00〜18:00 ※火曜短縮あり ／ 木曜定休 ／ 徒歩約4分）</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E5%AF%BA%E7%94%B0%E5%9C%92%E8%8C%B6%E8%88%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnSearchTerada">「寺田園茶舗」の地図を見る ↗</a>
+          </div>
+
+          <div class="place-card extra-place extra-item-collapsed" data-category="food">
+            <div>
+              <div class="place-header">
+                <span class="place-emoji">🍜</span>
+                <div>
+                  <div class="place-name" data-i18n="placeBafitTitle">濃厚担担麺「BaFIT（バフィット）」</div>
+                  <span class="place-tag" data-i18n="placeBafitTag">粉浜2丁目・木曜営業◎・人気麺</span>
+                </div>
+              </div>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeBafitDesc">クリーミーでスパイスの効いた人気担々麺専門店。<strong>木曜日も営業</strong>しているため木曜のランチ・夕食に頼れる一軒です。（営業時間 11:00-15:00, 17:00-20:30 ／ 火曜定休 ／ 徒歩約6分）</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E6%BF%83%E5%8E%9A%E6%8B%85%E6%8B%85%E9%BA%BA+BaFIT+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C2-1-13" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnSearchBafit">「BaFIT」の地図を見る ↗</a>
+          </div>
+
           <div class="place-card extra-place extra-item-collapsed" data-category="sight">
             <div>
               <div class="place-header">
@@ -2655,29 +3018,15 @@
             </div>
             <a href="https://www.google.com/maps/search/%E6%97%A5%E4%B9%8B%E5%87%BA%E6%B8%A9%E6%B3%89+%E7%B2%89%E6%B5%9C/@34.616,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnSearchOnsen">「日之出温泉」の地図を見る ↗</a>
           </div>
-
-          <div class="place-card extra-place extra-item-collapsed" data-category="shop sight">
-            <div>
-              <div class="place-header">
-                <span class="place-emoji">☔</span>
-                <div>
-                  <div class="place-name" data-i18n="placeArcadeTitle">屋根付き「粉浜商店街」</div>
-                  <span class="place-tag" data-i18n="placeArcadeTag">商店街・雨の日安心・下町散策</span>
-                </div>
-              </div>
-              <p class="place-desc" style="margin-top:8px;" data-i18n="placeArcadeDesc">全長約350mの屋根付きアーケード商店街。雨の日でも濡れずに買い物や食べ歩き、お惣菜めぐりが楽しめます。（徒歩約2分）</p>
-            </div>
-            <a href="https://www.google.com/maps/search/%E7%B2%89%E6%B5%9C%E5%95%86%E5%BA%97%E8%A1%97/@34.614,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnSearchArcade">「粉浜商店街」の地図を見る ↗</a>
-          </div>
         </div>
-        <button type="button" id="togglePlacesBtn" class="collapse-toggle-btn" onclick="toggleExtraItems('places')" data-i18n="btnShowAllPlaces">▼ 周辺スポットをすべて表示（全10件）</button>
+        <button type="button" id="togglePlacesBtn" class="collapse-toggle-btn" onclick="toggleExtraItems('places')" data-i18n="btnShowAllPlaces">▼ 周辺スポットをすべて表示（全17件）</button>
 
         <!-- Late-Night Arrival / Dinner Info Box (#6) -->
         <div class="alert-box alert-info" style="margin-top:16px; align-items:flex-start;">
           <div class="alert-icon" style="font-size:1.2rem;">🌙</div>
           <div>
             <strong data-i18n="lateDinnerTitle">20:00以降の夕食・夜遅いご到着時の買い物ヒント:</strong><br>
-            <span data-i18n="lateDinnerDesc">粉浜商店街の店舗は19:30〜20:00頃に閉まりますが、<strong>スーパー「近商ストア住吉店」は21:50まで営業</strong>（お弁当・お惣菜あり）、<strong>「ローソン」は24時間営業</strong>です。また、玉出駅周辺や住吉大社駅周辺には夜遅くまで営業しているラーメン店・居酒屋もございます（Uber Eats等のデリバリーも利用可能です）。</span>
+            <span data-i18n="lateDinnerDesc">粉浜商店街のお惣菜・食べ歩き店舗は18:00〜19:30頃に閉まりますが、3番街の<strong>「魚源水産」は23:00まで（木曜休）</strong>、<strong>「BaFIT」は20:30まで（火曜休）</strong>営業しています。また<strong>スーパー「近商ストア住吉店」は21:50まで営業</strong>（お弁当・お惣菜あり）、<strong>「ローソン」は24時間営業</strong>です（Uber Eats等のデリバリーも利用可能です）。</span>
           </div>
         </div>
       </section>
@@ -2705,7 +3054,7 @@
             </a>
           </div>
           <a href="route_map.html" target="_blank" rel="noopener noreferrer" class="route-map-preview">
-            <img src="Vollmond_Suminoe_RouteMap.png" alt="Vollmond Suminoe Route Map" loading="lazy">
+            <img src="assets/route_map_preview.jpg" alt="Vollmond Suminoe Route Map" loading="lazy">
             <div class="route-map-badge">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
               <span data-i18n="routeMapTapBadge">タップして拡大マップを開く</span>
@@ -2847,28 +3196,38 @@
         </div>
 
         <h4 style="color:var(--accent-gold-light); margin-bottom:10px;" data-i18n="checkoutListTitle">📋 退出時チェックリスト</h4>
-        <ul style="list-style:none; display:flex; flex-direction:column; gap:10px; color:var(--text-sub); font-size:0.9rem;">
-          <li style="display:flex; gap:10px; align-items:flex-start;">
-            <span style="color:var(--accent-gold); font-weight:700;">1.</span>
-            <span data-i18n="coStep1"><strong>お忘れ物確認:</strong> スマホ充電器、服、洗面用具。</span>
+        <div class="co-progress-wrap">
+          <div class="co-progress-head">
+            <span id="coProgressLabel" style="color:var(--accent-gold-light); font-weight:700;">0 / 5</span>
+            <button type="button" class="co-reset-btn" onclick="resetCheckoutChecks()" data-i18n="btnResetChecklist">リセット</button>
+          </div>
+          <div class="co-progress-track">
+            <div id="coProgressFill" class="co-progress-fill"></div>
+          </div>
+        </div>
+        <ul class="co-checklist">
+          <li class="co-check-item" data-co-step="1" onclick="toggleCheckoutStep(1)">
+            <span class="co-check-box" aria-hidden="true">✓</span>
+            <span class="co-step-text" data-i18n="coStep1"><strong>お忘れ物確認:</strong> スマホ充電器、服、洗面用具。</span>
           </li>
-          <li style="display:flex; gap:10px; align-items:flex-start;">
-            <span style="color:var(--accent-gold); font-weight:700;">2.</span>
-            <span data-i18n="coStep2"><strong>電源・エアコンオフ:</strong> 電気、エアコン、給湯器を全て切り、全ての窓を施錠。</span>
+          <li class="co-check-item" data-co-step="2" onclick="toggleCheckoutStep(2)">
+            <span class="co-check-box" aria-hidden="true">✓</span>
+            <span class="co-step-text" data-i18n="coStep2"><strong>電源・エアコンオフ:</strong> 電気、エアコン、給湯器を全て切り、全ての窓を施錠。</span>
           </li>
-          <li style="display:flex; gap:10px; align-items:flex-start;">
-            <span style="color:var(--accent-gold); font-weight:700;">3.</span>
-            <span data-i18n="coStep3"><strong>タブレット操作:</strong> リビングのタブレットで「チェックアウト」操作を完了。</span>
+          <li class="co-check-item" data-co-step="3" onclick="toggleCheckoutStep(3)">
+            <span class="co-check-box" aria-hidden="true">✓</span>
+            <span class="co-step-text" data-i18n="coStep3"><strong>タブレット操作:</strong> リビングのタブレットで「チェックアウト」操作を完了。</span>
           </li>
-          <li style="display:flex; gap:10px; align-items:flex-start;">
-            <span style="color:var(--accent-gold); font-weight:700;">4.</span>
-            <span data-i18n="coStep4"><strong>ゴミの処理:</strong> 外のゴミ捨て場には出さず、室内のゴミ箱/袋にまとめたままでOKです（清掃スタッフが回収します）。可能な範囲で「燃えるゴミ」と「缶・ビン・ペットボトル」の分別にご協力ください。</span>
+          <li class="co-check-item" data-co-step="4" onclick="toggleCheckoutStep(4)">
+            <span class="co-check-box" aria-hidden="true">✓</span>
+            <span class="co-step-text" data-i18n="coStep4"><strong>ゴミの処理:</strong> 外のゴミ捨て場には出さず、室内のゴミ箱/袋にまとめたままでOKです（清掃スタッフが回収します）。可能な範囲で「燃えるゴミ」と「缶・ビン・ペットボトル」の分別にご協力ください。</span>
           </li>
-          <li style="display:flex; gap:10px; align-items:flex-start;">
-            <span style="color:var(--accent-gold); font-weight:700;">5.</span>
-            <span data-i18n="coStep5"><strong>施錠 & 鍵の返却:</strong> 玄関ドアを施錠し、鍵は建物外のキーボックスへ戻してダイヤル番号を必ず崩してください。（※オートロックではないため施錠確認をお願いします）</span>
+          <li class="co-check-item" data-co-step="5" onclick="toggleCheckoutStep(5)">
+            <span class="co-check-box" aria-hidden="true">✓</span>
+            <span class="co-step-text" data-i18n="coStep5"><strong>施錠 &amp; 鍵の返却:</strong> 玄関ドアを施錠し、鍵は建物外のキーボックスへ戻してダイヤル番号を必ず崩してください。（※オートロックではないため施錠確認をお願いします）</span>
           </li>
         </ul>
+        <div id="coDoneBanner" class="co-done-banner" data-i18n="coDoneBanner">🎉 すべての確認が完了しました！ご滞在ありがとうございました。お気をつけてお帰りください。</div>
 
         <div style="margin-top:20px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.1);">
           <p style="font-size:0.85rem; color:var(--text-sub); margin-bottom:10px;" data-i18n="checkoutManualNote">
@@ -2933,15 +3292,24 @@
 
         <!-- Emergency Support -->
         <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--border-subtle);">
-          <h4 style="color:#ef4444; margin-bottom:8px;" data-i18n="sosTitle">🆘 緊急連絡先 & 多言語ヘルプデスク</h4>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; font-size:0.85rem;">
-            <div style="background:rgba(239,68,68,0.1); padding:10px; border-radius:6px; border:1px solid rgba(239,68,68,0.3);">
-              <strong>警察 (Police):</strong> 110<br>
-              <strong>消防・救急 (Ambulance):</strong> 119
+          <h4 style="color:#ef4444; margin-bottom:10px;" data-i18n="sosTitle">🆘 緊急連絡先 &amp; 多言語ヘルプデスク</h4>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; font-size:0.84rem;">
+            <div style="background:rgba(239,68,68,0.1); padding:11px 12px; border-radius:8px; border:1px solid rgba(239,68,68,0.32); line-height:1.6;">
+              <div data-i18n="sosPolice"><strong>警察:</strong> 110番</div>
+              <div data-i18n="sosFire"><strong>救急・消防:</strong> 119番</div>
             </div>
-            <div style="background:rgba(59,130,246,0.1); padding:10px; border-radius:6px; border:1px solid rgba(59,130,246,0.3);">
-              <strong>JNTO 24時間多言語電話:</strong><br>
-              <a href="tel:05038162720" style="color:#93c5fd; font-weight:700;">050-3816-2720</a> (英・中・韓対応)
+            <div style="background:rgba(59,130,246,0.1); padding:11px 12px; border-radius:8px; border:1px solid rgba(59,130,246,0.32); line-height:1.55;">
+              <strong data-i18n="sosJntoTitle">JNTO 24時間多言語電話:</strong><br>
+              <a href="tel:05038162720" style="color:#93c5fd; font-weight:700;">050-3816-2720</a> <span data-i18n="sosJntoNote">(英・中・韓対応)</span>
+            </div>
+            <div style="background:rgba(16,185,129,0.1); padding:11px 12px; border-radius:8px; border:1px solid rgba(52,211,153,0.32); line-height:1.55;">
+              <strong data-i18n="sosMedicalTitle">🩺 体調不良・夜間医療相談（24時間）:</strong><br>
+              <a href="tel:0665827119" style="color:#6ee7b7; font-weight:700;">#7119 / 06-6582-7119</a><br>
+              <span style="font-size:0.77rem; color:var(--text-sub);" data-i18n="sosMedicalNote">救急安心センターおおさか（病院案内・受診相談）</span>
+            </div>
+            <div style="background:rgba(212,175,55,0.1); padding:11px 12px; border-radius:8px; border:1px solid rgba(212,175,55,0.32); line-height:1.55;">
+              <strong data-i18n="sosQuakeTitle">🛟 地震・災害時の避難目安:</strong><br>
+              <span style="font-size:0.78rem; color:var(--text-sub);" data-i18n="sosQuakeNote">揺れが収まるまで頭を保護し、屋外避難が必要な場合は近くの広い公園<strong>「住吉公園」</strong>（徒歩約5分）へ避難してください。</span>
             </div>
           </div>
         </div>
@@ -3191,8 +3559,42 @@
     "btnSearchOnsen": "「日之出温泉」の地図を見る ↗",
     "placeArcadeTitle": "屋根付き「粉浜商店街」",
     "placeArcadeTag": "商店街・雨の日安心・下町散策",
-    "placeArcadeDesc": "全長約350mの屋根付きアーケード商店街。雨の日でも濡れずに買い物や食べ歩き、お惣菜めぐりが楽しめます。（徒歩約2分）",
-    "btnSearchArcade": "「粉浜商店街」の地図を見る ↗",
+    "placeArcadeDesc": "粉浜駅〜住吉大社駅を結ぶ屋根付きアーケード商店街（1番街〜5番街）。雨の日でも濡れずに買い物や食べ歩き、お惣菜めぐりが楽しめます。（徒歩約2分 ※木曜定休の店舗多め）",
+    "btnOpenArcadeMap": "お散歩マップ ↗",
+    "btnSearchArcade": "地図を見る ↗",
+    "kohamaFeatureTitle": "🏮 徒歩2分！「粉浜商店街」お散歩＆グルメマップ",
+    "kohamaFeatureDesc": "宿から東へ歩いて約2分、屋根付きアーケードの「粉浜商店街（3番街）」すぐ横に出られます。お惣菜の部屋食・食べ歩き・木曜営業中の店舗がひと目でわかる専用マップをご用意しました。",
+    "btnOpenKohamaMap": "商店街マップを開く ↗",
+    "kohamaMapTapBadge": "タップして粉浜商店街お散歩マップを開く",
+    "kohamaFeatureTips": "💡 <strong>ローカルTips：</strong>個人店は<strong>木曜定休</strong>が多めです（木曜は BaFIT・やろく・近商ストア等が営業）。また<strong>現金払い</strong>のみのお店が多いため、お散歩前に小銭や現金のご用意がおすすめです（雨の日は玄関の無料傘もどうぞ）。",
+    "placeJunTitle": "手作りお惣菜「おかずのじゅん」",
+    "placeJunTag": "3番街・お惣菜・部屋食に最適",
+    "placeJunDesc": "米油100%の揚げ物や家庭的な手作りお惣菜が揃う地元で人気のおかず屋さん。お部屋の電子レンジで温めて部屋食にぴったり！（営業時間 10:30〜18:00頃 ／ 木曜定休 ／ 徒歩約2分）",
+    "btnSearchJun": "「おかずのじゅん」の地図を見る ↗",
+    "placeUogenTitle": "海鮮定食・居酒屋「魚源水産」",
+    "placeUogenTag": "3番街・鮮魚直営・夜23時まで",
+    "placeUogenDesc": "鮮魚店直営の新鮮なお刺身定食やマグロ料理が楽しめる人気店。夜23時まで営業しており、宿近くでの夕食にも便利です。（営業時間 11:00〜14:00, 17:00〜23:00 ／ 木曜定休 ／ 徒歩約2分）",
+    "btnSearchUogen": "「魚源水産」の地図を見る ↗",
+    "placeImoyoshiTitle": "お芋スイーツ「芋よし 住吉大社店」",
+    "placeImoyoshiTag": "1番街・食べ歩き・甘味",
+    "placeImoyoshiDesc": "なめらかなお芋ペーストの「芋んぶらん」や大学芋が人気の専門店。住吉大社参拝の行き帰りの食べ歩きにぴったりです。（営業時間 10:00〜18:00 ／ 木曜定休 ／ 徒歩約4分）",
+    "btnSearchImoyoshi": "「芋よし」の地図を見る ↗",
+    "placeUchiyamaTitle": "コロッケ・お惣菜「すし工房 内山」",
+    "placeUchiyamaTag": "5番街・揚げたてコロッケ・巻き寿司",
+    "placeUchiyamaDesc": "商店街の定番・揚げたてサクサクのコロッケや巻き寿司、お惣菜が揃う人気店。食べ歩きやお部屋での軽食に◎（営業時間 9:30〜17:30頃 ／ 木曜定休※不定休あり ／ 徒歩約4分）",
+    "btnSearchUchiyama": "「内山」の地図を見る ↗",
+    "placeIgawaTitle": "老舗豆腐店「井川とうふ店」",
+    "placeIgawaTag": "2番街・朝7時〜・厚揚げ・豆腐",
+    "placeIgawaDesc": "朝早くから開いている老舗の豆腐店。名物の厚揚げや手づくり豆腐は地元の人にも評判です。（営業時間 7:00〜19:00頃 ／ 木曜定休 ／ 徒歩約3分）",
+    "btnSearchIgawa": "「井川とうふ店」の地図を見る ↗",
+    "placeTeradaTitle": "老舗茶舗「寺田園茶舗」",
+    "placeTeradaTag": "1番街・日本茶・お土産",
+    "placeTeradaDesc": "戦前から続く老舗のお茶屋さん。香り高い日本茶のお土産やテイクアウトの和ドリンクが人気です。（営業時間 10:00〜18:00 ※火曜短縮あり ／ 木曜定休 ／ 徒歩約4分）",
+    "btnSearchTerada": "「寺田園茶舗」の地図を見る ↗",
+    "placeBafitTitle": "濃厚担担麺「BaFIT（バフィット）」",
+    "placeBafitTag": "粉浜2丁目・木曜営業◎・人気麺",
+    "placeBafitDesc": "クリーミーでスパイスの効いた人気担々麺専門店。<strong>木曜日も営業</strong>しているため木曜のランチ・夕食に頼れる一軒です。（営業時間 11:00-15:00, 17:00-20:30 ／ 火曜定休 ／ 徒歩約6分）",
+    "btnSearchBafit": "「BaFIT」の地図を見る ↗",
     "amToiletriesTitle": "歯ブラシ・綿棒・コットン",
     "amToiletriesDesc": "洗面台の鏡横ポケットに設置しております。（ハンドソープは洗面台）",
     "amSlippersTitle": "室内スリッパ",
@@ -3224,7 +3626,7 @@
     "filterShop": "🛒 買い物・駐車場",
     "filterSight": "⛩️ 観光・銭湯",
     "lateDinnerTitle": "20:00以降の夕食・夜遅いご到着時の買い物ヒント:",
-    "lateDinnerDesc": "粉浜商店街の店舗は19:30〜20:00頃に閉まりますが、<strong>スーパー「近商ストア住吉店」は21:50まで営業</strong>（お弁当・お惣菜あり）、<strong>「ローソン」は24時間営業</strong>です。また、玉出駅周辺や住吉大社駅周辺には夜遅くまで営業しているラーメン店・居酒屋もございます（Uber Eats等のデリバリーも利用可能です）。",
+    "lateDinnerDesc": "粉浜商店街のお惣菜・食べ歩き店舗は18:00〜19:30頃に閉まりますが、3番街の<strong>「魚源水産」は23:00まで（木曜休）</strong>、<strong>「BaFIT」は20:30まで（火曜休）</strong>営業しています。また<strong>スーパー「近商ストア住吉店」は21:50まで営業</strong>（お弁当・お惣菜あり）、<strong>「ローソン」は24時間営業</strong>です（Uber Eats等のデリバリーも利用可能です）。",
     "cul4Title": "阪堺電車（路面電車）の乗り方",
     "cul4Desc": "<strong>後ろのドア</strong>から乗車し、降りる際に<strong>前の運賃箱</strong>でお支払いください（全区間均一運賃・ICカードまたは現金利用可）。",
     "phaseLabel": "👇 いま必要な情報に絞り込む（タップで切替）",
@@ -3234,14 +3636,32 @@
     "phaseCheckout": "🚪 退室・FAQ",
     "btnShowAllAmenities": "▼ すべての備品・アメニティを見る（全12項目）",
     "btnHideAmenities": "▲ 備品リストを折りたたむ",
-    "btnShowAllPlaces": "▼ 周辺スポットをすべて表示（全10件）",
+    "btnShowAllPlaces": "▼ 周辺スポットをすべて表示（全17件）",
     "btnHidePlaces": "▲ 周辺スポットを折りたたむ",
     "wifiQrToggle": "📷 別端末で読み取る場合はこちら（QRコードを表示）",
     "bnavCheckin": "入室・鍵",
     "bnavWifi": "Wi-Fi",
     "bnavMap": "周辺・路線",
     "bnavManual": "マニュアル",
-    "bnavMenu": "目次"
+    "bnavMenu": "目次",
+    "navKohamaMap": "🏮 粉浜商店街マップ",
+    "btnOpenPhraseCard": "🗣️ お店・商店街で使える「指差し日本語カード」を見る",
+    "phraseModalTitle": "🗣️ お店・商店街で使える指差し日本語カード",
+    "phraseModalDesc": "粉浜商店街や飲食店で店員さんにそのまま見せてお使いいただけます。",
+    "phrase1Trans": "持ち帰り（テイクアウト）できますか？",
+    "phrase2Trans": "クレジットカードやICカードは使えますか？",
+    "phrase3Trans": "これを1つお願いします。",
+    "phrase4Trans": "おすすめは何ですか？",
+    "phrase5Trans": "食べ物のアレルギーがあります（食べられません）。",
+    "phrase6Trans": "お会計をお願いします。",
+    "btnResetChecklist": "リセット",
+    "coDoneBanner": "🎉 すべての確認が完了しました！ご滞在ありがとうございました。お気をつけてお帰りください。",
+    "sosJntoTitle": "JNTO 24時間多言語電話:",
+    "sosJntoNote": "(英・中・韓対応)",
+    "sosMedicalTitle": "🩺 体調不良・夜間医療相談（24時間）:",
+    "sosMedicalNote": "救急安心センターおおさか（病院案内・受診相談）",
+    "sosQuakeTitle": "🛟 地震・災害時の避難目安:",
+    "sosQuakeNote": "揺れが収まるまで頭を保護し、屋外避難が必要な場合は近くの広い公園<strong>「住吉公園」</strong>（徒歩約5分）へ避難してください。"
   },
   "en": {
     "navHome": "Home",
@@ -3474,8 +3894,42 @@
     "btnSearchOnsen": "View Hinode Onsen on Map ↗",
     "placeArcadeTitle": "Covered 'Kohama Shopping Arcade'",
     "placeArcadeTag": "Shopping Street / Rain-friendly / Local Food",
-    "placeArcadeDesc": "A covered 350-meter traditional shopping arcade. Great for strolling, shopping, and enjoying local street food without getting wet on rainy days. (~2 min walk)",
-    "btnSearchArcade": "View Kohama Arcade on Map ↗",
+    "placeArcadeDesc": "Traditional covered shopping arcade linking Kohama & Sumiyoshitaisha Stations (1st–5th Streets). Great for strolling, local deli & snacks even on rainy days. (~2 min walk / Many closed Thu)",
+    "btnOpenArcadeMap": "Walking Map ↗",
+    "btnSearchArcade": "Google Maps ↗",
+    "kohamaFeatureTitle": "🏮 2 Min Walk! Kohama Shopping Street Walking & Food Map",
+    "kohamaFeatureDesc": "Step out east for just 2 minutes to enter 3rd Street of the covered Kohama Arcade. Check out our dedicated walking map for homestyle deli sides, street snacks, and shops open on Thursdays.",
+    "btnOpenKohamaMap": "Open Arcade Map ↗",
+    "kohamaMapTapBadge": "Tap to open Kohama Shopping Street Map",
+    "kohamaFeatureTips": "💡 <strong>Local Tips:</strong> Many small family shops are <strong>closed on Thursdays</strong> (on Thu, BaFIT, Yaroku, and KINSHO are open). Bring <strong>Japanese cash (yen)</strong> as many stalls are cash-only, and feel free to borrow our free entrance umbrellas on rainy days.",
+    "placeJunTitle": "Handmade Deli 'Okazu no Jun'",
+    "placeJunTag": "3rd St. / Homestyle Deli / Room Dining",
+    "placeJunDesc": "Beloved local side-dish shop featuring rice-oil fried items and handmade Japanese deli dishes. Warm them up in Room 101's microwave for an easy dinner! (Hours: ~10:30–18:00 / Closed Thu / ~2 min walk)",
+    "btnSearchJun": "View 'Okazu no Jun' on Map ↗",
+    "placeUogenTitle": "Seafood & Izakaya 'Uogen Suisan'",
+    "placeUogenTag": "3rd St. / Fresh Fish / Open Until 23:00",
+    "placeUogenDesc": "Fishmonger-run restaurant serving fresh sashimi sets and tuna dishes. Open until 23:00—great for dinner near the apartment! (Hours: 11:00–14:00, 17:00–23:00 / Closed Thu / ~2 min walk)",
+    "btnSearchUogen": "View 'Uogen Suisan' on Map ↗",
+    "placeImoyoshiTitle": "Sweet Potato Sweets 'Imoyoshi'",
+    "placeImoyoshiTag": "1st St. / Street Snacks / Desserts",
+    "placeImoyoshiDesc": "Specialty sweet potato shop famous for silky 'Imo-nt Blanc' and candied sweet potatoes—a hit on the way to Sumiyoshi Shrine! (Hours: 10:00–18:00 / Closed Thu / ~4 min walk)",
+    "btnSearchImoyoshi": "View 'Imoyoshi' on Map ↗",
+    "placeUchiyamaTitle": "Croquettes & Sushi 'Uchiyama'",
+    "placeUchiyamaTag": "5th St. / Hot Croquettes / Sushi Rolls",
+    "placeUchiyamaDesc": "Classic arcade shop for freshly fried crispy croquettes, maki sushi, and deli favorites for snacking on the go or in-room. (Hours: ~9:30–17:30 / Closed Thu, irregular holidays / ~4 min walk)",
+    "btnSearchUchiyama": "View 'Uchiyama' on Map ↗",
+    "placeIgawaTitle": "Traditional Tofu 'Igawa Tofu Shop'",
+    "placeIgawaTag": "2nd St. / Opens 7:00 / Handmade Tofu",
+    "placeIgawaDesc": "Early-morning traditional tofu maker beloved by locals for handmade tofu and thick fried tofu (atsuage). (Hours: ~7:00–19:00 / Closed Thu / ~3 min walk)",
+    "btnSearchIgawa": "View 'Igawa Tofu' on Map ↗",
+    "placeTeradaTitle": "Historic Tea Shop 'Terada-en'",
+    "placeTeradaTag": "1st St. / Japanese Tea / Souvenirs",
+    "placeTeradaDesc": "Established before WWII, offering aromatic Japanese loose-leaf tea gifts and takeout green tea drinks. (Hours: 10:00–18:00 *shorter Tue / Closed Thu / ~4 min walk)",
+    "btnSearchTerada": "View 'Terada-en' on Map ↗",
+    "placeBafitTitle": "Rich Tantanmen Noodles 'BaFIT'",
+    "placeBafitTag": "Kohama 2-chome / Open Thu! / Ramen",
+    "placeBafitDesc": "Popular creamy, spicy sesame tantanmen shop. <strong>Open on Thursdays</strong>, making it a dependable Thursday lunch/dinner choice! (Hours: 11:00–15:00, 17:00–20:30 / Closed Tue / ~6 min walk)",
+    "btnSearchBafit": "View 'BaFIT' on Map ↗",
     "amToiletriesTitle": "Toothbrushes, Cotton Swabs & Pads",
     "amToiletriesDesc": "Placed in the side pockets beside the bathroom vanity mirror. (Hand soap is on the sink)",
     "amSlippersTitle": "Room Slippers",
@@ -3507,7 +3961,7 @@
     "filterShop": "🛒 Shopping & Parking",
     "filterSight": "⛩️ Shrine & Bath",
     "lateDinnerTitle": "Late Arrival & Dinner Tips (After 20:00):",
-    "lateDinnerDesc": "While shops in Kohama Arcade close around 19:30–20:00, <strong>KINSHO Supermarket is open until 21:50</strong> (bento boxes & deli items available) and <strong>Lawson is open 24 hours</strong>. You can also find late-night ramen and izakaya spots around Tamade & Sumiyoshitaisha Stations (or order via Uber Eats).",
+    "lateDinnerDesc": "While street-food & deli stalls in Kohama Arcade close around 18:00–19:30, <strong>Uogen Suisan (3rd St.) is open until 23:00 (closed Thu)</strong> and <strong>BaFIT until 20:30 (closed Tue)</strong>. Also, <strong>KINSHO Supermarket is open until 21:50</strong> (bento & deli) and <strong>Lawson is open 24 hours</strong> (Uber Eats is also available).",
     "cul4Title": "How to Ride the Retro Streetcar (Hankai Tram)",
     "cul4Desc": "Board from the <strong>REAR door</strong>, and pay the flat fare at the <strong>FRONT fare box</strong> near the driver when getting off (IC cards like ICOCA/Suica or cash accepted).",
     "phaseLabel": "👇 Filter Guide by Your Stay Stage",
@@ -3517,14 +3971,32 @@
     "phaseCheckout": "🚪 Check-out & FAQ",
     "btnShowAllAmenities": "▼ Show All 12 Room Amenities",
     "btnHideAmenities": "▲ Collapse Amenities List",
-    "btnShowAllPlaces": "▼ Show All 10 Nearby Spots",
+    "btnShowAllPlaces": "▼ Show All 17 Nearby Spots",
     "btnHidePlaces": "▲ Collapse Nearby Spots",
     "wifiQrToggle": "📷 Show Wi-Fi QR Code (to scan with another device)",
     "bnavCheckin": "Check-in",
     "bnavWifi": "Wi-Fi",
     "bnavMap": "Map & Train",
     "bnavManual": "Manual",
-    "bnavMenu": "Menu"
+    "bnavMenu": "Menu",
+    "navKohamaMap": "🏮 Kohama Arcade Map",
+    "btnOpenPhraseCard": "🗣️ Point & Show Japanese Phrases for Shops",
+    "phraseModalTitle": "🗣️ Point-and-Show Japanese Phrases",
+    "phraseModalDesc": "Show these Japanese cards directly to staff at Kohama Shopping Street or local restaurants.",
+    "phrase1Trans": "Can I get this to go (takeout)?",
+    "phrase2Trans": "Do you accept credit cards or IC cards?",
+    "phrase3Trans": "One of this, please.",
+    "phrase4Trans": "What do you recommend?",
+    "phrase5Trans": "I have a food allergy (I cannot eat this).",
+    "phrase6Trans": "Check / bill, please.",
+    "btnResetChecklist": "Reset",
+    "coDoneBanner": "🎉 All steps checked! Thank you for staying with us—have a safe trip!",
+    "sosJntoTitle": "JNTO 24h Tourist Hotline:",
+    "sosJntoNote": "(EN / CN / KR / JP)",
+    "sosMedicalTitle": "🩺 Medical & Night Clinic Advice (24h):",
+    "sosMedicalNote": "Osaka Emergency Medical Info Center (Hospital guidance)",
+    "sosQuakeTitle": "🛟 Earthquake & Evacuation Tip:",
+    "sosQuakeNote": "Protect your head until shaking stops. If outdoor evacuation is needed, head to nearby <strong>Sumiyoshi Park</strong> (~5 min walk)."
   },
   "zh": {
     "navHome": "首页·概要",
@@ -3757,8 +4229,42 @@
     "btnSearchOnsen": "查看“日之出温泉”地图 ↗",
     "placeArcadeTitle": "全天候拱廊“粉滨商业街”",
     "placeArcadeTag": "下町商业街·雨天无忧·地道美食",
-    "placeArcadeDesc": "全长约350米的带顶棚商业街。即使遇到下雨天也无需撑伞，即可舒适漫步、品尝大阪地道熟食和小吃。（步行约2分钟）",
-    "btnSearchArcade": "查看“粉滨商业街”地图 ↗",
+    "placeArcadeDesc": "连接粉滨站与住吉大社站的带顶棚商业街（1番街〜5番街）。即使下雨也无需撑伞，即可畅游品尝大阪熟食与小吃。（步行约2分钟 ※周四休业店铺较多）",
+    "btnOpenArcadeMap": "漫步地图 ↗",
+    "btnSearchArcade": "谷歌地图 ↗",
+    "kohamaFeatureTitle": "🏮 步行2分钟！“粉滨商业街”散步＆美食地图",
+    "kohamaFeatureDesc": "从民宿向东步行约2分钟即达全天候带顶棚的“粉滨商业街（3番街）”。我们制作了专属地图，帮您轻松找到适合带回房间吃的熟食、边走边吃小吃以及周四照常营业的店铺。",
+    "btnOpenKohamaMap": "打开商业街地图 ↗",
+    "kohamaMapTapBadge": "点击打开粉滨商业街散步地图",
+    "kohamaFeatureTips": "💡 <strong>本地贴士：</strong>老字号小店多在<strong>周四公休</strong>（周四推荐 BaFIT、弥六、近商超市等）。传统小店多仅收<strong>日元现金</strong>，建议散步前备好现金或零钱（雨天可免费借用玄关雨伞）。",
+    "placeJunTitle": "手工熟食“Okazu no Jun（おかずのじゅん）”",
+    "placeJunTag": "3番街·熟食炸物·适合带回房间吃",
+    "placeJunDesc": "使用100%米油炸制的炸物和家常手工熟食。带回101室用微波炉加热即可享用地道大阪家常味！（营业时间 10:30〜18:00左右 / 周四休息 / 步行约2分钟）",
+    "btnSearchJun": "查看“おかずのじゅん”地图 ↗",
+    "placeUogenTitle": "海鲜定食·居酒屋“鱼源水产”",
+    "placeUogenTag": "3番街·鲜鱼店直营·营业至23点",
+    "placeUogenDesc": "鲜鱼店直营的新鲜刺身定食与金枪鱼料理名店，营业至深夜23点，非常适合晚餐。（营业时间 11:00〜14:00, 17:00〜23:00 / 周四休息 / 步行约2分钟）",
+    "btnSearchUogen": "查看“鱼源水产”地图 ↗",
+    "placeImoyoshiTitle": "红薯甜品“芋吉（芋よし）住吉大社店”",
+    "placeImoyoshiTag": "1番街·边走边吃·人气甜品",
+    "placeImoyoshiDesc": "红薯甜品专门店，招牌“红薯蒙布朗”和拔丝地瓜深受参拜住吉大社游客的喜爱。（营业时间 10:00〜18:00 / 周四休息 / 步行约4分钟）",
+    "btnSearchImoyoshi": "查看“芋よし”地图 ↗",
+    "placeUchiyamaTitle": "可乐饼·寿司“内山（すし工房 内山）”",
+    "placeUchiyamaTag": "5番街·现炸可乐饼·手卷寿司",
+    "placeUchiyamaDesc": "商业街经典名店，香酥现炸可乐饼、手卷寿司和家常熟菜一应俱全。（营业时间 9:30〜17:30左右 / 周四休息※偶有不定休 / 步行约4分钟）",
+    "btnSearchUchiyama": "查看“内山”地图 ↗",
+    "placeIgawaTitle": "老字号豆腐“井川豆腐店”",
+    "placeIgawaTag": "2番街·早7点起·厚炸豆腐",
+    "placeIgawaDesc": "清晨即营业的传统手工豆腐店，招牌厚炸豆腐和手工豆腐深受当地居民喜爱。（营业时间 7:00〜19:00左右 / 周四休息 / 步行约3分钟）",
+    "btnSearchIgawa": "查看“井川豆腐店”地图 ↗",
+    "placeTeradaTitle": "百年茶铺“寺田园茶铺”",
+    "placeTeradaTag": "1番街·日本茶·伴手礼",
+    "placeTeradaDesc": "战前创业的老牌茶叶店，香气浓郁的日本茶伴手礼与外带茶饮颇受欢迎。（营业时间 10:00〜18:00 ※周二可能缩短 / 周四休息 / 步行约4分钟）",
+    "btnSearchTerada": "查看“寺田园茶铺”地图 ↗",
+    "placeBafitTitle": "浓厚担担面“BaFIT”",
+    "placeBafitTag": "粉滨2丁目·周四营业◎·人气拉面",
+    "placeBafitDesc": "香浓微辣的人气担担面专门店。<strong>周四照常营业</strong>，是周四午餐或晚餐的可靠选择！（营业时间 11:00–15:00, 17:00–20:30 / 周二休息 / 步行约6分钟）",
+    "btnSearchBafit": "查看“BaFIT”地图 ↗",
     "amToiletriesTitle": "牙刷、棉签与化妆棉",
     "amToiletriesDesc": "放置在洗手台镜子两侧的收纳小格内。（洗手液位于洗手台面上）",
     "amSlippersTitle": "室内拖鞋",
@@ -3790,7 +4296,7 @@
     "filterShop": "🛒 购物·停车场",
     "filterSight": "⛩️ 景点·温泉钱汤",
     "lateDinnerTitle": "20:00以后晚到及夜间觅食贴士:",
-    "lateDinnerDesc": "粉滨商业街的店铺大多在19:30〜20:00左右关门，但<strong>超市“KINSHO 住吉店”营业至21:50</strong>（有便当与熟食），<strong>“Lawson便利店”24小时营业</strong>。此外，玉出站及住吉大社站周边也有营业至深夜的拉面店与居酒屋（也可使用Uber Eats外卖）。",
+    "lateDinnerDesc": "粉滨商业街的熟食和小吃店铺大多在18:00〜19:30左右关门，但3番街的<strong>“鱼源水产”营业至23:00（周四休）</strong>，<strong>“BaFIT”营业至20:30（周二休）</strong>。此外<strong>超市“KINSHO 住吉店”营业至21:50</strong>（有便当与熟食），<strong>“Lawson便利店”24小时营业</strong>（亦可使用Uber Eats外卖）。",
     "cul4Title": "复古有轨电车（阪堺电车）乘车方法",
     "cul4Desc": "请从<strong>后门上车</strong>，下车时在靠近司机的<strong>前门投币箱</strong>付费（全线统一票价，支持ICOCA/Suica等交通卡或现金）。",
     "phaseLabel": "👇 按住宿阶段快速筛选指南",
@@ -3800,14 +4306,32 @@
     "phaseCheckout": "🚪 退房·FAQ",
     "btnShowAllAmenities": "▼ 查看全部12项客房用品与设施",
     "btnHideAmenities": "▲ 收起客房用品列表",
-    "btnShowAllPlaces": "▼ 查看全部10处周边推荐地点",
+    "btnShowAllPlaces": "▼ 查看全部17处周边推荐地点",
     "btnHidePlaces": "▲ 收起周边推荐列表",
     "wifiQrToggle": "📷 显示 Wi-Fi 二维码（供其他设备扫码连接）",
     "bnavCheckin": "入住·钥匙",
     "bnavWifi": "Wi-Fi",
     "bnavMap": "周边·路线",
     "bnavManual": "房屋手册",
-    "bnavMenu": "目录"
+    "bnavMenu": "目录",
+    "navKohamaMap": "🏮 粉滨商业街地图",
+    "btnOpenPhraseCard": "🗣️ 商业街·餐厅实用“指读日语卡片”",
+    "phraseModalTitle": "🗣️ 商业街·餐厅指读日语卡片",
+    "phraseModalDesc": "在粉滨商业街或餐厅点餐时，可直接向店员出示以下日文卡片。",
+    "phrase1Trans": "可以打包外带吗？",
+    "phrase2Trans": "可以使用信用卡或交通IC卡吗？",
+    "phrase3Trans": "请给我来一份这个。",
+    "phrase4Trans": "请问有什么推荐吗？",
+    "phrase5Trans": "我对某些食物过敏（不能吃）。",
+    "phrase6Trans": "麻烦结账。",
+    "btnResetChecklist": "重置",
+    "coDoneBanner": "🎉 已完成所有退房确认！感谢您的入住，祝您旅途愉快！",
+    "sosJntoTitle": "JNTO 24小时多语言旅游热线:",
+    "sosJntoNote": "(支持中文・英文・韩文)",
+    "sosMedicalTitle": "🩺 身体不适·夜间就医咨询（24小时）:",
+    "sosMedicalNote": "大阪急救安心中心（医院指引与就诊咨询）",
+    "sosQuakeTitle": "🛟 地震与灾害避难参考:",
+    "sosQuakeNote": "摇晃停止前请保护好头部；如需户外避难，请前往附近的开阔公园<strong>“住吉公园”</strong>（步行约5分钟）。"
   },
   "ko": {
     "navHome": "홈·개요",
@@ -4040,8 +4564,42 @@
     "btnSearchOnsen": "'히노데 온천' 지도 보기 ↗",
     "placeArcadeTitle": "아케이드 상점가 '고하마 상점가'",
     "placeArcadeTag": "지붕 있는 상점가·비 오는 날 OK·로컬 먹거리",
-    "placeArcadeDesc": "약 350m 길이의 아케이드 상점가. 비 오는 날에도 우산 없이 편안하게 먹거리와 쇼핑을 즐길 수 있습니다. (도보 약 2분)",
-    "btnSearchArcade": "'고하마 상점가' 지도 보기 ↗",
+    "placeArcadeDesc": "고하마역~스미요시타이샤역을 잇는 아케이드 상점가(1번가~5번가). 비 오는 날에도 우산 없이 편안하게 먹거리와 쇼핑을 즐길 수 있습니다. (도보 약 2분 ※목요일 휴무 매장 다수)",
+    "btnOpenArcadeMap": "산책 지도 ↗",
+    "btnSearchArcade": "구글 지도 ↗",
+    "kohamaFeatureTitle": "🏮 도보 2분! '고하마 상점가' 산책 & 먹거리 지도",
+    "kohamaFeatureDesc": "숙소에서 동쪽으로 도보 약 2분이면 지붕 있는 아케이드 '고하마 상점가(3번가)' 바로 옆으로 연결됩니다. 숙소에서 데워 먹기 좋은 반찬·길거리 간식·목요일 영업 매장을 한눈에 볼 수 있는 전용 지도를 확인해 보세요.",
+    "btnOpenKohamaMap": "상점가 지도 열기 ↗",
+    "kohamaMapTapBadge": "탭하여 고하마 상점가 산책 지도 열기",
+    "kohamaFeatureTips": "💡 <strong>로컬 팁:</strong> 개인 노포 매장은 <strong>목요일 휴무</strong>가 많습니다(목요일에는 BaFIT·야로쿠·KINSHO 마트 등이 영업). <strong>현금 결제</strong>만 가능한 곳이 많으므로 산책 전 엔화 현금을 준비해 주세요(비 오는 날은 현관 무료 우산 이용 가능).",
+    "placeJunTitle": "수제 반찬 '오카즈노 준 (おかずのじゅん)'",
+    "placeJunTag": "3번가·수제 반찬·객실 식사 추천",
+    "placeJunDesc": "100% 쌀기름 튀김과 정겨운 일본 가정식 수제 반찬이 가득한 현지 인기 반찬 가게. 객실 전자레인지로 데워 편안히 드실 수 있습니다! (영업시간 10:30~18:00경 / 목요일 휴무 / 도보 약 2분)",
+    "btnSearchJun": "'오카즈노 준' 지도 보기 ↗",
+    "placeUogenTitle": "해산물 정식·이자카야 '우오겐 수산'",
+    "placeUogenTag": "3번가·생선가게 직영·밤 23시까지",
+    "placeUogenDesc": "생선가게 직영의 신선한 사시미 정식과 참치 요리를 맛볼 수 있는 인기 식당. 밤 23시까지 영업해 저녁 식사로 좋습니다. (영업시간 11:00~14:00, 17:00~23:00 / 목요일 휴무 / 도보 약 2분)",
+    "btnSearchUogen": "'우오겐 수산' 지도 보기 ↗",
+    "placeImoyoshiTitle": "고구마 디저트 '이모요시 스미요시타이샤점'",
+    "placeImoyoshiTag": "1번가·길거리 간식·디저트",
+    "placeImoyoshiDesc": "부드러운 고구마 페이스트 '이모 몽블랑'과 맛탕이 인기인 전문점. 스미요시타이샤 참배 전후 간식으로 딱 좋습니다. (영업시간 10:00~18:00 / 목요일 휴무 / 도보 약 4분)",
+    "btnSearchImoyoshi": "'이모요시' 지도 보기 ↗",
+    "placeUchiyamaTitle": "고로케·김밥 '스시 공방 우치야마'",
+    "placeUchiyamaTag": "5번가·갓 튀긴 고로케·김밥",
+    "placeUchiyamaDesc": "상점가 대표 메뉴인 바삭한 갓 튀긴 고로케와 김밥·반찬이 모인 인기점. 가벼운 간식이나 객실 식사로 좋습니다. (영업시간 9:30~17:30경 / 목요일 휴무※비정기 휴무 있음 / 도보 약 4분)",
+    "btnSearchUchiyama": "'우치야마' 지도 보기 ↗",
+    "placeIgawaTitle": "전통 두부 '이가와 두부점'",
+    "placeIgawaTag": "2번가·아침 7시~·튀김두부",
+    "placeIgawaDesc": "이른 아침부터 문을 여는 전통 두부 가게. 두툼한 튀김두부(아쓰아게)와 수제 두부가 현지인에게 인기입니다. (영업시간 7:00~19:00경 / 목요일 휴무 / 도보 약 3분)",
+    "btnSearchIgawa": "'이가와 두부점' 지도 보기 ↗",
+    "placeTeradaTitle": "전통 찻집 '테라다엔 차포'",
+    "placeTeradaTag": "1번가·일본 차·기념품",
+    "placeTeradaDesc": "전쟁 전부터 이어진 전통 찻집. 향긋한 일본 찻잎 기념품과 테이크아웃 음료가 인기입니다. (영업시간 10:00~18:00 ※화요일 단축 가능 / 목요일 휴무 / 도보 약 4분)",
+    "btnSearchTerada": "'테라다엔 차포' 지도 보기 ↗",
+    "placeBafitTitle": "진한 탄탄멘 'BaFIT (바피트)'",
+    "placeBafitTag": "고하마 2초메·목요일 영업◎·인기 라멘",
+    "placeBafitDesc": "진하고 매콤한 감칠맛이 인기인 탄탄멘 전문점. <strong>목요일에도 정상 영업</strong>하므로 목요일 점심·저녁 식사로 든든합니다! (영업시간 11:00–15:00, 17:00–20:30 / 화요일 휴무 / 도보 약 6분)",
+    "btnSearchBafit": "'BaFIT' 지도 보기 ↗",
     "amToiletriesTitle": "칫솔·면봉·화장솜",
     "amToiletriesDesc": "세면대 거울 양옆 포켓에 비치되어 있습니다. (핸드워시는 세면대 위)",
     "amSlippersTitle": "실내용 슬리퍼",
@@ -4073,7 +4631,7 @@
     "filterShop": "🛒 쇼핑·주차장",
     "filterSight": "⛩️ 관광·온천목욕탕",
     "lateDinnerTitle": "20:00 이후 늦은 도착 시 저녁 식사 & 쇼핑 팁:",
-    "lateDinnerDesc": "고하마 상점가 점포들은 19:30~20:00경에 문을 닫지만, <strong>슈퍼마켓 'KINSHO 스미요시점'은 21:50까지 영업</strong>(도시락·반찬 구비)하며, <strong>'로손 편의점'은 24시간 영업</strong>합니다. 또한 다마데역 및 스미요시타이샤역 주변에는 늦게까지 영업하는 라멘집과 이자카야도 있습니다 (Uber Eats 배달 가능).",
+    "lateDinnerDesc": "고하마 상점가의 반찬·간식 점포들은 18:00~19:30경에 문을 닫지만, 3번가의 <strong>'우오겐 수산'은 23:00까지(목 휴무)</strong>, <strong>'BaFIT'은 20:30까지(화 휴무)</strong> 영업합니다. 또한 <strong>슈퍼마켓 'KINSHO 스미요시점'은 21:50까지</strong>(도시락·반찬 구비), <strong>'로손 편의점'은 24시간 영업</strong>합니다 (Uber Eats 배달 가능).",
     "cul4Title": "레트로 노면전차 (한카이 전차) 타는 법",
     "cul4Desc": "<strong>뒷문으로 승차</strong>하시고, 내리실 때 기관사 옆 <strong>앞문 요금함</strong>에서 지불해 주세요 (전 구간 단일 요금·ICOCA/Suica 등 교통카드 및 현금 사용 가능).",
     "phaseLabel": "👇 숙박 단계별 가이드 빠른 보기",
@@ -4083,33 +4641,60 @@
     "phaseCheckout": "🚪 퇴실·FAQ",
     "btnShowAllAmenities": "▼ 객실 비품 12종 모두 보기",
     "btnHideAmenities": "▲ 비품 목록 접기",
-    "btnShowAllPlaces": "▼ 주변 추천 스팟 10곳 모두 보기",
+    "btnShowAllPlaces": "▼ 주변 추천 스팟 17곳 모두 보기",
     "btnHidePlaces": "▲ 주변 스팟 접기",
     "wifiQrToggle": "📷 다른 기기로 스캔하기 (Wi-Fi QR코드 보기)",
     "bnavCheckin": "체크인·열쇠",
     "bnavWifi": "Wi-Fi",
     "bnavMap": "주변·노선",
     "bnavManual": "매뉴얼",
-    "bnavMenu": "목차"
+    "bnavMenu": "목차",
+    "navKohamaMap": "🏮 고하마 상점가 지도",
+    "btnOpenPhraseCard": "🗣️ 상점가·식당용 '손가락 일본어 카드' 보기",
+    "phraseModalTitle": "🗣️ 상점가·식당용 손가락 일본어 카드",
+    "phraseModalDesc": "고하마 상점가나 식당에서 직원에게 화면을 그대로 보여주시면 편리합니다.",
+    "phrase1Trans": "포장(테이크아웃) 가능한가요?",
+    "phrase2Trans": "신용카드나 교통카드(IC카드) 사용 가능한가요?",
+    "phrase3Trans": "이것 하나 주세요.",
+    "phrase4Trans": "추천 메뉴가 무엇인가요?",
+    "phrase5Trans": "음식 알레르기가 있습니다 (먹을 수 없습니다).",
+    "phrase6Trans": "계산 부탁드립니다.",
+    "btnResetChecklist": "초기화",
+    "coDoneBanner": "🎉 모든 체크아웃 확인이 완료되었습니다! 이용 감사드리며 안전한 여행 되세요.",
+    "sosJntoTitle": "JNTO 24시간 다국어 관광 콜센터:",
+    "sosJntoNote": "(한국어·영어·중국어 지원)",
+    "sosMedicalTitle": "🩺 몸이 아플 때·야간 의료 상담 (24시간):",
+    "sosMedicalNote": "오사카 구급안심센터 (병원 안내 및 진료 상담)",
+    "sosQuakeTitle": "🛟 지진·재난 시 대피 안내:",
+    "sosQuakeNote": "흔들림이 멈출 때까지 머리를 보호하시고, 야외 대피가 필요할 경우 인근 넓은 공원인 <strong>'스미요시 공원'</strong>(도보 약 5분)으로 이동해 주세요."
   }
 };
 
     function initLanguage() {
-      const userLang = navigator.language || navigator.userLanguage;
-      if (userLang.startsWith('en')) {
-        currentLang = 'en';
-      } else if (userLang.startsWith('zh')) {
-        currentLang = 'zh';
-      } else if (userLang.startsWith('ko')) {
-        currentLang = 'ko';
+      let savedLang = null;
+      try { savedLang = localStorage.getItem('vollmond_lang'); } catch (e) {}
+      if (savedLang && i18nData[savedLang]) {
+        currentLang = savedLang;
       } else {
-        currentLang = 'ja';
+        const userLang = (navigator.language || navigator.userLanguage || 'ja').toLowerCase();
+        if (userLang.startsWith('en')) {
+          currentLang = 'en';
+        } else if (userLang.startsWith('zh')) {
+          currentLang = 'zh';
+        } else if (userLang.startsWith('ko')) {
+          currentLang = 'ko';
+        } else {
+          currentLang = 'ja';
+        }
       }
       setLanguage(currentLang);
+      initCheckoutChecks();
     }
 
     function setLanguage(lang) {
-      currentLang = lang || 'ja';
+      currentLang = i18nData[lang] ? lang : 'ja';
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem('vollmond_lang', currentLang); } catch (e) {}
       document.querySelectorAll('.lang-btn').forEach(btn => {
         if (btn.getAttribute('data-lang') === currentLang) {
           btn.classList.add('active');
@@ -4146,6 +4731,65 @@
         modal.classList.remove('active');
       }
     }
+
+    function togglePhraseModal(show) {
+      const modal = document.getElementById('phraseModal');
+      if (!modal) return;
+      modal.classList.toggle('active', !!show);
+    }
+
+    // Interactive Check-out Checklist State
+    let checkoutChecks = {};
+    function initCheckoutChecks() {
+      try {
+        checkoutChecks = JSON.parse(localStorage.getItem('vollmond_checkout_checks') || '{}') || {};
+      } catch (e) {
+        checkoutChecks = {};
+      }
+      renderCheckoutChecks();
+    }
+
+    function toggleCheckoutStep(stepNum) {
+      const key = String(stepNum);
+      checkoutChecks[key] = !checkoutChecks[key];
+      try { localStorage.setItem('vollmond_checkout_checks', JSON.stringify(checkoutChecks)); } catch (e) {}
+      renderCheckoutChecks();
+    }
+
+    function resetCheckoutChecks() {
+      checkoutChecks = {};
+      try { localStorage.removeItem('vollmond_checkout_checks'); } catch (e) {}
+      renderCheckoutChecks();
+    }
+
+    function renderCheckoutChecks() {
+      const items = document.querySelectorAll('.co-check-item');
+      let done = 0;
+      items.forEach(item => {
+        const step = item.getAttribute('data-co-step');
+        const isChecked = !!checkoutChecks[step];
+        item.classList.toggle('checked', isChecked);
+        if (isChecked) done++;
+      });
+      const total = items.length || 5;
+      const pct = Math.round((done / total) * 100);
+      const fill = document.getElementById('coProgressFill');
+      const label = document.getElementById('coProgressLabel');
+      const banner = document.getElementById('coDoneBanner');
+      if (fill) fill.style.width = pct + '%';
+      if (label) label.textContent = done + ' / ' + total + ' (' + pct + '%)';
+      if (banner) banner.classList.toggle('show', done === total);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        toggleTaxiModal(false);
+        toggleStationModal(false);
+        togglePhraseModal(false);
+        closeViewerModal();
+        toggleMobileMenu(false);
+      }
+    });
 
     function toggleMobileMenu(forceState) {
       const sidebar = document.getElementById('sidebarMenu');
@@ -4308,10 +4952,11 @@
       if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:')) return;
 
       // Open Route Map and all Guide / Manual / Map / Chatbot subpages in the fullscreen viewer with Close button
-      if (href.includes('route_map.html') || href.includes('mastor-prog.github.io')) {
+      if (href.includes('route_map.html') || href.includes('kohama_map.html') || href.includes('mastor-prog.github.io')) {
         e.preventDefault();
         const label = link.innerText || link.getAttribute('title') || 'Guide';
-        openViewerModal(href, label);
+        const modalUrl = href.includes('kohama_map.html') ? ('kohama_map.html?lang=' + encodeURIComponent(currentLang)) : href;
+        openViewerModal(modalUrl, label);
         return;
       }
 
