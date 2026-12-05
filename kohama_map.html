@@ -48,6 +48,11 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 102px;
+    }
+
     body {
       font-family: 'Poppins', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR', sans-serif;
       background: radial-gradient(circle at top center, #1b2432 0%, #0f141c 58%);
@@ -169,6 +174,43 @@
 
     .lang-btn.active {
       background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      color: #000;
+    }
+
+    /* Sticky Zone Jump Bar */
+    .zone-jump-bar {
+      max-width: 980px;
+      margin: 7px auto 0;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .zone-jump-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .z-jump-btn {
+      flex: 1 0 auto;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .z-jump-btn:hover,
+    .z-jump-btn.active {
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      border-color: var(--accent-gold);
       color: #000;
     }
 
@@ -844,6 +886,13 @@
         <button type="button" class="lang-btn" data-lang="ko" onclick="setLanguage('ko')">KR</button>
       </div>
     </div>
+    <nav class="zone-jump-bar" aria-label="Area Quick Jump">
+      <a href="#zone-west" class="z-jump-btn active" data-zone-link="zone-west" data-i18n="jWest">🏠 西側・宿</a>
+      <a href="#zone-5" class="z-jump-btn" data-zone-link="zone-5" data-i18n="j5">北・5番街</a>
+      <a href="#zone-3" class="z-jump-btn" data-zone-link="zone-3" data-i18n="j3">★3番街</a>
+      <a href="#zone-1" class="z-jump-btn" data-zone-link="zone-1" data-i18n="j1">南・1〜2番街</a>
+      <a href="#zone-east" class="z-jump-btn" data-zone-link="zone-east" data-i18n="jEast">⛩️ 東側・駅</a>
+    </nav>
   </header>
 
   <main class="container">
@@ -906,7 +955,7 @@
 
       <div class="corridor-grid">
         <!-- WEST COLUMN: Apartment & Daily Life -->
-        <div class="west-col">
+        <div id="zone-west" class="west-col" data-zone-spy="zone-west">
           <div class="col-heading" data-i18n="colWest">西側｜宿・生活エリア</div>
 
           <div class="home-hub">
@@ -986,7 +1035,7 @@
           </article>
 
           <!-- 5th Street & Kohama 2-chome -->
-          <div class="zone-divider">
+          <div id="zone-5" class="zone-divider" data-zone-spy="zone-5">
             <span class="zone-pill" data-i18n="z5">5番街・粉浜2丁目</span>
             <span class="zone-line"></span>
           </div>
@@ -1069,7 +1118,7 @@
           </article>
 
           <!-- 3rd Street (Closest to Apartment!) -->
-          <div class="zone-divider">
+          <div id="zone-3" class="zone-divider" data-zone-spy="zone-3">
             <span class="zone-pill" data-i18n="z3">★ 3番街（宿から一番近いエリア！）</span>
             <span class="zone-line"></span>
           </div>
@@ -1132,7 +1181,7 @@
           </article>
 
           <!-- 2nd Street -->
-          <div class="zone-divider">
+          <div id="zone-1" class="zone-divider" data-zone-spy="zone-1">
             <span class="zone-pill" data-i18n="z2">2番街</span>
             <span class="zone-line"></span>
           </div>
@@ -1202,7 +1251,7 @@
         </div>
 
         <!-- EAST COLUMN: Nankai Tracks, Hankai Tram & Sumiyoshi Taisha -->
-        <div class="east-col">
+        <div id="zone-east" class="east-col" data-zone-spy="zone-east">
           <div class="col-heading" data-i18n="colEast">東側｜駅・住吉大社エリア</div>
 
           <div class="rail-pill">
@@ -1438,7 +1487,12 @@
         tip3Body: "商店街のお惣菜店や食べ歩き店舗は夕方18〜19時頃に閉まります。20時以降の夕食は<strong>「魚源水産（〜23:00）」「BaFIT（〜20:30）」「近商ストア（〜21:50）」</strong>が便利です。",
         tip4Head: "☔ 雨の日こそ商店街＆住吉大社へ",
         tip4Body: "お部屋の玄関に<strong>無料の貸出傘</strong>をご用意しています。アーケード内に入れば傘を閉じて濡れずにグルメやお買い物を楽しめます。",
-        btnGoogleMyMap: "📍 Google My Maps で全体を見る ↗"
+        btnGoogleMyMap: "📍 Google My Maps で全体を見る ↗",
+        jWest: "🏠 西側・宿",
+        j5: "北・5番街",
+        j3: "★3番街",
+        j1: "南・1〜2番街",
+        jEast: "⛩️ 東側・駅"
       },
       en: {
         btnBackGuide: "← Back to Guide",
@@ -1557,7 +1611,12 @@
         tip3Body: "Street food & deli stalls close in the early evening. For dinner after 20:00, head to <strong>Uogen Suisan (~23:00), BaFIT (~20:30), or KINSHO (~21:50)</strong>.",
         tip4Head: "☔ Ideal Rainy-Day Plan",
         tip4Body: "Borrow the <strong>free umbrellas</strong> at the apartment entrance—once inside the covered arcade, you can walk and shop completely dry.",
-        btnGoogleMyMap: "📍 Open Full Area Map (Google My Maps) ↗"
+        btnGoogleMyMap: "📍 Open Full Area Map (Google My Maps) ↗",
+        jWest: "🏠 West / Stay",
+        j5: "North · 5th St.",
+        j3: "★ 3rd St.",
+        j1: "South · 1–2nd St.",
+        jEast: "⛩️ East / Shrine"
       },
       zh: {
         btnBackGuide: "← 返回指南",
@@ -1676,7 +1735,12 @@
         tip3Body: "小吃与熟食店傍晚较早关门。20点后用晚餐推荐前往<strong>鱼源水产（至23:00）、BaFIT（至20:30）或近商超市（至21:50）</strong>。",
         tip4Head: "☔ 下雨天也能舒适散步",
         tip4Body: "玄关处备有<strong>免费借用雨伞</strong>，进入带顶棚的商业街后即可收起雨伞，淋不到雨地自在逛吃。",
-        btnGoogleMyMap: "📍 在 Google My Maps 查看全景地图 ↗"
+        btnGoogleMyMap: "📍 在 Google My Maps 查看全景地图 ↗",
+        jWest: "🏠 西侧·民宿",
+        j5: "北·5番街",
+        j3: "★3番街",
+        j1: "南·1–2番街",
+        jEast: "⛩️ 东侧·神社"
       },
       ko: {
         btnBackGuide: "← 가이드로 돌아가기",
@@ -1795,7 +1859,12 @@
         tip3Body: "먹거리·반찬 가게는 초저녁에 마감합니다. 20시 이후 식사는 <strong>우오겐 수산(~23:00), BaFIT(~20:30), KINSHO(~21:50)</strong>을 이용해 주세요.",
         tip4Head: "☔ 비 오는 날 산책 코스로도 최고!",
         tip4Body: "현관에 비치된 <strong>무료 대여 우산</strong>을 들고 나와 아케이드 안으로 들어가면 비를 맞지 않고 여유롭게 구경할 수 있습니다.",
-        btnGoogleMyMap: "📍 Google My Maps 전체 지도 열기 ↗"
+        btnGoogleMyMap: "📍 Google My Maps 전체 지도 열기 ↗",
+        jWest: "🏠 서쪽·숙소",
+        j5: "북·5번가",
+        j3: "★3번가",
+        j1: "남·1–2번가",
+        jEast: "⛩️ 동쪽·신사"
       }
     };
 
@@ -1873,8 +1942,36 @@
       }
     }
 
+    function updateZoneSpy() {
+      const markers = Array.from(document.querySelectorAll('[data-zone-spy]'));
+      if (!markers.length) return;
+      const topbar = document.querySelector('.topbar');
+      const offset = (topbar ? topbar.offsetHeight : 96) + 28;
+      let activeId = markers[0].getAttribute('data-zone-spy');
+      for (const el of markers) {
+        if (el.getBoundingClientRect().top <= offset) {
+          activeId = el.getAttribute('data-zone-spy');
+        }
+      }
+      document.querySelectorAll('.z-jump-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-zone-link') === activeId);
+      });
+    }
+
+    let zoneSpyRaf = false;
+    window.addEventListener('scroll', () => {
+      if (!zoneSpyRaf) {
+        zoneSpyRaf = true;
+        requestAnimationFrame(() => {
+          updateZoneSpy();
+          zoneSpyRaf = false;
+        });
+      }
+    }, { passive: true });
+
     document.addEventListener('DOMContentLoaded', () => {
       setLanguage(detectInitialLang());
+      updateZoneSpy();
     });
   </script>
 </body>

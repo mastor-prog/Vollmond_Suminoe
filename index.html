@@ -48,7 +48,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 76px;
+      scroll-padding-top: 132px;
       -webkit-text-size-adjust: 100%;
     }
     body {
@@ -1551,7 +1551,7 @@
     /* Mobile Typography, Spacing & Grid Optimizations */
     @media (max-width: 640px) {
       html {
-        scroll-padding-top: 64px;
+        scroll-padding-top: 122px;
       }
 
       header {
@@ -2052,6 +2052,223 @@
       margin-top: 4px;
       font-weight: 600;
     }
+
+    /* Sticky Context & 4-Category Quick Switcher inside Header */
+    .sticky-subbar {
+      max-width: 1100px;
+      margin: 8px auto 0;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sticky-phase-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 1px;
+    }
+
+    .sticky-phase-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .s-phase-btn {
+      flex: 1 0 auto;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-sub);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .s-phase-btn:hover {
+      border-color: var(--accent-gold);
+      color: #fff;
+    }
+
+    .s-phase-btn.active {
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      border-color: var(--accent-gold);
+      color: #000;
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.35);
+    }
+
+    .s-phase-btn[data-phase-btn="arrival"].active {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      border-color: #38bdf8;
+      color: #031521;
+    }
+
+    .s-phase-btn[data-phase-btn="explore"].active {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      border-color: #fb7185;
+      color: #fff;
+    }
+
+    .s-phase-btn[data-phase-btn="checkout"].active {
+      background: linear-gradient(135deg, #34d399, #059669);
+      border-color: #34d399;
+      color: #032116;
+    }
+
+    .now-viewing-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      min-width: 0;
+    }
+
+    .now-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .now-cat-chip {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--accent-gold-light);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .now-sec-name {
+      color: #fff;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    /* Visual Chapter Dividers (Clean Color Separation Without Card Border Clutter) */
+    .chapter-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      margin-top: 26px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .chapter-num {
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .chapter-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .chapter-sub {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .ch-arrival {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(15, 20, 28, 0.55));
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .ch-arrival .chapter-num { background: #38bdf8; color: #031521; }
+
+    .ch-room {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.16), rgba(15, 20, 28, 0.55));
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+    .ch-room .chapter-num { background: #d4af37; color: #000; }
+
+    .ch-explore {
+      background: linear-gradient(90deg, rgba(251, 113, 133, 0.16), rgba(15, 20, 28, 0.55));
+      border-color: rgba(251, 113, 133, 0.38);
+    }
+    .ch-explore .chapter-num { background: #fb7185; color: #2b0610; }
+
+    .ch-checkout {
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.16), rgba(15, 20, 28, 0.55));
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    .ch-checkout .chapter-num { background: #34d399; color: #032116; }
+
+    /* Emergency Support 2x2 Unified Grid */
+    .sos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .sos-card {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      line-height: 1.55;
+    }
+
+    .sos-card.sos-urgent {
+      border-color: rgba(239, 68, 68, 0.42);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    @media (max-width: 640px) {
+      .sticky-subbar {
+        margin-top: 6px;
+        padding-top: 6px;
+        gap: 5px;
+      }
+
+      .s-phase-btn {
+        font-size: 0.7rem;
+        padding: 5px 8px;
+      }
+
+      .now-viewing-bar {
+        font-size: 0.71rem;
+      }
+
+      .chapter-banner {
+        padding: 10px 12px;
+        margin-top: 18px;
+      }
+
+      .chapter-title {
+        font-size: 0.88rem;
+      }
+
+      .sos-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
   </style>
 </head>
 <body>
@@ -2071,6 +2288,21 @@
         <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">CN</button>
         <button class="lang-btn" data-lang="ko" onclick="setLanguage('ko')">KR</button>
+      </div>
+    </div>
+    <!-- Sticky Category Tabs & Live Current-Section Indicator -->
+    <div class="sticky-subbar" id="stickySubbar">
+      <div class="sticky-phase-row" role="tablist">
+        <button type="button" class="s-phase-btn active" data-phase-btn="all" onclick="setStayPhase('all')" data-i18n="phaseAllShort">すべて</button>
+        <button type="button" class="s-phase-btn" data-phase-btn="arrival" onclick="setStayPhase('arrival')" data-i18n="phaseArrivalShort">🛫 到着・入室</button>
+        <button type="button" class="s-phase-btn" data-phase-btn="room" onclick="setStayPhase('room')" data-i18n="phaseRoomShort">🏠 お部屋</button>
+        <button type="button" class="s-phase-btn" data-phase-btn="explore" onclick="setStayPhase('explore')" data-i18n="phaseExploreShort">🗺️ 周辺・観光</button>
+        <button type="button" class="s-phase-btn" data-phase-btn="checkout" onclick="setStayPhase('checkout')" data-i18n="phaseCheckoutShort">🚪 退室・FAQ</button>
+      </div>
+      <div class="now-viewing-bar" aria-live="polite">
+        <span id="nowDot" class="now-dot"></span>
+        <span id="nowCatChip" class="now-cat-chip" data-i18n="nowCatTop">トップ</span>
+        <span id="nowSecName" class="now-sec-name" data-i18n="heroTitle">フォルモント住之江 101 へようこそ！</span>
       </div>
     </div>
   </header>
@@ -2240,7 +2472,7 @@
     <main class="content-section">
 
       <!-- Hero Banner -->
-      <section id="welcome" class="hero-banner">
+      <section id="welcome" class="hero-banner" data-spy-cat="top" data-spy-title="heroTitle">
         <span class="hero-badge" data-i18n="heroBadge">ゲストポータル Webガイド</span>
         <h1 class="hero-title" data-i18n="heroTitle">フォルモント住之江 101 へようこそ！</h1>
         <p class="hero-desc" data-i18n="heroDesc">快適な大阪滞在をお楽しみください。アクセス、鍵の解錠、チェックイン手続き、Wi-Fi情報、周辺マップをまとめた公式案内サイトです。</p>
@@ -2273,19 +2505,17 @@
         </div>
       </section>
 
-      <!-- Stay Phase Switcher (Filter by Current Need) -->
-      <div class="phase-switcher" id="phaseSwitcher">
-        <div class="phase-switcher-label" data-i18n="phaseLabel">👇 いま必要な情報に絞り込む（タップで切替）</div>
-        <div class="phase-tabs" role="tablist">
-          <button type="button" class="phase-tab active" data-phase-btn="all" onclick="setStayPhase('all')" data-i18n="phaseAll">すべて表示</button>
-          <button type="button" class="phase-tab" data-phase-btn="arrival" onclick="setStayPhase('arrival')" data-i18n="phaseArrival">🛫 到着・入室</button>
-          <button type="button" class="phase-tab" data-phase-btn="stay" onclick="setStayPhase('stay')" data-i18n="phaseStay">🏠 滞在中・周辺</button>
-          <button type="button" class="phase-tab" data-phase-btn="checkout" onclick="setStayPhase('checkout')" data-i18n="phaseCheckout">🚪 退室・FAQ</button>
+      <!-- Chapter 1: Arrival & Check-in -->
+      <div class="chapter-banner ch-arrival" data-phase="arrival">
+        <span class="chapter-num">CHAPTER 1</span>
+        <div>
+          <div class="chapter-title" data-i18n="ch1Title">🛫 ご到着・チェックイン</div>
+          <span class="chapter-sub" data-i18n="ch1Sub">事前登録・駅からのアクセス・鍵の開け方</span>
         </div>
       </div>
 
       <!-- Smart Check-in Alert -->
-      <div class="card" data-phase="arrival" style="border-left: 4px solid var(--accent-gold);">
+      <div id="smartcheckin" class="card" data-phase="arrival" data-spy-cat="arrival" data-spy-title="smartCheckinTitle">
         <div class="card-header" style="margin-bottom:8px; border:none; padding:0;">
           <div class="card-icon" style="background:rgba(212,175,55,0.15);"><svg viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
           <div>
@@ -2299,7 +2529,7 @@
       </div>
 
       <!-- Access & Location (Before Arrival) -->
-      <section id="access" class="card" data-phase="arrival">
+      <section id="access" class="card phase-card-arrival" data-phase="arrival" data-spy-cat="arrival" data-spy-title="accessTitle">
         <div class="card-header">
           <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
           <div>
@@ -2376,7 +2606,7 @@
       </section>
 
       <!-- Check-in & Key -->
-      <section id="checkin" class="card" data-phase="arrival">
+      <section id="checkin" class="card phase-card-arrival" data-phase="arrival" data-spy-cat="arrival" data-spy-title="checkinTitle">
         <div class="card-header">
           <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg></div>
           <div>
@@ -2449,8 +2679,17 @@
         </div>
       </section>
 
+      <!-- Chapter 2: Room & Rules -->
+      <div class="chapter-banner ch-room" data-phase="room">
+        <span class="chapter-num">CHAPTER 2</span>
+        <div>
+          <div class="chapter-title" data-i18n="ch2Title">🏠 お部屋・設備・ハウスルール</div>
+          <span class="chapter-sub" data-i18n="ch2Sub">Wi-Fi・家電マニュアル・備品の場所・滞在ルール</span>
+        </div>
+      </div>
+
       <!-- Wi-Fi & Facilities -->
-      <section id="wifi" class="card" data-phase="arrival stay" style="border-left: 4px solid var(--accent-gold);">
+      <section id="wifi" class="card" data-phase="room" data-spy-cat="room" data-spy-title="wifiTitle">
         <div class="card-header">
           <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3C6.95 3 2.55 5.4 0 9l2.25 3C4.24 9.1 7.89 7 12 7s7.76 2.1 9.75 5L24 9c-2.55-3.6-6.95-6-12-6zm0 6c-3.16 0-6.03 1.34-8.06 3.5L6.19 15.5C7.66 14 9.7 13 12 13s4.34 1 5.81 2.5l2.25-3C18.03 10.34 15.16 9 12 9zm0 6c-1.38 0-2.63.56-3.54 1.46L12 21l3.54-4.54C14.63 15.56 13.38 15 12 15z"/></svg></div>
           <div>
@@ -2503,7 +2742,7 @@
       </section>
 
       <!-- House Manual Card -->
-      <section id="manual" class="card" data-phase="stay" style="border-left: 4px solid var(--accent-gold); background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(20,25,35,0.95));">
+      <section id="manual" class="card" data-phase="room" data-spy-cat="room" data-spy-title="manualTitle" style="background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(20,25,35,0.95));">
         <div class="card-header">
           <div class="card-icon" style="background:rgba(212,175,55,0.2); color:var(--accent-gold);">📖</div>
           <div>
@@ -2518,7 +2757,7 @@
       </section>
 
       <!-- Amenities & Items Quick Guide -->
-      <section id="amenities" class="card" data-phase="stay">
+      <section id="amenities" class="card phase-card-room" data-phase="room" data-spy-cat="room" data-spy-title="amenitiesTitle">
         <div class="card-header">
           <div class="card-icon" style="background:rgba(212,175,55,0.15); color:var(--accent-gold);"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 2h1.5v3l1.5-1.5 1.5 1.5V5H17v6h-5V5zm-5 2h3v2H7V7zm0 4h3v2H7v-2zm0 4h10v2H7v-2z"/></svg></div>
           <div>
@@ -2635,7 +2874,7 @@
       <!-- House Rules -->
       
 
-      <section id="rules" class="card" data-phase="stay">
+      <section id="rules" class="card phase-card-room" data-phase="room" data-spy-cat="room" data-spy-title="rulesTitle">
         <div class="card-header">
           <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
           <div>
@@ -2687,55 +2926,56 @@
         </div>
       </section>
 
-      <!-- Nearby & Maps Search -->
-      <section id="nearby" class="card" data-phase="stay">
+      <!-- Chapter 3: Explore, Kohama Arcade & Sightseeing -->
+      <div class="chapter-banner ch-explore" data-phase="explore">
+        <span class="chapter-num">CHAPTER 3</span>
+        <div>
+          <div class="chapter-title" data-i18n="ch3Title">🗺️ 周辺・粉浜商店街・観光ガイド</div>
+          <span class="chapter-sub" data-i18n="ch3Sub">お散歩マップ・グルメ・朝コース・路線図・日本マナー</span>
+        </div>
+      </div>
+
+      <!-- Kohama Arcade & Area Map Card (Split from #nearby for Mobile Clarity) -->
+      <section id="kohama-guide" class="card phase-card-explore" data-phase="explore" data-spy-cat="explore" data-spy-title="kohamaFeatureTitle">
         <div class="card-header">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5 0 2.61-3.5 6.5-3.5 6.5s-3.5-3.89-3.5-6.5C8.5 7.57 10.07 6 12 6z"/></svg></div>
+          <div class="card-icon" style="background:rgba(245,158,11,0.16); color:#fbbf24;">🏮</div>
           <div>
-            <h2 class="card-title" data-i18n="nearbyTitle">周辺スポット検索 & 駐車場マップ</h2>
-            <span style="font-size:0.8rem; color:var(--text-sub);" data-i18n="nearbySub">Neighborhood & Parking Guide</span>
+            <h2 class="card-title" data-i18n="kohamaFeatureTitle">🏮 徒歩2分！「粉浜商店街」お散歩＆グルメマップ</h2>
+            <span style="font-size:0.8rem; color:var(--text-sub);" data-i18n="kohamaCardSub">Kohama Shopping Street &amp; Area Maps</span>
           </div>
         </div>
 
-        <div style="margin-bottom:16px;">
-          <a href="https://www.google.com/maps/d/viewer?mid=1ecykRepVrF3c70rMMnysMfFFW7lS5jw&usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+        <p style="font-size:0.86rem; color:var(--text-sub); line-height:1.55; margin-bottom:12px;" data-i18n="kohamaFeatureDesc">宿から東へ歩いて約2分、屋根付きアーケードの「粉浜商店街（3番街）」すぐ横に出られます。お惣菜の部屋食・食べ歩き・木曜営業中の店舗がひと目でわかる専用マップをご用意しました。</p>
+
+        <div class="btn-group" style="margin-bottom:12px;">
+          <a href="kohama_map.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background: linear-gradient(135deg, var(--accent-gold), #b8860b); color:#000; font-weight:700;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+            <span data-i18n="btnOpenKohamaMap">商店街マップを開く ↗</span>
+          </a>
+          <a href="https://www.google.com/maps/d/viewer?mid=1ecykRepVrF3c70rMMnysMfFFW7lS5jw&usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
             <span data-i18n="btnGoogleMyMap">周辺エリアおすすめマップを開く (Google My Maps)</span>
           </a>
+          <button type="button" class="btn btn-outline" onclick="togglePhraseModal(true)" data-i18n="btnOpenPhraseCard">🗣️ お店・商店街で使える「指差し日本語カード」を見る</button>
         </div>
 
-        <!-- Kohama Shopping Street Feature & Map Card -->
-        <div class="route-map-box" style="margin-top:0; margin-bottom:18px; border-color:var(--accent-gold);">
-          <div class="route-map-header">
-            <div style="flex:1; min-width:220px;">
-              <h4 style="color:var(--accent-gold-light); font-size:1.05rem; margin-bottom:4px;" data-i18n="kohamaFeatureTitle">🏮 徒歩2分！「粉浜商店街」お散歩＆グルメマップ</h4>
-              <p style="font-size:0.85rem; color:var(--text-sub); line-height:1.55;" data-i18n="kohamaFeatureDesc">宿から東へ歩いて約2分、屋根付きアーケードの「粉浜商店街（3番街）」すぐ横に出られます。お惣菜の部屋食・食べ歩き・木曜営業中の店舗がひと目でわかる専用マップをご用意しました。</p>
-            </div>
-            <a href="kohama_map.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background: linear-gradient(135deg, var(--accent-gold), #b8860b); color:#000; font-weight:700;">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
-              <span data-i18n="btnOpenKohamaMap">商店街マップを開く ↗</span>
-            </a>
+        <a href="kohama_map.html" target="_blank" rel="noopener noreferrer" class="route-map-preview" style="max-height:220px; margin-top:4px;">
+          <img src="assets/kohama_arcade.jpg" alt="Kohama Shopping Street Walking Map" loading="lazy" style="max-height:220px; object-fit:cover;">
+          <div class="route-map-badge">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span data-i18n="kohamaMapTapBadge">タップして粉浜商店街お散歩マップを開く</span>
           </div>
-          <a href="kohama_map.html" target="_blank" rel="noopener noreferrer" class="route-map-preview" style="max-height:240px;">
-            <img src="assets/kohama_arcade.jpg" alt="Kohama Shopping Street Walking Map" loading="lazy" style="max-height:240px; object-fit:cover;">
-            <div class="route-map-badge">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-              <span data-i18n="kohamaMapTapBadge">タップして粉浜商店街お散歩マップを開く</span>
-            </div>
-          </a>
-          <div style="margin-top:10px; font-size:0.8rem; color:var(--text-sub); background:rgba(0,0,0,0.32); border:1px solid var(--border-subtle); border-radius:8px; padding:9px 11px; line-height:1.5;" data-i18n="kohamaFeatureTips">
-            💡 <strong>ローカルTips：</strong>個人店は<strong>木曜定休</strong>が多めです（木曜は BaFIT・やろく・近商ストア等が営業）。また<strong>現金払い</strong>のみのお店が多いため、お散歩前に小銭や現金のご用意がおすすめです（雨の日は玄関の無料傘もどうぞ）。
-          </div>
-          <div style="margin-top:10px;">
-            <button type="button" class="btn btn-outline" style="width:100%;" onclick="togglePhraseModal(true)" data-i18n="btnOpenPhraseCard">🗣️ お店・商店街で使える「指差し日本語カード」を見る</button>
-          </div>
+        </a>
+        <div style="margin-top:10px; font-size:0.8rem; color:var(--text-sub); background:rgba(0,0,0,0.32); border:1px solid var(--border-subtle); border-radius:8px; padding:9px 11px; line-height:1.5;" data-i18n="kohamaFeatureTips">
+          💡 <strong>ローカルTips：</strong>個人店は<strong>木曜定休</strong>が多めです（木曜は BaFIT・やろく・近商ストア等が営業）。また<strong>現金払い</strong>のみのお店が多いため、お散歩前に小銭や現金のご用意がおすすめです（雨の日は玄関の無料傘もどうぞ）。
         </div>
+      </section>
 
-        <!-- Host Recommended Morning Walk Course (#8) -->
-        <div class="morning-walk-box">
+      <!-- Morning Walk Course Card (Split for Clarity) -->
+      <section id="morning-course" class="card phase-card-explore" data-phase="explore" data-spy-cat="explore" data-spy-title="morningCourseTitle">
+        <div class="morning-walk-box" style="margin-bottom:0; border:none; padding:0; background:transparent;">
           <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
             <span style="font-size:1.3rem;">🌅</span>
-            <h4 style="color:var(--accent-gold-light); font-size:1.02rem;" data-i18n="morningCourseTitle">ホストおすすめ！朝の「住吉大社 ＆ モーニング」お散歩コース</h4>
+            <h2 class="card-title" style="font-size:1.06rem; color:var(--accent-gold-light);" data-i18n="morningCourseTitle">ホストおすすめ！朝の「住吉大社 ＆ モーニング」お散歩コース</h2>
           </div>
           <p style="font-size:0.86rem; color:var(--text-sub);" data-i18n="morningCourseSub">徒歩5分の立地だからこそ味わえる、爽やかな大阪の下町・朝のモデルプランです。</p>
           <div class="morning-steps">
@@ -2766,6 +3006,17 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nearby Places Directory Card -->
+      <section id="nearby" class="card phase-card-explore" data-phase="explore" data-spy-cat="explore" data-spy-title="nearbyTitle">
+        <div class="card-header">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5 0 2.61-3.5 6.5-3.5 6.5s-3.5-3.89-3.5-6.5C8.5 7.57 10.07 6 12 6z"/></svg></div>
+          <div>
+            <h2 class="card-title" data-i18n="nearbyTitle">周辺スポット検索 &amp; 駐車場マップ</h2>
+            <span style="font-size:0.8rem; color:var(--text-sub);" data-i18n="nearbySub">Neighborhood &amp; Parking Guide</span>
           </div>
         </div>
 
@@ -3032,7 +3283,7 @@
       </section>
 
       <!-- Route Map & Sightseeing Transit Guide (During Stay) -->
-      <section id="routemap" class="card" data-phase="arrival stay">
+      <section id="routemap" class="card phase-card-explore" data-phase="explore" data-spy-cat="explore" data-spy-title="routeMapSectionTitle">
         <div class="card-header">
           <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg></div>
           <div>
@@ -3129,7 +3380,7 @@
       </section>
 
       <!-- Culture & Etiquette Guide -->
-      <section class="card" data-phase="stay" style="background:linear-gradient(135deg, #18202c, #131b26);">
+      <section id="culture" class="card phase-card-explore" data-phase="explore" data-spy-cat="explore" data-spy-title="cultureTitle" style="background:linear-gradient(135deg, #18202c, #131b26);">
         <div class="card-header">
           <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></div>
           <div>
@@ -3169,8 +3420,17 @@
         </div>
       </section>
 
+      <!-- Chapter 4: Check-out & Emergency Support -->
+      <div class="chapter-banner ch-checkout" data-phase="checkout">
+        <span class="chapter-num">CHAPTER 4</span>
+        <div>
+          <div class="chapter-title" data-i18n="ch4Title">🚪 ご退室・FAQ・緊急サポート</div>
+          <span class="chapter-sub" data-i18n="ch4Sub">退出チェックリスト・よくある質問・緊急連絡先</span>
+        </div>
+      </div>
+
       <!-- Check-out Guide -->
-      <section id="checkout" class="card" data-phase="checkout">
+      <section id="checkout" class="card phase-card-checkout" data-phase="checkout" data-spy-cat="checkout" data-spy-title="checkoutTitle">
         <div class="card-header">
           <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg></div>
           <div>
@@ -3240,7 +3500,7 @@
       </section>
 
       <!-- FAQ & Emergency Help -->
-      <section id="faq" class="card" data-phase="arrival stay checkout">
+      <section id="faq" class="card phase-card-checkout" data-phase="checkout" data-spy-cat="checkout" data-spy-title="faqTitle">
         <div class="card-header">
           <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg></div>
           <div>
@@ -3292,23 +3552,23 @@
 
         <!-- Emergency Support -->
         <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--border-subtle);">
-          <h4 style="color:#ef4444; margin-bottom:10px;" data-i18n="sosTitle">🆘 緊急連絡先 &amp; 多言語ヘルプデスク</h4>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; font-size:0.84rem;">
-            <div style="background:rgba(239,68,68,0.1); padding:11px 12px; border-radius:8px; border:1px solid rgba(239,68,68,0.32); line-height:1.6;">
+          <h4 style="color:#fca5a5; margin-bottom:10px;" data-i18n="sosTitle">🆘 緊急連絡先 &amp; 多言語ヘルプデスク</h4>
+          <div class="sos-grid">
+            <div class="sos-card sos-urgent">
               <div data-i18n="sosPolice"><strong>警察:</strong> 110番</div>
               <div data-i18n="sosFire"><strong>救急・消防:</strong> 119番</div>
             </div>
-            <div style="background:rgba(59,130,246,0.1); padding:11px 12px; border-radius:8px; border:1px solid rgba(59,130,246,0.32); line-height:1.55;">
-              <strong data-i18n="sosJntoTitle">JNTO 24時間多言語電話:</strong><br>
-              <a href="tel:05038162720" style="color:#93c5fd; font-weight:700;">050-3816-2720</a> <span data-i18n="sosJntoNote">(英・中・韓対応)</span>
+            <div class="sos-card">
+              <strong style="color:#fff;" data-i18n="sosJntoTitle">JNTO 24時間多言語電話:</strong><br>
+              <a href="tel:05038162720" style="color:var(--accent-gold-light); font-weight:700;">050-3816-2720</a> <span style="color:var(--text-sub);" data-i18n="sosJntoNote">(英・中・韓対応)</span>
             </div>
-            <div style="background:rgba(16,185,129,0.1); padding:11px 12px; border-radius:8px; border:1px solid rgba(52,211,153,0.32); line-height:1.55;">
-              <strong data-i18n="sosMedicalTitle">🩺 体調不良・夜間医療相談（24時間）:</strong><br>
-              <a href="tel:0665827119" style="color:#6ee7b7; font-weight:700;">#7119 / 06-6582-7119</a><br>
+            <div class="sos-card">
+              <strong style="color:#fff;" data-i18n="sosMedicalTitle">🩺 体調不良・夜間医療相談（24時間）:</strong><br>
+              <a href="tel:0665827119" style="color:var(--accent-gold-light); font-weight:700;">#7119 / 06-6582-7119</a><br>
               <span style="font-size:0.77rem; color:var(--text-sub);" data-i18n="sosMedicalNote">救急安心センターおおさか（病院案内・受診相談）</span>
             </div>
-            <div style="background:rgba(212,175,55,0.1); padding:11px 12px; border-radius:8px; border:1px solid rgba(212,175,55,0.32); line-height:1.55;">
-              <strong data-i18n="sosQuakeTitle">🛟 地震・災害時の避難目安:</strong><br>
+            <div class="sos-card">
+              <strong style="color:#fff;" data-i18n="sosQuakeTitle">🛟 地震・災害時の避難目安:</strong><br>
               <span style="font-size:0.78rem; color:var(--text-sub);" data-i18n="sosQuakeNote">揺れが収まるまで頭を保護し、屋外避難が必要な場合は近くの広い公園<strong>「住吉公園」</strong>（徒歩約5分）へ避難してください。</span>
             </div>
           </div>
@@ -3661,7 +3921,22 @@
     "sosMedicalTitle": "🩺 体調不良・夜間医療相談（24時間）:",
     "sosMedicalNote": "救急安心センターおおさか（病院案内・受診相談）",
     "sosQuakeTitle": "🛟 地震・災害時の避難目安:",
-    "sosQuakeNote": "揺れが収まるまで頭を保護し、屋外避難が必要な場合は近くの広い公園<strong>「住吉公園」</strong>（徒歩約5分）へ避難してください。"
+    "sosQuakeNote": "揺れが収まるまで頭を保護し、屋外避難が必要な場合は近くの広い公園<strong>「住吉公園」</strong>（徒歩約5分）へ避難してください。",
+    "phaseAllShort": "すべて",
+    "phaseArrivalShort": "🛫 到着・入室",
+    "phaseRoomShort": "🏠 お部屋",
+    "phaseExploreShort": "🗺️ 周辺・観光",
+    "phaseCheckoutShort": "🚪 退室・FAQ",
+    "nowCatTop": "トップ",
+    "ch1Title": "🛫 ご到着・チェックイン",
+    "ch1Sub": "事前登録・駅からのアクセス・鍵の開け方",
+    "ch2Title": "🏠 お部屋・設備・ハウスルール",
+    "ch2Sub": "Wi-Fi・家電マニュアル・備品の場所・滞在ルール",
+    "ch3Title": "🗺️ 周辺・粉浜商店街・観光ガイド",
+    "ch3Sub": "お散歩マップ・グルメ・朝コース・路線図・日本マナー",
+    "ch4Title": "🚪 ご退室・FAQ・緊急サポート",
+    "ch4Sub": "退出チェックリスト・よくある質問・緊急連絡先",
+    "kohamaCardSub": "Kohama Shopping Street &amp; Area Maps"
   },
   "en": {
     "navHome": "Home",
@@ -3996,7 +4271,22 @@
     "sosMedicalTitle": "🩺 Medical & Night Clinic Advice (24h):",
     "sosMedicalNote": "Osaka Emergency Medical Info Center (Hospital guidance)",
     "sosQuakeTitle": "🛟 Earthquake & Evacuation Tip:",
-    "sosQuakeNote": "Protect your head until shaking stops. If outdoor evacuation is needed, head to nearby <strong>Sumiyoshi Park</strong> (~5 min walk)."
+    "sosQuakeNote": "Protect your head until shaking stops. If outdoor evacuation is needed, head to nearby <strong>Sumiyoshi Park</strong> (~5 min walk).",
+    "phaseAllShort": "All",
+    "phaseArrivalShort": "🛫 Arrival",
+    "phaseRoomShort": "🏠 Room",
+    "phaseExploreShort": "🗺️ Nearby",
+    "phaseCheckoutShort": "🚪 Check-out",
+    "nowCatTop": "Top",
+    "ch1Title": "🛫 Arrival & Check-in",
+    "ch1Sub": "Pre-registration · Directions · Key & Entry",
+    "ch2Title": "🏠 Room, Wi-Fi & House Rules",
+    "ch2Sub": "Wi-Fi · House Manual · Amenities · Rules",
+    "ch3Title": "🗺️ Kohama Arcade, Nearby & Transit",
+    "ch3Sub": "Walking Map · Morning Course · Spots · Route Map",
+    "ch4Title": "🚪 Check-out, FAQ & Emergency",
+    "ch4Sub": "Checklist · Troubleshooting · Emergency Contacts",
+    "kohamaCardSub": "Kohama Shopping Street &amp; Area Maps"
   },
   "zh": {
     "navHome": "首页·概要",
@@ -4331,7 +4621,22 @@
     "sosMedicalTitle": "🩺 身体不适·夜间就医咨询（24小时）:",
     "sosMedicalNote": "大阪急救安心中心（医院指引与就诊咨询）",
     "sosQuakeTitle": "🛟 地震与灾害避难参考:",
-    "sosQuakeNote": "摇晃停止前请保护好头部；如需户外避难，请前往附近的开阔公园<strong>“住吉公园”</strong>（步行约5分钟）。"
+    "sosQuakeNote": "摇晃停止前请保护好头部；如需户外避难，请前往附近的开阔公园<strong>“住吉公园”</strong>（步行约5分钟）。",
+    "phaseAllShort": "全部",
+    "phaseArrivalShort": "🛫 到达·入住",
+    "phaseRoomShort": "🏠 房间·规则",
+    "phaseExploreShort": "🗺️ 周边·观光",
+    "phaseCheckoutShort": "🚪 退房·FAQ",
+    "nowCatTop": "首页",
+    "ch1Title": "🛫 到达与自助入住",
+    "ch1Sub": "事前登记 · 交通路线 · 开锁入住步骤",
+    "ch2Title": "🏠 客房设施与住宿规则",
+    "ch2Sub": "Wi-Fi · 房屋手册 · 用品速查 · 房屋守则",
+    "ch3Title": "🗺️ 周边·粉滨商业街·观光指南",
+    "ch3Sub": "商业街地图 · 晨间散步 · 美食 · 路线图 · 礼仪",
+    "ch4Title": "🚪 退房流程·常见问题·紧急求助",
+    "ch4Sub": "退房清单 · 故障排查 · 紧急联系方式",
+    "kohamaCardSub": "粉滨商业街漫步地图 &amp; 周边推荐"
   },
   "ko": {
     "navHome": "홈·개요",
@@ -4666,7 +4971,22 @@
     "sosMedicalTitle": "🩺 몸이 아플 때·야간 의료 상담 (24시간):",
     "sosMedicalNote": "오사카 구급안심센터 (병원 안내 및 진료 상담)",
     "sosQuakeTitle": "🛟 지진·재난 시 대피 안내:",
-    "sosQuakeNote": "흔들림이 멈출 때까지 머리를 보호하시고, 야외 대피가 필요할 경우 인근 넓은 공원인 <strong>'스미요시 공원'</strong>(도보 약 5분)으로 이동해 주세요."
+    "sosQuakeNote": "흔들림이 멈출 때까지 머리를 보호하시고, 야외 대피가 필요할 경우 인근 넓은 공원인 <strong>'스미요시 공원'</strong>(도보 약 5분)으로 이동해 주세요.",
+    "phaseAllShort": "전체",
+    "phaseArrivalShort": "🛫 도착·입실",
+    "phaseRoomShort": "🏠 객실·수칙",
+    "phaseExploreShort": "🗺️ 주변·관광",
+    "phaseCheckoutShort": "🚪 퇴실·FAQ",
+    "nowCatTop": "홈",
+    "ch1Title": "🛫 도착 및 셀프 체크인",
+    "ch1Sub": "사전 등록 · 오시는 길 · 열쇠 및 입실 절차",
+    "ch2Title": "🏠 객실·Wi-Fi·이용 수칙",
+    "ch2Sub": "Wi-Fi · 하우스 매뉴얼 · 비품 위치 · 이용 수칙",
+    "ch3Title": "🗺️ 주변·고하마 상점가·관광 가이드",
+    "ch3Sub": "상점가 지도 · 아침 산책 · 맛집 · 노선도 · 매너",
+    "ch4Title": "🚪 체크아웃·FAQ·긴급 지원",
+    "ch4Sub": "퇴실 체크리스트 · 자주 묻는 질문 · 긴급 연락처",
+    "kohamaCardSub": "고하마 상점가 산책 지도 &amp; 주변 안내"
   }
 };
 
@@ -4711,6 +5031,9 @@
           el.innerHTML = data[key];
         }
       });
+      if (typeof updateNowViewing === 'function') {
+        updateNowViewing();
+      }
     }
 
     function toggleTaxiModal(show) {
@@ -4808,13 +5131,17 @@
     let amenitiesExpanded = false;
     let placesExpanded = false;
 
-    function setStayPhase(phase) {
-      document.querySelectorAll('.phase-tab').forEach(btn => {
-        if (btn.getAttribute('data-phase-btn') === phase) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
+    const spyCatMeta = {
+      top:      { color: '#d4af37', bg: 'rgba(212,175,55,0.18)', key: 'nowCatTop', nav: '' },
+      arrival:  { color: '#38bdf8', bg: 'rgba(56,189,248,0.18)', key: 'phaseArrivalShort', nav: '#checkin' },
+      room:     { color: '#d4af37', bg: 'rgba(212,175,55,0.20)', key: 'phaseRoomShort', nav: '#wifi' },
+      explore:  { color: '#fb7185', bg: 'rgba(251,113,133,0.20)', key: 'phaseExploreShort', nav: '#nearby' },
+      checkout: { color: '#34d399', bg: 'rgba(52,211,153,0.18)', key: 'phaseCheckoutShort', nav: '' }
+    };
+
+    function setStayPhase(phase, skipScroll) {
+      document.querySelectorAll('[data-phase-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-phase-btn') === phase);
       });
 
       document.querySelectorAll('[data-phase]').forEach(sec => {
@@ -4824,6 +5151,57 @@
         } else {
           sec.classList.add('phase-hidden');
         }
+      });
+
+      if (!skipScroll && phase !== 'all') {
+        const firstBanner = document.querySelector('.chapter-banner[data-phase="' + phase + '"]');
+        if (firstBanner) {
+          firstBanner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      setTimeout(updateNowViewing, 80);
+    }
+
+    function updateNowViewing() {
+      const sections = Array.from(document.querySelectorAll('[data-spy-cat]')).filter(el => !el.classList.contains('phase-hidden'));
+      if (!sections.length) return;
+
+      const headerEl = document.querySelector('header');
+      const offset = (headerEl ? headerEl.offsetHeight : 110) + 32;
+      let activeEl = sections[0];
+
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= offset) {
+          activeEl = sec;
+        } else {
+          break;
+        }
+      }
+
+      const cat = activeEl.getAttribute('data-spy-cat') || 'top';
+      const titleKey = activeEl.getAttribute('data-spy-title') || 'heroTitle';
+      const meta = spyCatMeta[cat] || spyCatMeta.top;
+      const data = i18nData[currentLang] || i18nData.ja;
+
+      const dot = document.getElementById('nowDot');
+      const chip = document.getElementById('nowCatChip');
+      const nameEl = document.getElementById('nowSecName');
+      if (dot) dot.style.background = meta.color;
+      if (chip) {
+        chip.style.background = meta.bg;
+        chip.style.color = meta.color;
+        chip.textContent = (data[meta.key] || '').replace(/<[^>]*>/g, '');
+      }
+      if (nameEl) {
+        const rawTitle = data[titleKey] || activeEl.querySelector('.card-title, h1, h2, h3')?.textContent || '';
+        nameEl.textContent = rawTitle.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim();
+      }
+
+      // Sync bottom navigation highlight on mobile
+      document.querySelectorAll('.mobile-bottom-nav .bnav-item').forEach(item => {
+        const href = item.getAttribute('href') || '';
+        item.classList.toggle('active', !!meta.nav && href === meta.nav);
       });
     }
 
@@ -4877,6 +5255,7 @@
       });
     }
 
+    let scrollSpyRaf = false;
     window.addEventListener('scroll', () => {
       const topFab = document.getElementById('backToTopFab');
       if (topFab) {
@@ -4885,6 +5264,13 @@
         } else {
           topFab.classList.remove('visible');
         }
+      }
+      if (!scrollSpyRaf) {
+        scrollSpyRaf = true;
+        requestAnimationFrame(() => {
+          updateNowViewing();
+          scrollSpyRaf = false;
+        });
       }
     }, { passive: true });
 
