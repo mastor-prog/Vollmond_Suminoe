@@ -214,6 +214,12 @@
       color: #000;
     }
 
+    @media (min-width: 781px) {
+      .mobile-zone-only {
+        display: none !important;
+      }
+    }
+
     .container {
       max-width: 980px;
       margin: 0 auto;
@@ -1001,11 +1007,12 @@
       </div>
     </div>
     <nav class="zone-jump-bar" aria-label="Area Quick Jump">
-      <a href="#zone-west" class="z-jump-btn active" data-zone-link="zone-west" data-i18n="jWest">🏠 西側・宿</a>
-      <a href="#zone-5" class="z-jump-btn" data-zone-link="zone-5" data-i18n="j5">北・5番街</a>
+      <a href="#zone-west" class="z-jump-btn mobile-zone-only" data-zone-link="zone-west" data-i18n="jWest">🏠 西側・宿</a>
+      <a href="#zone-5" class="z-jump-btn active" data-zone-link="zone-5" data-i18n="j5">北・5番街</a>
       <a href="#zone-3" class="z-jump-btn" data-zone-link="zone-3" data-i18n="j3">★3番街</a>
       <a href="#zone-1" class="z-jump-btn" data-zone-link="zone-1" data-i18n="j1">南・1〜2番街</a>
-      <a href="#zone-east" class="z-jump-btn" data-zone-link="zone-east" data-i18n="jEast">⛩️ 東側・駅</a>
+      <a href="#zone-east" class="z-jump-btn mobile-zone-only" data-zone-link="zone-east" data-i18n="jEast">⛩️ 東側・駅</a>
+      <a href="#zone-tips" class="z-jump-btn" data-zone-link="zone-tips" data-i18n="jTips">💡 Tips</a>
     </nav>
   </header>
 
@@ -1451,7 +1458,7 @@
     </section>
 
     <!-- Local Tips -->
-    <section class="tips-card">
+    <section id="zone-tips" class="tips-card" data-zone-spy="zone-tips">
       <h2 class="tips-title" data-i18n="tipsTitle">💡 粉浜商店街を120%楽しむためのローカルTips</h2>
       <div class="tips-grid">
         <div class="tip-box">
@@ -1653,6 +1660,7 @@
         j3: "★3番街",
         j1: "南・1〜2番街",
         jEast: "⛩️ 東側・駅",
+        jTips: "💡 Tips",
         btnOpenPhraseCard: "🗣️ お店でそのまま見せられる「指差し日本語カード」を開く",
         btnOpenPhraseShort: "🗣️ 指差し日本語カード",
         phraseModalTitle: "🗣️ お店・商店街で使える指差し日本語カード",
@@ -1788,6 +1796,7 @@
         j3: "★ 3rd St.",
         j1: "South · 1–2nd St.",
         jEast: "⛩️ East / Shrine",
+        jTips: "💡 Tips",
         btnOpenPhraseCard: "🗣️ Open Point & Show Japanese Phrase Cards",
         btnOpenPhraseShort: "🗣️ Japanese Phrases",
         phraseModalTitle: "🗣️ Point-and-Show Japanese Phrases",
@@ -1923,6 +1932,7 @@
         j3: "★3番街",
         j1: "南·1–2番街",
         jEast: "⛩️ 东侧·神社",
+        jTips: "💡 实用贴士",
         btnOpenPhraseCard: "🗣️ 打开“指读日语卡片”（可直接出示给店员）",
         btnOpenPhraseShort: "🗣️ 指读日语卡片",
         phraseModalTitle: "🗣️ 商业街·餐厅指读日语卡片",
@@ -2058,6 +2068,7 @@
         j3: "★3번가",
         j1: "남·1–2번가",
         jEast: "⛩️ 동쪽·신사",
+        jTips: "💡 로컬 팁",
         btnOpenPhraseCard: "🗣️ 상점에서 바로 보여주는 '손가락 일본어 카드' 열기",
         btnOpenPhraseShort: "🗣️ 손가락 일본어 카드",
         phraseModalTitle: "🗣️ 상점가·식당용 손가락 일본어 카드",
@@ -2157,14 +2168,27 @@
     }
 
     function updateZoneSpy() {
-      const markers = Array.from(document.querySelectorAll('[data-zone-spy]'));
+      const isDesktop3Col = window.innerWidth > 780;
+      const markers = Array.from(document.querySelectorAll('[data-zone-spy]')).filter(el => {
+        const id = el.getAttribute('data-zone-spy');
+        if (isDesktop3Col && (id === 'zone-west' || id === 'zone-east')) return false;
+        return true;
+      });
       if (!markers.length) return;
+
       const topbar = document.querySelector('.topbar');
-      const offset = (topbar ? topbar.offsetHeight : 96) + 28;
+      const offset = (topbar ? topbar.offsetHeight : 96) + Math.min(120, Math.round(window.innerHeight * 0.2));
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const docHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+
       let activeId = markers[0].getAttribute('data-zone-spy');
-      for (const el of markers) {
-        if (el.getBoundingClientRect().top <= offset) {
-          activeId = el.getAttribute('data-zone-spy');
+      if (window.innerHeight + scrollTop >= docHeight - 24) {
+        activeId = markers[markers.length - 1].getAttribute('data-zone-spy');
+      } else {
+        for (const el of markers) {
+          if (el.getBoundingClientRect().top <= offset) {
+            activeId = el.getAttribute('data-zone-spy');
+          }
         }
       }
       document.querySelectorAll('.z-jump-btn').forEach(btn => {
@@ -2173,15 +2197,21 @@
     }
 
     let zoneSpyRaf = false;
-    window.addEventListener('scroll', () => {
+    function scheduleZoneSpy() {
       if (!zoneSpyRaf) {
         zoneSpyRaf = true;
         requestAnimationFrame(() => {
-          updateZoneSpy();
-          zoneSpyRaf = false;
+          try {
+            updateZoneSpy();
+          } finally {
+            zoneSpyRaf = false;
+          }
         });
       }
-    }, { passive: true });
+    }
+    window.addEventListener('scroll', scheduleZoneSpy, { passive: true });
+    document.addEventListener('scroll', scheduleZoneSpy, { passive: true });
+    window.addEventListener('resize', scheduleZoneSpy, { passive: true });
 
     document.addEventListener('DOMContentLoaded', () => {
       setLanguage(detectInitialLang());
