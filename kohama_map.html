@@ -246,6 +246,17 @@
       object-fit: cover;
       display: block;
       filter: brightness(0.84);
+      animation: kohamaHeroForwardOnce 10.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+      will-change: transform;
+    }
+
+    @keyframes kohamaHeroForwardOnce {
+      0%   { transform: scale(1.0) translate3d(0, 0, 0); }
+      100% { transform: scale(1.13) translate3d(-2.2%, -1.5%, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-media img { animation: none !important; transform: none !important; }
     }
 
     .hero-media::after {
@@ -823,6 +834,109 @@
       color: var(--accent-gold-light);
     }
 
+    /* Point-and-Show Phrase Modal inside Kohama Map */
+    .phrase-trigger-btn {
+      width: 100%;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold-light);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .phrase-trigger-btn:hover {
+      background: var(--accent-gold);
+      color: #000;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .phrase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 12px 0 16px;
+    }
+
+    .phrase-card {
+      background: #0b1017;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .phrase-jp {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-gold-light);
+      line-height: 1.35;
+    }
+
+    .phrase-romaji {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .phrase-trans {
+      font-size: 0.82rem;
+      color: #fff;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    html[lang="ja"] .phrase-trans {
+      display: none;
+    }
+
     /* Mobile Adaptation: Stack West -> Arcade -> East neatly while preserving spatial clarity */
     @media (max-width: 780px) {
       .hero-media {
@@ -935,6 +1049,7 @@
         <button type="button" class="f-pill" data-filter="daily" onclick="applyMapFilter('daily', this)" data-i18n="fDaily">🛒 買い物・銭湯</button>
         <button type="button" class="f-pill thu-special" data-filter="thu-open" onclick="applyMapFilter('thu-open', this)" data-i18n="fThuOpen">✅ 木曜も営業中</button>
       </div>
+      <button type="button" class="phrase-trigger-btn" onclick="togglePhraseModal(true)" data-i18n="btnOpenPhraseCard">🗣️ お店でそのまま見せられる「指差し日本語カード」を開く</button>
     </section>
 
     <!-- Interactive Schematic Street Map -->
@@ -1359,10 +1474,55 @@
     </section>
 
     <div class="footer-actions">
+      <button type="button" class="cta-btn cta-outline" onclick="togglePhraseModal(true)" data-i18n="btnOpenPhraseShort">🗣️ 指差し日本語カード</button>
       <a href="https://www.google.com/maps/d/viewer?mid=1ecykRepVrF3c70rMMnysMfFFW7lS5jw&usp=sharing" target="_blank" rel="noopener noreferrer" class="cta-btn cta-gold" data-i18n="btnGoogleMyMap">📍 Google My Maps で全体を見る ↗</a>
       <a href="index.html#nearby" class="cta-btn cta-outline standalone-only" onclick="handleReturn(event)" data-i18n="btnBackGuideFooter">← 宿泊ガイドに戻る</a>
     </div>
   </main>
+
+  <!-- Point-and-Show Japanese Phrase Modal -->
+  <div id="phraseModal" class="modal-overlay" onclick="if(event.target===this)togglePhraseModal(false)">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="togglePhraseModal(false)">&times;</button>
+      <h3 style="color:#fff; margin-bottom:4px; font-size:1rem;" data-i18n="phraseModalTitle">🗣️ お店・商店街で使える指差し日本語カード</h3>
+      <p style="color:var(--text-sub); font-size:0.8rem;" data-i18n="phraseModalDesc">店員さんにそのまま見せてお使いいただけます。</p>
+      <div class="phrase-list">
+        <div class="phrase-card">
+          <div class="phrase-jp">持ち帰り（テイクアウト）できますか？</div>
+          <div class="phrase-romaji">Mochikaeri (teikuauto) dekimasu ka?</div>
+          <div class="phrase-trans" data-i18n="phrase1Trans">持ち帰り（テイクアウト）できますか？</div>
+        </div>
+        <div class="phrase-card">
+          <div class="phrase-jp">クレジットカードやICカードは使えますか？</div>
+          <div class="phrase-romaji">Kurejitto kādo ya IC kādo wa tsukaemasu ka?</div>
+          <div class="phrase-trans" data-i18n="phrase2Trans">クレジットカードやICカードは使えますか？</div>
+        </div>
+        <div class="phrase-card">
+          <div class="phrase-jp">これを1つお願いします。</div>
+          <div class="phrase-romaji">Kore o hitotsu onegaishimasu.</div>
+          <div class="phrase-trans" data-i18n="phrase3Trans">これを1つお願いします。</div>
+        </div>
+        <div class="phrase-card">
+          <div class="phrase-jp">おすすめは何ですか？</div>
+          <div class="phrase-romaji">Osusume wa nan desu ka?</div>
+          <div class="phrase-trans" data-i18n="phrase4Trans">おすすめは何ですか？</div>
+        </div>
+        <div class="phrase-card">
+          <div class="phrase-jp">食べ物のアレルギーがあります（食べられません）。</div>
+          <div class="phrase-romaji">Tabemono no arerugī ga arimasu (taberaremasen).</div>
+          <div class="phrase-trans" data-i18n="phrase5Trans">食べ物のアレルギーがあります（食べられません）。</div>
+        </div>
+        <div class="phrase-card">
+          <div class="phrase-jp">お会計をお願いします。</div>
+          <div class="phrase-romaji">Okaikei o onegaishimasu.</div>
+          <div class="phrase-trans" data-i18n="phrase6Trans">お会計をお願いします。</div>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <button type="button" class="cta-btn cta-gold" onclick="togglePhraseModal(false)" data-i18n="btnClose">✕ 閉じる</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     if (window.self !== window.top) {
@@ -1492,7 +1652,18 @@
         j5: "北・5番街",
         j3: "★3番街",
         j1: "南・1〜2番街",
-        jEast: "⛩️ 東側・駅"
+        jEast: "⛩️ 東側・駅",
+        btnOpenPhraseCard: "🗣️ お店でそのまま見せられる「指差し日本語カード」を開く",
+        btnOpenPhraseShort: "🗣️ 指差し日本語カード",
+        phraseModalTitle: "🗣️ お店・商店街で使える指差し日本語カード",
+        phraseModalDesc: "店員さんにそのまま見せてお使いいただけます。",
+        phrase1Trans: "持ち帰り（テイクアウト）できますか？",
+        phrase2Trans: "クレジットカードやICカードは使えますか？",
+        phrase3Trans: "これを1つお願いします。",
+        phrase4Trans: "おすすめは何ですか？",
+        phrase5Trans: "食べ物のアレルギーがあります（食べられません）。",
+        phrase6Trans: "お会計をお願いします。",
+        btnClose: "✕ 閉じる"
       },
       en: {
         btnBackGuide: "← Back to Guide",
@@ -1616,7 +1787,18 @@
         j5: "North · 5th St.",
         j3: "★ 3rd St.",
         j1: "South · 1–2nd St.",
-        jEast: "⛩️ East / Shrine"
+        jEast: "⛩️ East / Shrine",
+        btnOpenPhraseCard: "🗣️ Open Point & Show Japanese Phrase Cards",
+        btnOpenPhraseShort: "🗣️ Japanese Phrases",
+        phraseModalTitle: "🗣️ Point-and-Show Japanese Phrases",
+        phraseModalDesc: "Show these cards directly to shop or restaurant staff.",
+        phrase1Trans: "Can I get this to go (takeout)?",
+        phrase2Trans: "Do you accept credit cards or IC cards?",
+        phrase3Trans: "One of this, please.",
+        phrase4Trans: "What do you recommend?",
+        phrase5Trans: "I have a food allergy (I cannot eat this).",
+        phrase6Trans: "Check / bill, please.",
+        btnClose: "✕ Close"
       },
       zh: {
         btnBackGuide: "← 返回指南",
@@ -1740,7 +1922,18 @@
         j5: "北·5番街",
         j3: "★3番街",
         j1: "南·1–2番街",
-        jEast: "⛩️ 东侧·神社"
+        jEast: "⛩️ 东侧·神社",
+        btnOpenPhraseCard: "🗣️ 打开“指读日语卡片”（可直接出示给店员）",
+        btnOpenPhraseShort: "🗣️ 指读日语卡片",
+        phraseModalTitle: "🗣️ 商业街·餐厅指读日语卡片",
+        phraseModalDesc: "在店里点餐或结账时可直接出示给店员看。",
+        phrase1Trans: "可以打包外带吗？",
+        phrase2Trans: "可以使用信用卡或交通IC卡吗？",
+        phrase3Trans: "请给我来一份这个。",
+        phrase4Trans: "请问有什么推荐吗？",
+        phrase5Trans: "我对某些食物过敏（不能吃）。",
+        phrase6Trans: "麻烦结账。",
+        btnClose: "✕ 关闭"
       },
       ko: {
         btnBackGuide: "← 가이드로 돌아가기",
@@ -1864,7 +2057,18 @@
         j5: "북·5번가",
         j3: "★3번가",
         j1: "남·1–2번가",
-        jEast: "⛩️ 동쪽·신사"
+        jEast: "⛩️ 동쪽·신사",
+        btnOpenPhraseCard: "🗣️ 상점에서 바로 보여주는 '손가락 일본어 카드' 열기",
+        btnOpenPhraseShort: "🗣️ 손가락 일본어 카드",
+        phraseModalTitle: "🗣️ 상점가·식당용 손가락 일본어 카드",
+        phraseModalDesc: "직원에게 화면을 그대로 보여주시면 편리합니다.",
+        phrase1Trans: "포장(테이크아웃) 가능한가요?",
+        phrase2Trans: "신용카드나 교통카드(IC카드) 사용 가능한가요?",
+        phrase3Trans: "이것 하나 주세요.",
+        phrase4Trans: "추천 메뉴가 무엇인가요?",
+        phrase5Trans: "음식 알레르기가 있습니다 (먹을 수 없습니다).",
+        phrase6Trans: "계산 부탁드립니다.",
+        btnClose: "✕ 닫기"
       }
     };
 
@@ -1932,6 +2136,16 @@
         node.classList.toggle('is-hidden', !show);
       });
     }
+
+    function togglePhraseModal(show) {
+      const modal = document.getElementById('phraseModal');
+      if (!modal) return;
+      modal.classList.toggle('active', !!show);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') togglePhraseModal(false);
+    });
 
     function handleReturn(e) {
       e.preventDefault();

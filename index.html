@@ -373,7 +373,7 @@
 
     /* Hero Banner */
     .hero-banner {
-      background: linear-gradient(135deg, rgba(24, 32, 44, 0.9), rgba(15, 20, 28, 0.95)), url('https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1200&q=80') center/cover;
+      background: radial-gradient(circle at 86% 18%, rgba(212, 175, 55, 0.16) 0%, rgba(24, 34, 48, 0.96) 44%, #0d131c 100%);
       border-radius: var(--radius-lg);
       padding: 30px 24px;
       border: 1px solid var(--border-color);
@@ -1553,11 +1553,11 @@
     /* Mobile Typography, Spacing & Grid Optimizations */
     @media (max-width: 640px) {
       html {
-        scroll-padding-top: 122px;
+        scroll-padding-top: 108px;
       }
 
       header {
-        padding: 8px 10px;
+        padding: 6px 10px;
       }
 
       .header-container {
@@ -2055,6 +2055,10 @@
       font-weight: 600;
     }
 
+    html[lang="ja"] .phrase-trans {
+      display: none;
+    }
+
     /* Sticky Context & 4-Category Quick Switcher inside Header */
     .sticky-subbar {
       max-width: 1100px;
@@ -2380,20 +2384,187 @@
       }
     }
 
+    /* ================= MOTION & AMBIENT VISUALS (GPU-LIGHTWEIGHT) ================= */
+    .hero-banner > *:not(.vollmond-moon-stage) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .vollmond-moon-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .vollmond-orb {
+      position: absolute;
+      top: -28px;
+      right: -18px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 38%, rgba(255, 246, 205, 0.46) 0%, rgba(212, 175, 55, 0.25) 45%, rgba(212, 175, 55, 0) 74%);
+      animation: moonBreath 11s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .vollmond-halo {
+      position: absolute;
+      top: -64px;
+      right: -54px;
+      width: 224px;
+      height: 224px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      box-shadow: 0 0 36px rgba(212, 175, 55, 0.15);
+      animation: haloPulse 14s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .vollmond-star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fef08a;
+      box-shadow: 0 0 8px rgba(254, 240, 138, 0.85);
+      animation: starTwinkle 7.5s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .vollmond-star.s1 { top: 22%; right: 26%; animation-delay: 0s; }
+    .vollmond-star.s2 { top: 44%; right: 12%; width: 3px; height: 3px; animation-delay: 2.1s; }
+    .vollmond-star.s3 { top: 16%; right: 44%; width: 3px; height: 3px; animation-delay: 4.2s; }
+    .vollmond-star.s4 { top: 62%; right: 32%; animation-delay: 5.8s; }
+
+    /* One-Shot Cinematic Forward Glide on Viewport Entry (Stops Calmly at End) */
+    .chapter-bg-img {
+      transform: scale(1.01) translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    .chapter-banner.is-revealed .chapter-bg-img {
+      animation: kenBurnsForwardOnce 10s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    #kohama-guide .route-map-preview img {
+      transform: scale(1.0) translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    #kohama-guide.is-revealed .route-map-preview img {
+      animation: kenBurnsArcadeOnce 10.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    /* One-Shot Shimmer Sweep on Featured Map CTA Buttons */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .is-revealed .btn-shimmer::after {
+      animation: shimmerOnce 1.5s ease-out 0.35s forwards;
+    }
+
+    /* One-Shot Gentle Glow on Tap-to-Open Map Badges */
+    .is-revealed .route-map-badge {
+      animation: badgePulseOnce 1.6s ease-out 0.45s forwards;
+    }
+
+    /* Smooth One-Shot Scroll-Reveal on Chapter Banners */
+    .chapter-banner.reveal-pending {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chapter-banner.reveal-pending.is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @keyframes moonBreath {
+      0%, 100% { transform: scale(0.98) translate3d(0, 0, 0); opacity: 0.76; }
+      50%      { transform: scale(1.08) translate3d(-3px, 3px, 0); opacity: 0.98; }
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.36; }
+      50%      { transform: scale(1.06); opacity: 0.7; }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.18; transform: scale(0.8) translate3d(0, 0, 0); }
+      50%      { opacity: 0.88; transform: scale(1.18) translate3d(0, -3px, 0); }
+    }
+
+    @keyframes kenBurnsForwardOnce {
+      0%   { transform: scale(1.01) translate3d(0, 0, 0); }
+      100% { transform: scale(1.15) translate3d(-3.2%, -2.2%, 0); }
+    }
+
+    @keyframes kenBurnsArcadeOnce {
+      0%   { transform: scale(1.0) translate3d(0, 0, 0); }
+      100% { transform: scale(1.13) translate3d(-2.2%, -1.5%, 0); }
+    }
+
+    @keyframes shimmerOnce {
+      0%   { left: -130%; }
+      100% { left: 160%; }
+    }
+
+    @keyframes badgePulseOnce {
+      0%   { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 0 0 rgba(212, 175, 55, 0.55); }
+      60%  { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), 0 0 0 9px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vollmond-orb,
+      .vollmond-halo,
+      .vollmond-star,
+      .chapter-bg-img,
+      #kohama-guide .route-map-preview img,
+      .btn-shimmer::after,
+      .route-map-badge {
+        animation: none !important;
+        transform: none !important;
+      }
+      .chapter-banner.reveal-pending {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
     @media (max-width: 640px) {
       .sticky-subbar {
-        margin-top: 6px;
-        padding-top: 6px;
-        gap: 5px;
+        margin-top: 4px;
+        padding-top: 5px;
+        gap: 4px;
       }
 
       .s-phase-btn {
-        font-size: 0.7rem;
-        padding: 5px 8px;
+        font-size: 0.69rem;
+        padding: 4px 8px;
       }
 
       .now-viewing-bar {
-        font-size: 0.71rem;
+        font-size: 0.7rem;
+        line-height: 1.2;
       }
 
       .chapter-banner {
@@ -2551,7 +2722,7 @@
       <span class="bnav-icon">📶</span>
       <span data-i18n="bnavWifi">Wi-Fi</span>
     </a>
-    <a href="#nearby" class="bnav-item">
+    <a href="#kohama-guide" class="bnav-item">
       <span class="bnav-icon">🗺️</span>
       <span data-i18n="bnavMap">周辺・路線</span>
     </a>
@@ -2668,6 +2839,14 @@
 
       <!-- Hero Banner -->
       <section id="welcome" class="hero-banner" data-spy-cat="top" data-spy-title="heroTitle">
+        <div class="vollmond-moon-stage" aria-hidden="true">
+          <span class="vollmond-halo"></span>
+          <span class="vollmond-orb"></span>
+          <span class="vollmond-star s1"></span>
+          <span class="vollmond-star s2"></span>
+          <span class="vollmond-star s3"></span>
+          <span class="vollmond-star s4"></span>
+        </div>
         <span class="hero-badge" data-i18n="heroBadge">ゲストポータル Webガイド</span>
         <h1 class="hero-title" data-i18n="heroTitle">フォルモント住之江 101 へようこそ！</h1>
         <p class="hero-desc" data-i18n="heroDesc">快適な大阪滞在をお楽しみください。アクセス、鍵の解錠、チェックイン手続き、Wi-Fi情報、周辺マップをまとめた公式案内サイトです。</p>
@@ -3187,7 +3366,7 @@
         <p style="font-size:0.86rem; color:var(--text-sub); line-height:1.55; margin-bottom:12px;" data-i18n="kohamaFeatureDesc">宿から東へ歩いて約2分、屋根付きアーケードの「粉浜商店街（3番街）」すぐ横に出られます。お惣菜の部屋食・食べ歩き・木曜営業中の店舗がひと目でわかる専用マップをご用意しました。</p>
 
         <div class="btn-group" style="margin-bottom:12px;">
-          <a href="kohama_map.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background: linear-gradient(135deg, var(--accent-gold), #b8860b); color:#000; font-weight:700;">
+          <a href="kohama_map.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-shimmer" style="background: linear-gradient(135deg, var(--accent-gold), #b8860b); color:#000; font-weight:700;">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
             <span data-i18n="btnOpenKohamaMap">商店街マップを開く ↗</span>
           </a>
@@ -3538,7 +3717,7 @@
               <h4 style="color:var(--accent-gold-light); font-size:1.05rem; margin-bottom:4px;" data-i18n="routeMapCardTitle">🗺️ 施設発・関西お出かけ路線マップ（高精細版）</h4>
               <p style="font-size:0.85rem; color:var(--text-sub);" data-i18n="routeMapCardDesc">当施設から利用できる3路線（南海本線・阪堺電車・地下鉄四つ橋線）と、大阪・関西の主要観光スポット12ヶ所へのルート・所要時間を1枚にまとめた専用マップです。</p>
             </div>
-            <a href="route_map.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background: linear-gradient(135deg, var(--accent-gold), #b8860b); color:#000; font-weight:700;">
+            <a href="route_map.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-shimmer" style="background: linear-gradient(135deg, var(--accent-gold), #b8860b); color:#000; font-weight:700;">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
               <span data-i18n="btnOpenRouteMapPage">専用ページで大きく開く ↗</span>
             </a>
@@ -5392,7 +5571,7 @@
       top:      { color: '#d4af37', bg: 'rgba(212,175,55,0.18)', key: 'nowCatTop', nav: '' },
       arrival:  { color: '#38bdf8', bg: 'rgba(56,189,248,0.18)', key: 'phaseArrivalShort', nav: '#checkin' },
       room:     { color: '#d4af37', bg: 'rgba(212,175,55,0.20)', key: 'phaseRoomShort', nav: '#wifi' },
-      explore:  { color: '#fb7185', bg: 'rgba(251,113,133,0.20)', key: 'phaseExploreShort', nav: '#nearby' },
+      explore:  { color: '#fb7185', bg: 'rgba(251,113,133,0.20)', key: 'phaseExploreShort', nav: '#kohama-guide' },
       checkout: { color: '#34d399', bg: 'rgba(52,211,153,0.18)', key: 'phaseCheckoutShort', nav: '' }
     };
 
@@ -5413,6 +5592,7 @@
       if (!skipScroll && phase !== 'all') {
         const firstBanner = document.querySelector('.chapter-banner[data-phase="' + phase + '"]');
         if (firstBanner) {
+          firstBanner.classList.add('is-revealed');
           firstBanner.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
@@ -5657,9 +5837,42 @@
       element.classList.toggle('active');
     }
 
+    // One-Shot Scroll Reveal for Chapter Banners & Featured Map Cards (plays once on viewport entry)
+    function initChapterReveal() {
+      const targets = document.querySelectorAll('.chapter-banner, #kohama-guide, #routemap');
+      if (!targets.length) return;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('is-revealed'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      targets.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= window.innerHeight * 0.92) {
+          el.classList.add('is-revealed');
+        } else {
+          if (el.classList.contains('chapter-banner')) {
+            el.classList.add('reveal-pending');
+          }
+          observer.observe(el);
+        }
+      });
+    }
+
     // Initialize on page load
     document.addEventListener('DOMContentLoaded', () => {
       initLanguage();
+      initChapterReveal();
     });
   </script>
 </body>
