@@ -692,6 +692,15 @@
       color: var(--thu-closed-text);
     }
 
+    .badge-host-pick {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f5d76e, #d4af37);
+      color: #111827;
+    }
+
     .badge-hours {
       font-size: 0.69rem;
       color: var(--text-sub);
@@ -1292,10 +1301,11 @@
               <span class="walk-pill" data-i18n="w2m">徒歩2分</span>
             </div>
             <div class="spot-meta">
+              <span class="badge-host-pick" data-i18n="badgeHostPick">⭐ ホストおすすめ</span>
               <span class="badge-thu-closed" data-i18n="thuClosed">木曜定休</span>
               <span class="badge-hours">10:00–19:00</span>
             </div>
-            <p class="spot-desc" data-i18n="sCabbageDesc">宿から出てすぐ！アツアツの大阪名物たこ焼き・お好み焼きを手軽にテイクアウトできます。</p>
+            <p class="spot-desc" data-i18n="sCabbageDesc">宿から出てすぐ！安くておいしい焼きたてアツアツの大阪名物たこ焼き・お好み焼きを気軽にテイクアウトできます。</p>
             <div class="spot-foot">
               <span class="spot-tag" data-i18n="tag3">3番街</span>
               <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E3%83%8F%E3%82%A6%E3%82%B9+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-9-31" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
@@ -1381,7 +1391,7 @@
             <span data-i18n="eKohamaSub">商店街北端すぐ（普通のみ停車）</span>
           </div>
 
-          <article class="spot-node" data-cats="dining" data-thu="open">
+          <article class="spot-node is-highlight" data-cats="dining" data-thu="open">
             <div class="spot-top">
               <div class="spot-title-row">
                 <span class="spot-ico">🍽️</span>
@@ -1390,10 +1400,11 @@
               <span class="walk-pill" data-i18n="w5m">徒歩5分</span>
             </div>
             <div class="spot-meta">
+              <span class="badge-host-pick" data-i18n="badgeHostPick">⭐ ホストおすすめ</span>
               <span class="badge-thu-open" data-i18n="thuOpenWed">木曜営業（水定休・火昼のみ）</span>
               <span class="badge-hours">11:00–13:30 / 17:00–19:30</span>
             </div>
-            <p class="spot-desc" data-i18n="sYarokuDesc">昭和10年創業。名物「玉子コロッケ」で有名な行列のできる老舗洋食店。</p>
+            <p class="spot-desc" data-i18n="sYarokuDesc">ホストも何度も通うお気に入り！昭和10年創業、名物「玉子コロッケ」で有名な行列のできる老舗洋食店。</p>
             <div class="spot-foot">
               <span class="spot-tag" data-i18n="tagEast">東粉浜3丁目</span>
               <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%B4%8B%E9%A3%9F%E3%82%84%E3%82%8D%E3%81%8F+%E6%9C%AC%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E5%90%89%E5%8C%BA%E6%9D%B1%E7%B2%89%E6%B5%9C3-30-16" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
@@ -1429,7 +1440,7 @@
             <span data-i18n="eHankaiSub">住吉鳥居前 (HN12) / 東粉浜 (HN61)</span>
           </div>
 
-          <article class="spot-node" data-cats="snack" data-thu="open">
+          <article class="spot-node is-highlight" data-cats="snack" data-thu="open">
             <div class="spot-top">
               <div class="spot-title-row">
                 <span class="spot-ico">⛩️</span>
@@ -1438,6 +1449,7 @@
               <span class="walk-pill" data-i18n="w5m">徒歩5分</span>
             </div>
             <div class="spot-meta">
+              <span class="badge-host-pick" data-i18n="badgeHostPick">⭐ ホストおすすめ</span>
               <span class="badge-thu-open" data-i18n="thuAlwaysShrine">毎日開門</span>
               <span class="badge-hours" data-i18n="sShrineHrs">6:00（10–3月 6:30）–17:00</span>
             </div>
@@ -1589,6 +1601,7 @@
         thuAlways: "毎日営業（無休・禁煙）",
         thuAlwaysShrine: "毎日開門",
         thuClosed: "木曜定休",
+        badgeHostPick: "⭐ ホストおすすめ",
         thuClosedIrreg: "木曜定休（※不定休あり）",
         btnMap: "地図 ↗",
         tagWest: "粉浜西3丁目",
@@ -1624,7 +1637,7 @@
         sJunName: "おかずのじゅん",
         sJunDesc: "米油100%の揚げ物や手作りのお惣菜が並ぶ地元密着のおかず屋さん。お部屋の電子レンジで温めて部屋食に最適！",
         sCabbageName: "キャベツハウス",
-        sCabbageDesc: "宿から出てすぐ！アツアツの大阪名物たこ焼き・お好み焼きを手軽にテイクアウトできます。",
+        sCabbageDesc: "宿から出てすぐ！安くておいしい焼きたてアツアツの大阪名物たこ焼き・お好み焼きを気軽にテイクアウトできます。",
         sIgawaName: "井川とうふ店",
         sIgawaDesc: "朝早くから開いている老舗の豆腐店。名物の厚揚げや手づくり豆腐は地元の人にも評判です。",
         sTeradaName: "寺田園茶舗（てらだえん）",
@@ -1635,7 +1648,7 @@
         eKohamaSta: "🚃 南海「粉浜駅 (NK07)」",
         eKohamaSub: "商店街北端すぐ（普通のみ停車）",
         sYarokuName: "洋食やろく 本店",
-        sYarokuDesc: "昭和10年創業。名物「玉子コロッケ」で有名な行列のできる老舗洋食店。",
+        sYarokuDesc: "ホストも何度も通うお気に入り！昭和10年創業、名物「玉子コロッケ」で有名な行列のできる老舗洋食店。",
         eSumiyoshiSta: "🚃 南海「住吉大社駅 (NK08)」",
         eSumiyoshiSub: "宿の最寄り駅（徒歩5分・普通のみ）",
         sVieName: "ヴィ・ド・フランス",
@@ -1725,6 +1738,7 @@
         thuAlways: "Open Daily (Non-Smoking)",
         thuAlwaysShrine: "Open Daily",
         thuClosed: "Closed Thu",
+        badgeHostPick: "⭐ Host Pick",
         thuClosedIrreg: "Closed Thu (*Irregular Wed)",
         btnMap: "Map ↗",
         tagWest: "Kohama Nishi 3",
@@ -1760,7 +1774,7 @@
         sJunName: "Okazu no Jun (Handmade Deli)",
         sJunDesc: "Homestyle Japanese side dishes & rice-oil fried food. Warm up in Room 101's microwave for an easy dinner!",
         sCabbageName: "Cabbage House (Takoyaki)",
-        sCabbageDesc: "Just steps from the apartment! Hot Osaka-style takoyaki and okonomiyaki to go.",
+        sCabbageDesc: "Right outside the apartment! Delicious, affordable, piping-hot Osaka takoyaki & okonomiyaki for easy takeout.",
         sIgawaName: "Igawa Tofu Shop",
         sIgawaDesc: "Early-morning traditional tofu maker famous for handmade tofu and thick fried tofu (atsuage).",
         sTeradaName: "Terada-en Tea Shop",
@@ -1771,7 +1785,7 @@
         eKohamaSta: "🚃 Nankai 'Kohama Sta. (NK07)'",
         eKohamaSub: "North arcade gate (Local trains only)",
         sYarokuName: "Yaroku Honten (Western Food)",
-        sYarokuDesc: "Est. 1935. Renowned local restaurant famous for its specialty Egg Croquette.",
+        sYarokuDesc: "A personal favorite the host visits often! Founded in 1935, famous for its signature egg croquettes.",
         eSumiyoshiSta: "🚃 Nankai 'Sumiyoshitaisha Sta.'",
         eSumiyoshiSub: "Nearest station (5 min walk / Local only)",
         sVieName: "VIE DE FRANCE Bakery Cafe",
@@ -1861,6 +1875,7 @@
         thuAlways: "每日营业（全年无休・禁烟）",
         thuAlwaysShrine: "每日开放",
         thuClosed: "周四休息",
+        badgeHostPick: "⭐ 房东推荐",
         thuClosedIrreg: "周四休息（※偶有不定期休息）",
         btnMap: "地图 ↗",
         tagWest: "粉滨西3丁目",
@@ -1896,7 +1911,7 @@
         sJunName: "熟食小菜“Okazu no Jun”",
         sJunDesc: "使用100%米油炸制的炸物和家常手工熟食。带回101室用微波炉加热即可享用地道大阪家常味！",
         sCabbageName: "章鱼烧“Cabbage House”",
-        sCabbageDesc: "出民宿即达！热腾腾的现烤大阪章鱼烧和大阪烧外带非常方便。",
+        sCabbageDesc: "出民宿即达！便宜又好吃的现烤热腾腾大阪章鱼烧与大阪烧，外带非常方便。",
         sIgawaName: "井川豆腐店",
         sIgawaDesc: "清晨即营业的老字号手工豆腐店，厚炸豆腐非常出名。",
         sTeradaName: "寺田园茶铺",
@@ -1907,7 +1922,7 @@
         eKohamaSta: "🚃 南海“粉滨站 (NK07)”",
         eKohamaSub: "商业街北端即达（仅停普通列车）",
         sYarokuName: "老字号西餐“弥六 (Yaroku) 本店”",
-        sYarokuDesc: "创业于1935年，以招牌“鸡蛋可乐饼”闻名的人气排队长龙名店。",
+        sYarokuDesc: "房东多次回访的私藏名店！创业于1935年，以招牌「鸡蛋可乐饼」闻名的人气老字号洋食店。",
         eSumiyoshiSta: "🚃 南海“住吉大社站 (NK08)”",
         eSumiyoshiSub: "最近车站（步行5分・仅停普通）",
         sVieName: "VIE DE FRANCE 烘焙咖啡",
@@ -1997,6 +2012,7 @@
         thuAlways: "매일 영업 (연중무휴·금연)",
         thuAlwaysShrine: "매일 개문",
         thuClosed: "목요일 휴무",
+        badgeHostPick: "⭐ 호스트 추천",
         thuClosedIrreg: "목요일 휴무 (※비정기 휴무 있음)",
         btnMap: "지도 ↗",
         tagWest: "고하마니시 3초메",
@@ -2032,7 +2048,7 @@
         sJunName: "오카즈노 준 (수제 반찬 전문)",
         sJunDesc: "100% 쌀기름 튀김과 수제 일본 반찬이 가득! 객실 전자레인지로 데워 편안하게 드세요.",
         sCabbageName: "양배추 하우스 (타코야끼)",
-        sCabbageDesc: "숙소에서 나오면 바로! 따끈따끈한 오사카 명물 타코야끼·오코노미야끼를 포장할 수 있습니다.",
+        sCabbageDesc: "숙소에서 나오면 바로! 저렴하고 맛있는 갓 구운 오사카 명물 타코야끼·오코노미야끼를 간편하게 포장할 수 있습니다.",
         sIgawaName: "이가와 두부점",
         sIgawaDesc: "이른 아침부터 문을 여는 전통 두부 가게. 두툼한 튀김두부(아쓰아게)가 유명합니다.",
         sTeradaName: "테라다엔 차포 (전통 찻집)",
@@ -2043,7 +2059,7 @@
         eKohamaSta: "🚃 난카이 '고하마역 (NK07)'",
         eKohamaSub: "상점가 북쪽 입구 (보통열차만 정차)",
         sYarokuName: "전통 양식당 '야로쿠 본점'",
-        sYarokuDesc: "1935년 창업. 명물 '타마고 고로케(계란 고로케)'로 유명한 줄 서는 맛집.",
+        sYarokuDesc: "호스트도 여러 번 다녀온 추천 맛집! 1935년 창업, 명물 「타마고 고로케」로 유명한 전통 양식당.",
         eSumiyoshiSta: "🚃 난카이 '스미요시타이샤역 (NK08)'",
         eSumiyoshiSub: "가장 가까운 역 (도보 5분·보통열차만)",
         sVieName: "비드프랑스 (VIE DE FRANCE)",

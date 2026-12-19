@@ -466,6 +466,25 @@
       scroll-margin-top: 130px;
     }
 
+    .place-card.host-pick {
+      border-color: rgba(212, 175, 55, 0.58);
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.11), rgba(20, 27, 38, 0.96) 55%);
+    }
+
+    .host-pick-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-bottom: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f5d76e, #d4af37);
+      color: #111827;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
     /* Quick Action Grid */
     .quick-actions {
       display: grid;
@@ -3517,30 +3536,80 @@
         </div>
 
         <p style="font-size:0.86rem; color:var(--text-sub); line-height:1.55; margin-bottom:12px;" data-i18n="nearbyDesc">
-          商店街のグルメ散策は上の「専用マップ」へ。ここではスーパー・コンビニ・コインパーキング・薬局など、滞在に便利な周辺施設をまとめて検索できます。
+          ホスト一押しの名店「やろく」「住吉大社」「たこ焼き」から、スーパー・コンビニ・コインパーキングまで周辺スポットをまとめて検索できます（商店街めぐりは上の専用マップへ）。
         </p>
 
         <!-- Category Filter Tabs (#6) -->
         <div class="filter-tabs" role="tablist">
           <button type="button" class="filter-btn active" onclick="filterPlaces('all', this)" data-i18n="filterAll">すべて表示</button>
+          <button type="button" class="filter-btn" onclick="filterPlaces('host', this)" data-i18n="filterHost">⭐ ホストおすすめ</button>
           <button type="button" class="filter-btn" onclick="filterPlaces('food', this)" data-i18n="filterFood">🍽️ グルメ・喫茶</button>
           <button type="button" class="filter-btn" onclick="filterPlaces('shop', this)" data-i18n="filterShop">🛒 買い物・駐車場</button>
           <button type="button" class="filter-btn" onclick="filterPlaces('sight', this)" data-i18n="filterSight">⛩️ 観光・銭湯</button>
         </div>
 
         <div class="places-grid">
+          <!-- Host Pick 1: Yaroku -->
+          <div class="place-card host-pick" data-category="host food">
+            <div>
+              <span class="host-pick-badge" data-i18n="badgeHostPick">⭐ ホストおすすめ</span>
+              <div class="place-header">
+                <span class="place-emoji">🍽️</span>
+                <div>
+                  <div class="place-name" data-i18n="placeFoodTitle">老舗洋食「やろく（弥六）本店」</div>
+                  <span class="place-tag" data-i18n="placeFoodTag">洋食・名物玉子コロッケ</span>
+                </div>
+              </div>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeFoodDesc">ホストも何度も通うお気に入りの老舗洋食店（創業昭和10年）。名物の玉子コロッケやオムライスが絶品です。（営業時間 11:00-13:30, 17:00-19:30 ※売切次第終了 ／ <span style="color:#ff5252; font-weight:bold;">火曜はランチのみ・水曜定休日</span> ／ 徒歩約6分）</p>
+            </div>
+            <a href="https://www.google.com/maps/search/%E6%B4%8B%E9%A3%9F%E3%82%84%E3%82%8D%E3%81%8F/@34.6128,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnMapOpen">Googleマップで見る ↗</a>
+          </div>
+
+          <!-- Host Pick 2: Sumiyoshi Taisha -->
+          <div class="place-card host-pick" data-category="host sight">
+            <div>
+              <span class="host-pick-badge" data-i18n="badgeHostPick">⭐ ホストおすすめ</span>
+              <div class="place-header">
+                <span class="place-emoji">⛩️</span>
+                <div>
+                  <div class="place-name" data-i18n="placeShrineTitle">パワースポット「住吉大社」</div>
+                  <span class="place-tag" data-i18n="placeShrineTag">国宝・神社・太鼓橋</span>
+                </div>
+              </div>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeShrineDesc">宿から徒歩5分の必訪スポット！全国住吉神社の総本社で、急勾配の「反橋（太鼓橋）」での写真撮影や「おもかる石」が大人気です。（開門 6:00［10〜3月は6:30］〜17:00 ／ 徒歩約5分）</p>
+            </div>
+            <a href="https://www.google.com/maps/search/%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE/@34.6133,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnMapOpen">Googleマップで見る ↗</a>
+          </div>
+
+          <!-- Host Pick 3: Cabbage House Takoyaki -->
+          <div class="place-card host-pick" data-category="host food">
+            <div>
+              <span class="host-pick-badge" data-i18n="badgeHostPick">⭐ ホストおすすめ</span>
+              <div class="place-header">
+                <span class="place-emoji">🐙</span>
+                <div>
+                  <div class="place-name" data-i18n="placeTakoTitle">たこ焼き・粉もの「キャベツハウス」</div>
+                  <span class="place-tag" data-i18n="placeTakoTag">たこ焼き・安くておいしい大阪名物</span>
+                </div>
+              </div>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeTakoDesc">安くて美味しいと評判！粉浜商店街（3番街）にある地元で人気のたこ焼き店で、焼きたてアツアツの本場たこ焼きが気軽に味わえます。（営業時間 10:00〜19:00 ／ 木曜定休 ／ 徒歩約2分）</p>
+            </div>
+            <a href="https://www.google.com/maps/search/%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E3%83%8F%E3%82%A6%E3%82%B9+%E7%B2%89%E6%B5%9C/@34.6128,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnMapOpen">Googleマップで見る ↗</a>
+          </div>
+
+          <!-- Essential Daily Spots (Initial 3) -->
           <div class="place-card" data-category="shop">
             <div>
               <div class="place-header">
-                <span class="place-emoji">🅿️</span>
+                <span class="place-emoji">🏪</span>
                 <div>
-                  <div class="place-name" data-i18n="placeParkTitle">近隣コインパーキング</div>
-                  <span class="place-tag" data-i18n="placeParkTag">専用駐車場なし・路上駐車不可</span>
+                  <div class="place-name" data-i18n="placeStoreTitle">コンビニ「ローソン 粉浜西三丁目店」</div>
+                  <span class="place-tag" data-i18n="placeStoreTag">24時間営業・ATM</span>
                 </div>
               </div>
-              <p class="place-desc" style="margin-top:8px;" data-i18n="placeParkDesc">車でお越しの際は、周辺の有料コインパーキングをご利用ください。</p>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeStoreDesc">深夜の買い物やATMでの現金引き出しに便利です。（24時間営業 ／ 徒歩約3〜4分）</p>
             </div>
-            <a href="https://www.google.com/maps/search/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6128,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnSearchPark">近くの駐車場を探す ↗</a>
+            <a href="https://www.google.com/maps/search/%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3+%E7%B2%89%E6%B5%9C%E8%A5%BF%E4%B8%89%E4%B8%81%E7%9B%AE%E5%BA%97/@34.6128,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnMapOpen">Googleマップで見る ↗</a>
           </div>
 
           <div class="place-card" data-category="shop">
@@ -3560,6 +3629,21 @@
           <div class="place-card" data-category="shop">
             <div>
               <div class="place-header">
+                <span class="place-emoji">🅿️</span>
+                <div>
+                  <div class="place-name" data-i18n="placeParkTitle">近隣コインパーキング</div>
+                  <span class="place-tag" data-i18n="placeParkTag">専用駐車場なし・路上駐車不可</span>
+                </div>
+              </div>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeParkDesc">車でお越しの際は、周辺の有料コインパーキングをご利用ください。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6128,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnSearchPark">近くの駐車場を探す ↗</a>
+          </div>
+
+          <!-- Extra Collapsed Spots -->
+          <div class="place-card extra-place extra-item-collapsed" data-category="shop">
+            <div>
+              <div class="place-header">
                 <span class="place-emoji">🛍️</span>
                 <div>
                   <div class="place-name" data-i18n="placeKonomiyaTitle">スーパー「コノミヤ 粉浜店」</div>
@@ -3571,21 +3655,7 @@
             <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B3%E3%83%8E%E3%83%9F%E3%83%A4+%E7%B2%89%E6%B5%9C%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E5%90%89%E5%8C%BA%E6%9D%B1%E7%B2%89%E6%B5%9C3-23-23" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnMapOpen">Googleマップで見る ↗</a>
           </div>
 
-          <div class="place-card" data-category="shop">
-            <div>
-              <div class="place-header">
-                <span class="place-emoji">🏪</span>
-                <div>
-                  <div class="place-name" data-i18n="placeStoreTitle">コンビニ「ローソン 粉浜西三丁目店」</div>
-                  <span class="place-tag" data-i18n="placeStoreTag">24時間営業・ATM</span>
-                </div>
-              </div>
-              <p class="place-desc" style="margin-top:8px;" data-i18n="placeStoreDesc">深夜の買い物やATMでの現金引き出しに便利です。（24時間営業 ／ 徒歩約3〜4分）</p>
-            </div>
-            <a href="https://www.google.com/maps/search/%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3+%E7%B2%89%E6%B5%9C%E8%A5%BF%E4%B8%89%E4%B8%81%E7%9B%AE%E5%BA%97/@34.6128,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnMapOpen">Googleマップで見る ↗</a>
-          </div>
-
-          <div class="place-card" data-category="shop">
+          <div class="place-card extra-place extra-item-collapsed" data-category="shop">
             <div>
               <div class="place-header">
                 <span class="place-emoji">💊</span>
@@ -3599,7 +3669,7 @@
             <a href="https://www.google.com/maps/search/%E3%83%80%E3%82%A4%E3%82%B3%E3%82%AF%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0+%E7%B2%89%E6%B5%9C%E9%A7%85%E5%89%8D%E5%BA%97/@34.6128,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnMapOpen">Googleマップで見る ↗</a>
           </div>
 
-          <div class="place-card" data-category="shop sight food">
+          <div class="place-card extra-place extra-item-collapsed" data-category="shop sight food">
             <div>
               <div class="place-header">
                 <span class="place-emoji">☔</span>
@@ -3614,48 +3684,6 @@
               <a href="kohama_map.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1; background:linear-gradient(135deg, var(--accent-gold), #b8860b); color:#000; font-weight:700;" data-i18n="btnOpenArcadeMap">お散歩マップ ↗</a>
               <a href="https://www.google.com/maps/search/%E7%B2%89%E6%B5%9C%E5%95%86%E5%BA%97%E8%A1%97/@34.614,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="flex:1;" data-i18n="btnSearchArcade">地図を見る ↗</a>
             </div>
-          </div>
-
-          <div class="place-card extra-place extra-item-collapsed" data-category="food">
-            <div>
-              <div class="place-header">
-                <span class="place-emoji">🍽️</span>
-                <div>
-                  <div class="place-name" data-i18n="placeFoodTitle">老舗洋食・ローカルグルメ「洋食やろく（弥六）」</div>
-                  <span class="place-tag" data-i18n="placeFoodTag">洋食・名物玉子コロッケ</span>
-                </div>
-              </div>
-              <p class="place-desc" style="margin-top:8px;" data-i18n="placeFoodDesc">創業昭和10年の大人気老舗洋食店「やろく 本店」。名物の玉子コロッケやオムライスが絶品です。（営業時間 11:00-13:30, 17:00-19:30 ※売切次第終了 ／ <span style="color:#ff5252; font-weight:bold;">火曜はランチのみ・水曜定休日</span>／徒歩約6分）</p>
-            </div>
-            <a href="https://www.google.com/maps/search/%E6%B4%8B%E9%A3%9F%E3%82%84%E3%82%8D%E3%81%8F/@34.6128,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnMapOpen">Googleマップで見る ↗</a>
-          </div>
-
-          <div class="place-card extra-place extra-item-collapsed" data-category="food">
-            <div>
-              <div class="place-header">
-                <span class="place-emoji">🐙</span>
-                <div>
-                  <div class="place-name" data-i18n="placeTakoTitle">たこ焼き・粉もの「キャベツハウス」</div>
-                  <span class="place-tag" data-i18n="placeTakoTag">たこ焼き・大阪名物</span>
-                </div>
-              </div>
-              <p class="place-desc" style="margin-top:8px;" data-i18n="placeTakoDesc">粉浜商店街（3番街）にある地元で人気のたこ焼き・粉もの店。焼きたてアツアツの大阪名物たこ焼きが楽しめます。（営業時間 10:00〜19:00 ／ 木曜定休 ／ 徒歩約2分）</p>
-            </div>
-            <a href="https://www.google.com/maps/search/%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E3%83%8F%E3%82%A6%E3%82%B9+%E7%B2%89%E6%B5%9C/@34.6128,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnMapOpen">Googleマップで見る ↗</a>
-          </div>
-
-          <div class="place-card extra-place extra-item-collapsed" data-category="sight">
-            <div>
-              <div class="place-header">
-                <span class="place-emoji">⛩️</span>
-                <div>
-                  <div class="place-name" data-i18n="placeShrineTitle">パワースポット「住吉大社」</div>
-                  <span class="place-tag" data-i18n="placeShrineTag">国宝・神社・太鼓橋</span>
-                </div>
-              </div>
-              <p class="place-desc" style="margin-top:8px;" data-i18n="placeShrineDesc">全国の住吉神社の総本社。名物の急勾配「反橋（太鼓橋）」での写真撮影や、末社・大歳社で願いを占う「おもかる石」が人気です。（開門 6:00［10〜3月は6:30］〜17:00 ／ 徒歩約5分）</p>
-            </div>
-            <a href="https://www.google.com/maps/search/%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE/@34.6133,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnMapOpen">Googleマップで見る ↗</a>
           </div>
 
           <div class="place-card extra-place extra-item-collapsed" data-category="food">
@@ -4076,7 +4104,7 @@
   "ja": {
     "navHome": "トップ・概要",
     "navAccess": "アクセス・移動",
-    "nearbyDesc": "商店街のグルメ散策は上の「専用マップ」へ。ここではスーパー・コンビニ・コインパーキング・薬局など、滞在に便利な周辺施設をまとめて検索できます。",
+    "nearbyDesc": "ホスト一押しの名店「やろく」「住吉大社」「たこ焼き」から、スーパー・コンビニ・コインパーキングまで周辺スポットをまとめて検索できます（商店街めぐりは上の専用マップへ）。",
     "rulesIntro": "すべてのお客様と近隣住民の皆様が気持ちよくお過ごしいただくための大切なお約束です。ご協力をお願いいたします。",
     "checkinTimeDesc": "24時間セルフチェックイン対応のため、15:00以降いつでもご入室いただけます（※清掃のため15:00前の早期入室・お荷物預かりは不可）。",
     "checkinTimeTitle": "チェックイン時間: 15:00（3:00 PM）〜",
@@ -4197,11 +4225,11 @@
     "btnSearchDrug": "「ダイコクドラッグ」の地図を見る ↗",
     "placeFoodTitle": "老舗洋食「やろく（弥六）本店」",
     "placeFoodTag": "洋食・名物玉子コロッケ",
-    "placeFoodDesc": "昭和10年創業・地元で大人気の老舗洋食店。名物の玉子コロッケやオムライスが絶品です。（営業時間 11:00-13:30, 17:00-19:30 ※売切次第終了 ／ <span style=\"color:#ff5252; font-weight:bold;\">火曜はランチのみ・水曜定休日</span> ／ 徒歩約5分）",
+    "placeFoodDesc": "ホストも何度も通うお気に入りの老舗洋食店（創業昭和10年）。名物の玉子コロッケやオムライスが絶品です。（営業時間 11:00-13:30, 17:00-19:30 ※売切次第終了 ／ <span style=\"color:#ff5252; font-weight:bold;\">火曜はランチのみ・水曜定休日</span> ／ 徒歩約6分）",
     "btnSearchFood": "「やろく」の地図・詳細を見る ↗",
     "placeTakoTitle": "たこ焼き・粉もの「キャベツハウス」",
-    "placeTakoTag": "たこ焼き・お好み焼き・焼きそば",
-    "placeTakoDesc": "粉浜商店街にある地元で人気の粉もの店。焼きたてアツアツの大阪名物たこ焼きやお好み焼きが楽しめます。（営業時間 10:00〜19:00 ／ 木曜定休 ／ 粉浜商店街内・徒歩約2分）",
+    "placeTakoTag": "たこ焼き・安くておいしい大阪名物",
+    "placeTakoDesc": "安くて美味しいと評判！粉浜商店街（3番街）にある地元で人気のたこ焼き店で、焼きたてアツアツの本場たこ焼きが気軽に味わえます。（営業時間 10:00〜19:00 ／ 木曜定休 ／ 徒歩約2分）",
     "btnSearchTako": "「キャベツハウス」の地図を見る ↗",
     "cultureTitle": "🇯🇵 日本滞在マナー &amp; ミニガイド",
     "cultureSub": "Japan Travel Etiquette Tips",
@@ -4312,7 +4340,7 @@
     "amUmbrellaDesc": "玄関スペースに雨天用の傘をご用意しております。ご自由にご利用ください。",
     "placeShrineTitle": "パワースポット「住吉大社」",
     "placeShrineTag": "国宝・神社・太鼓橋",
-    "placeShrineDesc": "全国の住吉神社の総本社。名物の急勾配「反橋（太鼓橋）」での写真撮影や、末社・大歳社で願いを占う「おもかる石」が人気です。（開門 6:00［10〜3月は6:30］〜17:00 ／ 徒歩約5分）",
+    "placeShrineDesc": "宿から徒歩5分の必訪スポット！全国住吉神社の総本社で、急勾配の「反橋（太鼓橋）」での写真撮影や「おもかる石」が大人気です。（開門 6:00［10〜3月は6:30］〜17:00 ／ 徒歩約5分）",
     "btnSearchShrine": "「住吉大社」の地図を見る ↗",
     "placeCafeTitle": "レトロ純喫茶「サンローズ」",
     "placeCafeTag": "喫茶・モーニング・※全席喫煙可",
@@ -4387,6 +4415,8 @@
     "morningStep2Title": "☕ 参拝帰りに選べる2つのモーニング",
     "morningStep2Desc": "<div class=\"morning-shop-list\"><div class=\"morning-shop-item\"><div class=\"morning-shop-head\"><span class=\"morning-shop-name\">🥐 ベーカリーカフェ「ヴィ・ド・フランス」</span><span class=\"morning-shop-badge\">🚭 禁煙・ファミリー安心</span></div><div class=\"morning-shop-detail\">📍 住吉大社駅 高架下（7:00開店・無休 ／ イートイン＆テイクアウト可）<br>焼きたてパンとコーヒーで手軽にモーニング。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E3%83%B4%E3%82%A3%E3%83%BB%E3%83%89%E3%83%BB%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"morning-map-link\">📍 地図を開く ↗</a></div></div><div class=\"morning-shop-item shop-retro\"><div class=\"morning-shop-head\"><span class=\"morning-shop-name\">☕ 老舗純喫茶「サンローズ」</span><span class=\"morning-shop-badge badge-retro\">昭和レトロ・純喫茶</span></div><div class=\"morning-shop-detail\">📍 粉浜商店街（8:00開店・水曜12:00まで・木曜定休）<br>サイフォン珈琲モーニングが人気。<span style=\"color:#ff8a80;\">⚠️全席喫煙可のため非喫煙者・お子様連れはご注意ください</span><br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E5%96%AB%E8%8C%B6%E3%82%B5%E3%83%B3%E3%83%AD%E3%83%BC%E3%82%BA+%E7%B2%89%E6%B5%9C\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"morning-map-link\">📍 地図を開く ↗</a></div></div></div>",
     "filterAll": "すべて表示",
+    "badgeHostPick": "⭐ ホストおすすめ",
+    "filterHost": "⭐ ホストおすすめ",
     "filterFood": "🍽️ グルメ・喫茶",
     "filterShop": "🛒 買い物・駐車場",
     "filterSight": "⛩️ 観光・銭湯",
@@ -4456,7 +4486,7 @@
   "en": {
     "navHome": "Home",
     "navAccess": "Access",
-    "nearbyDesc": "Use the dedicated Arcade Map above for street food. Here you can search everyday essentials nearby such as supermarkets, convenience stores, parking, and pharmacies.",
+    "nearbyDesc": "Browse the host's personal favorites (Yaroku, Sumiyoshi Taisha & local takoyaki) alongside everyday essentials like supermarkets, convenience stores, and parking.",
     "rulesIntro": "Please follow these simple house rules so both our guests and local neighbors can enjoy a pleasant, peaceful stay.",
     "checkinTimeDesc": "24-hour self check-in is available any time after 3:00 PM. (Early check-in and luggage storage before 3:00 PM are unavailable due to cleaning.)",
     "checkinTimeTitle": "Check-in Time: From 3:00 PM (15:00)",
@@ -4577,11 +4607,11 @@
     "btnSearchDrug": "View Map for Daikoku Drug ↗",
     "placeFoodTitle": "Historic Western Restaurant 'Yaroku Honten'",
     "placeFoodTag": "Famous Egg Croquette",
-    "placeFoodDesc": "Established in 1935, famous local restaurant 'Yaroku' renowned for its specialty Egg Croquette. (Hours: 11:00-13:30, 17:00-19:30 *closes when sold out / <span style=\"color:#ff5252; font-weight:bold;\">Tue: Lunch only, Wed: Closed</span> / ~5 mins walk)",
+    "placeFoodDesc": "A personal favorite the host visits again and again! Founded in 1935, famous for its signature egg croquettes and omurice. (11:00-13:30, 17:00-19:30 *until sold out / <span style=\"color:#ff5252; font-weight:bold;\">Tue lunch only · Closed Wed</span> / ~6 min walk)",
     "btnSearchFood": "Open 'Yaroku' on Maps ↗",
     "placeTakoTitle": "Takoyaki & Okonomiyaki 'Cabbage House'",
-    "placeTakoTag": "Takoyaki / Okonomiyaki / Osaka Specialty",
-    "placeTakoDesc": "Popular local spot in Kohama Shopping Street for freshly grilled Osaka Takoyaki & Okonomiyaki! (Hours: 10:00 - 19:00 / Closed Thu / Kohama Arcade, ~2 mins walk)",
+    "placeTakoTag": "Takoyaki · Tasty & Affordable Local Gem",
+    "placeTakoDesc": "Delicious, affordable, and freshly grilled! A beloved local takoyaki shop right on 3rd St. in Kohama Arcade — an easy taste of authentic Osaka street food. (10:00–19:00 / Closed Thu / ~2 min walk)",
     "btnSearchTako": "Open 'Cabbage House' on Maps ↗",
     "cultureTitle": "🇯🇵 Japan Travel Tips & Etiquette",
     "cultureSub": "Useful Local Tips",
@@ -4692,7 +4722,7 @@
     "amUmbrellaDesc": "Available at the entrance area for rainy days. Feel free to borrow them.",
     "placeShrineTitle": "Sumiyoshi-taisha Grand Shrine",
     "placeShrineTag": "National Treasure / Historic Shrine",
-    "placeShrineDesc": "Headquarters of all Sumiyoshi shrines in Japan. Famous for the iconic curved Sorihashi (Taiko) Bridge and the fortune-telling Omokaru Stone. (Open 6:00 [6:30 Oct–Mar] - 17:00 / ~5 min walk)",
+    "placeShrineDesc": "A must-visit just 5 minutes on foot! Head shrine of all Sumiyoshi shrines, famous for the iconic arched Taiko-bashi Bridge and Omokaru-ishi wish stone. (Opens 6:00 [6:30 Oct–Mar]–17:00 / ~5 min walk)",
     "btnSearchShrine": "View Sumiyoshi Shrine on Map ↗",
     "placeCafeTitle": "Retro Kissaten Cafe 'Sunrose'",
     "placeCafeTag": "Morning Toast & Syphon Coffee (*Smoking Allowed)",
@@ -4767,6 +4797,8 @@
     "morningStep2Title": "☕ Choose from 2 Morning Breakfast Spots",
     "morningStep2Desc": "<div class=\"morning-shop-list\"><div class=\"morning-shop-item\"><div class=\"morning-shop-head\"><span class=\"morning-shop-name\">🥐 Bakery Cafe \"VIE DE FRANCE\"</span><span class=\"morning-shop-badge\">🚭 Non-Smoking & Family-Friendly</span></div><div class=\"morning-shop-detail\">📍 Under Sumiyoshitaisha Sta. (Opens 7:00 AM daily / Dine-in & Takeout)<br>Enjoy freshly baked pastries and coffee.<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E3%83%B4%E3%82%A3%E3%83%BB%E3%83%89%E3%83%BB%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"morning-map-link\">📍 Open Map ↗</a></div></div><div class=\"morning-shop-item shop-retro\"><div class=\"morning-shop-head\"><span class=\"morning-shop-name\">☕ Retro Kissaten \"Sunrose\"</span><span class=\"morning-shop-badge badge-retro\">Showa Retro Since 1975</span></div><div class=\"morning-shop-detail\">📍 Kohama Arcade (Opens 8:00 AM, Wed until 12:00 / Closed Thu)<br>Siphon coffee & morning toast. <span style=\"color:#ff8a80;\">⚠️Smoking allowed at all seats; take note if non-smoking or with children</span><br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E5%96%AB%E8%8C%B6%E3%82%B5%E3%83%B3%E3%83%AD%E3%83%BC%E3%82%BA+%E7%B2%89%E6%B5%9C\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"morning-map-link\">📍 Open Map ↗</a></div></div></div>",
     "filterAll": "All Spots",
+    "badgeHostPick": "⭐ Host Pick",
+    "filterHost": "⭐ Host Picks",
     "filterFood": "🍽️ Food & Cafe",
     "filterShop": "🛒 Shopping & Parking",
     "filterSight": "⛩️ Shrine & Bath",
@@ -4836,7 +4868,7 @@
   "zh": {
     "navHome": "首页·概要",
     "navAccess": "交通路线",
-    "nearbyDesc": "商店街美食漫步请点击上方「专用地图」；此处可快速查询超市、便利店、投币停车场、药店等周边生活设施。",
+    "nearbyDesc": "优先为您推荐房东亲测私藏的「弥六」「住吉大社」「章鱼烧」，也可一站式查找超市、便利店与投币停车场（商业街漫步请点击上方专用地图）。",
     "rulesIntro": "为了让您与周边邻居都能拥有舒适安心的体验，敬请配合遵守以下重要约定。",
     "checkinTimeDesc": "支持24小时自助入住，15:00后随时可入室（※因清洁作业，15:00前暂不支持提前入住或寄存行李）。",
     "checkinTimeTitle": "入住时间：15:00（下午3:00）起",
@@ -4957,11 +4989,11 @@
     "btnSearchDrug": "查看大国药妆地图 ↗",
     "placeFoodTitle": "百年老字号西餐“弥六 (Yaroku) 本店”",
     "placeFoodTag": "招牌鸡蛋可乐饼",
-    "placeFoodDesc": "创立于1935年的当地知名西餐厅“弥六”，招牌鸡蛋可乐饼深受喜爱。（营业时间 11:00-13:30, 17:00-19:30 ※售完即止 / <span style=\"color:#ff5252; font-weight:bold;\">周二仅限午餐，周三休息</span> / 步行约5分钟）",
+    "placeFoodDesc": "房东自己也多次回访的心头好！创业于1935年的老字号洋食店，招牌鸡蛋可乐饼与蛋包饭堪称一绝。（营业时间 11:00-13:30, 17:00-19:30 ※售完即止 ／ <span style=\"color:#ff5252; font-weight:bold;\">周二仅午餐・周三公休</span> ／ 步行约6分钟）",
     "btnSearchFood": "在地图上查看“弥六” ↗",
     "placeTakoTitle": "章鱼烧·大阪烧“Cabbage House”",
-    "placeTakoTag": "章鱼烧·大阪烧·大阪名产",
-    "placeTakoDesc": "粉浜商店街当地极具人气的章鱼烧与大阪烧店。尽情品尝现做热气腾腾的大阪名产章鱼烧。（营业时间 10:00〜19:00 / 周四休息 / 粉浜商店街内・步行约2分钟）",
+    "placeTakoTag": "章鱼烧・物美价廉大阪名小吃",
+    "placeTakoDesc": "便宜又好吃！位于粉滨商业街（3番街）的人气本地章鱼烧店，轻松品尝现烤热腾腾的正宗大阪章鱼烧。（营业时间 10:00〜19:00 ／ 周四公休 ／ 步行约2分钟）",
     "btnSearchTako": "在地图上查看“Cabbage House” ↗",
     "cultureTitle": "🇯🇵 日本礼仪与旅行小贴士",
     "cultureSub": "实用文化指南",
@@ -5072,7 +5104,7 @@
     "amUmbrellaDesc": "玄关处备有雨伞供您雨天外出时免费借用。",
     "placeShrineTitle": "祈福胜地“住吉大社”",
     "placeShrineTag": "国宝级神社·太鼓桥·能量景点",
-    "placeShrineDesc": "全日本住吉神社的全国总本社。著名的拱形太鼓桥是热门打卡拍照点，末社大岁社的“重轻石”（占卜心愿）非常受旅客喜爱。（开放时间 6:00［10〜3月为6:30］〜17:00 / 步行约5分钟）",
+    "placeShrineDesc": "步行5分钟的必去名胜！日本全国住吉神社总本社，标志性的拱桥「反桥（太鼓桥）」与许愿「轻重石」深受游客喜爱。（开门 6:00［10〜3月为6:30］〜17:00 ／ 步行约5分钟）",
     "btnSearchShrine": "查看“住吉大社”地图 ↗",
     "placeCafeTitle": "昭和复古咖啡厅“Sunrose”",
     "placeCafeTag": "纯吃茶·日式早餐·※全席可吸烟",
@@ -5147,6 +5179,8 @@
     "morningStep2Title": "☕ 参拜回程可选的2家早餐店",
     "morningStep2Desc": "<div class=\"morning-shop-list\"><div class=\"morning-shop-item\"><div class=\"morning-shop-head\"><span class=\"morning-shop-name\">🥐 烘焙咖啡馆 “VIE DE FRANCE”</span><span class=\"morning-shop-badge\">🚭 全面禁烟·适合家庭</span></div><div class=\"morning-shop-detail\">📍 住吉大社站高架下（7:00营业·无休 ／ 可堂食及外带）<br>轻松享用现烤面包与香浓咖啡。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E3%83%B4%E3%82%A3%E3%83%BB%E3%83%89%E3%83%BB%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"morning-map-link\">📍 查看地图 ↗</a></div></div><div class=\"morning-shop-item shop-retro\"><div class=\"morning-shop-head\"><span class=\"morning-shop-name\">☕ 老牌纯咖啡馆 “Sunrose”</span><span class=\"morning-shop-badge badge-retro\">昭和复古风（1975年创业）</span></div><div class=\"morning-shop-detail\">📍 粉滨商业街（8:00营业·周三至12:00·周四公休）<br>品尝传统虹吸咖啡早餐。<span style=\"color:#ff8a80;\">⚠️全席可吸烟，非吸烟者及携儿童住客请注意</span><br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E5%96%AB%E8%8C%B6%E3%82%B5%E3%83%B3%E3%83%AD%E3%83%BC%E3%82%BA+%E7%B2%89%E6%B5%9C\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"morning-map-link\">📍 查看地图 ↗</a></div></div></div>",
     "filterAll": "全部显示",
+    "badgeHostPick": "⭐ 房东推荐",
+    "filterHost": "⭐ 房东推荐",
     "filterFood": "🍽️ 美食·咖啡",
     "filterShop": "🛒 购物·停车场",
     "filterSight": "⛩️ 景点·温泉钱汤",
@@ -5216,7 +5250,7 @@
   "ko": {
     "navHome": "홈·개요",
     "navAccess": "오시는 길",
-    "nearbyDesc": "상점가 맛집 산책은 위의 「전용 지도」를 이용해 주세요. 이곳에서는 마트·편의점·주차장·약국 등 편리한 주변 생활 시설을 검색할 수 있습니다.",
+    "nearbyDesc": "호스트가 직접 추천하는 「야로쿠」「스미요시타이샤」「타코야끼」부터 마트·편의점·주차장까지 한눈에 찾아보세요 (상점가 산책은 위의 전용 지도 참고).",
     "rulesIntro": "모든 투숙객과 이웃 주민분들이 쾌적하고 편안하게 지낼 수 있도록 아래 약속을 지켜주시면 감사하겠습니다.",
     "checkinTimeDesc": "24시간 셀프 체크인이 가능하므로 15:00 이후 언제든지 입실하실 수 있습니다. (※청소로 인해 15:00 이전 조기 입실 및 짐 보관은 불가합니다.)",
     "checkinTimeTitle": "체크인 시간: 15:00 (오후 3:00)부터",
@@ -5337,11 +5371,11 @@
     "btnSearchDrug": "다이코쿠 드럭 지도 보기 ↗",
     "placeFoodTitle": "전통 양식 맛집 '야로쿠 (Yaroku) 본점'",
     "placeFoodTag": "명물 타마고 고로케",
-    "placeFoodDesc": "1935년 창업한 현지 인기 전통 양식당 '야로쿠'. 명물 타마고 고로케(계란 고로케)가 유명합니다. (영업시간 11:00-13:30, 17:00-19:30 ※재료 소진 시 마감 / <span style=\"color:#ff5252; font-weight:bold;\">화요일은 점심만, 수요일 휴무</span> / 도보 약 5분)",
+    "placeFoodDesc": "호스트도 여러 번 방문한 단골 노포 양식당(1935년 창업)! 명물 계란 고로케와 오므라이스가 정말 맛있습니다. (영업시간 11:00-13:30, 17:00-19:30 ※재료 소진 시 마감 / <span style=\"color:#ff5252; font-weight:bold;\">화요일 점심만 영업 · 수요일 휴무</span> / 도보 약 6분)",
     "btnSearchFood": "지도에서 '야로쿠' 보기 ↗",
     "placeTakoTitle": "타코야끼·오코노미야끼 '양배추 하우스'",
-    "placeTakoTag": "타코야끼·오코노미야끼·오사카 명물",
-    "placeTakoDesc": "고하마 상점가에 위치한 현지 인기 타코야끼·오코노미야끼 가게. 갓 구운 따끈따끈한 오사카 명물 타코야끼를 즐겨보세요. (영업시간 10:00~19:00 / 목요일 휴무 / 고하마 상점가 내·도보 약 2분)",
+    "placeTakoTag": "타코야끼 · 저렴하고 맛있는 오사카 명물",
+    "placeTakoDesc": "저렴하고 맛있기로 소문난 로컬 맛집! 고하마 상점가(3번가)에 있어 갓 구운 따끈한 오사카 본고장 타코야끼를 부담 없이 즐길 수 있습니다. (영업시간 10:00~19:00 / 목요일 휴무 / 도보 약 2분)",
     "btnSearchTako": "지도에서 '양배추 하우스' 보기 ↗",
     "cultureTitle": "🇯🇵 일본 숙박 매너 & 여행 팁",
     "cultureSub": "유용한 현지 에티켓 가이드",
@@ -5452,7 +5486,7 @@
     "amUmbrellaDesc": "현관 공간에 비치되어 있으니 비 오는 날 자유롭게 이용하세요.",
     "placeShrineTitle": "오사카 대표 신사 '스미요시타이샤'",
     "placeShrineTag": "국보·소리하시(태고교)·파워스팟",
-    "placeShrineDesc": "일본 전국 스미요시 신사의 총본사. 붉은 아치형 '태고교' 사진 촬영과 소원을 점치는 '오모카루이시' 바위 체험이 인기입니다. (개문 6:00［10~3월은 6:30］~17:00 / 도보 약 5분)",
+    "placeShrineDesc": "숙소에서 도보 5분, 꼭 가봐야 할 명소! 일본 전역 스미요시 신사의 총본사로, 가파른 아치형 「타이코바시(북다리)」 사진 명소와 소원돌로 유명합니다. (개문 6:00[10~3월 6:30]~17:00 / 도보 약 5분)",
     "btnSearchShrine": "'스미요시타이샤' 지도 보기 ↗",
     "placeCafeTitle": "레트로 다방 '산로즈 (Sunrose)'",
     "placeCafeTag": "쇼와 감성·모닝 세트·※전석 흡연 가능",
@@ -5527,6 +5561,8 @@
     "morningStep2Title": "☕ 참배 후 선택 가능한 모닝 카페 2곳",
     "morningStep2Desc": "<div class=\"morning-shop-list\"><div class=\"morning-shop-item\"><div class=\"morning-shop-head\"><span class=\"morning-shop-name\">🥐 베이커리 카페 'VIE DE FRANCE(비드프랑스)'</span><span class=\"morning-shop-badge\">🚭 전석 금연·가족 추천</span></div><div class=\"morning-shop-detail\">📍 스미요시타이샤역 고가 아래 (7:00 오픈·연중무휴 / 매장 식사 및 포장 가능)<br>갓 구운 빵과 커피로 간편하게 모닝 식사.<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E3%83%B4%E3%82%A3%E3%83%BB%E3%83%89%E3%83%BB%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"morning-map-link\">📍 지도 보기 ↗</a></div></div><div class=\"morning-shop-item shop-retro\"><div class=\"morning-shop-head\"><span class=\"morning-shop-name\">☕ 전통 다방 '산로즈(Sunrose)'</span><span class=\"morning-shop-badge badge-retro\">쇼와 레트로 감성</span></div><div class=\"morning-shop-detail\">📍 고하마 상점가 (8:00 오픈·수요일 12:00까지·목요일 휴무)<br>사이폰 커피 모닝 세트.<span style=\"color:#ff8a80;\"> ⚠️전석 흡연 가능 매장이므로 비흡연자·어린이 동반 시 주의</span><br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E5%96%AB%E8%8C%B6%E3%82%B5%E3%83%B3%E3%83%AD%E3%83%BC%E3%82%BA+%E7%B2%89%E6%B5%9C\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"morning-map-link\">📍 지도 보기 ↗</a></div></div></div>",
     "filterAll": "전체 보기",
+    "badgeHostPick": "⭐ 호스트 추천",
+    "filterHost": "⭐ 호스트 추천",
     "filterFood": "🍽️ 맛집·카페",
     "filterShop": "🛒 쇼핑·주차장",
     "filterSight": "⛩️ 관광·온천목욕탕",
