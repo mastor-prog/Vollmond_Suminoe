@@ -2495,7 +2495,18 @@
       animation: kenBurnsForwardOnce 10s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
     }
 
+    #kohama-guide .route-map-preview {
+      aspect-ratio: 1200 / 670;
+      max-height: 220px;
+      width: 100%;
+      background: #141c27;
+    }
+
     #kohama-guide .route-map-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
       transform: scale(1.0) translate3d(0, 0, 0);
       will-change: transform;
     }
@@ -2935,7 +2946,7 @@
 
       <!-- Chapter 1: Arrival & Check-in -->
       <div class="chapter-banner ch-arrival" data-phase="arrival">
-        <img class="chapter-bg-img" src="assets/ch1_arrival.jpg" alt="" loading="lazy">
+        <img class="chapter-bg-img" src="assets/ch1_arrival.jpg" alt="" width="1080" height="602" loading="eager" decoding="async">
         <div class="chapter-content">
           <span class="chapter-num">CHAPTER 1</span>
           <div class="chapter-title" data-i18n="ch1Title">🛫 ご到着・チェックイン</div>
@@ -3121,7 +3132,7 @@
 
       <!-- Chapter 2: Room & Rules -->
       <div class="chapter-banner ch-room" data-phase="room">
-        <img class="chapter-bg-img" src="assets/ch2_room.jpg" alt="" loading="lazy">
+        <img class="chapter-bg-img" src="assets/ch2_room.jpg" alt="" width="1080" height="602" loading="eager" decoding="async">
         <div class="chapter-content">
           <span class="chapter-num">CHAPTER 2</span>
           <div class="chapter-title" data-i18n="ch2Title">🏠 お部屋・設備・ハウスルール</div>
@@ -3408,7 +3419,7 @@
 
       <!-- Chapter 3: Explore, Kohama Arcade & Sightseeing -->
       <div class="chapter-banner ch-explore" data-phase="explore">
-        <img class="chapter-bg-img" src="assets/ch3_explore.jpg" alt="" loading="lazy">
+        <img class="chapter-bg-img" src="assets/ch3_explore.jpg" alt="" width="1080" height="602" loading="eager" decoding="async">
         <div class="chapter-content">
           <span class="chapter-num">CHAPTER 3</span>
           <div class="chapter-title" data-i18n="ch3Title">🗺️ 周辺・粉浜商店街・観光ガイド</div>
@@ -3439,8 +3450,8 @@
           <button type="button" class="btn btn-outline" onclick="togglePhraseModal(true)" data-i18n="btnOpenPhraseCard">🗣️ お店・商店街で使える「指差し日本語カード」を見る</button>
         </div>
 
-        <a href="kohama_map.html" target="_blank" rel="noopener noreferrer" class="route-map-preview" style="max-height:220px; margin-top:4px;">
-          <img src="assets/kohama_arcade.jpg" alt="Kohama Shopping Street Walking Map" loading="lazy" style="max-height:220px; object-fit:cover;">
+        <a href="kohama_map.html" target="_blank" rel="noopener noreferrer" class="route-map-preview" style="margin-top:4px;">
+          <img src="assets/kohama_arcade.jpg?v=2" alt="Kohama Shopping Street Walking Map" width="1200" height="670" loading="eager" decoding="async">
           <div class="route-map-badge">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
             <span data-i18n="kohamaMapTapBadge">タップして粉浜商店街お散歩マップを開く</span>
@@ -3808,7 +3819,7 @@
             </a>
           </div>
           <a href="route_map.html" target="_blank" rel="noopener noreferrer" class="route-map-preview">
-            <img src="assets/route_map_preview.jpg" alt="Vollmond Suminoe Route Map" loading="lazy">
+            <img src="assets/route_map_preview.jpg" alt="Vollmond Suminoe Route Map" width="1280" height="1408" loading="eager" decoding="async">
             <div class="route-map-badge">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
               <span data-i18n="routeMapTapBadge">タップして拡大マップを開く</span>
@@ -3891,7 +3902,7 @@
 
       <!-- Chapter 4: Check-out & Emergency Support -->
       <div class="chapter-banner ch-checkout" data-phase="checkout">
-        <img class="chapter-bg-img" src="assets/ch4_checkout.jpg" alt="" loading="lazy">
+        <img class="chapter-bg-img" src="assets/ch4_checkout.jpg" alt="" width="1080" height="602" loading="eager" decoding="async">
         <div class="chapter-content">
           <span class="chapter-num">CHAPTER 4</span>
           <div class="chapter-title" data-i18n="ch4Title">🚪 ご退室・FAQ・緊急サポート</div>
@@ -6057,10 +6068,31 @@
       });
     }
 
+    // Auto-retry local images once with cache-busting query if mobile network drops
+    function retryImageOnce(img) {
+      if (!img || img.tagName !== 'IMG' || img.dataset.retried) return;
+      const src = img.getAttribute('src') || '';
+      if (!src || src.startsWith('data:')) return;
+      img.dataset.retried = '1';
+      const sep = src.includes('?') ? '&' : '?';
+      img.src = src + sep + 'retry=' + Date.now();
+    }
+
+    document.addEventListener('error', (e) => {
+      if (e.target && e.target.tagName === 'IMG') {
+        retryImageOnce(e.target);
+      }
+    }, true);
+
     // Initialize on page load
     document.addEventListener('DOMContentLoaded', () => {
       initLanguage();
       initChapterReveal();
+      document.querySelectorAll('img').forEach(img => {
+        if (img.complete && img.naturalWidth === 0) {
+          retryImageOnce(img);
+        }
+      });
     });
   </script>
 </body>
