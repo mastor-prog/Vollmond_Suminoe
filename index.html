@@ -2488,10 +2488,10 @@
     /* One-Shot Cinematic Forward Glide on Viewport Entry (Stops Calmly at End) */
     .chapter-bg-img {
       transform: scale(1.01) translate3d(0, 0, 0);
-      will-change: transform;
     }
 
     .chapter-banner.is-revealed .chapter-bg-img {
+      will-change: transform;
       animation: kenBurnsForwardOnce 10s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
     }
 
@@ -2508,10 +2508,10 @@
       object-fit: cover;
       display: block;
       transform: scale(1.0) translate3d(0, 0, 0);
-      will-change: transform;
     }
 
-    #kohama-guide.is-revealed .route-map-preview img {
+    #kohama-guide .route-map-preview.is-revealed img {
+      will-change: transform;
       animation: kenBurnsArcadeOnce 10.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
     }
 
@@ -2532,13 +2532,13 @@
       pointer-events: none;
     }
 
-    .is-revealed .btn-shimmer::after {
-      animation: shimmerOnce 1.5s ease-out 0.35s forwards;
+    .btn-shimmer.is-revealed::after {
+      animation: shimmerOnce 1.5s ease-out 0.25s forwards;
     }
 
     /* One-Shot Gentle Glow on Tap-to-Open Map Badges */
-    .is-revealed .route-map-badge {
-      animation: badgePulseOnce 1.6s ease-out 0.45s forwards;
+    .route-map-preview.is-revealed .route-map-badge {
+      animation: badgePulseOnce 1.6s ease-out 0.35s forwards;
     }
 
     /* Smooth One-Shot Scroll-Reveal on Chapter Banners */
@@ -5763,11 +5763,16 @@
       if (!skipScroll && phase !== 'all') {
         const firstBanner = document.querySelector('.chapter-banner[data-phase="' + phase + '"]');
         if (firstBanner) {
-          firstBanner.classList.add('is-revealed');
           firstBanner.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
-      setTimeout(updateNowViewing, 80);
+      setTimeout(() => {
+        updateNowViewing();
+        if (typeof checkVisibleReveals === 'function') checkVisibleReveals();
+      }, 100);
+      setTimeout(() => {
+        if (typeof checkVisibleReveals === 'function') checkVisibleReveals();
+      }, 480);
     }
 
     function updateNowViewing() {
@@ -5892,6 +5897,7 @@
         requestAnimationFrame(() => {
           try {
             updateNowViewing();
+            if (typeof checkVisibleReveals === 'function') checkVisibleReveals();
           } finally {
             scrollSpyRaf = false;
           }
@@ -5962,8 +5968,8 @@
           link.classList.add('active');
           toggleMobileMenu(false);
         }
-        setTimeout(updateNowViewing, 150);
-        setTimeout(updateNowViewing, 450);
+        setTimeout(() => { updateNowViewing(); checkVisibleReveals(); }, 180);
+        setTimeout(() => { updateNowViewing(); checkVisibleReveals(); }, 550);
         return;
       }
       if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:')) return;
@@ -6036,36 +6042,69 @@
       element.classList.toggle('active');
     }
 
-    // One-Shot Scroll Reveal for Chapter Banners & Featured Map Cards (plays once on viewport entry)
+    // One-Shot Scroll Reveal for Chapter Banners & Featured Map Previews (Mobile-Reliable)
+    let revealObserver = null;
+    let pendingRevealTargets = [];
+
+    function revealElement(el) {
+      if (!el || el.classList.contains('is-revealed')) return;
+      el.classList.add('is-revealed');
+      if (revealObserver) revealObserver.unobserve(el);
+    }
+
+    function isInVisibleViewport(el) {
+      if (!el || el.offsetParent === null || el.closest('.phase-hidden')) return false;
+      const rect = el.getBoundingClientRect();
+      if (rect.height <= 0 || rect.width <= 0) return false;
+      const headerEl = document.querySelector('header');
+      const headerH = headerEl ? headerEl.offsetHeight : 96;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      return rect.top < vh * 0.94 && rect.bottom > headerH * 0.55;
+    }
+
+    function checkVisibleReveals() {
+      if (!pendingRevealTargets.length) return;
+      pendingRevealTargets = pendingRevealTargets.filter(el => {
+        if (el.classList.contains('is-revealed')) return false;
+        if (isInVisibleViewport(el)) {
+          revealElement(el);
+          return false;
+        }
+        return true;
+      });
+    }
+
     function initChapterReveal() {
-      const targets = document.querySelectorAll('.chapter-banner, #kohama-guide, #routemap');
+      const targets = Array.from(document.querySelectorAll('.chapter-banner, #kohama-guide .route-map-preview, #routemap .route-map-preview, .btn-shimmer'));
       if (!targets.length) return;
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced || !('IntersectionObserver' in window)) {
+      if (reduced) {
         targets.forEach(el => el.classList.add('is-revealed'));
         return;
       }
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-
+      pendingRevealTargets = targets.slice();
       targets.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 0.92) {
-          el.classList.add('is-revealed');
-        } else {
-          if (el.classList.contains('chapter-banner')) {
-            el.classList.add('reveal-pending');
-          }
-          observer.observe(el);
+        if (el.classList.contains('chapter-banner') && !isInVisibleViewport(el)) {
+          el.classList.add('reveal-pending');
         }
       });
+
+      if ('IntersectionObserver' in window) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && isInVisibleViewport(entry.target)) {
+              revealElement(entry.target);
+            }
+          });
+        }, { threshold: 0.05 });
+
+        targets.forEach(el => revealObserver.observe(el));
+      }
+
+      // Check after initial layout / browser scroll restoration settles
+      setTimeout(checkVisibleReveals, 60);
+      setTimeout(checkVisibleReveals, 320);
     }
 
     // Auto-retry local images once with cache-busting query if mobile network drops
