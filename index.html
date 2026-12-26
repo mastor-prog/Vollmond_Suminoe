@@ -485,6 +485,63 @@
       letter-spacing: 0.02em;
     }
 
+    .photo-guide-details {
+      margin-top: 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      overflow: hidden;
+    }
+
+    .photo-guide-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      user-select: none;
+    }
+
+    .photo-guide-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .photo-guide-summary::after {
+      content: '▼';
+      font-size: 0.65rem;
+      opacity: 0.85;
+      transition: transform 0.2s ease;
+    }
+
+    .photo-guide-details[open] .photo-guide-summary::after {
+      transform: rotate(180deg);
+    }
+
+    .photo-guide-body {
+      padding: 0 10px 10px;
+    }
+
+    .photo-guide-body img {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .photo-guide-caption {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      line-height: 1.48;
+    }
+
     /* Quick Action Grid */
     .quick-actions {
       display: grid;
@@ -3262,8 +3319,17 @@
           <div class="rule-item">
             <div class="rule-icon" style="font-size:1.5rem;">👕</div>
             <div>
-              <div class="rule-title" data-i18n="amLaundryTitle">洗濯洗剤 & バスケット</div>
-              <div class="rule-desc" data-i18n="amLaundryDesc">洗濯機上ラック中段に洗濯洗剤とランドリーバスケットがございます。</div>
+              <div class="rule-title" data-i18n="amLaundryTitle">洗濯・乾燥・物干しスタンド</div>
+              <div class="rule-desc" data-i18n="amLaundryDesc">洗濯機上ラック中段に洗剤・バスケットがあります。<strong>洗濯機は乾燥機能付き</strong>で、<strong>浴室乾燥</strong>も利用可能です。部屋干し用の<strong>物干しスタンド・ピンチハンガー・除湿機・サーキュレーター</strong>は<strong>ウォークインクローゼット内</strong>にご用意しています。</div>
+              <details class="photo-guide-details">
+                <summary class="photo-guide-summary">
+                  <span data-i18n="amLaundryPhotoToggle">📷 保管場所の写真を見る（ウォークインクローゼット）</span>
+                </summary>
+                <div class="photo-guide-body">
+                  <img src="assets/laundry_stand.jpg" alt="Walk-in closet laundry drying stand, pinch hanger, dehumidifier, and circulator" width="720" height="960" loading="eager" decoding="async">
+                  <div class="photo-guide-caption" data-i18n="amLaundryPhotoCaption">ウォークインクローゼット内：黒の物干しスタンド・ピンチハンガー（左上）・除湿機・サーキュレーターをご自由にお使いいただけます。</div>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -4056,6 +4122,20 @@
 
           <div class="faq-item" onclick="toggleFaq(this)">
             <div class="faq-header">
+              <span data-i18n="faqLaundryQ">Q. 洗濯物はどこで干せますか？乾燥機はありますか？</span>
+              <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-body">
+              <div data-i18n="faqLaundryA">以下の3つの方法で洗濯・乾燥をご利用いただけます。<br>① <strong>洗濯機の乾燥機能</strong>：洗濯から乾燥までそのまま行えます。<br>② <strong>浴室乾燥機</strong>：バスルーム内で衣類乾燥が可能です。<br>③ <strong>物干しスタンド（部屋干し）</strong>：<strong>ウォークインクローゼット内</strong>に物干しスタンド・ピンチハンガー・除湿機・サーキュレーターをご用意しています（ご自由にお使いください）。</div>
+              <div style="margin-top:10px;" onclick="event.stopPropagation()">
+                <img src="assets/laundry_stand.jpg" alt="Walk-in closet laundry drying stand, pinch hanger, dehumidifier, and circulator" width="720" height="960" loading="eager" decoding="async" style="width:100%; max-width:260px; height:auto; display:block; border-radius:8px; border:1px solid rgba(255,255,255,0.16);">
+                <div class="photo-guide-caption" data-i18n="amLaundryPhotoCaption">ウォークインクローゼット内：黒の物干しスタンド・ピンチハンガー（左上）・除湿機・サーキュレーターをご自由にお使いいただけます。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-header">
               <span data-i18n="faq1Q">Q. 滞在中のゴミが溜まった場合はどうすればいいですか？</span>
               <span class="faq-toggle">▼</span>
             </div>
@@ -4272,6 +4352,8 @@
     "faq3A": "24時間セルフチェックインに対応しておりますので、遅い時間のご到着でも問題ございません。住宅街のため、近隣住民の皆様の睡眠の妨げにならないよう、屋外（建物周辺や道路）での会話はお控えいただき、スーツケースを持ち上げて運ぶなど静かな移動をお願いいたします。",
     "faqParkingQ": "Q. 専用駐車場はありますか？",
     "faqParkingA": "専用駐車場はございませんが、<strong>周辺には有料コインパーキングが多数ございます</strong>。前面道路は非常に狭く駐停車厳禁となっておりますので、お車でお越しの際は必ず近隣の有料コインパーキングをご利用ください。<br>👉 <a href=\"https://www.google.com/maps/search/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6128,135.4925,17z\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">近隣のコインパーキングをGoogleマップで探す ↗</a>",
+    "faqLaundryA": "以下の3つの方法で洗濯・乾燥をご利用いただけます。<br>① <strong>洗濯機の乾燥機能</strong>：洗濯から乾燥までそのまま行えます。<br>② <strong>浴室乾燥機</strong>：バスルーム内で衣類乾燥が可能です。<br>③ <strong>物干しスタンド（部屋干し）</strong>：<strong>ウォークインクローゼット内</strong>に物干しスタンド・ピンチハンガー・除湿機・サーキュレーターをご用意しています（ご自由にお使いください）。",
+    "faqLaundryQ": "Q. 洗濯物はどこで干せますか？乾燥機はありますか？",
     "sosTitle": "🆘 緊急連絡先 &amp; 多言語ヘルプデスク",
     "sosPolice": "警察: 110番",
     "sosFire": "救急・消防: 119番",
@@ -4340,8 +4422,10 @@
     "amTowelDesc": "洗濯機上のランドリーラック最上段に人数分ご用意しております。",
     "amPaperTitle": "トイレットペーパー予備",
     "amPaperDesc": "トイレ上部棚およびペーパーホルダー下のスリム棚にストックがございます。",
-    "amLaundryTitle": "洗濯洗剤 &amp; バスケット",
-    "amLaundryDesc": "洗濯機上ラック中段に洗濯洗剤とランドリーバスケットがございます。",
+    "amLaundryTitle": "洗濯・乾燥・物干しスタンド",
+    "amLaundryDesc": "洗濯機上ラック中段に洗剤・バスケットがあります。<strong>洗濯機は乾燥機能付き</strong>で、<strong>浴室乾燥</strong>も利用可能です。部屋干し用の<strong>物干しスタンド・ピンチハンガー・除湿機・サーキュレーター</strong>は<strong>ウォークインクローゼット内</strong>にご用意しています。",
+    "amLaundryPhotoCaption": "ウォークインクローゼット内：黒の物干しスタンド・ピンチハンガー（左上）・除湿機・サーキュレーターをご自由にお使いいただけます。",
+    "amLaundryPhotoToggle": "📷 保管場所の写真を見る（ウォークインクローゼット）",
     "amRemoteTitle": "各種リモコン（エアコン / TV）",
     "amRemoteDesc": "ダイニングテーブルの上（ハウスガイド横）に並べて設置しております。",
     "amPowerTitle": "電源・USB充電",
@@ -4656,6 +4740,8 @@
     "faq3A": "Self check-in is available 24 hours so late arrival is not a problem. As this is a residential area, please refrain from talking outside (around the building or street) so as not to disturb neighbors' sleep, and handle your luggage quietly.",
     "faqParkingQ": "Q. Is there dedicated parking available?",
     "faqParkingA": "We do not have dedicated parking on-site, but <strong>there are many paid coin parking lots nearby</strong>. The street directly in front of the building is very narrow and stopping/parking is strictly prohibited, so please be sure to use a nearby coin parking lot if you arrive by car.<br>👉 <a href=\"https://www.google.com/maps/search/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6128,135.4925,17z\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Search nearby coin parking on Google Maps ↗</a>",
+    "faqLaundryA": "You have 3 convenient options for drying laundry:<br>1. <strong>Washer-Dryer Function:</strong> Wash and dry right in the washing machine.<br>2. <strong>Bathroom Dryer:</strong> Use the built-in clothes drying mode in the bathroom.<br>3. <strong>Indoor Drying Stand:</strong> A folding drying stand, pinch hanger, dehumidifier, and circulator fan are stored in the <strong>walk-in closet</strong> for your free use.",
+    "faqLaundryQ": "Q. Where can I dry my laundry? Is there a dryer?",
     "sosTitle": "🆘 Emergency Contacts",
     "sosPolice": "Police: 110",
     "sosFire": "Ambulance/Fire: 119",
@@ -4724,8 +4810,10 @@
     "amTowelDesc": "Neatly placed on the top shelf of the laundry rack above the washing machine.",
     "amPaperTitle": "Extra Toilet Paper",
     "amPaperDesc": "Spare rolls are stored on the upper shelf and slim shelf below the holder in the toilet.",
-    "amLaundryTitle": "Laundry Detergent & Basket",
-    "amLaundryDesc": "Detergent and laundry basket are located on the middle shelf of the laundry rack.",
+    "amLaundryTitle": "Laundry, Dryer & Drying Stand",
+    "amLaundryDesc": "Detergent & laundry basket are on the middle shelf above the washer. Both the <strong>washer's built-in dryer</strong> and the <strong>bathroom dryer</strong> are available. For indoor air-drying, a <strong>folding drying stand, pinch hanger, dehumidifier, and circulator fan</strong> are inside the <strong>walk-in closet</strong>.",
+    "amLaundryPhotoCaption": "Inside the walk-in closet: feel free to use the black drying stand, pinch hanger (top left), dehumidifier, and circulator fan.",
+    "amLaundryPhotoToggle": "📷 View Storage Photo (Walk-in Closet)",
     "amRemoteTitle": "Remotes (AC & TV)",
     "amRemoteDesc": "Arranged neatly on the dining table next to the house guide.",
     "amPowerTitle": "Power Outlets & Charging",
@@ -5040,6 +5128,8 @@
     "faq3A": "支持24小时自助入住，深夜到达也没问题。由于位于住宅区，为避免影响邻居休息，请勿在户外（大楼周边及道路）交谈，并请轻拿轻放行李。",
     "faqParkingQ": "Q. 有专用停车场吗？",
     "faqParkingA": "本设施不设专用停车场，但<strong>周边有许多收费投币停车场</strong>。大楼正前方的道路非常狭窄且严禁停车或临停，驾车前来的住客请务必使用附近的收费停车场。<br>👉 <a href=\"https://www.google.com/maps/search/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6128,135.4925,17z\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">在 Google 地图查找附近停车场 ↗</a>",
+    "faqLaundryA": "您可以通过以下3种方式烘干或晾晒衣物：<br>① <strong>洗衣机自带烘干功能</strong>：洗衣至烘干可一步完成。<br>② <strong>浴室烘干机</strong>：可在浴室内开启衣物烘干模式。<br>③ <strong>折叠晾衣架（室内晾晒）</strong>：<strong>步入式衣帽间</strong>内备有晾衣架、夹子衣架、除湿机和循环扇，欢迎自由使用。",
+    "faqLaundryQ": "Q. 洗好的衣服在哪里晾晒？有烘干机吗？",
     "sosTitle": "🆘 紧急联系方式与多语言求助",
     "sosPolice": "报警电话: 110",
     "sosFire": "急救·火警: 119",
@@ -5108,8 +5198,10 @@
     "amTowelDesc": "整齐摆放在洗衣机上方置物架的最上层，已备齐入住人数份量。",
     "amPaperTitle": "备用卫生纸",
     "amPaperDesc": "存放于卫生间上方置物架及纸巾架下方的窄柜内。",
-    "amLaundryTitle": "洗衣液与洗衣篮",
-    "amLaundryDesc": "洗衣液及衣物篮放置在洗衣机上方置物架的中层。",
+    "amLaundryTitle": "洗衣・烘干与晾衣架",
+    "amLaundryDesc": "洗衣液和洗衣篮位于洗衣机上方置物架中层。<strong>洗衣机自带烘干功能</strong>，同时也可使用<strong>浴室烘干机</strong>。室内晾衣所需的<strong>折叠晾衣架、夹子衣架、除湿机与循环扇</strong>均存放在<strong>步入式衣帽间</strong>内，欢迎自由使用。",
+    "amLaundryPhotoCaption": "步入式衣帽间内：黑色折叠晾衣架、夹子衣架（左上）、除湿机及循环扇均可自由使用。",
+    "amLaundryPhotoToggle": "📷 查看存放位置照片（步入式衣帽间）",
     "amRemoteTitle": "各类遥控器（空调 / 电视）",
     "amRemoteDesc": "整齐放置在餐桌上（房屋指南手册旁）。",
     "amPowerTitle": "电源与充电",
@@ -5424,6 +5516,8 @@
     "faq3A": "24시간 셀프 체크인이 가능하므로 늦은 시간 도착하셔도 괜찮습니다. 주택가이므로 이웃 주민의 수면에 방해가 되지 않도록 야외(건물 주변 및 도로)에서의 대화는 자제해 주시고, 수하물을 들어서 이동하는 등 조용히 이동해 주시기 바랍니다.",
     "faqParkingQ": "Q. 전용 주차장이 있나요?",
     "faqParkingA": "전용 주차장은 없지만 <strong>주변에 유료 코인 주차장이 다수 있습니다</strong>. 건물 앞 도로는 매우 좁고 주정차가 엄격히 금지되어 있으므로, 차량으로 오시는 경우 반드시 인근 유료 코인 주차장을 이용해 주세요.<br>👉 <a href=\"https://www.google.com/maps/search/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6128,135.4925,17z\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Google 지도에서 인근 코인 주차장 찾기 ↗</a>",
+    "faqLaundryA": "아래 3가지 방법으로 세탁물을 건조하실 수 있습니다.<br>① <strong>세탁기 건조 기능</strong>: 세탁부터 건조까지 한 번에 가능합니다.<br>② <strong>욕실 건조기</strong>: 욕실 내에서 의류 건조 기능을 사용하실 수 있습니다.<br>③ <strong>빨래 건조대 (실내 건조)</strong>: <strong>워크인 클로젯</strong> 안에 빨래 건조대 · 집게 행거 · 제습기 · 서큘레이터가 준비되어 있으니 자유롭게 이용해 주세요.",
+    "faqLaundryQ": "Q. 빨래는 어디에 널 수 있나요? 건조기가 있나요?",
     "sosTitle": "🆘 긴급 연락처 & 다국어 헬프데스크",
     "sosPolice": "경찰: 110",
     "sosFire": "구급·소방: 119",
@@ -5492,8 +5586,10 @@
     "amTowelDesc": "세탁기 위 랜드리 선반 최상단에 인원수에 맞게 준비되어 있습니다.",
     "amPaperTitle": "여분 화장지",
     "amPaperDesc": "화장실 상단 선반 및 페이퍼 홀더 아래 슬림 선반에 보관되어 있습니다.",
-    "amLaundryTitle": "세탁세제 & 빨래 바구니",
-    "amLaundryDesc": "세탁기 위 선반 중간 칸에 세탁세제와 바구니가 구비되어 있습니다.",
+    "amLaundryTitle": "세탁 · 건조 · 빨래 건조대",
+    "amLaundryDesc": "세탁 세제와 세탁 바구니는 세탁기 위 선반 중간 칸에 있습니다. <strong>세탁기 자체 건조 기능</strong>과 <strong>욕실 건조기</strong>를 모두 이용하실 수 있습니다. 실내 건조용 <strong>접이식 빨래 건조대 · 집게 행거 · 제습기 · 서큘레이터</strong>는 <strong>워크인 클로젯(드레스룸)</strong> 안에 준비되어 있습니다.",
+    "amLaundryPhotoCaption": "워크인 클로젯 내부: 검은색 빨래 건조대 · 집게 행거(좌측 상단) · 제습기 · 서큘레이터를 자유롭게 이용하실 수 있습니다.",
+    "amLaundryPhotoToggle": "📷 보관 위치 사진 보기 (워크인 클로젯)",
     "amRemoteTitle": "각종 리모컨 (에어컨 / TV)",
     "amRemoteDesc": "식탁 테이블 위(하우스 가이드 옆)에 가지런히 놓여 있습니다.",
     "amPowerTitle": "콘센트 및 충전",
