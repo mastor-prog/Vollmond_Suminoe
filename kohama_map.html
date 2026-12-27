@@ -680,16 +680,21 @@
       align-items: center;
       gap: 9px;
       margin-bottom: 11px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .zone-pill {
       background: var(--accent-gold);
       color: #000;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 900;
-      padding: 4px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
+      padding: 5px 12px;
+      border-radius: 12px;
+      white-space: normal;
+      line-height: 1.35;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .zone-pill.west { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
@@ -698,6 +703,7 @@
     .zone-line {
       height: 1px;
       flex: 1;
+      min-width: 12px;
       background: rgba(212, 175, 55, 0.25);
     }
 
@@ -1055,6 +1061,8 @@
       .lang-btn { padding: 4px 7px; font-size: 0.7rem; }
       .container { padding: 14px 10px 0; gap: 15px; }
       .sec-card, .tips-card { padding: 14px 12px; }
+      .zone-line { display: none; }
+      .zone-pill { width: 100%; }
       .svg-stage.zoomed .svg-canvas-wrap { min-width: 900px; }
     }
   </style>
@@ -1474,7 +1482,7 @@
       <!-- ZONE A: ARCADE (Accurate North -> South Order) -->
       <div class="zone-block" id="zone-arcade" data-zone-spy="zone-arcade">
         <div class="zone-divider">
-          <span class="zone-pill" data-i18n="zArcadeHead">🏮 中央｜粉浜商店街アーケード（北：粉浜2丁目・5番街 → ★3番街 → 南：1番街）</span>
+          <span class="zone-pill" data-i18n="zArcadeHead">🏮 中央｜粉浜商店街（北 → 南）</span>
           <span class="zone-line"></span>
         </div>
         <div class="spots-list-grid">
@@ -1707,7 +1715,7 @@
       <!-- ZONE B: WEST (North -> South: Kinsho NW -> Lawson SW) -->
       <div class="zone-block" id="zone-west" data-zone-spy="zone-west">
         <div class="zone-divider">
-          <span class="zone-pill west" data-i18n="zWestHead">🏠 西側｜宿・生活エリア（24時間コンビニ・スーパー）</span>
+          <span class="zone-pill west" data-i18n="zWestHead">🏠 西側｜宿・生活エリア</span>
           <span class="zone-line"></span>
         </div>
         <div class="spots-list-grid">
@@ -1756,7 +1764,7 @@
       <!-- ZONE C: EAST (STATIONS, KONOMIYA, YAROKU, SHRINE) -->
       <div class="zone-block" id="zone-east" data-zone-spy="zone-east">
         <div class="zone-divider">
-          <span class="zone-pill east" data-i18n="zEastHead">⛩️ 東側｜南海駅・東粉浜・住吉大社エリア</span>
+          <span class="zone-pill east" data-i18n="zEastHead">⛩️ 東側｜南海駅・住吉大社エリア</span>
           <span class="zone-line"></span>
         </div>
         <div class="spots-list-grid">
@@ -1967,9 +1975,9 @@
         btnOpenGmap: "📍 Googleマップ ↗",
         listTitle: "全16スポット詳細一覧（エリア別）",
         listSub: "上のカテゴリー・木曜フィルターと連動。「🗺️ 位置」で上の全体マップ上の場所をハイライトできます",
-        zArcadeHead: "🏮 中央｜粉浜商店街アーケード（北：粉浜駅前 〜 5番街 → ★3番街 → 南：1番街）",
-        zWestHead: "🏠 西側｜宿・生活エリア（24時間コンビニ・スーパー）",
-        zEastHead: "⛩️ 東側｜南海駅・東粉浜・住吉大社エリア",
+        zArcadeHead: "🏮 中央｜粉浜商店街（北 → 南）",
+        zWestHead: "🏠 西側｜宿・生活エリア",
+        zEastHead: "⛩️ 東側｜南海駅・住吉大社エリア",
         btnFocusMap: "🗺️ 位置",
         w2m: "徒歩2分",
         w3m: "徒歩3分",
@@ -2099,9 +2107,9 @@
         btnOpenGmap: "📍 Google Maps ↗",
         listTitle: "All 16 Spots Directory (By Area)",
         listSub: "Synced with the filters above — tap \"🗺️ Pin\" to highlight a spot on the overview map",
-        zArcadeHead: "🏮 Center | Kohama Covered Arcade (North: 5th St. → ★3rd St. → South: 1st St.)",
-        zWestHead: "🏠 West | Your Stay & Convenience (24h Store / Supermarket)",
-        zEastHead: "⛩️ East | Nankai Stations, Higashi-Kohama & Sumiyoshi Shrine",
+        zArcadeHead: "🏮 Center | Kohama Arcade (North → South)",
+        zWestHead: "🏠 West | Your Stay & Daily",
+        zEastHead: "⛩️ East | Stations & Sumiyoshi Shrine",
         btnFocusMap: "🗺️ Pin",
         w2m: "2 min",
         w3m: "3 min",
@@ -2231,9 +2239,9 @@
         btnOpenGmap: "📍 Google 地图 ↗",
         listTitle: "全部16处推荐店铺详情（按区域）",
         listSub: "与上方筛选按钮同步；点击“🗺️ 位置”可在上方全景图中高亮该店位置",
-        zArcadeHead: "🏮 中央｜粉滨商业街拱廊（北：粉滨站前 ～ 5番街 → ★3番街 → 南：1番街）",
-        zWestHead: "🏠 西侧｜民宿与生活区（24小时便利店·超市）",
-        zEastHead: "⛩️ 东侧｜南海车站·东粉滨·住吉大社区域",
+        zArcadeHead: "🏮 中央｜粉滨商业街（北 → 南）",
+        zWestHead: "🏠 西侧｜民宿与生活区",
+        zEastHead: "⛩️ 东侧｜车站与住吉大社",
         btnFocusMap: "🗺️ 位置",
         w2m: "步行2分",
         w3m: "步行3分",
@@ -2363,9 +2371,9 @@
         btnOpenGmap: "📍 구글 지도 ↗",
         listTitle: "전체 16곳 상세 목록 (구역별)",
         listSub: "위 필터 버튼과 연동됩니다. 「🗺️ 위치」를 누르면 위 전체 지도에서 해당 위치를 강조합니다",
-        zArcadeHead: "🏮 중앙｜고하마 상점가 아케이드 (북: 고하마역 앞 ~ 5번가 → ★3번가 → 남: 1번가)",
-        zWestHead: "🏠 서쪽｜숙소·생활 구역 (24시간 편의점·마트)",
-        zEastHead: "⛩️ 동쪽｜난카이역·히가시고하마·스미요시타이샤",
+        zArcadeHead: "🏮 중앙｜고하마 상점가 (북 → 남)",
+        zWestHead: "🏠 서쪽｜숙소·생활 구역",
+        zEastHead: "⛩️ 동쪽｜전철역·스미요시타이샤",
         btnFocusMap: "🗺️ 위치",
         w2m: "도보 2분",
         w3m: "도보 3분",
