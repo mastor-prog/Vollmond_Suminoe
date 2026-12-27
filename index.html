@@ -4130,7 +4130,7 @@
             </a>
           </div>
           <a href="route_map.html" target="_blank" rel="noopener noreferrer" class="route-map-preview">
-            <img src="assets/route_map_preview.jpg" alt="Vollmond Suminoe Route Map" width="1280" height="1408" loading="eager" decoding="async">
+            <img id="routeMapPreviewImg" src="assets/route_map_preview.jpg?v=2" alt="Vollmond Suminoe Route Map" width="1120" height="1186" loading="eager" decoding="async" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src=this.src.split('?')[0]+'?r='+Date.now();}">
             <div class="route-map-badge">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
               <span data-i18n="routeMapTapBadge">タップして拡大マップを開く</span>
@@ -4185,7 +4185,7 @@
             </div>
             <div class="transit-item">
               <span class="transit-dest" data-i18n="transitUsj">🎢 USJ（ユニバーサルシティ）</span>
-              <span class="transit-time" data-i18n="time35m">約 35分</span>
+              <span class="transit-time" data-i18n="time40m">約 40分</span>
             </div>
             <div class="transit-item">
               <span class="transit-dest" data-i18n="transitKix">✈️ 関西国際空港 (KIX)</span>
@@ -4197,7 +4197,7 @@
             </div>
             <div class="transit-item">
               <span class="transit-dest" data-i18n="transitNara">🦌 奈良公園・東大寺（難波乗換）</span>
-              <span class="transit-time" data-i18n="time50m">約 50分</span>
+              <span class="transit-time" data-i18n="time55m">約 55分</span>
             </div>
             <div class="transit-item">
               <span class="transit-dest" data-i18n="transitItm">🛫 大阪伊丹空港 (ITM)</span>
@@ -4487,6 +4487,7 @@
     "timeDirect22m": "直通 約22分",
     "time30m": "約30分",
     "time35m": "約35分",
+    "time40m": "約40分",
     "time45m": "約45分",
     "time50m": "約50分",
     "time55m": "約55分",
@@ -4870,6 +4871,7 @@
     "timeDirect22m": "Direct ~22 min",
     "time30m": "approx. 30 mins",
     "time35m": "approx. 35 mins",
+    "time40m": "approx. 40 mins",
     "time45m": "approx. 45 mins",
     "time50m": "approx. 50 mins",
     "time55m": "approx. 55 mins",
@@ -5253,6 +5255,7 @@
     "timeDirect22m": "直达 约22分钟",
     "time30m": "约30分钟",
     "time35m": "约35分钟",
+    "time40m": "约40分钟",
     "time45m": "约45分钟",
     "time50m": "约50分钟",
     "time55m": "约55分钟",
@@ -5636,6 +5639,7 @@
     "timeDirect22m": "직통 약 22분",
     "time30m": "약 30분",
     "time35m": "약 35분",
+    "time40m": "약 40분",
     "time45m": "약 45분",
     "time50m": "약 50분",
     "time55m": "약 55분",
@@ -5977,6 +5981,20 @@
           el.innerHTML = data[key];
         }
       });
+      const routePreviewImg = document.getElementById('routeMapPreviewImg');
+      if (routePreviewImg) {
+        const routePreviewImages = {
+          ja: 'assets/route_map_preview.jpg?v=2',
+          en: 'assets/route_map_preview_en.jpg?v=2',
+          zh: 'assets/route_map_preview_zh.jpg?v=2',
+          ko: 'assets/route_map_preview_ko.jpg?v=2'
+        };
+        const nextPreview = routePreviewImages[currentLang] || routePreviewImages.ja;
+        if (routePreviewImg.getAttribute('src') !== nextPreview) {
+          routePreviewImg.dataset.retried = '';
+          routePreviewImg.setAttribute('src', nextPreview);
+        }
+      }
       if (typeof updateNowViewing === 'function') {
         updateNowViewing();
       }
@@ -6318,7 +6336,7 @@
         e.preventDefault();
         const label = link.innerText || link.getAttribute('title') || 'Guide';
         let modalUrl = href;
-        if (href.includes('kohama_map.html') || href.includes('appliances.html')) {
+        if (href.includes('kohama_map.html') || href.includes('appliances.html') || href.includes('route_map.html')) {
           const parts = href.split('#');
           const base = parts[0];
           const hash = parts[1] ? ('#' + parts[1]) : '';

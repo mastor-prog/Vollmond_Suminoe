@@ -2,1298 +2,2908 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>Vollmond Suminoe 101 - Official Route Map (Final Verified Edition)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>関西路線図 ＆ 乗換ガイド | フォルモント住之江 101 (Vollmond Suminoe 101)</title>
+  <meta name="description" content="フォルモント住之江 101 からの最寄り3路線（南海本線・阪堺電車・Osaka Metro四つ橋線）、4言語切替対応の関西路線図、関空・主要観光スポット12選への乗換ガイド。">
   <meta name="theme-color" content="#0f141c">
-  <meta property="og:title" content="Vollmond Suminoe 101 - 観光・路線マップ (Official Route Map)">
-  <meta property="og:description" content="フォルモント住之江 101 から利用できる3路線（南海本線・阪堺電車・四つ橋線）と関西主要12スポットへの所要時間マップ。">
+  <meta property="og:title" content="関西路線図 ＆ 乗換ガイド | フォルモント住之江 101">
+  <meta property="og:description" content="難波10分・通天閣18分・梅田22分・関空45分。日・英・中・韓の4言語に対応したインタラクティブ関西路線図＆乗換ナビ。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/route_map_preview.jpg">
-  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f141c' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='34' font-weight='800' fill='%23d4af37'%3EV%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+KR:wght@700;900&family=Noto+Sans+SC:wght@700;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-ivory: #fcfbf7;
-      --navy-dark: #0f172a;
-      --navy-card: #1e293b;
-      --gold: #c59b27;
-      --gold-bright: #d4af37;
-      --gold-bg: #fef9e7;
-
-      /* High-Contrast Official Transit Colors */
-      --c-nankai: #ed6c00;     /* Nankai Orange */
-      --c-yotsubashi: #0068b7; /* Yotsubashi Blue */
-      --c-midosuji: #e5171f;   /* Midosuji Red */
-      --c-hankai: #009944;     /* Hankai Tram Green */
-      --c-chuo: #00a040;       /* Chuo Line Green */
-      --c-jr: #64748b;         /* JR / Other Railways Slate */
+      --bg-main: #0f141c;
+      --bg-card: #18202c;
+      --bg-panel: #131a25;
+      --bg-glass: rgba(15, 20, 28, 0.94);
+      --accent-gold: #d4af37;
+      --accent-gold-light: #f5e7b2;
+      --accent-gold-dark: #a67c00;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-gold: rgba(212, 175, 55, 0.34);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --c-nankai: #f97316;
+      --c-yotsubashi: #38bdf8;
+      --c-hankai: #10b981;
+      --c-midosuji: #ef4444;
+      --c-chuo: #22c55e;
+      --c-jr: #94a3b8;
+      --warn-bg: rgba(245, 158, 11, 0.13);
+      --warn-border: rgba(245, 158, 11, 0.42);
+      --warn-text: #fde047;
+      --info-bg: rgba(56, 189, 248, 0.11);
+      --info-border: rgba(56, 189, 248, 0.36);
+      --info-text: #7dd3fc;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 118px;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
-      background: #0f141c;
-      font-family: 'Poppins', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR', sans-serif;
-      color: var(--navy-dark);
+      font-family: 'Poppins', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top center, #1a2433 0%, #0f141c 56%);
+      color: var(--text-main);
+      line-height: 1.6;
       min-height: 100vh;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
-      overflow-x: auto;
     }
 
-    .poster-stage {
-      width: 100%;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-      display: flex;
-      justify-content: flex-start;
+    a {
+      color: var(--accent-gold-light);
+      text-decoration: none;
+      transition: var(--transition);
     }
 
-    .poster-scaler {
-      position: relative;
+    /* Sticky Top Bar (Unified with appliances.html / kohama_map.html) */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .top-bar-inner {
+      max-width: 1000px;
       margin: 0 auto;
-      flex-shrink: 0;
-    }
-
-    .poster {
-      width: 1600px;
-      height: 1760px;
-      background: radial-gradient(circle at 45% 75%, #fff9e6 0%, #fcfbf7 55%, #f4f1ea 100%);
-      position: relative;
-      overflow: hidden;
-      border: 10px solid var(--navy-dark);
-      transform-origin: top left;
-    }
-
-    /* Inner Luxury Gold Frame */
-    .poster::before {
-      content: '';
-      position: absolute;
-      inset: 10px;
-      border: 3px solid var(--gold);
-      pointer-events: none;
-      z-index: 60;
-    }
-
-    /* ================= 1. HEADER & LEGEND ================= */
-    .header-bar {
-      position: absolute;
-      top: 24px;
-      left: 28px;
-      right: 28px;
-      height: 132px;
-      background: var(--navy-dark);
-      border-bottom: 5px solid var(--gold-bright);
-      border-radius: 16px;
-      padding: 14px 26px;
+      padding: 10px 14px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      z-index: 40;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      gap: 10px;
     }
 
-    .title-area {
+    .top-left {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 10px;
+      min-width: 0;
     }
 
-    .logo-circle {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #f9e79f, #d4af37, #9a7d0a);
-      color: var(--navy-dark);
-      display: flex;
-      flex-direction: column;
+    .back-btn {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 38px;
-      line-height: 0.95;
-      border: 3px solid #fff;
-      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
-      flex-shrink: 0;
-    }
-    .logo-circle span {
-      font-size: 13px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    .title-text h1 {
-      font-size: 40px;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.05;
-      letter-spacing: -0.5px;
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      white-space: nowrap;
-    }
-    .title-text h1 .gold-sub {
-      color: #fde047;
-      font-size: 30px;
-    }
-    .title-text .sub-langs {
-      font-size: 18px;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.78rem;
       font-weight: 700;
-      color: #cbd5e1;
-      margin-top: 6px;
       white-space: nowrap;
-    }
-    .title-text .sub-langs strong {
-      color: #f8fafc;
-    }
-
-    /* Bold Line Legend */
-    .legend-box {
-      display: grid;
-      grid-template-columns: repeat(3, auto);
-      gap: 10px 20px;
-      background: #fff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      border: 3px solid var(--gold-bright);
-    }
-
-    .leg-item {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      white-space: nowrap;
-    }
-
-    .leg-bar {
-      width: 48px;
-      height: 13px;
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
       flex-shrink: 0;
     }
 
-    .leg-symbol {
+    .back-btn:hover { background: var(--accent-gold); color: #000; }
+    body.in-iframe .back-btn { display: none !important; }
+
+    .brand-mark {
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      font-size: 13px;
-      font-weight: 900;
-      color: #fff;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      color: #000;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2.5px solid #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
-    }
-
-    .leg-label {
-      line-height: 1.1;
-    }
-    .leg-label .jp {
-      font-size: 16.5px;
       font-weight: 900;
-      color: var(--navy-dark);
-      display: block;
+      font-size: 0.92rem;
+      flex-shrink: 0;
     }
-    .leg-label .en {
-      font-size: 12.5px;
+
+    .top-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-selector {
+      display: flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
       font-weight: 700;
-      color: #475569;
+      cursor: pointer;
+      transition: var(--transition);
     }
 
-    /* ================= 2. SVG TRANSIT LINES ================= */
-    .map-svg {
-      position: absolute;
-      inset: 0;
-      width: 1600px;
-      height: 1760px;
-      z-index: 10;
-      pointer-events: none;
+    .lang-btn.active { background: var(--accent-gold); color: #000; }
+
+    /* Sticky Section Jump Bar */
+    .jump-bar {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 6px 14px 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
 
-    /* ================= 3. STATION PILLS (LARGE & CRISP) ================= */
-    .st-node {
-      position: absolute;
-      z-index: 25;
-      background: #ffffff;
-      border: 3px solid var(--navy-dark);
-      border-radius: 12px;
+    .jump-bar::-webkit-scrollbar { display: none; }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-sub);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .jump-pill:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-light);
+    }
+
+    .jump-pill.active {
+      background: linear-gradient(135deg, var(--accent-gold), #b8860b);
+      border-color: var(--accent-gold);
+      color: #000;
+    }
+
+    /* Main Layout */
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 18px 14px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Hero Intro */
+    .intro-card {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(20, 28, 40, 0.96) 56%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+    }
+
+    .intro-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .intro-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.32;
+      margin-bottom: 6px;
+    }
+
+    .intro-desc {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(15, 20, 28, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .hero-chip.nk { border-color: rgba(249, 115, 22, 0.55); color: #fdba74; }
+    .hero-chip.hn { border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+    .hero-chip.y  { border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; }
+    .hero-chip.kix { border-color: rgba(212, 175, 55, 0.55); color: var(--accent-gold-light); }
+
+    /* Section Shell */
+    .sec-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    .sec-head {
       display: flex;
       align-items: center;
-      gap: 7px;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.18rem;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .sec-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* 3 Nearest Lines Grid */
+    .lines-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .line-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-top-width: 4px;
+      border-radius: 13px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .line-card.nk { border-top-color: var(--c-nankai); }
+    .line-card.hn { border-top-color: var(--c-hankai); }
+    .line-card.y  { border-top-color: var(--c-yotsubashi); }
+
+    .line-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .line-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #fff;
       white-space: nowrap;
     }
 
-    .st-node.major {
-      border: 4px solid var(--navy-dark);
-      background: #fffbeb;
-      padding: 6px 14px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
-    }
+    .line-badge.nk { background: #c2410c; }
+    .line-badge.hn { background: #047857; }
+    .line-badge.y  { background: #0369a1; }
 
-    .st-node.home-st {
-      border: 4px solid var(--c-nankai);
-      background: #fff7ed;
-      padding: 7px 14px;
-      box-shadow: 0 8px 22px rgba(237, 108, 0, 0.3);
-    }
-
-    .badge {
-      font-size: 14.5px;
-      font-weight: 900;
-      padding: 3px 7px;
-      border-radius: 6px;
-      color: #fff;
-      line-height: 1.1;
-      letter-spacing: 0.3px;
-    }
-    .b-nk { background: var(--c-nankai); }
-    .b-y  { background: var(--c-yotsubashi); }
-    .b-m  { background: var(--c-midosuji); }
-    .b-hn { background: var(--c-hankai); }
-    .b-c  { background: var(--c-chuo); }
-    .b-k  { background: #92400e; }
-    .b-jr { background: #334155; }
-
-    .st-txt {
-      line-height: 1.12;
-    }
-    .st-txt .jp {
-      font-size: 19px;
-      font-weight: 900;
-      color: var(--navy-dark);
-      display: block;
-    }
-    .st-txt .en {
-      font-size: 13.5px;
+    .walk-pill {
+      font-size: 0.72rem;
       font-weight: 800;
-      color: #334155;
-      display: block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      white-space: nowrap;
     }
 
-    .ev-tag {
-      background: #059669;
+    .station-main-name {
+      font-size: 0.98rem;
+      font-weight: 800;
       color: #fff;
-      font-size: 14px;
-      font-weight: 900;
-      padding: 4px 7px;
-      border-radius: 6px;
+      line-height: 1.35;
     }
 
-    .local-tag {
-      background: #fff;
-      border: 2px solid var(--c-nankai);
-      color: #c2410c;
-      font-size: 13px;
-      font-weight: 900;
-      padding: 2px 6px;
-      border-radius: 6px;
+    .station-jp-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
-    /* ================= 4. TOURIST SPOT BLOCKS (BIG PHOTO + GIANT TEXT) ================= */
-    .spot-block {
-      position: absolute;
-      z-index: 30;
-      background: #ffffff;
-      border: 4px solid var(--navy-dark);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+    .line-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .mini-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-sub);
+    }
+
+    .mini-tag.warn {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+    }
+
+    .mini-tag.ev {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #7dd3fc;
+    }
+
+    .line-desc {
+      font-size: 0.81rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .map-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .map-link-btn:hover {
+      background: var(--accent-gold);
+      color: #000;
+    }
+
+    /* KIX Transfer Callout Banner */
+    .kix-callout {
+      margin-top: 14px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.16), rgba(212, 175, 55, 0.1));
+      border: 1.5px solid rgba(249, 115, 22, 0.52);
+      border-radius: 13px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
+      gap: 6px;
     }
 
-    .spot-block.gold-border {
-      border: 4px solid var(--gold);
-      box-shadow: 0 12px 30px rgba(197, 155, 39, 0.35);
+    .kix-callout-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fdba74;
     }
 
-    .spot-photo {
+    .kix-callout-body {
+      font-size: 0.84rem;
+      color: var(--text-main);
+      line-height: 1.58;
+    }
+
+    .kix-callout-sub {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* Interactive SVG Network Controls */
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .line-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-sub);
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lf-btn:hover {
+      border-color: var(--accent-gold);
+      color: #fff;
+    }
+
+    .lf-btn.active {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #000;
+    }
+
+    .lf-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .zoom-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .zoom-toggle-btn:hover,
+    .zoom-toggle-btn.zoomed {
+      background: var(--accent-gold);
+      color: #000;
+    }
+
+    /* SVG Stage */
+    .svg-stage {
+      background: radial-gradient(circle at 50% 48%, #152033 0%, #0b111b 78%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
       position: relative;
-      width: 100%;
-      height: 140px;
-      overflow: hidden;
     }
-    .spot-photo img {
+
+    .svg-canvas-wrap {
+      width: 100%;
+      min-width: 100%;
+      transition: min-width 0.25s ease;
+    }
+
+    .svg-stage.zoomed .svg-canvas-wrap {
+      min-width: 960px;
+    }
+
+    .network-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .net-line {
+      transition: opacity 0.22s ease;
+    }
+
+    .net-line.dimmed {
+      opacity: 0.14;
+    }
+
+    .st-hit {
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+
+    .st-hit.dimmed {
+      opacity: 0.2;
+    }
+
+    .st-hit:hover .st-dot-ring,
+    .st-hit.selected .st-dot-ring {
+      opacity: 1;
+    }
+
+    .st-dot-ring {
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .network-svg text[id^="st_"] {
+      paint-order: stroke;
+      stroke: #0d1522;
+      stroke-width: 5px;
+      stroke-linejoin: round;
+    }
+
+    .svg-hint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Selected Station Info Bar */
+    .station-info-box {
+      margin-top: 12px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(15, 20, 28, 0.92));
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .si-left {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .si-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .si-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .si-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .si-jp {
+      font-size: 0.78rem;
+      color: var(--accent-gold-light);
+      font-weight: 700;
+    }
+
+    .si-desc {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    .si-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    /* Airports Grid */
+    .airports-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .airport-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .airport-card.itm {
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .ap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ap-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ap-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(249, 115, 22, 0.18);
+      border: 1px solid rgba(249, 115, 22, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .airport-card.itm .ap-ico {
+      background: rgba(148, 163, 184, 0.16);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    .ap-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .ap-jp {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .ap-time {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-gold), #b8860b);
+      color: #000;
+      font-size: 0.78rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .route-steps {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      line-height: 1.58;
+    }
+
+    .ap-note {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    /* Spots Filter + Grid */
+    .spot-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .sf-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-sub);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .sf-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-light);
+    }
+
+    .sf-btn.active {
+      background: linear-gradient(135deg, var(--accent-gold), #b8860b);
+      border-color: var(--accent-gold);
+      color: #000;
+    }
+
+    .spots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .spot-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .spot-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-2px);
+    }
+
+    .spot-card.hidden-spot {
+      display: none;
+    }
+
+    .spot-card.featured {
+      border-color: var(--border-gold);
+    }
+
+    .spot-media {
+      position: relative;
+      aspect-ratio: 720 / 430;
+      overflow: hidden;
+      background: #0b111b;
+    }
+
+    .spot-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .pill-time {
+    .spot-badge-left {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: var(--navy-dark);
-      color: #fde047;
-      border: 2.5px solid #fde047;
-      font-size: 18px;
-      font-weight: 900;
-      padding: 3px 12px;
-      border-radius: 30px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
-    }
-
-    .pill-direct {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: #dc2626;
-      color: #fff;
-      font-size: 14.5px;
-      font-weight: 900;
+      top: 10px;
+      left: 10px;
       padding: 4px 10px;
-      border-radius: 8px;
-      border: 2px solid #fff;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #fff;
+      background: rgba(15, 20, 28, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
     }
 
-    .spot-caption {
-      padding: 10px 14px 12px;
-      background: #fff;
-      line-height: 1.15;
-    }
-    .spot-caption .big-title {
-      font-size: 25px;
+    .spot-badge-left.walk   { background: rgba(217, 119, 6, 0.92); border-color: #fde047; }
+    .spot-badge-left.direct { background: rgba(234, 88, 12, 0.92); border-color: #fed7aa; }
+    .spot-badge-left.tram   { background: rgba(5, 150, 105, 0.92); border-color: #a7f3d0; }
+    .spot-badge-left.metro  { background: rgba(2, 132, 199, 0.92); border-color: #bae6fd; }
+
+    .spot-badge-right {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
       font-weight: 900;
-      color: var(--navy-dark);
-      letter-spacing: -0.5px;
+      color: #000;
+      background: linear-gradient(135deg, var(--accent-gold-light), var(--accent-gold));
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .spot-body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .spot-title-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 6px;
-      white-space: nowrap;
     }
-    .spot-caption .big-title .jp-name {
-      font-size: 22px;
-      font-weight: 900;
-      color: #b45309;
+
+    .spot-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
     }
-    .spot-caption .sub-info {
-      font-size: 14px;
+
+    .spot-jp-sub {
+      font-size: 0.74rem;
+      color: var(--accent-gold-light);
       font-weight: 700;
-      color: #475569;
-      margin-top: 3px;
-      white-space: nowrap;
     }
 
-    /* ================= 5. GIANT "HOUSE" HUB (VOLLMOND SUMINOE 101) ================= */
-    .house-box {
-      position: absolute;
-      left: 28px;
-      top: 1245px;
-      width: 445px;
-      z-index: 35;
-      background: var(--navy-dark);
-      border: 5px solid var(--gold-bright);
-      border-radius: 22px;
-      padding: 16px 18px;
-      color: #fff;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.45);
+    .spot-route-box {
+      background: rgba(255, 255, 255, 0.045);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 0 8px 8px 0;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      color: var(--text-main);
+      line-height: 1.5;
     }
 
-    .house-top {
+    .spot-route-box.nk { border-left-color: var(--c-nankai); }
+    .spot-route-box.hn { border-left-color: var(--c-hankai); }
+    .spot-route-box.y  { border-left-color: var(--c-yotsubashi); }
+
+    .spot-desc {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .spot-footer {
       display: flex;
       align-items: center;
-      gap: 15px;
-      border-bottom: 2px solid rgba(212, 175, 55, 0.4);
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-    }
-
-    .house-icon {
-      width: 76px;
-      height: 76px;
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      border-radius: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--navy-dark);
-      font-weight: 900;
-      font-size: 40px;
-      line-height: 1;
-      border: 3px solid #fff;
-      flex-shrink: 0;
-    }
-    .house-icon span {
-      font-size: 12.5px;
-      font-weight: 900;
-      margin-top: 2px;
-    }
-
-    .house-titles .here-badge {
-      background: #ef4444;
-      color: #fff;
-      font-size: 13.5px;
-      font-weight: 900;
-      padding: 2px 10px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-bottom: 3px;
-    }
-    .house-titles h2 {
-      font-size: 27px;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-    .house-titles p {
-      font-size: 18px;
-      font-weight: 800;
-      color: #fde047;
-      margin-top: 2px;
-    }
-
-    .house-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .hl-item {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 8px 12px;
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      border-left: 6px solid #fff;
       gap: 8px;
-    }
-    .hl-item.nk { border-left-color: var(--c-nankai); }
-    .hl-item.y  { border-left-color: #38bdf8; }
-    .hl-item.hn { border-left-color: #34d399; }
-
-    .hl-left {
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.25;
-      white-space: nowrap;
-    }
-    .hl-left small {
-      display: block;
-      font-size: 11.5px;
-      color: #e2e8f0;
-      font-weight: 700;
-      margin-top: 1px;
-    }
-    .hl-right {
-      background: #fde047;
-      color: var(--navy-dark);
-      font-size: 14.5px;
-      font-weight: 900;
-      padding: 4px 9px;
-      border-radius: 8px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      text-align: center;
-      line-height: 1.15;
-    }
-    .hl-right small {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #334155;
+      padding-top: 4px;
     }
 
-    /* ================= 6. GIANT AIRPORT BOXES ================= */
-    .airport-box {
-      position: absolute;
-      z-index: 35;
-      background: var(--navy-dark);
-      color: #fff;
-      border: 4px solid var(--c-nankai);
-      border-radius: 18px;
-      padding: 13px 18px;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
-    }
-
-    .plane-badge {
-      width: 64px;
-      height: 64px;
-      border-radius: 14px;
-      background: var(--c-nankai);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      flex-shrink: 0;
-      border: 2.5px solid #fff;
-    }
-
-    .ap-text h3 {
-      font-size: 24px;
-      font-weight: 900;
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-    .ap-text .ap-sub {
-      font-size: 16px;
-      font-weight: 800;
-      color: #fde047;
-      margin-top: 3px;
-      white-space: nowrap;
-    }
-
-    /* Transfer Tip Callout (Exact Requested JP & EN Text) */
-    .transfer-banner {
-      position: absolute;
-      left: 625px;
-      top: 1206px;
-      z-index: 32;
-      background: #fff7ed;
-      border: 3.5px solid var(--c-nankai);
-      border-radius: 14px;
-      padding: 7px 13px;
-      box-shadow: 0 8px 20px rgba(237, 108, 0, 0.22);
-      line-height: 1.24;
-    }
-    .transfer-banner .tb-head {
-      font-size: 14.5px;
-      font-weight: 900;
-      color: #c2410c;
-      white-space: nowrap;
-    }
-    .transfer-banner .tb-body {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--navy-dark);
-      margin-top: 2px;
-      white-space: nowrap;
-    }
-    .transfer-banner .tb-en {
-      font-size: 12.8px;
-      font-weight: 800;
-      color: #b45309;
-      margin-top: 2px;
-      white-space: nowrap;
-    }
-
-    /* Top Return Bar (shown when opened directly as a standalone page) */
-    .top-return-bar {
-      width: 100%;
-      max-width: 1600px;
-      margin: 0 auto 10px auto;
-      background: #18202c;
-      border: 2px solid var(--gold-bright);
-      border-radius: 10px;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-    }
-
-    .return-btn {
+    .spot-map-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, var(--gold-bright), #b8860b);
-      color: #000;
-      font-size: 0.9rem;
-      font-weight: 900;
-      padding: 8px 14px;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-gold-light);
+      padding: 6px 11px;
       border-radius: 8px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
     }
 
-    .return-hint {
-      color: #cbd5e1;
-      font-size: 0.8rem;
-      font-weight: 700;
+    .spot-map-link:hover {
+      background: var(--accent-gold);
+      color: #000;
+    }
+
+    /* Footer */
+    .page-footer {
       text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .lines-grid { grid-template-columns: 1fr; }
+      .airports-grid { grid-template-columns: 1fr; }
+      .spots-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
-      .return-hint {
-        display: none;
-      }
-    }
-
-    body.in-iframe .top-return-bar {
-      display: none;
-    }
-
-    /* Floating Zoom Controls */
-    .zoom-controls {
-      position: fixed;
-      bottom: 20px;
-      left: 16px;
-      z-index: 200;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(15, 20, 28, 0.92);
-      border: 2px solid var(--gold-bright);
-      padding: 6px 10px;
-      border-radius: 30px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
-    }
-
-    .zoom-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      border-radius: 20px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      user-select: none;
-    }
-
-    .zoom-btn:active {
-      background: var(--gold-bright);
-      color: #000;
+      .top-bar-inner { padding: 8px 10px; gap: 6px; }
+      .top-left { gap: 6px; }
+      .back-btn { padding: 5px 8px; font-size: 0.7rem; }
+      .brand-mark { width: 26px; height: 26px; font-size: 0.82rem; }
+      .top-title { font-size: 0.82rem; }
+      .lang-btn { padding: 4px 7px; font-size: 0.7rem; }
+      .wrap { padding: 14px 10px 44px; gap: 16px; }
+      .sec-card { padding: 15px 12px; }
+      .intro-card { padding: 15px 14px; }
+      .intro-title { font-size: 1.15rem; }
+      .svg-stage.zoomed .svg-canvas-wrap { min-width: 880px; }
     }
   </style>
 </head>
 <body>
 
-<div class="top-return-bar" id="topReturnBar">
-  <a href="index.html#routemap" onclick="handleReturn(event)" class="return-btn">
-    <span>← ガイドに戻る</span>
-  </a>
-  <span class="return-hint">🔍 ピンチ操作または下のボタンで拡大・縮小できます</span>
-  <a href="index.html#routemap" onclick="handleReturn(event)" class="return-btn" style="background:#ef4444; color:#fff;">
-    <span>✕ 閉じる</span>
-  </a>
-</div>
-
-<div class="zoom-controls">
-  <button type="button" class="zoom-btn" onclick="changeMapZoom(0.35)">＋ 拡大</button>
-  <button type="button" class="zoom-btn" onclick="resetMapZoom()" id="zoomResetBtn">100% 全体</button>
-  <button type="button" class="zoom-btn" onclick="changeMapZoom(-0.35)">－ 縮小</button>
-</div>
-
-<div class="poster-stage" id="posterStage">
-<div class="poster-scaler" id="posterScaler">
-<div class="poster" id="posterMap">
-
-  <!-- ==================== 1. HEADER & LEGEND ==================== -->
-  <header class="header-bar">
-    <div class="title-area">
-      <div class="logo-circle">V<span>101</span></div>
-      <div class="title-text">
-        <h1>全線路線図 ROUTE MAP <span class="gold-sub">フォルモント住之江 101</span></h1>
-        <div class="sub-langs">
-          <strong>Vollmond Suminoe 101</strong> &nbsp;|&nbsp; 地铁与电车路线图 &nbsp;|&nbsp; 전철 노선도 (3 Lines Direct Access!)
-        </div>
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <a href="index.html#routemap" class="back-btn" onclick="handleReturn(event)" data-i18n="btnBack">← ガイドへ戻る</a>
+        <div class="brand-mark">V</div>
+        <div class="top-title" data-i18n="topTitle">関西路線図 ＆ 乗換ナビ</div>
+      </div>
+      <div class="lang-selector" role="group" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="ja" onclick="setLang('ja')">JP</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">CN</button>
+        <button type="button" class="lang-btn" data-lang="ko" onclick="setLang('ko')">KR</button>
       </div>
     </div>
-
-    <div class="legend-box">
-      <div class="leg-item">
-        <div class="leg-bar" style="background: var(--c-nankai);">
-          <div class="leg-symbol" style="background: var(--c-nankai);">NK</div>
-        </div>
-        <div class="leg-label">
-          <span class="jp">南海本線</span>
-          <span class="en">Nankai Line</span>
-        </div>
-      </div>
-      <div class="leg-item">
-        <div class="leg-bar" style="background: var(--c-yotsubashi);">
-          <div class="leg-symbol" style="background: var(--c-yotsubashi);">Y</div>
-        </div>
-        <div class="leg-label">
-          <span class="jp">四つ橋線</span>
-          <span class="en">Yotsubashi</span>
-        </div>
-      </div>
-      <div class="leg-item">
-        <div class="leg-bar" style="background: var(--c-hankai);">
-          <div class="leg-symbol" style="background: var(--c-hankai);">HN</div>
-        </div>
-        <div class="leg-label">
-          <span class="jp">阪堺電車 🚋</span>
-          <span class="en">Hankai Tram</span>
-        </div>
-      </div>
-      <div class="leg-item">
-        <div class="leg-bar" style="background: var(--c-midosuji);">
-          <div class="leg-symbol" style="background: var(--c-midosuji);">M</div>
-        </div>
-        <div class="leg-label">
-          <span class="jp">御堂筋線</span>
-          <span class="en">Midosuji Line</span>
-        </div>
-      </div>
-      <div class="leg-item">
-        <div class="leg-bar" style="background: var(--c-chuo);">
-          <div class="leg-symbol" style="background: var(--c-chuo);">C</div>
-        </div>
-        <div class="leg-label">
-          <span class="jp">中央線</span>
-          <span class="en">Chuo Line</span>
-        </div>
-      </div>
-      <div class="leg-item">
-        <div class="leg-bar" style="background: var(--c-jr);">
-          <div class="leg-symbol" style="background: var(--c-jr);">JR</div>
-        </div>
-        <div class="leg-label">
-          <span class="jp">JR・他社線</span>
-          <span class="en">Other Lines</span>
-        </div>
-      </div>
-    </div>
+    <nav class="jump-bar" aria-label="Section Navigation">
+      <a href="#lines" class="jump-pill active" data-jump="lines" data-i18n="jumpLines">🚃 最寄り3路線</a>
+      <a href="#network" class="jump-pill" data-jump="network" data-i18n="jumpNetwork">🗺️ 関西路線図</a>
+      <a href="#airports" class="jump-pill" data-jump="airports" data-i18n="jumpAirports">✈️ 空港アクセス</a>
+      <a href="#spots" class="jump-pill" data-jump="spots" data-i18n="jumpSpots">📸 観光スポット10選</a>
+    </nav>
   </header>
 
-  <!-- ==================== 2. ULTRA-BOLD SVG TRANSIT NETWORK ==================== -->
-  <svg class="map-svg" viewBox="0 0 1600 1760" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <!-- === OTHER RAILWAYS (JR / HANSHIN / HANKYU / KEIHAN / KINTETSU) === -->
-    <!-- Shinkansen (Y=315) -->
-    <path d="M 60 315 L 1250 315" stroke="#475569" stroke-width="12"/>
-    <path d="M 60 315 L 1250 315" stroke="#ffffff" stroke-width="6" stroke-dasharray="18 14"/>
+  <main class="wrap">
 
-    <!-- Itami Airport Line (Umeda 680,530 -> Itami 300, 235) -->
-    <path d="M 680 530 L 490 380 L 380 235 L 280 235" stroke="#64748b" stroke-width="10" stroke-dasharray="14 8"/>
-
-    <!-- Kobe Line (Umeda 680,530 -> West 260, 530) -->
-    <path d="M 680 530 L 260 530" stroke="#64748b" stroke-width="11"/>
-
-    <!-- Kyoto Lines (JR from Shin-Osaka/Umeda & Keihan from Yodoyabashi 680,650 -> Kyoto 1280, 315) -->
-    <path d="M 680 530 L 850 530 L 1060 280 L 1280 280" stroke="#64748b" stroke-width="11" stroke-dasharray="16 8"/>
-    <path d="M 680 650 L 1020 650 L 1220 400 L 1320 400" stroke="#64748b" stroke-width="10"/>
-
-    <!-- JR Osaka Loop Line (Umeda 680,530 -> Nishikujo 370,705 -> Bentencho 370,795 -> Shin-Imamiya 600,1135 -> Dobutsuen-mae 680,1135 -> Tennoji 1060,1135 -> Osaka Castle 1200,795 -> Umeda) -->
-    <path d="M 680 530 L 450 530 Q 370 530 370 610 L 370 1045 Q 370 1135 460 1135 L 1110 1135 Q 1200 1135 1200 1045 L 1200 620 Q 1200 530 1110 530 L 680 530"
-          stroke="#64748b" stroke-width="12"/>
-    <path d="M 680 530 L 450 530 Q 370 530 370 610 L 370 1045 Q 370 1135 460 1135 L 1110 1135 Q 1200 1135 1200 1045 L 1200 620 Q 1200 530 1110 530 L 680 530"
-          stroke="#ffffff" stroke-width="5" stroke-dasharray="16 12"/>
-
-    <!-- JR Yumesaki Branch to USJ (Nishikujo 370,705 -> USJ 250, 705) -->
-    <path d="M 370 705 L 250 705" stroke="#334155" stroke-width="14"/>
-
-    <!-- NARA LINES:
-         1) Kintetsu Nara Line directly from Namba (680, 940) -> East (1215, 1015) -> Nara (1320, 1200)
-         2) JR Yamatoji Line from Tennoji (1060, 1135) -> Nara (1360, 1255) -->
-    <path d="M 680 940 L 845 940 L 845 1015 L 1215 1015 L 1320 1200" stroke="#64748b" stroke-width="10" stroke-dasharray="14 8"/>
-    <path d="M 1060 1135 L 1190 1135 L 1300 1255 L 1360 1255" stroke="#64748b" stroke-width="12"/>
-
-    <!-- === OSAKA METRO CHUO LINE: Passes straight through Bentencho (370,795) to Osakako/Kaiyukan (245,795) === -->
-    <path d="M 245 795 L 370 795 L 1200 795" stroke="#00a040" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- === 1. NANKAI MAIN LINE (ORANGE):
-         - Solid Orange Line: Nankai Main Line (Sumiyoshitaisha 600,1490 -> Kohama 600,1400 -> Tengachaya 600,1255 -> Shin-Imamiya 600,1135 -> Namba 600,940)
-         - Dashed Express Bypass Curve: Airport Express between KIX (535,1660) and Tengachaya (600,1255) === -->
-    <path d="M 400 1660 L 550 1660 Q 600 1660 600 1610 L 600 940"
-          stroke="#ed6c00" stroke-width="20" stroke-linecap="round"/>
-    <path d="M 535 1660 Q 545 1440 545 1330 Q 545 1255 600 1255"
-          stroke="#c2410c" stroke-width="9" stroke-dasharray="14 8" fill="none"/>
-
-    <!-- === 2. OSAKA METRO YOTSUBASHI LINE (ULTRA BOLD BLUE: TAMADE 515,1375 -> DAIKOKUCHO 515,1045 -> NAMBA 515,940 -> YOTSUBASHI 515,865 -> HOMMACHI 515,795 -> NISHI-UMEDA 515,575 -> UMEDA 680,530) === -->
-    <path d="M 515 1375 L 515 575 L 680 530"
-          stroke="#0068b7" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- === 3. OSAKA METRO MIDOSUJI LINE (ULTRA BOLD RED: SHIN-OSAKA 680,315 -> UMEDA 680,530 -> YODOYABASHI 680,650 -> HOMMACHI 680,795 -> SHINSAIBASHI 680,865 -> NAMBA 680,940 -> DAIKOKUCHO 680,1045 -> DOBUTSUEN-MAE 680,1135 -> TENNOJI 1060,1135) === -->
-    <path d="M 680 315 L 680 1135 L 1060 1135"
-          stroke="#e5171f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- === 4. HANKAI TRAMWAY (ULTRA BOLD EMERALD):
-         - Hankai Line: Sumiyoshitoriimae (HN12: 700,1490) -> Higashi-Kohama (HN61: 700,1400) -> Ebisucho (HN51: 930,1075)
-         - Uemachi Line: Branches from Sumiyoshi / Sumiyoshitoriimae (HN12: 700,1490) -> Tennoji-ekimae (HN01: 1060,1135) === -->
-    <path d="M 700 1530 L 700 1310 L 930 1075"
-          stroke="#009944" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 700 1490 L 1185 1490 Q 1225 1490 1195 1380 L 1060 1135"
-          stroke="#009944" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- === GOLDEN ARROWS FROM HOUSE (473, 1390) TO 3 NEAREST STATIONS === -->
-    <path d="M 473 1375 L 515 1375" stroke="#d97706" stroke-width="12" stroke-linecap="round"/>
-    <path d="M 473 1400 L 700 1400" stroke="#d97706" stroke-width="14" stroke-linecap="round"/>
-    <path d="M 473 1490 L 700 1490" stroke="#d97706" stroke-width="14" stroke-linecap="round"/>
-
-    <!-- === STATION CIRCLES === -->
-    <!-- Shin-Osaka -->
-    <circle cx="680" cy="315" r="14" fill="#fff" stroke="#e5171f" stroke-width="7"/>
-    <!-- Umeda & Nishi-Umeda -->
-    <circle cx="680" cy="530" r="16" fill="#fff" stroke="#e5171f" stroke-width="7"/>
-    <circle cx="515" cy="575" r="13" fill="#fff" stroke="#0068b7" stroke-width="6"/>
-    <!-- Yodoyabashi -->
-    <circle cx="680" cy="650" r="11" fill="#fff" stroke="#e5171f" stroke-width="6"/>
-    <!-- Nishikujo & Bentencho & Osakako -->
-    <circle cx="370" cy="705" r="12" fill="#fff" stroke="#334155" stroke-width="6"/>
-    <circle cx="370" cy="795" r="14" fill="#fff" stroke="#00a040" stroke-width="7"/>
-    <circle cx="255" cy="795" r="12" fill="#fff" stroke="#00a040" stroke-width="6"/>
-    <!-- Hommachi Transfer Pill -->
-    <rect x="495" y="779" width="205" height="32" rx="16" fill="#fff" stroke="#0f172a" stroke-width="5"/>
-    <circle cx="515" cy="795" r="9" fill="#0068b7"/>
-    <circle cx="600" cy="795" r="9" fill="#00a040"/>
-    <circle cx="680" cy="795" r="9" fill="#e5171f"/>
-    <!-- Separate Nodes for Y14 Yotsubashi (515,865) and M19 Shinsaibashi (680,865) -->
-    <circle cx="515" cy="865" r="11" fill="#fff" stroke="#0068b7" stroke-width="6"/>
-    <circle cx="680" cy="865" r="11" fill="#fff" stroke="#e5171f" stroke-width="6"/>
-    <!-- NAMBA MEGA HUB -->
-    <rect x="492" y="920" width="212" height="40" rx="20" fill="#fef08a" stroke="#0f172a" stroke-width="6"/>
-    <circle cx="515" cy="940" r="11" fill="#0068b7"/>
-    <circle cx="600" cy="940" r="11" fill="#ed6c00"/>
-    <circle cx="680" cy="940" r="11" fill="#e5171f"/>
-    <!-- Daikokucho -->
-    <rect x="498" y="1032" width="198" height="26" rx="13" fill="#fff" stroke="#0f172a" stroke-width="4"/>
-    <circle cx="515" cy="1045" r="8" fill="#0068b7"/>
-    <circle cx="680" cy="1045" r="8" fill="#e5171f"/>
-    <!-- Ebisucho -->
-    <circle cx="930" cy="1075" r="14" fill="#fff" stroke="#009944" stroke-width="7"/>
-    <!-- Separate Distinct Nodes for NK03 Shin-Imamiya (600,1135) and M22 Dobutsuen-mae (680,1135) -->
-    <circle cx="600" cy="1135" r="12" fill="#fff" stroke="#ed6c00" stroke-width="6"/>
-    <circle cx="680" cy="1135" r="12" fill="#fff" stroke="#e5171f" stroke-width="6"/>
-    <!-- Tennoji / Tennoji-ekimae -->
-    <circle cx="1060" cy="1135" r="16" fill="#fff" stroke="#e5171f" stroke-width="7"/>
-    <!-- Tengachaya -->
-    <circle cx="600" cy="1255" r="16" fill="#fde047" stroke="#0f172a" stroke-width="6"/>
-
-    <!-- 3 HOME STATIONS -->
-    <circle cx="515" cy="1375" r="15" fill="#0068b7" stroke="#fff" stroke-width="5"/>
-    <circle cx="700" cy="1400" r="14" fill="#009944" stroke="#fff" stroke-width="5"/>
-    <circle cx="600" cy="1490" r="16" fill="#ed6c00" stroke="#fff" stroke-width="5"/>
-    <circle cx="700" cy="1490" r="15" fill="#009944" stroke="#fff" stroke-width="5"/>
-  </svg>
-
-  <!-- ==================== 3. LARGE READABLE STATION LABELS ==================== -->
-  <!-- Shin-Osaka -->
-  <div class="st-node major" style="left: 706px; top: 282px;">
-    <span class="badge b-m">M13</span>
-    <span class="badge b-jr">JR</span>
-    <div class="st-txt"><span class="jp">新大阪 (新幹線)</span><span class="en">Shin-Osaka (Shinkansen)</span></div>
-  </div>
-
-  <!-- Umeda -->
-  <div class="st-node major" style="left: 705px; top: 538px;">
-    <span class="badge b-m">M16</span>
-    <span class="badge b-jr">JR</span>
-    <div class="st-txt"><span class="jp">梅田・大阪駅</span><span class="en">Umeda / Osaka</span></div>
-  </div>
-
-  <!-- Nishi-Umeda -->
-  <div class="st-node" style="left: 335px; top: 552px;">
-    <span class="badge b-y">Y11</span>
-    <div class="st-txt"><span class="jp">西梅田</span><span class="en">Nishi-Umeda</span></div>
-  </div>
-
-  <!-- Yodoyabashi -->
-  <div class="st-node" style="left: 705px; top: 622px;">
-    <span class="badge b-m">M17</span>
-    <div class="st-txt"><span class="jp">淀屋橋 (京阪線)</span><span class="en">Yodoyabashi</span></div>
-  </div>
-
-  <!-- Nishikujo -->
-  <div class="st-node" style="left: 392px; top: 668px;">
-    <span class="badge b-jr">JR</span>
-    <div class="st-txt"><span class="jp">西九条</span><span class="en">Nishikujo</span></div>
-  </div>
-
-  <!-- Bentencho -->
-  <div class="st-node" style="left: 285px; top: 730px;">
-    <span class="badge b-c">C13</span>
-    <span class="badge b-jr">JR</span>
-    <div class="st-txt"><span class="jp">弁天町</span><span class="en">Bentencho</span></div>
-  </div>
-
-  <!-- Hommachi -->
-  <div class="st-node major" style="left: 712px; top: 760px;">
-    <span class="badge b-y">Y13</span>
-    <span class="badge b-m">M18</span>
-    <span class="badge b-c">C16</span>
-    <div class="st-txt"><span class="jp">本町 (中央線乗換)</span><span class="en">Hommachi</span></div>
-  </div>
-
-  <!-- SEPARATE STATION LABELS FOR Y14 YOTSUBASHI & M19 SHINSAIBASHI -->
-  <div class="st-node" style="left: 335px; top: 838px;">
-    <span class="badge b-y">Y14</span>
-    <div class="st-txt">
-      <span class="jp">四ツ橋</span>
-      <span class="en">Yotsubashi</span>
-    </div>
-  </div>
-
-  <div class="st-node" style="left: 702px; top: 838px;">
-    <span class="badge b-m">M19</span>
-    <div class="st-txt">
-      <span class="jp">心斎橋</span>
-      <span class="en">Shinsaibashi</span>
-    </div>
-  </div>
-
-  <!-- NAMBA -->
-  <div class="st-node major" style="left: 268px; top: 912px;">
-    <span class="badge b-nk">NK01</span>
-    <span class="badge b-y">Y15</span>
-    <span class="badge b-m">M20</span>
-    <div class="st-txt"><span class="jp">なんば (難波)</span><span class="en">NAMBA (Direct 10 min)</span></div>
-  </div>
-
-  <!-- Daikokucho -->
-  <div class="st-node" style="left: 318px; top: 1020px;">
-    <span class="badge b-y">Y16</span>
-    <span class="badge b-m">M21</span>
-    <div class="st-txt"><span class="jp">大国町</span><span class="en">Daikokucho</span></div>
-  </div>
-
-  <!-- [FIX 3] SEPARATE STATION LABELS FOR SHIN-IMAMIYA (NK03/JR) & DOBUTSUEN-MAE (M22) -->
-  <!-- Left of Nankai Line (600, 1135): Shin-Imamiya -->
-  <div class="st-node" style="left: 365px; top: 1105px;">
-    <span class="badge b-nk">NK03</span>
-    <span class="badge b-jr">JR</span>
-    <div class="st-txt">
-      <span class="jp">新今宮</span>
-      <span class="en">Shin-Imamiya</span>
-    </div>
-  </div>
-
-  <!-- Right of Midosuji Line (680, 1135): M22 Dobutsuen-mae -->
-  <div class="st-node" style="left: 698px; top: 1082px;">
-    <span class="badge b-m">M22</span>
-    <div class="st-txt">
-      <span class="jp">動物園前</span>
-      <span class="en">Dobutsuen-mae</span>
-    </div>
-  </div>
-
-  <!-- Ebisucho -->
-  <div class="st-node" style="left: 950px; top: 1045px;">
-    <span class="badge b-hn">HN51</span>
-    <div class="st-txt"><span class="jp">恵美須町</span><span class="en">Ebisucho</span></div>
-  </div>
-
-  <!-- Tennoji / Tennoji-ekimae (HN01) -->
-  <div class="st-node major" style="left: 805px; top: 1144px;">
-    <span class="badge b-m">M23</span>
-    <span class="badge b-hn">HN01</span>
-    <span class="badge b-jr">JR</span>
-    <div class="st-txt">
-      <span class="jp">天王寺 / 天王寺駅前</span>
-      <span class="en">Tennoji / Tennoji-ekimae</span>
-    </div>
-  </div>
-
-  <!-- Tengachaya -->
-  <div class="st-node major" style="left: 280px; top: 1185px; border-color:#d97706;">
-    <span class="badge b-nk">NK05</span>
-    <div class="st-txt"><span class="jp">天下茶屋 (急行⇔普通 乗換)</span><span class="en">Tengachaya (Transfer Hub)</span></div>
-  </div>
-
-  <!-- === 3 NEAREST STATIONS TO HOUSE === -->
-  <!-- 1. Tamade (Y19) - 11 min walk + EV badge (Exit 5) -->
-  <div class="st-node home-st" style="left: 482px; top: 1298px; border-color: var(--c-yotsubashi);">
-    <span class="badge b-y">Y19</span>
-    <div class="st-txt"><span class="jp">玉出駅 (徒歩11分)</span><span class="en">Tamade (Exit 5 / Exit 3 EV · 11 min)</span></div>
-    <span class="ev-tag">🛗 3番口EV</span>
-  </div>
-
-  <!-- [FIX 2] 2. Higashi-Kohama (HN61) -->
-  <div class="st-node home-st" style="left: 725px; top: 1362px; border-color: var(--c-hankai);">
-    <span class="badge b-hn">HN61</span>
-    <div class="st-txt">
-      <span class="jp">東粉浜 (阪堺電車・徒歩7分)</span>
-      <span class="en">Higashi-Kohama (HN61) · 7 min walk</span>
-    </div>
-  </div>
-
-  <!-- 3. Sumiyoshitaisha (NK08) / Sumiyoshitoriimae (HN12) -->
-  <div class="st-node home-st" style="left: 725px; top: 1455px;">
-    <span class="badge b-nk">NK08</span>
-    <span class="badge b-hn">HN12</span>
-    <div class="st-txt">
-      <span class="jp">住吉大社駅 / 住吉鳥居前 (徒歩5分)</span>
-      <span class="en">Sumiyoshitaisha (NK08) / Torii-mae (HN12) · 5 min walk</span>
-    </div>
-    <span class="local-tag">普通のみ Local Only</span>
-    <span class="ev-tag">🛗 EV有</span>
-  </div>
-
-  <!-- [FIX 1] KIX Transfer Callout (Exact Requested JP & EN Text for Going to KIX Airport) -->
-  <div class="transfer-banner">
-    <div class="tb-head">✈️ 関西空港(KIX)へのアクセス / To Kansai Airport (KIX):</div>
-    <div class="tb-body">住吉大社駅から<strong>普通列車</strong>で<strong>天下茶屋</strong>へ。<strong>天下茶屋</strong>で<strong>空港急行</strong>に乗換！</div>
-    <div class="tb-en">👉 Take a <strong>local train</strong> to <strong>Tengachaya (NK05)</strong>, then transfer to an <strong>Airport Express</strong>.</div>
-  </div>
-
-  <!-- ==================== 4. GIANT HOUSE HUB ==================== -->
-  <div class="house-box">
-    <div class="house-top">
-      <div class="house-icon">🏠<span>HOUSE</span></div>
-      <div class="house-titles">
-        <span class="here-badge">📍 YOUR STAY / 当施設</span>
-        <h2>Vollmond Suminoe</h2>
-        <p>フォルモント住之江 101</p>
+    <!-- ==================== HERO INTRO ==================== -->
+    <section class="intro-card">
+      <div class="intro-badge" data-i18n="heroBadge">Vollmond Suminoe 101 公式アクセスガイド</div>
+      <h1 class="intro-title" data-i18n="heroTitle">🚃 関西路線図 ＆ 主要エリア乗換ナビ</h1>
+      <p class="intro-desc" data-i18n="heroDesc">最寄り3路線（南海本線・阪堺電車・Osaka Metro四つ橋線）から大阪・京都・奈良・神戸・関空までスムーズにアクセスできます。路線図内の駅をタップすると乗換メモが表示されます。</p>
+      <div class="hero-chips">
+        <span class="hero-chip nk" data-i18n="chipNamba">⚡ 難波 直通10分</span>
+        <span class="hero-chip hn" data-i18n="chipTsuten">🚋 通天閣・天王寺 直通18分</span>
+        <span class="hero-chip y" data-i18n="chipUmeda">🏙️ 梅田 直通22分</span>
+        <span class="hero-chip kix" data-i18n="chipKix">✈️ 関空 (KIX) 約45分</span>
       </div>
-    </div>
-    <div class="house-lines">
-      <div class="hl-item nk">
-        <div class="hl-left">① 南海本線 Nankai Line<small>住吉大社駅(NK08) ※普通のみ停車 🛗EV有</small></div>
-        <div class="hl-right">徒歩 5分<small>5 min walk</small></div>
+    </section>
+
+    <!-- ==================== SECTION 1: 3 NEAREST LINES ==================== -->
+    <section class="sec-card" id="lines" data-sec="lines">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <div class="sec-ico">🚃</div>
+          <div>
+            <h2 class="sec-title" data-i18n="secLinesTitle">最寄り3路線の使い分け ＆ 駅ポイント</h2>
+            <p class="sec-sub" data-i18n="secLinesSub">目的地に合わせて3つの最寄り駅を使い分けると移動がとても快適です</p>
+          </div>
+        </div>
       </div>
-      <div class="hl-item hn">
-        <div class="hl-left">② 阪堺電車 Hankai Tram 🚋<small>住吉鳥居前(HN12)→天王寺駅前(HN01) / 東粉浜(HN61)</small></div>
-        <div class="hl-right">徒歩 5〜7分<small>5–7 min walk</small></div>
+
+      <div class="lines-grid">
+        <!-- 1. Nankai Main Line -->
+        <article class="line-card nk">
+          <div class="line-card-head">
+            <span class="line-badge nk" data-i18n="l1Badge">① 南海本線 NK</span>
+            <span class="walk-pill" data-i18n="l1Walk">徒歩 5分</span>
+          </div>
+          <div>
+            <div class="station-main-name" data-i18n="l1Station">住吉大社駅 (NK08)</div>
+            <div class="station-jp-hint" data-i18n="l1JpHint">最寄りメイン駅</div>
+          </div>
+          <div class="line-tags">
+            <span class="mini-tag warn" data-i18n="l1Local">⚠️ 普通列車のみ停車</span>
+            <span class="mini-tag ev" data-i18n="l1Ev">🛗 エレベーター有</span>
+          </div>
+          <p class="line-desc" data-i18n="l1Desc"><strong>難波（直通10分）</strong>・<strong>関西国際空港（天下茶屋乗換 約45分）</strong>・<strong>奈良・神戸・USJ</strong>方面に最速で便利です。</p>
+          <a class="map-link-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E6%B5%B7+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE%E9%A7%85" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenStationMap">📍 駅をGoogleマップで見る</a>
+        </article>
+
+        <!-- 2. Hankai Tramway -->
+        <article class="line-card hn">
+          <div class="line-card-head">
+            <span class="line-badge hn" data-i18n="l2Badge">② 阪堺電車 HN</span>
+            <span class="walk-pill" data-i18n="l2Walk">徒歩 5〜7分</span>
+          </div>
+          <div>
+            <div class="station-main-name" data-i18n="l2Station">住吉鳥居前 (HN12) / 東粉浜 (HN61)</div>
+            <div class="station-jp-hint" data-i18n="l2JpHint">大阪唯一のレトロ路面電車</div>
+          </div>
+          <div class="line-tags">
+            <span class="mini-tag" data-i18n="l2Direct">🚋 天王寺・恵美須町へ直通</span>
+          </div>
+          <p class="line-desc" data-i18n="l2Desc"><strong>通天閣・新世界（恵美須町 HN51）</strong>や<strong>天王寺駅前 (HN01)</strong>へ直通約18分。天王寺行きは<strong>住吉鳥居前 (HN12)</strong>からの乗車が直通で便利です。</p>
+          <a class="map-link-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E5%A0%BA%E9%9B%BB%E8%BB%8A+%E4%BD%8F%E5%90%89%E9%B3%A5%E5%B1%85%E5%89%8D%E9%A7%85" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenStationMap">📍 駅をGoogleマップで見る</a>
+        </article>
+
+        <!-- 3. Osaka Metro Yotsubashi Line -->
+        <article class="line-card y">
+          <div class="line-card-head">
+            <span class="line-badge y" data-i18n="l3Badge">③ 四つ橋線 Y</span>
+            <span class="walk-pill" data-i18n="l3Walk">徒歩 11分</span>
+          </div>
+          <div>
+            <div class="station-main-name" data-i18n="l3Station">玉出駅 (Y19)</div>
+            <div class="station-jp-hint" data-i18n="l3JpHint">Osaka Metro 地下鉄ネットワーク</div>
+          </div>
+          <div class="line-tags">
+            <span class="mini-tag" data-i18n="l3Exit5">5番出口が最寄り</span>
+            <span class="mini-tag ev" data-i18n="l3Exit3">🛗 3番出口にEV有</span>
+          </div>
+          <p class="line-desc" data-i18n="l3Desc"><strong>梅田（西梅田 Y11 直通22分）</strong>・心斎橋（四ツ橋）へ1本。本町 (Y13) で中央線に乗換えると<strong>海遊館・大阪城</strong>もスムーズです。</p>
+          <a class="map-link-btn" href="https://www.google.com/maps/search/?api=1&query=Osaka+Metro+%E7%8E%89%E5%87%BA%E9%A7%85" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenStationMap">📍 駅をGoogleマップで見る</a>
+        </article>
       </div>
-      <div class="hl-item y">
-        <div class="hl-left">③ 地下鉄 四つ橋線 Yotsubashi<small>玉出駅(Y19) 5番出口(最寄)・3番出口(🛗EV有)</small></div>
-        <div class="hl-right">徒歩 11分<small>11 min walk</small></div>
+
+      <!-- KIX Transfer Alert Banner -->
+      <div class="kix-callout">
+        <div class="kix-callout-title" data-i18n="kixBannerTitle">✈️ 【重要】関西国際空港 (KIX) ⇔ 当施設の乗換ポイント</div>
+        <div class="kix-callout-body" data-i18n="kixBannerGo"><strong>宿 → 関空：</strong> 住吉大社駅 (NK08) から<strong>普通列車</strong>で2駅の<strong>天下茶屋駅 (NK05)</strong>へ。天下茶屋で<strong>空港急行</strong>に乗換えて関西空港へ（計 約45分）。</div>
+        <div class="kix-callout-sub" data-i18n="kixBannerBack"><strong>関空 → 宿：</strong> 空港急行で<strong>天下茶屋駅 (NK05)</strong>まで乗り、<strong>普通列車（和歌山市・羽倉崎方面）</strong>に乗換えて2駅目の住吉大社駅 (NK08) で下車してください。</div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- ==================== 5. BIG TOURIST SPOT CARDS ==================== -->
-
-  <!-- (1) SUMIYOSHI TAISHA (5 min walk) -->
-  <div class="spot-block gold-border" style="left: 725px; top: 1545px; width: 520px; flex-direction: row; height: 175px;">
-    <div class="spot-photo" style="width: 215px; height: 100%; flex-shrink: 0;">
-      <img src="assets/sumiyoshi.jpg" alt="Sumiyoshi Taisha">
-      <span class="pill-direct" style="background:#d97706;">⛩️ 徒歩5分 / 5 min</span>
-    </div>
-    <div class="spot-caption" style="display:flex; flex-direction:column; justify-content:center; padding: 12px 18px; width: 305px;">
-      <div style="font-size:25px; font-weight:900; color:var(--navy-dark); line-height:1.15; white-space:nowrap;">住吉大社・路面電車</div>
-      <div style="font-size:21px; font-weight:900; color:#b45309; margin-top:3px; white-space:nowrap;">Sumiyoshi Taisha</div>
-      <div class="sub-info" style="margin-top:4px;">住吉大社 / 스미요시 타이샤</div>
-      <div style="margin-top:8px; background:var(--navy-dark); color:#fde047; font-size:15px; font-weight:900; padding:5px 12px; border-radius:8px; white-space:nowrap; width:fit-content;">
-        🚶 施設から徒歩 5分 (5 min walk)
+    <!-- ==================== SECTION 2: INTERACTIVE 4-LANGUAGE SVG ROUTE MAP ==================== -->
+    <section class="sec-card" id="network" data-sec="network">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <div class="sec-ico">🗺️</div>
+          <div>
+            <h2 class="sec-title" data-i18n="secMapTitle">インタラクティブ関西路線図</h2>
+            <p class="sec-sub" data-i18n="secMapSub">路線ボタンで強調表示・駅をタップすると行き方メモを表示します</p>
+          </div>
+        </div>
+        <button type="button" class="zoom-toggle-btn" id="zoomToggleBtn" onclick="toggleMapZoom()" data-i18n="btnZoomIn">🔍 拡大表示</button>
       </div>
-    </div>
-  </div>
 
-  <!-- (2) NAMBA & KUROMON (Direct 10 min) -->
-  <div class="spot-block gold-border" style="left: 28px; top: 965px; width: 230px;">
-    <div class="spot-photo" style="height: 125px;">
-      <img src="assets/namba_kuromon.jpg" alt="Namba">
-      <span class="pill-direct">⚡ 直通 DIRECT</span>
-      <span class="pill-time">⏱ 10 min</span>
-    </div>
-    <div class="spot-caption">
-      <div class="big-title" style="font-size:22px;"><span>Namba</span><span class="jp-name" style="font-size:19px;">難波・黒門</span></div>
-      <div class="sub-info" style="font-size:13px;">道頓堀・黒門市場 / 도톤보리</div>
-    </div>
-  </div>
+      <div class="map-toolbar">
+        <div class="line-filter-bar" id="lineFilterBar">
+          <button type="button" class="lf-btn active" data-line="all" onclick="filterLine('all')" data-i18n="lfAll">全路線</button>
+          <button type="button" class="lf-btn" data-line="nk" onclick="filterLine('nk')"><span class="lf-dot" style="background:var(--c-nankai);"></span><span data-i18n="lfNankai">NK 南海本線</span></button>
+          <button type="button" class="lf-btn" data-line="hn" onclick="filterLine('hn')"><span class="lf-dot" style="background:var(--c-hankai);"></span><span data-i18n="lfHankai">HN 阪堺電車</span></button>
+          <button type="button" class="lf-btn" data-line="y" onclick="filterLine('y')"><span class="lf-dot" style="background:var(--c-yotsubashi);"></span><span data-i18n="lfYotsubashi">Y 四つ橋線</span></button>
+          <button type="button" class="lf-btn" data-line="m" onclick="filterLine('m')"><span class="lf-dot" style="background:var(--c-midosuji);"></span><span data-i18n="lfMidosuji">M 御堂筋線</span></button>
+          <button type="button" class="lf-btn" data-line="c" onclick="filterLine('c')"><span class="lf-dot" style="background:var(--c-chuo);"></span><span data-i18n="lfChuo">C 中央線</span></button>
+          <button type="button" class="lf-btn" data-line="jr" onclick="filterLine('jr')"><span class="lf-dot" style="background:var(--c-jr);"></span><span data-i18n="lfJr">JR・私鉄</span></button>
+        </div>
+      </div>
 
-  <!-- (3) KAIYUKAN AQUARIUM (30 min) -->
-  <div class="spot-block" style="left: 28px; top: 735px; width: 230px;">
-    <div class="spot-photo" style="height: 120px;">
-      <img src="assets/kaiyukan.jpg" alt="Kaiyukan">
-      <span class="pill-time">⏱ 30 min</span>
-    </div>
-    <div class="spot-caption">
-      <div class="big-title" style="font-size:23px;"><span>Kaiyukan</span><span class="jp-name" style="font-size:20px;">海遊館</span></div>
-      <div class="sub-info">大阪港駅 (C11) / 해유관</div>
-    </div>
-  </div>
+      <div class="svg-stage" id="svgStage">
+        <div class="svg-canvas-wrap">
+          <svg class="network-svg" id="routeSvg" viewBox="0 0 1120 1185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vollmond Suminoe 101 Kansai Transit Network">
+            <defs>
+              <pattern id="subtleGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+              </pattern>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f5e7b2"/>
+                <stop offset="100%" stop-color="#d4af37"/>
+              </linearGradient>
+              <linearGradient id="houseBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#222d3f"/>
+                <stop offset="100%" stop-color="#121822"/>
+              </linearGradient>
+            </defs>
 
-  <!-- (4) USJ (40 min) -->
-  <div class="spot-block" style="left: 28px; top: 510px; width: 230px;">
-    <div class="spot-photo" style="height: 120px;">
-      <img src="assets/usj.jpg" alt="USJ">
-      <span class="pill-time">⏱ 40 min</span>
-    </div>
-    <div class="spot-caption">
-      <div class="big-title"><span>USJ</span><span class="jp-name">ユニバ</span></div>
-      <div class="sub-info">环球影城 / 유니버설 스튜디오</div>
-    </div>
-  </div>
+            <rect x="0" y="0" width="1120" height="1185" fill="url(#subtleGrid)"/>
 
-  <!-- (5) KOBE (50 min) -->
-  <div class="spot-block" style="left: 28px; top: 295px; width: 230px;">
-    <div class="spot-photo" style="height: 115px;">
-      <img src="assets/kobe.jpg" alt="Kobe">
-      <span class="pill-time">⏱ 50 min</span>
-    </div>
-    <div class="spot-caption">
-      <div class="big-title"><span>Kobe</span><span class="jp-name">神戸</span></div>
-      <div class="sub-info">神户港 / 고베 (阪神・JR線)</div>
-    </div>
-  </div>
+            <!-- ==================== TRANSIT LINES ==================== -->
+            <!-- JR / Shinkansen / Private Railways -->
+            <g class="net-line" data-lines="jr">
+              <!-- Shinkansen (Y=145) -->
+              <path d="M 48 145 L 920 145" stroke="#64748b" stroke-width="9" fill="none"/>
+              <path d="M 48 145 L 920 145" stroke="#0f172a" stroke-width="4" stroke-dasharray="14 10" fill="none"/>
+              <!-- Itami Airport Access (Umeda 645,265 -> Itami 218,75) -->
+              <path d="M 645 265 L 430 155 L 330 75 L 220 75" stroke="#94a3b8" stroke-width="6" stroke-dasharray="10 7" fill="none"/>
+              <!-- Kobe Line (Umeda 645,265 -> West 220,265) -->
+              <path d="M 645 265 L 220 265" stroke="#94a3b8" stroke-width="7" fill="none"/>
+              <!-- Kyoto Lines (JR from Umeda & Keihan from Yodoyabashi) -->
+              <path d="M 645 265 L 785 265 L 875 108 L 908 108" stroke="#94a3b8" stroke-width="7" stroke-dasharray="12 7" fill="none"/>
+              <path d="M 645 365 L 810 365 L 888 132 L 908 132" stroke="#94a3b8" stroke-width="6" fill="none"/>
+              <!-- JR Osaka Loop Line -->
+              <path d="M 645 265 L 340 265 Q 285 265 285 320 L 285 760 Q 285 815 340 815 L 835 815 Q 885 815 885 765 L 885 320 Q 885 265 830 265 L 645 265"
+                    stroke="#64748b" stroke-width="9" fill="none"/>
+              <path d="M 645 265 L 340 265 Q 285 265 285 320 L 285 760 Q 285 815 340 815 L 835 815 Q 885 815 885 765 L 885 320 Q 885 265 830 265 L 645 265"
+                    stroke="#e2e8f0" stroke-width="3" stroke-dasharray="13 10" fill="none"/>
+              <!-- JR Yumesaki Branch to USJ -->
+              <path d="M 285 415 L 220 415" stroke="#cbd5e1" stroke-width="9" fill="none"/>
+              <!-- Nara Lines (Kintetsu from Namba + JR from Tennoji) -->
+              <path d="M 645 660 L 758 660 L 820 885 L 908 885" stroke="#94a3b8" stroke-width="6" stroke-dasharray="10 7" fill="none"/>
+              <path d="M 885 815 L 930 815 L 950 885" stroke="#94a3b8" stroke-width="7" fill="none"/>
+            </g>
 
-  <!-- (6) UMEDA & SHIN-OSAKA (Direct 22 min) -->
-  <div class="spot-block gold-border" style="left: 915px; top: 332px; width: 315px;">
-    <div class="spot-photo" style="height: 122px;">
-      <img src="assets/umeda_shinosaka.jpg" alt="Umeda">
-      <span class="pill-direct">⚡ 直通 DIRECT</span>
-      <span class="pill-time">⏱ 22 min</span>
-    </div>
-    <div class="spot-caption">
-      <div class="big-title"><span>Umeda</span><span class="jp-name">梅田・大阪</span></div>
-      <div class="sub-info">四つ橋線で西梅田へ直通1本！</div>
-    </div>
-  </div>
+            <!-- Osaka Metro Chuo Line (Green, Y=495) -->
+            <g class="net-line" data-lines="c">
+              <path d="M 220 495 L 908 495" stroke="#22c55e" stroke-width="11" stroke-linecap="round" fill="none"/>
+            </g>
 
-  <!-- (7) KYOTO (60 min) -->
-  <div class="spot-block gold-border" style="left: 1245px; top: 185px; width: 325px;">
-    <div class="spot-photo" style="height: 145px;">
-      <img src="assets/kyoto.jpg" alt="Kyoto">
-      <span class="pill-time">⏱ 60 min</span>
-    </div>
-    <div class="spot-caption">
-      <div class="big-title"><span>Kyoto</span><span class="jp-name">京都</span></div>
-      <div class="sub-info">金閣寺・伏見稲荷 / 교토 (JR・京阪)</div>
-    </div>
-  </div>
+            <!-- Nankai Main Line (Orange, X=540) + Airport Express Bypass -->
+            <g class="net-line" data-lines="nk">
+              <path d="M 540 660 L 540 1110 Q 540 1142 508 1142 L 420 1142" stroke="#f97316" stroke-width="13" stroke-linecap="round" fill="none"/>
+              <!-- Airport Express Bypass Curve: Tengachaya (540,905) -> KIX (420,1130) -->
+              <path d="M 540 905 Q 488 940 488 1030 L 488 1105 Q 488 1128 465 1128 L 420 1128"
+                    stroke="#fb923c" stroke-width="6" stroke-dasharray="10 7" fill="none"/>
+            </g>
 
-  <!-- (8) OSAKA CASTLE PARK (35 min) -->
-  <div class="spot-block gold-border" style="left: 1245px; top: 650px; width: 325px;">
-    <div class="spot-photo" style="height: 145px;">
-      <img src="assets/osaka_castle.jpg" alt="Osaka Castle">
-      <span class="pill-time">⏱ 35 min</span>
-    </div>
-    <div class="spot-caption">
-      <div class="big-title"><span>Osaka Castle</span><span class="jp-name">大阪城公園</span></div>
-      <div class="sub-info">大阪城天守阁 / 오사카성 공원</div>
-    </div>
-  </div>
+            <!-- Osaka Metro Yotsubashi Line (Bright Blue, X=435) -->
+            <g class="net-line" data-lines="y">
+              <path d="M 435 975 L 435 300 L 645 265" stroke="#38bdf8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </g>
 
-  <!-- (9) TSUTENKAKU & TENNOJI -->
-  <div class="spot-block gold-border" style="left: 880px; top: 820px; width: 340px;">
-    <div class="spot-photo" style="height: 122px;">
-      <img src="assets/tsutenkaku.jpg" alt="Tsutenkaku">
-      <span class="pill-direct" style="background:#009944;">🚋 路面電車・南海</span>
-      <span class="pill-time">⏱ 18 min</span>
-    </div>
-    <div class="spot-caption">
-      <div class="big-title" style="font-size:23px;"><span>Tsutenkaku</span><span class="jp-name" style="font-size:20px;">通天閣・天王寺</span></div>
-      <div class="sub-info" style="color:#065f46; font-weight:900; font-size:12.5px;">※天王寺駅前(HN01)へは住吉鳥居前(HN12)から直通</div>
-    </div>
-  </div>
+            <!-- Osaka Metro Midosuji Line (Red, X=645) -->
+            <g class="net-line" data-lines="m">
+              <path d="M 645 145 L 645 815 L 885 815" stroke="#ef4444" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </g>
 
-  <!-- (10) NARA PARK (55 min) -->
-  <div class="spot-block gold-border" style="left: 1245px; top: 1150px; width: 325px;">
-    <div class="spot-photo" style="height: 140px;">
-      <img src="assets/nara.jpg" alt="Nara">
-      <span class="pill-time">⏱ 55 min</span>
-    </div>
-    <div class="spot-caption">
-      <div class="big-title"><span>Nara</span><span class="jp-name">奈良公園</span></div>
-      <div class="sub-info" style="font-size:13.5px;">難波・天王寺から近鉄/JR (Kintetsu / JR)</div>
-    </div>
-  </div>
+            <!-- Hankai Tramway (Emerald, X=745 -> Ebisucho & Tennoji-ekimae) -->
+            <g class="net-line" data-lines="hn">
+              <!-- Hankai Line: Sumiyoshitoriimae (745,1065) -> Higashi-Kohama (745,975) -> Ebisucho (790,745) -->
+              <path d="M 745 1095 L 745 920 L 790 745" stroke="#10b981" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <!-- Uemachi Line: Sumiyoshitoriimae (745,1065) -> East -> Tennoji-ekimae (885,815) -->
+              <path d="M 745 1065 L 885 1065 Q 920 1065 920 1020 L 920 865 L 885 815"
+                    stroke="#10b981" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </g>
 
-  <!-- ==================== 6. GIANT AIRPORT CARDS ==================== -->
-  <!-- KIX -->
-  <div class="airport-box" style="left: 28px; top: 1615px; width: 535px;">
-    <div class="plane-badge">✈️</div>
-    <div class="ap-text">
-      <h3>関西国際空港 Kansai Airport (KIX)</h3>
-      <div class="ap-sub">⏱ 約45分 (45 min) | 南海空港線 (天下茶屋 NK05 乗換)</div>
-    </div>
-  </div>
+            <!-- Walking Lines from Vollmond Suminoe 101 House Card (right edge x=335) -->
+            <g class="net-line" data-lines="nk hn y">
+              <!-- To Tamade (435,975) -->
+              <path d="M 335 985 L 435 975" stroke="#d4af37" stroke-width="6" stroke-dasharray="7 5" stroke-linecap="round" fill="none"/>
+              <!-- To Sumiyoshitaisha (540,1065) & Sumiyoshitoriimae (745,1065) -->
+              <path d="M 335 1040 L 420 1065 L 745 1065" stroke="#d4af37" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <!-- To Higashi-Kohama (745,975) -->
+              <path d="M 540 1065 L 650 1015 L 745 975" stroke="#d4af37" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/>
+            </g>
 
-  <!-- ITM -->
-  <div class="airport-box" style="left: 28px; top: 175px; width: 475px; border-color: #64748b;">
-    <div class="plane-badge" style="background:#475569;">✈️</div>
-    <div class="ap-text">
-      <h3 style="font-size:23px;">大阪空港 Osaka Airport (ITM)</h3>
-      <div class="ap-sub" style="font-size:15.5px; color:#cbd5e1;">⏱ 約55分 (55 min) | 伊丹空港 (梅田経由)</div>
-    </div>
-  </div>
+            <!-- ==================== HOUSE HUB CARD (BOTTOM-LEFT) ==================== -->
+            <g class="st-hit" data-station="house" data-lines="nk hn y" onclick="selectStation('house')">
+              <rect x="24" y="965" width="312" height="118" rx="16" fill="url(#houseBg)" stroke="url(#goldGrad)" stroke-width="3"/>
+              <rect x="38" y="979" width="128" height="22" rx="11" fill="#d4af37"/>
+              <text id="svgHouseBadge" x="102" y="994" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f141c">📍 YOUR STAY</text>
+              <text id="svgHouseTitle" x="38" y="1028" font-size="19" font-weight="900" fill="#ffffff">フォルモント住之江 101</text>
+              <text id="svgHouseSub" x="38" y="1050" font-size="12.5" font-weight="700" fill="#f5e7b2">Vollmond Suminoe 101</text>
+              <text id="svgHouseHint" x="38" y="1071" font-size="11.5" font-weight="600" fill="#cbd5e1">3路線へ徒歩 5〜11分</text>
+            </g>
 
-</div>
-</div>
-</div>
+            <!-- ==================== DESTINATION PILLS (OUTER RING) ==================== -->
+            <!-- Itami Airport (ITM) -->
+            <g class="st-hit" data-station="itm" data-lines="jr y m" onclick="selectStation('itm')">
+              <rect x="24" y="48" width="206" height="54" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+              <text id="svgDestItmMain" x="38" y="72" font-size="14" font-weight="800" fill="#f8fafc">🛫 伊丹空港 (ITM)</text>
+              <text id="svgDestItmSub" x="38" y="91" font-size="11.5" font-weight="700" fill="#cbd5e1">約55分 · 梅田経由</text>
+            </g>
 
-<script>
-  if (window.self !== window.top) {
-    document.body.classList.add('in-iframe');
-  }
+            <!-- Kobe -->
+            <g class="st-hit" data-station="kobe" data-lines="jr nk" onclick="selectStation('kobe')">
+              <rect x="24" y="238" width="206" height="54" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+              <text id="svgDestKobeMain" x="38" y="262" font-size="14" font-weight="800" fill="#f8fafc">⚓ 神戸・三宮</text>
+              <text id="svgDestKobeSub" x="38" y="281" font-size="11.5" font-weight="700" fill="#cbd5e1">約50分 · 阪神/JR</text>
+            </g>
 
-  function handleReturn(e) {
-    e.preventDefault();
-    if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
-      window.history.back();
-    } else {
-      window.location.href = 'index.html#routemap';
+            <!-- USJ -->
+            <g class="st-hit" data-station="usj" data-lines="jr nk y" onclick="selectStation('usj')">
+              <rect x="24" y="388" width="206" height="54" rx="12" fill="#1e293b" stroke="#d4af37" stroke-width="2"/>
+              <text id="svgDestUsjMain" x="38" y="412" font-size="14" font-weight="800" fill="#fef08a">🎢 USJ（ユニバ）</text>
+              <text id="svgDestUsjSub" x="38" y="431" font-size="11.5" font-weight="700" fill="#cbd5e1">約40分 · 西九条乗換</text>
+            </g>
+
+            <!-- Kaiyukan -->
+            <g class="st-hit" data-station="kaiyukan" data-lines="c y" onclick="selectStation('kaiyukan')">
+              <rect x="24" y="468" width="206" height="54" rx="12" fill="#122723" stroke="#22c55e" stroke-width="2"/>
+              <text id="svgDestKaiMain" x="38" y="492" font-size="14" font-weight="800" fill="#86efac">🦈 海遊館 (C11)</text>
+              <text id="svgDestKaiSub" x="38" y="511" font-size="11.5" font-weight="700" fill="#cbd5e1">約30分 · 本町乗換</text>
+            </g>
+
+            <!-- Kyoto -->
+            <g class="st-hit" data-station="kyoto" data-lines="jr y m" onclick="selectStation('kyoto')">
+              <rect x="904" y="86" width="194" height="62" rx="12" fill="#1e293b" stroke="#d4af37" stroke-width="2"/>
+              <text id="svgDestKyotoMain" x="918" y="113" font-size="14.5" font-weight="800" fill="#fef08a">⛩️ 京都エリア</text>
+              <text id="svgDestKyotoSub" x="918" y="134" font-size="11.5" font-weight="700" fill="#cbd5e1">約60分 · JR/京阪</text>
+            </g>
+
+            <!-- Osaka Castle -->
+            <g class="st-hit" data-station="castle" data-lines="c y jr" onclick="selectStation('castle')">
+              <rect x="904" y="466" width="194" height="58" rx="12" fill="#122723" stroke="#22c55e" stroke-width="2"/>
+              <text id="svgDestCastleMain" x="918" y="491" font-size="14" font-weight="800" fill="#86efac">🏯 大阪城公園</text>
+              <text id="svgDestCastleSub" x="918" y="511" font-size="11.5" font-weight="700" fill="#cbd5e1">約35分 · 中央線/JR</text>
+            </g>
+
+            <!-- Nara -->
+            <g class="st-hit" data-station="nara" data-lines="jr nk" onclick="selectStation('nara')">
+              <rect x="904" y="862" width="194" height="58" rx="12" fill="#1e293b" stroke="#d4af37" stroke-width="2"/>
+              <text id="svgDestNaraMain" x="918" y="887" font-size="14" font-weight="800" fill="#fef08a">🦌 奈良公園</text>
+              <text id="svgDestNaraSub" x="918" y="907" font-size="11.5" font-weight="700" fill="#cbd5e1">約55分 · 近鉄/JR</text>
+            </g>
+
+            <!-- Kansai Airport (KIX) -->
+            <g class="st-hit" data-station="kix" data-lines="nk" onclick="selectStation('kix')">
+              <rect x="24" y="1104" width="398" height="60" rx="14" fill="#2c170b" stroke="#f97316" stroke-width="2.5"/>
+              <text id="svgDestKixMain" x="42" y="1130" font-size="15.5" font-weight="900" fill="#fdba74">✈️ 関西国際空港 (KIX) · 約45分</text>
+              <text id="svgDestKixSub" x="42" y="1151" font-size="12" font-weight="700" fill="#fde68a">天下茶屋 (NK05) で空港急行に乗換</text>
+            </g>
+
+            <!-- ==================== STATION NODES + LABELS ==================== -->
+            <!-- 1. Shin-Osaka (645,145) -->
+            <g class="st-hit" data-station="shinosaka" data-lines="m jr" onclick="selectStation('shinosaka')">
+              <circle class="st-dot-ring" cx="645" cy="145" r="19" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <circle cx="645" cy="145" r="10" fill="#ffffff" stroke="#ef4444" stroke-width="5"/>
+              <rect x="665" y="120" width="34" height="17" rx="4" fill="#ef4444"/><text x="682" y="132" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">M13</text>
+              <rect x="703" y="120" width="24" height="17" rx="4" fill="#64748b"/><text x="715" y="132" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">JR</text>
+              <text id="st_shinosaka_main" x="665" y="154" font-size="14.5" font-weight="800" fill="#ffffff">新大阪 (新幹線)</text>
+              <text id="st_shinosaka_sub" x="665" y="170" font-size="11.5" font-weight="600" fill="#94a3b8">新幹線乗換</text>
+            </g>
+
+            <!-- 2. Umeda / Osaka (645,265) -->
+            <g class="st-hit" data-station="umeda" data-lines="m y jr" onclick="selectStation('umeda')">
+              <circle class="st-dot-ring" cx="645" cy="265" r="20" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <circle cx="645" cy="265" r="11" fill="#ffffff" stroke="#ef4444" stroke-width="5"/>
+              <rect x="664" y="202" width="34" height="17" rx="4" fill="#ef4444"/><text x="681" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">M16</text>
+              <rect x="702" y="202" width="24" height="17" rx="4" fill="#64748b"/><text x="714" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">JR</text>
+              <text id="st_umeda_main" x="664" y="236" font-size="15" font-weight="900" fill="#ffffff">梅田・大阪駅</text>
+              <text id="st_umeda_sub" x="664" y="252" font-size="11.5" font-weight="700" fill="#7dd3fc">西梅田へ直通22分</text>
+            </g>
+
+            <!-- 3. Nishi-Umeda (435,300) -->
+            <g class="st-hit" data-station="nishiumeda" data-lines="y" onclick="selectStation('nishiumeda')">
+              <circle class="st-dot-ring" cx="435" cy="300" r="18" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <circle cx="435" cy="300" r="9.5" fill="#ffffff" stroke="#38bdf8" stroke-width="5"/>
+              <rect x="383" y="280" width="32" height="17" rx="4" fill="#0284c7"/><text x="399" y="292" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Y11</text>
+              <text id="st_nishiumeda_main" x="415" y="313" text-anchor="end" font-size="14" font-weight="800" fill="#f8fafc">西梅田</text>
+              <text id="st_nishiumeda_sub" x="415" y="329" text-anchor="end" font-size="11.5" font-weight="700" fill="#7dd3fc">玉出から直通22分</text>
+            </g>
+
+            <!-- 4. Yodoyabashi (645,365) -->
+            <g class="st-hit" data-station="yodoyabashi" data-lines="m jr" onclick="selectStation('yodoyabashi')">
+              <circle class="st-dot-ring" cx="645" cy="365" r="17" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <circle cx="645" cy="365" r="8.5" fill="#ffffff" stroke="#ef4444" stroke-width="4.5"/>
+              <rect x="664" y="342" width="34" height="16" rx="4" fill="#ef4444"/><text x="681" y="354" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">M17</text>
+              <text id="st_yodoyabashi_main" x="664" y="374" font-size="13.5" font-weight="800" fill="#f8fafc">淀屋橋 (京阪)</text>
+              <text id="st_yodoyabashi_sub" x="664" y="389" font-size="11" font-weight="600" fill="#94a3b8">京都方面乗換</text>
+            </g>
+
+            <!-- 5. Nishikujo (285,415) -->
+            <g class="st-hit" data-station="nishikujo" data-lines="jr" onclick="selectStation('nishikujo')">
+              <circle class="st-dot-ring" cx="285" cy="415" r="17" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <circle cx="285" cy="415" r="9" fill="#ffffff" stroke="#64748b" stroke-width="4.5"/>
+              <rect x="303" y="392" width="24" height="16" rx="4" fill="#64748b"/><text x="315" y="404" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">JR</text>
+              <text id="st_nishikujo_main" x="303" y="423" font-size="13.5" font-weight="800" fill="#f8fafc">西九条</text>
+              <text id="st_nishikujo_sub" x="303" y="438" font-size="11" font-weight="600" fill="#94a3b8">USJ乗換</text>
+            </g>
+
+            <!-- 6. Bentencho (285,495) -->
+            <g class="st-hit" data-station="bentencho" data-lines="c jr" onclick="selectStation('bentencho')">
+              <circle class="st-dot-ring" cx="285" cy="495" r="18" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <circle cx="285" cy="495" r="9.5" fill="#ffffff" stroke="#22c55e" stroke-width="5"/>
+              <rect x="210" y="514" width="32" height="16" rx="4" fill="#16a34a"/><text x="226" y="526" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">C13</text>
+              <rect x="246" y="514" width="24" height="16" rx="4" fill="#64748b"/><text x="258" y="526" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">JR</text>
+              <text id="st_bentencho_main" x="270" y="546" text-anchor="end" font-size="13.5" font-weight="800" fill="#f8fafc">弁天町</text>
+              <text id="st_bentencho_sub" x="270" y="561" text-anchor="end" font-size="11" font-weight="600" fill="#94a3b8">中央線/JR</text>
+            </g>
+
+            <!-- 7. Hommachi Hub (435..645, 495) -->
+            <g class="st-hit" data-station="hommachi" data-lines="y m c" onclick="selectStation('hommachi')">
+              <rect class="st-dot-ring" x="415" y="476" width="250" height="38" rx="19" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <rect x="422" y="482" width="236" height="26" rx="13" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+              <circle cx="435" cy="495" r="7" fill="#0284c7"/>
+              <circle cx="540" cy="495" r="7" fill="#16a34a"/>
+              <circle cx="645" cy="495" r="7" fill="#ef4444"/>
+              <rect x="668" y="446" width="32" height="16" rx="4" fill="#0284c7"/><text x="684" y="458" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Y13</text>
+              <rect x="704" y="446" width="32" height="16" rx="4" fill="#16a34a"/><text x="720" y="458" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">C16</text>
+              <rect x="740" y="446" width="34" height="16" rx="4" fill="#ef4444"/><text x="757" y="458" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">M18</text>
+              <text id="st_hommachi_main" x="668" y="480" font-size="14.5" font-weight="900" fill="#ffffff">本町 (中央線乗換)</text>
+              <text id="st_hommachi_sub" x="668" y="518" font-size="11.5" font-weight="700" fill="#86efac">海遊館・大阪城方面</text>
+            </g>
+
+            <!-- 8. Yotsubashi (435,575) -->
+            <g class="st-hit" data-station="yotsubashi" data-lines="y" onclick="selectStation('yotsubashi')">
+              <circle class="st-dot-ring" cx="435" cy="575" r="17" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <circle cx="435" cy="575" r="8.5" fill="#ffffff" stroke="#38bdf8" stroke-width="4.5"/>
+              <rect x="383" y="553" width="32" height="16" rx="4" fill="#0284c7"/><text x="399" y="565" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Y14</text>
+              <text id="st_yotsubashi_main" x="415" y="585" text-anchor="end" font-size="13.5" font-weight="800" fill="#f8fafc">四ツ橋</text>
+              <text id="st_yotsubashi_sub" x="415" y="600" text-anchor="end" font-size="11" font-weight="600" fill="#94a3b8">心斎橋すぐ</text>
+            </g>
+
+            <!-- 9. Shinsaibashi (645,575) -->
+            <g class="st-hit" data-station="shinsaibashi" data-lines="m" onclick="selectStation('shinsaibashi')">
+              <circle class="st-dot-ring" cx="645" cy="575" r="17" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <circle cx="645" cy="575" r="8.5" fill="#ffffff" stroke="#ef4444" stroke-width="4.5"/>
+              <rect x="664" y="553" width="34" height="16" rx="4" fill="#ef4444"/><text x="681" y="565" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">M19</text>
+              <text id="st_shinsaibashi_main" x="664" y="585" font-size="13.5" font-weight="800" fill="#f8fafc">心斎橋</text>
+              <text id="st_shinsaibashi_sub" x="664" y="600" font-size="11" font-weight="600" fill="#94a3b8">ショッピング</text>
+            </g>
+
+            <!-- 10. NAMBA MEGA HUB (435..645, 660) -->
+            <g class="st-hit" data-station="namba" data-lines="nk y m jr" onclick="selectStation('namba')">
+              <rect class="st-dot-ring" x="413" y="638" width="254" height="44" rx="22" fill="none" stroke="#d4af37" stroke-width="3.5"/>
+              <rect x="420" y="644" width="240" height="32" rx="16" fill="#fef08a" stroke="#0f172a" stroke-width="3.5"/>
+              <circle cx="435" cy="660" r="8" fill="#0284c7"/>
+              <circle cx="540" cy="660" r="9" fill="#ea580c"/>
+              <circle cx="645" cy="660" r="8" fill="#ef4444"/>
+              <rect x="295" y="631" width="38" height="17" rx="4" fill="#ea580c"/><text x="314" y="643" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">NK01</text>
+              <rect x="337" y="631" width="32" height="17" rx="4" fill="#0284c7"/><text x="353" y="643" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Y15</text>
+              <rect x="373" y="631" width="34" height="17" rx="4" fill="#ef4444"/><text x="390" y="643" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">M20</text>
+              <text id="st_namba_main" x="407" y="667" text-anchor="end" font-size="16.5" font-weight="900" fill="#fef08a">なんば (難波)</text>
+              <text id="st_namba_sub" x="407" y="685" text-anchor="end" font-size="12" font-weight="800" fill="#fdba74">⚡ 南海で直通10分</text>
+            </g>
+
+            <!-- 11. Daikokucho (435..645, 740) -->
+            <g class="st-hit" data-station="daikokucho" data-lines="y m" onclick="selectStation('daikokucho')">
+              <rect class="st-dot-ring" x="415" y="724" width="250" height="32" rx="16" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <rect x="422" y="729" width="236" height="22" rx="11" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+              <circle cx="435" cy="740" r="6.5" fill="#0284c7"/>
+              <circle cx="645" cy="740" r="6.5" fill="#ef4444"/>
+              <rect x="341" y="722" width="32" height="16" rx="4" fill="#0284c7"/><text x="357" y="734" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Y16</text>
+              <rect x="377" y="722" width="34" height="16" rx="4" fill="#ef4444"/><text x="394" y="734" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">M21</text>
+              <text id="st_daikokucho_main" x="411" y="754" text-anchor="end" font-size="13.5" font-weight="800" fill="#f8fafc">大国町</text>
+              <text id="st_daikokucho_sub" x="411" y="769" text-anchor="end" font-size="11" font-weight="600" fill="#94a3b8">御堂筋線 対面乗換</text>
+            </g>
+
+            <!-- 12. Ebisucho / Tsutenkaku (790,745) -->
+            <g class="st-hit" data-station="ebisucho" data-lines="hn" onclick="selectStation('ebisucho')">
+              <circle class="st-dot-ring" cx="790" cy="745" r="18" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <circle cx="790" cy="745" r="9.5" fill="#ffffff" stroke="#10b981" stroke-width="5"/>
+              <rect x="810" y="718" width="40" height="17" rx="4" fill="#059669"/><text x="830" y="730" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">HN51</text>
+              <text id="st_ebisucho_main" x="810" y="751" font-size="14" font-weight="800" fill="#6ee7b7">恵美須町 (通天閣)</text>
+              <text id="st_ebisucho_sub" x="810" y="767" font-size="11" font-weight="600" fill="#cbd5e1">阪堺電車 直通18分</text>
+            </g>
+
+            <!-- 13. Shin-Imamiya (540,815) -->
+            <g class="st-hit" data-station="shinimamiya" data-lines="nk jr" onclick="selectStation('shinimamiya')">
+              <circle class="st-dot-ring" cx="540" cy="815" r="17" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <circle cx="540" cy="815" r="9.5" fill="#ffffff" stroke="#f97316" stroke-width="5"/>
+              <rect x="456" y="832" width="38" height="16" rx="4" fill="#ea580c"/><text x="475" y="844" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">NK03</text>
+              <rect x="498" y="832" width="24" height="16" rx="4" fill="#64748b"/><text x="510" y="844" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">JR</text>
+              <text id="st_shinimamiya_main" x="522" y="863" text-anchor="end" font-size="13.5" font-weight="800" fill="#f8fafc">新今宮</text>
+              <text id="st_shinimamiya_sub" x="522" y="878" text-anchor="end" font-size="11" font-weight="600" fill="#fdba74">JR環状線(USJ)乗換</text>
+            </g>
+
+            <!-- 14. Dobutsuen-mae (645,815) -->
+            <g class="st-hit" data-station="dobutsuen" data-lines="m" onclick="selectStation('dobutsuen')">
+              <circle class="st-dot-ring" cx="645" cy="815" r="17" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <circle cx="645" cy="815" r="9" fill="#ffffff" stroke="#ef4444" stroke-width="4.5"/>
+              <rect x="656" y="832" width="34" height="16" rx="4" fill="#ef4444"/><text x="673" y="844" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">M22</text>
+              <text id="st_dobutsuen_main" x="656" y="863" font-size="13.5" font-weight="800" fill="#f8fafc">動物園前</text>
+              <text id="st_dobutsuen_sub" x="656" y="878" font-size="11" font-weight="600" fill="#94a3b8">新世界すぐ</text>
+            </g>
+
+            <!-- 15. Tennoji / Tennoji-ekimae (885,815) -->
+            <g class="st-hit" data-station="tennoji" data-lines="m hn jr" onclick="selectStation('tennoji')">
+              <circle class="st-dot-ring" cx="885" cy="815" r="20" fill="none" stroke="#d4af37" stroke-width="3"/>
+              <circle cx="885" cy="815" r="11" fill="#ffffff" stroke="#ef4444" stroke-width="5"/>
+              <rect x="904" y="778" width="34" height="16" rx="4" fill="#ef4444"/><text x="921" y="790" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">M23</text>
+              <rect x="942" y="778" width="40" height="16" rx="4" fill="#059669"/><text x="962" y="790" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">HN01</text>
+              <rect x="986" y="778" width="24" height="16" rx="4" fill="#64748b"/><text x="998" y="790" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">JR</text>
+              <text id="st_tennoji_main" x="904" y="810" font-size="14.5" font-weight="900" fill="#ffffff">天王寺 / 天王寺駅前</text>
+              <text id="st_tennoji_sub" x="904" y="827" font-size="11.5" font-weight="700" fill="#6ee7b7">住吉鳥居前から直通</text>
+            </g>
+
+            <!-- 16. Tengachaya (540,905) - Transfer Hub -->
+            <g class="st-hit" data-station="tengachaya" data-lines="nk" onclick="selectStation('tengachaya')">
+              <circle class="st-dot-ring" cx="540" cy="905" r="20" fill="none" stroke="#d4af37" stroke-width="3.5"/>
+              <circle cx="540" cy="905" r="11" fill="#fde047" stroke="#0f172a" stroke-width="4"/>
+              <rect x="560" y="886" width="38" height="17" rx="4" fill="#ea580c"/><text x="579" y="898" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">NK05</text>
+              <text id="st_tengachaya_main" x="560" y="920" font-size="15" font-weight="900" fill="#fde047">天下茶屋</text>
+              <text id="st_tengachaya_sub" x="560" y="937" font-size="11.5" font-weight="800" fill="#fdba74">★ 急行⇔普通 乗換駅</text>
+            </g>
+
+            <!-- 17. HOME 1: Tamade (435,975) -->
+            <g class="st-hit" data-station="tamade" data-lines="y" onclick="selectStation('tamade')">
+              <circle class="st-dot-ring" cx="435" cy="975" r="20" fill="none" stroke="#d4af37" stroke-width="3.5"/>
+              <circle cx="435" cy="975" r="11" fill="#0284c7" stroke="#ffffff" stroke-width="4"/>
+              <rect x="383" y="892" width="32" height="17" rx="4" fill="#0284c7"/><text x="399" y="904" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Y19</text>
+              <text id="st_tamade_main" x="415" y="926" text-anchor="end" font-size="14.5" font-weight="900" fill="#7dd3fc">玉出駅 (徒歩11分)</text>
+              <text id="st_tamade_sub" x="415" y="943" text-anchor="end" font-size="11.5" font-weight="700" fill="#cbd5e1">5番出口最寄 / 3番口🛗EV</text>
+            </g>
+
+            <!-- 18. HOME 2: Higashi-Kohama (745,975) -->
+            <g class="st-hit" data-station="higashikohama" data-lines="hn" onclick="selectStation('higashikohama')">
+              <circle class="st-dot-ring" cx="745" cy="975" r="19" fill="none" stroke="#d4af37" stroke-width="3.5"/>
+              <circle cx="745" cy="975" r="10.5" fill="#10b981" stroke="#ffffff" stroke-width="4"/>
+              <rect x="765" y="947" width="40" height="17" rx="4" fill="#059669"/><text x="785" y="959" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">HN61</text>
+              <text id="st_higashikohama_main" x="765" y="981" font-size="14.5" font-weight="900" fill="#6ee7b7">東粉浜 (徒歩7分)</text>
+              <text id="st_higashikohama_sub" x="765" y="998" font-size="11.5" font-weight="700" fill="#cbd5e1">阪堺電車 · 恵美須町方面</text>
+            </g>
+
+            <!-- 19. HOME 3A: Sumiyoshitaisha (540,1065) -->
+            <g class="st-hit selected" data-station="sumiyoshitaisha" data-lines="nk" onclick="selectStation('sumiyoshitaisha')">
+              <circle class="st-dot-ring" cx="540" cy="1065" r="21" fill="none" stroke="#d4af37" stroke-width="3.5"/>
+              <circle cx="540" cy="1065" r="12" fill="#f97316" stroke="#ffffff" stroke-width="4"/>
+              <rect x="558" y="1084" width="38" height="17" rx="4" fill="#ea580c"/><text x="577" y="1096" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">NK08</text>
+              <text id="st_sumiyoshi_main" x="558" y="1119" font-size="15" font-weight="900" fill="#fdba74">住吉大社駅 (徒歩5分)</text>
+              <text id="st_sumiyoshi_sub" x="558" y="1136" font-size="11.5" font-weight="800" fill="#fca5a5">※普通のみ停車 · 🛗EV有</text>
+            </g>
+
+            <!-- 20. HOME 3B: Sumiyoshitoriimae (745,1065) -->
+            <g class="st-hit" data-station="toriimae" data-lines="hn" onclick="selectStation('toriimae')">
+              <circle class="st-dot-ring" cx="745" cy="1065" r="20" fill="none" stroke="#d4af37" stroke-width="3.5"/>
+              <circle cx="745" cy="1065" r="11" fill="#10b981" stroke="#ffffff" stroke-width="4"/>
+              <rect x="765" y="1084" width="40" height="17" rx="4" fill="#059669"/><text x="785" y="1096" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">HN12</text>
+              <text id="st_toriimae_main" x="765" y="1119" font-size="15" font-weight="900" fill="#6ee7b7">住吉鳥居前 (徒歩5分)</text>
+              <text id="st_toriimae_sub" x="765" y="1136" font-size="11.5" font-weight="700" fill="#cbd5e1">⛩️ 住吉大社目の前 · 天王寺直通</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="svg-hint-bar">
+        <span data-i18n="svgHintTap">👆 路線図の駅・スポットをタップすると詳細が下に表示されます</span>
+        <span data-i18n="svgHintZoom">🔍 文字が小さい場合は右上の「拡大表示」で横スクロールできます</span>
+      </div>
+
+      <!-- Dynamic Selected Station Info Card -->
+      <div class="station-info-box" id="stationInfoBox">
+        <div class="si-left">
+          <div class="si-head" id="siHead"></div>
+          <p class="si-desc" id="siDesc"></p>
+        </div>
+        <div class="si-time" id="siTime"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: AIRPORTS (KIX / ITM) ==================== -->
+    <section class="sec-card" id="airports" data-sec="airports">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <div class="sec-ico">✈️</div>
+          <div>
+            <h2 class="sec-title" data-i18n="secAirTitle">空港アクセス（関空 KIX・伊丹 ITM）</h2>
+            <p class="sec-sub" data-i18n="secAirSub">大きな荷物がある日も安心のスムーズ乗換ルート</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="airports-grid">
+        <!-- KIX -->
+        <article class="airport-card">
+          <div class="ap-head">
+            <div class="ap-title-row">
+              <div class="ap-ico">✈️</div>
+              <div>
+                <h3 class="ap-name" data-i18n="apKixName">関西国際空港 (KIX)</h3>
+                <div class="ap-jp" data-i18n="apKixJp">南海本線・南海空港線</div>
+              </div>
+            </div>
+            <span class="ap-time" data-i18n="time45m">約 45分</span>
+          </div>
+          <div class="route-steps" data-i18n="apKixRoute">
+            <strong>住吉大社駅 (NK08)</strong> →［南海 普通 2駅］→ <strong>天下茶屋 (NK05)</strong> →［空港急行 約35分］→ <strong>関西空港</strong>
+          </div>
+          <p class="ap-note" data-i18n="apKixNote">※住吉大社駅はエレベーター完備・普通列車のみ停車。特急「ラピート」を使う場合は天下茶屋で別途特急券を購入してください。</p>
+          <a class="map-link-btn" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&destination=%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&travelmode=transit" target="_blank" rel="noopener noreferrer" data-i18n="btnGoogleRoute">📍 Googleマップで経路検索</a>
+        </article>
+
+        <!-- ITM -->
+        <article class="airport-card itm">
+          <div class="ap-head">
+            <div class="ap-title-row">
+              <div class="ap-ico">🛫</div>
+              <div>
+                <h3 class="ap-name" data-i18n="apItmName">大阪国際空港 / 伊丹空港 (ITM)</h3>
+                <div class="ap-jp" data-i18n="apItmJp">四つ橋線・リムジンバス（梅田/難波経由）</div>
+              </div>
+            </div>
+            <span class="ap-time" data-i18n="time55m">約 55分</span>
+          </div>
+          <div class="route-steps" data-i18n="apItmRoute">
+            <strong>住吉大社駅 (NK08)</strong> →［南海 直通10分］→ <strong>難波</strong> →［空港リムジンバス 約30分］→ <strong>伊丹空港</strong><br>
+            <span style="color:var(--text-muted); font-size:0.78rem;">（または玉出駅から西梅田経由・大阪駅前バス利用）</span>
+          </div>
+          <p class="ap-note" data-i18n="apItmNote">※荷物が多い場合は難波（OCAT・なんば駅前）または大阪駅前から空港リムジンバスに乗ると座ったまま直行できて快適です。</p>
+          <a class="map-link-btn" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&destination=%E5%A4%A7%E9%98%AA%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&travelmode=transit" target="_blank" rel="noopener noreferrer" data-i18n="btnGoogleRoute">📍 Googleマップで経路検索</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: 10 PHOTO SIGHTSEEING SPOTS ==================== -->
+    <section class="sec-card" id="spots" data-sec="spots">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <div class="sec-ico">📸</div>
+          <div>
+            <h2 class="sec-title" data-i18n="secSpotsTitle">写真付き 主要観光スポット ＆ 乗換ガイド（10選）</h2>
+            <p class="sec-sub" data-i18n="secSpotsSub">利用する路線で絞り込み＆ワンタップでGoogleマップ経路を開けます</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="spot-filter-bar" id="spotFilterBar">
+        <button type="button" class="sf-btn active" data-filter="all" onclick="filterSpots('all')" data-i18n="sfAll">すべて (10)</button>
+        <button type="button" class="sf-btn" data-filter="direct" onclick="filterSpots('direct')" data-i18n="sfDirect">⚡ 徒歩・直通 (4)</button>
+        <button type="button" class="sf-btn" data-filter="nk" onclick="filterSpots('nk')" data-i18n="sfNk">🟠 南海本線 (4)</button>
+        <button type="button" class="sf-btn" data-filter="hn" onclick="filterSpots('hn')" data-i18n="sfHn">🟢 阪堺電車 (1)</button>
+        <button type="button" class="sf-btn" data-filter="y" onclick="filterSpots('y')" data-i18n="sfY">🔵 四つ橋線 (4)</button>
+      </div>
+
+      <div class="spots-grid" id="spotsGrid">
+
+        <!-- 1. Sumiyoshi Taisha -->
+        <article class="spot-card featured" data-tags="direct walk">
+          <div class="spot-media">
+            <img src="assets/sumiyoshi.jpg?v=2" alt="Sumiyoshi Taisha" width="720" height="537" loading="eager" decoding="async" onerror="retryImg(this)">
+            <span class="spot-badge-left walk" data-i18n="bWalk">⛩️ 徒歩すぐ</span>
+            <span class="spot-badge-right" data-i18n="timeWalk5m">徒歩 5分</span>
+          </div>
+          <div class="spot-body">
+            <div class="spot-title-row">
+              <h3 class="spot-title" data-i18n="sp1Title">住吉大社</h3>
+              <span class="spot-jp-sub" data-i18n="sp1Jp">⭐ ホストおすすめ</span>
+            </div>
+            <div class="spot-route-box" data-i18n="sp1Route">🚶 当施設から粉浜商店街・南海駅を抜けてすぐ（徒歩5分）</div>
+            <p class="spot-desc" data-i18n="sp1Desc">1800年以上の歴史を誇る大阪屈指のパワースポット。赤い反橋（太鼓橋）と路面電車が走る風景は朝のお散歩にも最高です。</p>
+            <div class="spot-footer">
+              <a class="spot-map-link" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&destination=%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE&travelmode=walking" target="_blank" rel="noopener noreferrer" data-i18n="btnGoogleRoute">📍 Googleマップで経路検索</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Namba & Kuromon -->
+        <article class="spot-card featured" data-tags="direct nk">
+          <div class="spot-media">
+            <img src="assets/namba_kuromon.jpg?v=2" alt="Namba and Kuromon Market" width="720" height="537" loading="eager" decoding="async" onerror="retryImg(this)">
+            <span class="spot-badge-left direct" data-i18n="bDirect">⚡ 乗換なし直通</span>
+            <span class="spot-badge-right" data-i18n="timeDirect10m">直通 10分</span>
+          </div>
+          <div class="spot-body">
+            <div class="spot-title-row">
+              <h3 class="spot-title" data-i18n="sp2Title">難波・道頓堀・黒門市場</h3>
+              <span class="spot-jp-sub" data-i18n="sp2Jp">NK01</span>
+            </div>
+            <div class="spot-route-box nk" data-i18n="sp2Route">🟠 南海本線：住吉大社駅 (NK08) →［普通 5駅・直通］→ なんば駅 (NK01)</div>
+            <p class="spot-desc" data-i18n="sp2Desc">グリコサインの道頓堀、食べ歩きの黒門市場、心斎橋エリアへ直通10分。奈良・神戸への乗換拠点にもなります。</p>
+            <div class="spot-footer">
+              <a class="spot-map-link" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&destination=%E9%81%93%E9%A0%93%E5%A0%80&travelmode=transit" target="_blank" rel="noopener noreferrer" data-i18n="btnGoogleRoute">📍 Googleマップで経路検索</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Tsutenkaku & Tennoji -->
+        <article class="spot-card featured" data-tags="direct hn">
+          <div class="spot-media">
+            <img src="assets/tsutenkaku.jpg?v=2" alt="Tsutenkaku and Tennoji" width="720" height="537" loading="eager" decoding="async" onerror="retryImg(this)">
+            <span class="spot-badge-left tram" data-i18n="bTram">🚋 路面電車 直通</span>
+            <span class="spot-badge-right" data-i18n="timeDirect18m">直通 18分</span>
+          </div>
+          <div class="spot-body">
+            <div class="spot-title-row">
+              <h3 class="spot-title" data-i18n="sp3Title">通天閣・新世界・天王寺</h3>
+              <span class="spot-jp-sub" data-i18n="sp3Jp">HN51 / HN01</span>
+            </div>
+            <div class="spot-route-box hn" data-i18n="sp3Route">🟢 阪堺電車：住吉鳥居前 (HN12) →［直通］→ 天王寺駅前 (HN01) ／ 東粉浜 (HN61) → 恵美須町 (HN51)</div>
+            <p class="spot-desc" data-i18n="sp3Desc">レトロな路面電車に揺られて通天閣・串カツの新世界、あべのハルカス（天王寺）へ直通アクセスできます。</p>
+            <div class="spot-footer">
+              <a class="spot-map-link" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&destination=%E9%80%9A%E5%A4%A9%E9%96%A3&travelmode=transit" target="_blank" rel="noopener noreferrer" data-i18n="btnGoogleRoute">📍 Googleマップで経路検索</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Umeda & Osaka Station -->
+        <article class="spot-card featured" data-tags="direct y">
+          <div class="spot-media">
+            <img src="assets/umeda_shinosaka.jpg?v=2" alt="Umeda and Osaka Station" width="720" height="537" loading="eager" decoding="async" onerror="retryImg(this)">
+            <span class="spot-badge-left metro" data-i18n="bMetroDirect">🔵 地下鉄 直通</span>
+            <span class="spot-badge-right" data-i18n="timeDirect22m">直通 22分</span>
+          </div>
+          <div class="spot-body">
+            <div class="spot-title-row">
+              <h3 class="spot-title" data-i18n="sp4Title">梅田・大阪駅（新大阪方面）</h3>
+              <span class="spot-jp-sub" data-i18n="sp4Jp">Y11 / M16</span>
+            </div>
+            <div class="spot-route-box y" data-i18n="sp4Route">🔵 四つ橋線：玉出駅 (Y19) →［直通 8駅］→ 西梅田駅 (Y11・大阪駅直結)</div>
+            <p class="spot-desc" data-i18n="sp4Desc">梅田スカイビル、グランフロント大阪、ショッピングモールへ乗換なし1本。新幹線（新大阪）へは御堂筋線で3駅です。</p>
+            <div class="spot-footer">
+              <a class="spot-map-link" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&destination=%E5%A4%A7%E9%98%AA%E9%A7%85&travelmode=transit" target="_blank" rel="noopener noreferrer" data-i18n="btnGoogleRoute">📍 Googleマップで経路検索</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Kaiyukan -->
+        <article class="spot-card" data-tags="y">
+          <div class="spot-media">
+            <img src="assets/kaiyukan.jpg?v=2" alt="Osaka Aquarium Kaiyukan" width="720" height="537" loading="eager" decoding="async" onerror="retryImg(this)">
+            <span class="spot-badge-left metro" data-i18n="bTransfer1">🔄 乗換 1回</span>
+            <span class="spot-badge-right" data-i18n="time30m">約 30分</span>
+          </div>
+          <div class="spot-body">
+            <div class="spot-title-row">
+              <h3 class="spot-title" data-i18n="sp5Title">海遊館・天保山</h3>
+              <span class="spot-jp-sub" data-i18n="sp5Jp">C11 大阪港</span>
+            </div>
+            <div class="spot-route-box y" data-i18n="sp5Route">🔵 四つ橋線：玉出 (Y19) → 本町 (Y13) で中央線乗換 → 大阪港駅 (C11)</div>
+            <p class="spot-desc" data-i18n="sp5Desc">ジンベエザメが泳ぐ世界最大級の水族館と大観覧車。雨の日やファミリー観光にも大人気です。</p>
+            <div class="spot-footer">
+              <a class="spot-map-link" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&destination=%E6%B5%B7%E9%81%8A%E9%A4%A8&travelmode=transit" target="_blank" rel="noopener noreferrer" data-i18n="btnGoogleRoute">📍 Googleマップで経路検索</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Osaka Castle -->
+        <article class="spot-card" data-tags="y">
+          <div class="spot-media">
+            <img src="assets/osaka_castle.jpg?v=2" alt="Osaka Castle Park" width="720" height="537" loading="eager" decoding="async" onerror="retryImg(this)">
+            <span class="spot-badge-left metro" data-i18n="bTransfer1">🔄 乗換 1回</span>
+            <span class="spot-badge-right" data-i18n="time35m">約 35分</span>
+          </div>
+          <div class="spot-body">
+            <div class="spot-title-row">
+              <h3 class="spot-title" data-i18n="sp6Title">大阪城公園</h3>
+              <span class="spot-jp-sub" data-i18n="sp6Jp">C18 / C19</span>
+            </div>
+            <div class="spot-route-box y" data-i18n="sp6Route">🔵 四つ橋線：玉出 (Y19) → 本町 (Y13) で中央線乗換 → 谷町四丁目 (C18) / 森ノ宮 (C19)</div>
+            <p class="spot-desc" data-i18n="sp6Desc">大阪の象徴・天守閣と広大な公園。春の桜や秋の紅葉、大阪城ホールのライブ遠征にも便利なルートです。</p>
+            <div class="spot-footer">
+              <a class="spot-map-link" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&destination=%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%85%AC%E5%9C%92&travelmode=transit" target="_blank" rel="noopener noreferrer" data-i18n="btnGoogleRoute">📍 Googleマップで経路検索</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. USJ (Unified: approx. 40 min) -->
+        <article class="spot-card" data-tags="nk">
+          <div class="spot-media">
+            <img src="assets/usj.jpg?v=2" alt="Universal Studios Japan" width="720" height="537" loading="eager" decoding="async" onerror="retryImg(this)">
+            <span class="spot-badge-left" data-i18n="bTransfer12">🔄 乗換 1〜2回</span>
+            <span class="spot-badge-right" data-i18n="time40m">約 40分</span>
+          </div>
+          <div class="spot-body">
+            <div class="spot-title-row">
+              <h3 class="spot-title" data-i18n="sp7Title">USJ（ユニバーサル・スタジオ・ジャパン）</h3>
+              <span class="spot-jp-sub" data-i18n="sp7Jp">JRゆめ咲線</span>
+            </div>
+            <div class="spot-route-box nk" data-i18n="sp7Route">🟠 南海本線：住吉大社 (NK08) → 新今宮 (NK03) でJR環状線乗換 → 西九条 → ユニバーサルシティ</div>
+            <p class="spot-desc" data-i18n="sp7Desc">新今宮駅は南海とJRの乗換がとても近くスムーズ。朝イチの開園ダッシュにもおすすめの時短ルートです。</p>
+            <div class="spot-footer">
+              <a class="spot-map-link" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&destination=Universal+Studios+Japan&travelmode=transit" target="_blank" rel="noopener noreferrer" data-i18n="btnGoogleRoute">📍 Googleマップで経路検索</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. Kobe -->
+        <article class="spot-card" data-tags="nk">
+          <div class="spot-media">
+            <img src="assets/kobe.jpg?v=2" alt="Kobe Harborland" width="720" height="537" loading="eager" decoding="async" onerror="retryImg(this)">
+            <span class="spot-badge-left" data-i18n="bTransfer1">🔄 乗換 1回</span>
+            <span class="spot-badge-right" data-i18n="time50m">約 50分</span>
+          </div>
+          <div class="spot-body">
+            <div class="spot-title-row">
+              <h3 class="spot-title" data-i18n="sp8Title">神戸・三宮・ハーバーランド</h3>
+              <span class="spot-jp-sub" data-i18n="sp8Jp">阪神 / JR</span>
+            </div>
+            <div class="spot-route-box nk" data-i18n="sp8Route">🟠 南海本線：住吉大社 (NK08) → 難波で阪神なんば線快速急行に乗換 → 神戸三宮</div>
+            <p class="spot-desc" data-i18n="sp8Desc">海辺のハーバーランド、北野異人館、中華街（南京町）や神戸牛グルメを日帰りで楽しめます。</p>
+            <div class="spot-footer">
+              <a class="spot-map-link" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&destination=%E7%A5%9E%E6%88%B8%E4%B8%89%E5%AE%AE%E9%A7%85&travelmode=transit" target="_blank" rel="noopener noreferrer" data-i18n="btnGoogleRoute">📍 Googleマップで経路検索</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. Nara Park (Unified: approx. 55 min) -->
+        <article class="spot-card" data-tags="nk">
+          <div class="spot-media">
+            <img src="assets/nara.jpg?v=2" alt="Nara Park" width="720" height="537" loading="eager" decoding="async" onerror="retryImg(this)">
+            <span class="spot-badge-left" data-i18n="bTransfer1">🔄 乗換 1回</span>
+            <span class="spot-badge-right" data-i18n="time55m">約 55分</span>
+          </div>
+          <div class="spot-body">
+            <div class="spot-title-row">
+              <h3 class="spot-title" data-i18n="sp9Title">奈良公園・東大寺</h3>
+              <span class="spot-jp-sub" data-i18n="sp9Jp">近鉄 / JR</span>
+            </div>
+            <div class="spot-route-box nk" data-i18n="sp9Route">🟠 南海本線：住吉大社 (NK08) → 難波で近鉄奈良線 快速急行に乗換 → 近鉄奈良</div>
+            <p class="spot-desc" data-i18n="sp9Desc">鹿と出会える奈良公園や世界遺産・東大寺へ。近鉄奈良駅は奈良公園のすぐ目の前で観光に最適です。</p>
+            <div class="spot-footer">
+              <a class="spot-map-link" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&destination=%E5%A5%88%E8%89%AF%E5%85%AC%E5%9C%92&travelmode=transit" target="_blank" rel="noopener noreferrer" data-i18n="btnGoogleRoute">📍 Googleマップで経路検索</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. Kyoto -->
+        <article class="spot-card" data-tags="y">
+          <div class="spot-media">
+            <img src="assets/kyoto.jpg?v=2" alt="Kyoto" width="720" height="537" loading="eager" decoding="async" onerror="retryImg(this)">
+            <span class="spot-badge-left" data-i18n="bTransfer1">🔄 乗換 1回</span>
+            <span class="spot-badge-right" data-i18n="time60m">約 60分</span>
+          </div>
+          <div class="spot-body">
+            <div class="spot-title-row">
+              <h3 class="spot-title" data-i18n="sp10Title">京都（伏見稲荷・祇園・金閣寺）</h3>
+              <span class="spot-jp-sub" data-i18n="sp10Jp">JR / 京阪</span>
+            </div>
+            <div class="spot-route-box y" data-i18n="sp10Route">🔵 四つ橋線：玉出 (Y19) → 西梅田／大阪駅からJR新快速で京都駅（伏見稲荷・祇園は淀屋橋から京阪も便利）</div>
+            <p class="spot-desc" data-i18n="sp10Desc">JR新快速なら大阪駅から京都駅まで約29分。大阪を拠点に古都・京都を日帰り観光するのに抜群のアクセスです。</p>
+            <div class="spot-footer">
+              <a class="spot-map-link" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&destination=%E4%BA%AC%E9%83%BD%E9%A7%85&travelmode=transit" target="_blank" rel="noopener noreferrer" data-i18n="btnGoogleRoute">📍 Googleマップで経路検索</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <footer class="page-footer" data-i18n="footerNote">
+      ※所要時間は最寄り駅からの標準的な乗車・乗換目安です（時間帯や待ち時間により前後します）。
+    </footer>
+  </main>
+
+  <script>
+    if (window.self !== window.top) {
+      document.body.classList.add('in-iframe');
     }
-  }
 
-  let zoomMultiplier = 1.0;
-  const posterMap = document.getElementById('posterMap');
-  const posterScaler = document.getElementById('posterScaler');
-  const zoomResetBtn = document.getElementById('zoomResetBtn');
-
-  function applyMapScale() {
-    const availableWidth = Math.max(280, document.documentElement.clientWidth - 16);
-    const baseScale = Math.min(1, availableWidth / 1600);
-    const finalScale = baseScale * zoomMultiplier;
-
-    posterMap.style.transform = 'scale(' + finalScale + ')';
-    posterScaler.style.width = Math.round(1600 * finalScale) + 'px';
-    posterScaler.style.height = Math.round(1760 * finalScale) + 'px';
-
-    if (zoomResetBtn) {
-      zoomResetBtn.textContent = Math.round(zoomMultiplier * 100) + '% 全体';
+    function handleReturn(e) {
+      e.preventDefault();
+      if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html#routemap';
+      }
     }
-  }
 
-  function changeMapZoom(delta) {
-    zoomMultiplier = Math.min(3.5, Math.max(1.0, +(zoomMultiplier + delta).toFixed(2)));
-    applyMapScale();
-  }
-
-  function resetMapZoom() {
-    zoomMultiplier = 1.0;
-    applyMapScale();
-    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
-  }
-
-  // Pinch-to-zoom support on touch devices
-  let initialPinchDist = null;
-  let initialZoom = 1.0;
-
-  document.addEventListener('touchstart', (e) => {
-    if (e.touches.length === 2) {
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      initialPinchDist = Math.hypot(dx, dy);
-      initialZoom = zoomMultiplier;
+    function retryImg(img) {
+      if (img.dataset.retried) return;
+      img.dataset.retried = '1';
+      const base = img.src.split('?')[0];
+      img.src = base + '?r=' + Date.now();
     }
-  }, { passive: true });
 
-  document.addEventListener('touchmove', (e) => {
-    if (e.touches.length === 2 && initialPinchDist) {
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      const dist = Math.hypot(dx, dy);
-      const ratio = dist / initialPinchDist;
-      zoomMultiplier = Math.min(3.5, Math.max(1.0, +(initialZoom * ratio).toFixed(2)));
-      applyMapScale();
+    /* ==================== 4-LANGUAGE DICTIONARY (UI & CONTENT) ==================== */
+    const i18nRoute = {
+      ja: {
+        pageTitle: "関西路線図 ＆ 乗換ガイド | フォルモント住之江 101",
+        btnBack: "← ガイドへ戻る",
+        topTitle: "関西路線図 ＆ 乗換ナビ",
+        jumpLines: "🚃 最寄り3路線",
+        jumpNetwork: "🗺️ 関西路線図",
+        jumpAirports: "✈️ 空港アクセス",
+        jumpSpots: "📸 観光スポット10選",
+        heroBadge: "Vollmond Suminoe 101 公式アクセスガイド",
+        heroTitle: "🚃 関西路線図 ＆ 主要エリア乗換ナビ",
+        heroDesc: "最寄り3路線（南海本線・阪堺電車・Osaka Metro四つ橋線）から大阪・京都・奈良・神戸・関空までスムーズにアクセスできます。路線図内の駅をタップすると乗換メモが表示されます。",
+        chipNamba: "⚡ 難波 直通10分",
+        chipTsuten: "🚋 通天閣・天王寺 直通18分",
+        chipUmeda: "🏙️ 梅田 直通22分",
+        chipKix: "✈️ 関空 (KIX) 約45分",
+        secLinesTitle: "最寄り3路線の使い分け ＆ 駅ポイント",
+        secLinesSub: "目的地に合わせて3つの最寄り駅を使い分けると移動がとても快適です",
+        l1Badge: "① 南海本線 NK",
+        l1Walk: "徒歩 5分",
+        l1Station: "住吉大社駅 (NK08)",
+        l1JpHint: "最寄りメイン駅",
+        l1Local: "⚠️ 普通列車のみ停車",
+        l1Ev: "🛗 エレベーター有",
+        l1Desc: "<strong>難波（直通10分）</strong>・<strong>関西国際空港（天下茶屋乗換 約45分）</strong>・<strong>奈良・神戸・USJ</strong>方面に最速で便利です。",
+        l2Badge: "② 阪堺電車 HN",
+        l2Walk: "徒歩 5〜7分",
+        l2Station: "住吉鳥居前 (HN12) / 東粉浜 (HN61)",
+        l2JpHint: "大阪唯一のレトロ路面電車",
+        l2Direct: "🚋 天王寺・恵美須町へ直通",
+        l2Desc: "<strong>通天閣・新世界（恵美須町 HN51）</strong>や<strong>天王寺駅前 (HN01)</strong>へ直通約18分。天王寺行きは<strong>住吉鳥居前 (HN12)</strong>からの乗車が直通で便利です。",
+        l3Badge: "③ 四つ橋線 Y",
+        l3Walk: "徒歩 11分",
+        l3Station: "玉出駅 (Y19)",
+        l3JpHint: "Osaka Metro 地下鉄ネットワーク",
+        l3Exit5: "5番出口が最寄り",
+        l3Exit3: "🛗 3番出口にEV有",
+        l3Desc: "<strong>梅田（西梅田 Y11 直通22分）</strong>・心斎橋（四ツ橋）へ1本。本町 (Y13) で中央線に乗換えると<strong>海遊館・大阪城</strong>もスムーズです。",
+        btnOpenStationMap: "📍 駅をGoogleマップで見る",
+        kixBannerTitle: "✈️ 【重要】関西国際空港 (KIX) ⇔ 当施設の乗換ポイント",
+        kixBannerGo: "<strong>宿 → 関空：</strong> 住吉大社駅 (NK08) から<strong>普通列車</strong>で2駅の<strong>天下茶屋駅 (NK05)</strong>へ。天下茶屋で<strong>空港急行</strong>に乗換えて関西空港へ（計 約45分）。",
+        kixBannerBack: "<strong>関空 → 宿：</strong> 空港急行で<strong>天下茶屋駅 (NK05)</strong>まで乗り、<strong>普通列車（和歌山市・羽倉崎方面）</strong>に乗換えて2駅目の住吉大社駅 (NK08) で下車してください。",
+        secMapTitle: "インタラクティブ関西路線図",
+        secMapSub: "路線ボタンで強調表示・駅をタップすると行き方メモを表示します",
+        btnZoomIn: "🔍 拡大表示",
+        btnZoomOut: "↩ 全体表示",
+        lfAll: "全路線",
+        lfNankai: "NK 南海本線",
+        lfHankai: "HN 阪堺電車",
+        lfYotsubashi: "Y 四つ橋線",
+        lfMidosuji: "M 御堂筋線",
+        lfChuo: "C 中央線",
+        lfJr: "JR・私鉄",
+        svgHintTap: "👆 路線図の駅・スポットをタップすると詳細が下に表示されます",
+        svgHintZoom: "🔍 文字が小さい場合は右上の「拡大表示」で横スクロールできます",
+        secAirTitle: "空港アクセス（関空 KIX・伊丹 ITM）",
+        secAirSub: "大きな荷物がある日も安心のスムーズ乗換ルート",
+        apKixName: "関西国際空港 (KIX)",
+        apKixJp: "南海本線・南海空港線",
+        apKixRoute: "<strong>住吉大社駅 (NK08)</strong> →［南海 普通 2駅］→ <strong>天下茶屋 (NK05)</strong> →［空港急行 約35分］→ <strong>関西空港</strong>",
+        apKixNote: "※住吉大社駅はエレベーター完備・普通列車のみ停車。特急「ラピート」を使う場合は天下茶屋で別途特急券を購入してください。",
+        apItmName: "大阪国際空港 / 伊丹空港 (ITM)",
+        apItmJp: "四つ橋線・リムジンバス（梅田/難波経由）",
+        apItmRoute: "<strong>住吉大社駅 (NK08)</strong> →［南海 直通10分］→ <strong>難波</strong> →［空港リムジンバス 約30分］→ <strong>伊丹空港</strong><br><span style=\"color:var(--text-muted); font-size:0.78rem;\">（または玉出駅から西梅田経由・大阪駅前バス利用）</span>",
+        apItmNote: "※荷物が多い場合は難波（OCAT・なんば駅前）または大阪駅前から空港リムジンバスに乗ると座ったまま直行できて快適です。",
+        btnGoogleRoute: "📍 Googleマップで経路検索",
+        secSpotsTitle: "写真付き 主要観光スポット ＆ 乗換ガイド（10選）",
+        secSpotsSub: "利用する路線で絞り込み＆ワンタップでGoogleマップ経路を開けます",
+        sfAll: "すべて (10)",
+        sfDirect: "⚡ 徒歩・直通 (4)",
+        sfNk: "🟠 南海本線 (4)",
+        sfHn: "🟢 阪堺電車 (1)",
+        sfY: "🔵 四つ橋線 (4)",
+        bWalk: "⛩️ 徒歩すぐ",
+        bDirect: "⚡ 乗換なし直通",
+        bTram: "🚋 路面電車 直通",
+        bMetroDirect: "🔵 地下鉄 直通",
+        bTransfer1: "🔄 乗換 1回",
+        bTransfer12: "🔄 乗換 1〜2回",
+        timeWalk5m: "徒歩 5分",
+        timeDirect10m: "直通 10分",
+        timeDirect18m: "直通 18分",
+        timeDirect22m: "直通 22分",
+        time30m: "約 30分",
+        time35m: "約 35分",
+        time40m: "約 40分",
+        time45m: "約 45分",
+        time50m: "約 50分",
+        time55m: "約 55分",
+        time60m: "約 60分",
+        sp1Title: "住吉大社",
+        sp1Jp: "⭐ ホストおすすめ",
+        sp1Route: "🚶 当施設から粉浜商店街・南海駅を抜けてすぐ（徒歩5分）",
+        sp1Desc: "1800年以上の歴史を誇る大阪屈指のパワースポット。赤い反橋（太鼓橋）と路面電車が走る風景は朝のお散歩にも最高です。",
+        sp2Title: "難波・道頓堀・黒門市場",
+        sp2Jp: "NK01",
+        sp2Route: "🟠 南海本線：住吉大社駅 (NK08) →［普通 5駅・直通］→ なんば駅 (NK01)",
+        sp2Desc: "グリコサインの道頓堀、食べ歩きの黒門市場、心斎橋エリアへ直通10分。奈良・神戸への乗換拠点にもなります。",
+        sp3Title: "通天閣・新世界・天王寺",
+        sp3Jp: "HN51 / HN01",
+        sp3Route: "🟢 阪堺電車：住吉鳥居前 (HN12) →［直通］→ 天王寺駅前 (HN01) ／ 東粉浜 (HN61) → 恵美須町 (HN51)",
+        sp3Desc: "レトロな路面電車に揺られて通天閣・串カツの新世界、あべのハルカス（天王寺）へ直通アクセスできます。",
+        sp4Title: "梅田・大阪駅（新大阪方面）",
+        sp4Jp: "Y11 / M16",
+        sp4Route: "🔵 四つ橋線：玉出駅 (Y19) →［直通 8駅］→ 西梅田駅 (Y11・大阪駅直結)",
+        sp4Desc: "梅田スカイビル、グランフロント大阪、ショッピングモールへ乗換なし1本。新幹線（新大阪）へは御堂筋線で3駅です。",
+        sp5Title: "海遊館・天保山",
+        sp5Jp: "C11 大阪港",
+        sp5Route: "🔵 四つ橋線：玉出 (Y19) → 本町 (Y13) で中央線乗換 → 大阪港駅 (C11)",
+        sp5Desc: "ジンベエザメが泳ぐ世界最大級の水族館と大観覧車。雨の日やファミリー観光にも大人気です。",
+        sp6Title: "大阪城公園",
+        sp6Jp: "C18 / C19",
+        sp6Route: "🔵 四つ橋線：玉出 (Y19) → 本町 (Y13) で中央線乗換 → 谷町四丁目 (C18) / 森ノ宮 (C19)",
+        sp6Desc: "大阪の象徴・天守閣と広大な公園。春の桜や秋の紅葉、大阪城ホールのライブ遠征にも便利なルートです。",
+        sp7Title: "USJ（ユニバーサル・スタジオ・ジャパン）",
+        sp7Jp: "JRゆめ咲線",
+        sp7Route: "🟠 南海本線：住吉大社 (NK08) → 新今宮 (NK03) でJR環状線乗換 → 西九条 → ユニバーサルシティ",
+        sp7Desc: "新今宮駅は南海とJRの乗換がとても近くスムーズ。朝イチの開園ダッシュにもおすすめの時短ルートです。",
+        sp8Title: "神戸・三宮・ハーバーランド",
+        sp8Jp: "阪神 / JR",
+        sp8Route: "🟠 南海本線：住吉大社 (NK08) → 難波で阪神なんば線快速急行に乗換 → 神戸三宮",
+        sp8Desc: "海辺のハーバーランド、北野異人館、中華街（南京町）や神戸牛グルメを日帰りで楽しめます。",
+        sp9Title: "奈良公園・東大寺",
+        sp9Jp: "近鉄 / JR",
+        sp9Route: "🟠 南海本線：住吉大社 (NK08) → 難波で近鉄奈良線 快速急行に乗換 → 近鉄奈良",
+        sp9Desc: "鹿と出会える奈良公園や世界遺産・東大寺へ。近鉄奈良駅は奈良公園のすぐ目の前で観光に最適です。",
+        sp10Title: "京都（伏見稲荷・祇園・金閣寺）",
+        sp10Jp: "JR / 京阪",
+        sp10Route: "🔵 四つ橋線：玉出 (Y19) → 西梅田／大阪駅からJR新快速で京都駅（伏見稲荷・祇園は淀屋橋から京阪も便利）",
+        sp10Desc: "JR新快速なら大阪駅から京都駅まで約29分。大阪を拠点に古都・京都を日帰り観光するのに抜群のアクセスです。",
+        footerNote: "※所要時間は最寄り駅からの標準的な乗車・乗換目安です（時間帯や待ち時間により前後します）。"
+      },
+      en: {
+        pageTitle: "Kansai Route Map & Transit Guide | Vollmond Suminoe 101",
+        btnBack: "← Back to Guide",
+        topTitle: "Kansai Route Map & Transit",
+        jumpLines: "🚃 3 Nearest Lines",
+        jumpNetwork: "🗺️ Route Map",
+        jumpAirports: "✈️ Airports",
+        jumpSpots: "📸 10 Sightseeing Spots",
+        heroBadge: "Vollmond Suminoe 101 Official Transit Guide",
+        heroTitle: "🚃 Kansai Route Map & Transfer Navigator",
+        heroDesc: "Reach Namba in 10 min, Umeda in 22 min, and KIX Airport in 45 min via 3 nearby train & tram lines. Tap any station on the map below for transfer tips (Japanese station names included for easy sign-checking).",
+        chipNamba: "⚡ Namba Direct 10m",
+        chipTsuten: "🚋 Tsutenkaku / Tennoji Direct 18m",
+        chipUmeda: "🏙️ Umeda Direct 22m",
+        chipKix: "✈️ Kansai Airport (KIX) ~45m",
+        secLinesTitle: "How to Use the 3 Nearest Lines",
+        secLinesSub: "Pick the best station for your destination — all within a 5–11 min walk",
+        l1Badge: "① Nankai Line NK",
+        l1Walk: "5 min walk",
+        l1Station: "Sumiyoshitaisha Sta. (NK08)",
+        l1JpHint: "住吉大社駅 · Nearest Main Station",
+        l1Local: "⚠️ Local Trains Only",
+        l1Ev: "🛗 Elevator Available",
+        l1Desc: "Fastest for <strong>Namba (Direct 10 min)</strong>, <strong>Kansai Airport (transfer at Tengachaya ~45 min)</strong>, <strong>USJ, Nara &amp; Kobe</strong>.",
+        l2Badge: "② Hankai Tram HN",
+        l2Walk: "5–7 min walk",
+        l2Station: "Sumiyoshitoriimae (HN12) / Higashi-Kohama (HN61)",
+        l2JpHint: "住吉鳥居前 / 東粉浜 · Retro Streetcar",
+        l2Direct: "🚋 Direct to Tennoji &amp; Shinsekai",
+        l2Desc: "Direct (~18 min) to <strong>Tsutenkaku / Shinsekai (Ebisucho HN51)</strong> and <strong>Tennoji-ekimae (HN01)</strong>. Board at <strong>Sumiyoshitoriimae (HN12)</strong> for direct trams to Tennoji.",
+        l3Badge: "③ Yotsubashi Line Y",
+        l3Walk: "11 min walk",
+        l3Station: "Tamade Sta. (Y19)",
+        l3JpHint: "玉出駅 · Osaka Metro Subway",
+        l3Exit5: "Exit 5 Closest",
+        l3Exit3: "🛗 Elevator at Exit 3",
+        l3Desc: "Direct to <strong>Umeda (Nishi-Umeda Y11, 22 min)</strong> &amp; Shinsaibashi (Yotsubashi). Transfer to Chuo Line at Hommachi (Y13) for <strong>Kaiyukan &amp; Osaka Castle</strong>.",
+        btnOpenStationMap: "📍 Open Station in Google Maps",
+        kixBannerTitle: "✈️ Important: Kansai Airport (KIX) Transfer Guide",
+        kixBannerGo: "<strong>To KIX Airport:</strong> Take a <strong>Local train</strong> from Sumiyoshitaisha (NK08) 2 stops to <strong>Tengachaya (NK05)</strong>, then transfer to an <strong>Airport Express</strong> (~45 min total).",
+        kixBannerBack: "<strong>From KIX Airport:</strong> Take an Airport Express to <strong>Tengachaya (NK05)</strong>, then switch to a southbound <strong>Local train</strong> and get off 2 stops later at Sumiyoshitaisha (NK08).",
+        secMapTitle: "Interactive Kansai Route Map",
+        secMapSub: "Filter by line or tap any station to see transfer tips & Japanese station name",
+        btnZoomIn: "🔍 Zoom Map",
+        btnZoomOut: "↩ Fit Screen",
+        lfAll: "All Lines",
+        lfNankai: "NK Nankai",
+        lfHankai: "HN Hankai Tram",
+        lfYotsubashi: "Y Yotsubashi",
+        lfMidosuji: "M Midosuji",
+        lfChuo: "C Chuo Line",
+        lfJr: "JR / Others",
+        svgHintTap: "👆 Tap any station or destination on the map to view details below",
+        svgHintZoom: "🔍 Tap \"Zoom Map\" above on mobile to scroll smoothly at larger text size",
+        secAirTitle: "Airport Access (KIX & ITM)",
+        secAirSub: "Smooth routes even with large suitcases",
+        apKixName: "Kansai Int'l Airport (KIX)",
+        apKixJp: "関西国際空港 · Nankai Airport Line",
+        apKixRoute: "<strong>Sumiyoshitaisha (NK08)</strong> → [Nankai Local, 2 stops] → <strong>Tengachaya (NK05)</strong> → [Airport Express ~35m] → <strong>Kansai Airport</strong>",
+        apKixNote: "*Sumiyoshitaisha has elevators and serves Local trains only. For the Rapi:t Limited Express, buy a seat ticket at Tengachaya.",
+        apItmName: "Osaka Itami Airport (ITM)",
+        apItmJp: "大阪国際空港 (伊丹) · Limousine Bus via Namba/Umeda",
+        apItmRoute: "<strong>Sumiyoshitaisha (NK08)</strong> → [Nankai Direct 10m] → <strong>Namba</strong> → [Airport Bus ~30m] → <strong>Itami Airport</strong><br><span style=\"color:var(--text-muted); font-size:0.78rem;\">(Or via Tamade → Nishi-Umeda → Osaka Sta. Airport Bus)</span>",
+        apItmNote: "*With heavy luggage, the direct airport limousine bus from Namba (OCAT / Namba Sta.) or Osaka Sta. is effortless.",
+        btnGoogleRoute: "📍 Transit Route in Google Maps",
+        secSpotsTitle: "Top 10 Sightseeing Spots & Transfer Guide",
+        secSpotsSub: "Filter by train line and open live Google Maps directions in one tap",
+        sfAll: "All (10)",
+        sfDirect: "⚡ Walk / Direct (4)",
+        sfNk: "🟠 Nankai Line (4)",
+        sfHn: "🟢 Hankai Tram (1)",
+        sfY: "🔵 Yotsubashi (4)",
+        bWalk: "⛩️ 5-Min Walk",
+        bDirect: "⚡ Direct Train",
+        bTram: "🚋 Direct Tram",
+        bMetroDirect: "🔵 Direct Subway",
+        bTransfer1: "🔄 1 Transfer",
+        bTransfer12: "🔄 1–2 Transfers",
+        timeWalk5m: "5 min walk",
+        timeDirect10m: "Direct 10m",
+        timeDirect18m: "Direct 18m",
+        timeDirect22m: "Direct 22m",
+        time30m: "~30 min",
+        time35m: "~35 min",
+        time40m: "~40 min",
+        time45m: "~45 min",
+        time50m: "~50 min",
+        time55m: "~55 min",
+        time60m: "~60 min",
+        sp1Title: "Sumiyoshi Taisha Shrine",
+        sp1Jp: "住吉大社 · ⭐ Host Pick",
+        sp1Route: "🚶 Walk 5 min straight through Kohama Arcade & past the station",
+        sp1Desc: "One of Japan's oldest shrines (1,800+ years) famous for its iconic red arched bridge and streetcar crossing—magical for a morning walk.",
+        sp2Title: "Namba, Dotonbori & Kuromon Market",
+        sp2Jp: "難波・道頓堀 (NK01)",
+        sp2Route: "🟠 Nankai Line: Sumiyoshitaisha (NK08) → [Local, 5 stops Direct] → Namba (NK01)",
+        sp2Desc: "Direct 10-min ride to the Glico sign, street food at Kuromon Market, and Shinsaibashi shopping—plus transfers to Nara & Kobe.",
+        sp3Title: "Tsutenkaku, Shinsekai & Tennoji",
+        sp3Jp: "通天閣・天王寺 (HN51 / HN01)",
+        sp3Route: "🟢 Hankai Tram: Sumiyoshitoriimae (HN12) → [Direct] → Tennoji-ekimae (HN01) / Higashi-Kohama (HN61) → Ebisucho (HN51)",
+        sp3Desc: "Ride Osaka's nostalgic streetcar directly to retro Shinsekai (kushikatsu skewers) and Abeno Harukas skyscraper in Tennoji.",
+        sp4Title: "Umeda & Osaka Station (Shin-Osaka)",
+        sp4Jp: "梅田・大阪駅 (Y11 / M16)",
+        sp4Route: "🔵 Yotsubashi Line: Tamade (Y19) → [Direct 8 stops] → Nishi-Umeda (Y11, linked to Osaka Sta.)",
+        sp4Desc: "Direct access to Umeda Sky Building & Grand Front Osaka. Just 3 more stops on Midosuji Line to Shin-Osaka Shinkansen.",
+        sp5Title: "Osaka Aquarium Kaiyukan",
+        sp5Jp: "海遊館 · Osakako (C11)",
+        sp5Route: "🔵 Yotsubashi: Tamade (Y19) → transfer to Chuo Line at Hommachi (Y13) → Osakako (C11)",
+        sp5Desc: "World-class aquarium featuring whale sharks plus the Tempozan Giant Ferris Wheel—great for families and rainy days.",
+        sp6Title: "Osaka Castle Park",
+        sp6Jp: "大阪城公園 (C18 / C19)",
+        sp6Route: "🔵 Yotsubashi: Tamade (Y19) → transfer to Chuo Line at Hommachi (Y13) → Tanimachi 4-chome (C18) / Morinomiya (C19)",
+        sp6Desc: "Historic main tower surrounded by vast castle grounds—stunning during cherry blossom and autumn foliage seasons.",
+        sp7Title: "Universal Studios Japan (USJ)",
+        sp7Jp: "ユニバーサルシティ (JR)",
+        sp7Route: "🟠 Nankai: Sumiyoshitaisha (NK08) → transfer to JR Loop Line at Shin-Imamiya (NK03) → Nishikujo → Universal City",
+        sp7Desc: "Super smooth transfer between Nankai and JR at Shin-Imamiya—ideal for arriving early for park opening.",
+        sp8Title: "Kobe, Sannomiya & Harborland",
+        sp8Jp: "神戸・三宮 (Hanshin / JR)",
+        sp8Route: "🟠 Nankai: Sumiyoshitaisha (NK08) → transfer to Hanshin Rapid Express at Namba → Kobe-Sannomiya",
+        sp8Desc: "Easy day trip for waterfront Harborland views, Kitano Ijinkan historic district, Chinatown, and authentic Kobe beef.",
+        sp9Title: "Nara Park & Todai-ji Temple",
+        sp9Jp: "奈良公園・東大寺 (Kintetsu)",
+        sp9Route: "🟠 Nankai: Sumiyoshitaisha (NK08) → transfer to Kintetsu Rapid Express at Namba → Kintetsu-Nara",
+        sp9Desc: "Meet friendly deer at Nara Park and visit the Great Buddha at Todai-ji. Kintetsu-Nara Station puts you steps from the park.",
+        sp10Title: "Kyoto (Fushimi Inari, Gion, Kinkaku-ji)",
+        sp10Jp: "京都 (JR / Keihan)",
+        sp10Route: "🔵 Yotsubashi: Tamade (Y19) → JR Special Rapid from Osaka Sta. to Kyoto Sta. (or Keihan from Yodoyabashi for Fushimi Inari/Gion)",
+        sp10Desc: "JR Special Rapid takes only ~29 min from Osaka to Kyoto Station, making Kyoto an effortless day trip from your stay.",
+        footerNote: "*Estimated times from nearest stations including standard transfers (may vary slightly by time of day)."
+      },
+      zh: {
+        pageTitle: "关西电车路线图与换乘指南 | Vollmond Suminoe 101",
+        btnBack: "← 返回入住指南",
+        topTitle: "关西路线图与换乘导航",
+        jumpLines: "🚃 最近3条线路",
+        jumpNetwork: "🗺️ 关西路线图",
+        jumpAirports: "✈️ 机场交通",
+        jumpSpots: "📸 10大景点指南",
+        heroBadge: "Vollmond Suminoe 101 官方交通指南",
+        heroTitle: "🚃 关西路线图与主要景点换乘导航",
+        heroDesc: "周边3条电车与地铁线路直达难波10分钟、梅田22分钟、关西机场45分钟。点击下方路线图中的任意车站即可查看换乘提示（并附日文站名方便现场核对）。",
+        chipNamba: "⚡ 难波 直达10分钟",
+        chipTsuten: "🚋 通天阁·天王寺 直达18分钟",
+        chipUmeda: "🏙️ 梅田 直达22分钟",
+        chipKix: "✈️ 关西机场 (KIX) 约45分钟",
+        secLinesTitle: "最近3条线路乘车指南",
+        secLinesSub: "根据目的地选择最方便的车站，步行仅需5〜11分钟",
+        l1Badge: "① 南海本线 NK",
+        l1Walk: "步行 5分钟",
+        l1Station: "住吉大社站 (NK08)",
+        l1JpHint: "住吉大社駅 · 最近主车站",
+        l1Local: "⚠️ 仅停靠普通列车",
+        l1Ev: "🛗 配备电梯",
+        l1Desc: "前往<strong>难波（直达10分钟）</strong>、<strong>关西国际机场（天下茶屋换乘 约45分钟）</strong>、<strong>USJ、奈良、神户</strong>最快捷。",
+        l2Badge: "② 阪堺电车 HN",
+        l2Walk: "步行 5〜7分钟",
+        l2Station: "住吉鸟居前 (HN12) / 东粉滨 (HN61)",
+        l2JpHint: "住吉鳥居前 / 東粉浜 · 复古有轨电车",
+        l2Direct: "🚋 直达天王寺·新世界",
+        l2Desc: "直达<strong>通天阁·新世界（惠美须町 HN51）</strong>与<strong>天王寺站前 (HN01)</strong>约18分钟。前往天王寺建议从<strong>住吉鸟居前 (HN12)</strong>乘车直达。",
+        l3Badge: "③ 四桥线 Y",
+        l3Walk: "步行 11分钟",
+        l3Station: "玉出站 (Y19)",
+        l3JpHint: "玉出駅 · 大阪地铁网络",
+        l3Exit5: "5号出口最近",
+        l3Exit3: "🛗 3号出口有电梯",
+        l3Desc: "一线直达<strong>梅田（西梅田 Y11，22分钟）</strong>与心斋桥（四桥站）。在本町 (Y13) 换乘中央线可轻松前往<strong>海游馆与大阪城</strong>。",
+        btnOpenStationMap: "📍 在 Google 地图查看车站",
+        kixBannerTitle: "✈️ 【重要】关西国际机场 (KIX) 往返换乘提示",
+        kixBannerGo: "<strong>民宿 → 关空：</strong> 从住吉大社站 (NK08) 乘坐<strong>普通列车</strong>2站至<strong>天下茶屋站 (NK05)</strong>，站内换乘<strong>机场急行</strong>直达关西机场（全程约45分钟）。",
+        kixBannerBack: "<strong>关空 → 民宿：</strong> 乘机场急行至<strong>天下茶屋站 (NK05)</strong>，换乘南下方向的<strong>普通列车</strong>，2站后在住吉大社站 (NK08) 下车即可。",
+        secMapTitle: "交互式关西电车路线图",
+        secMapSub: "点击线路标签高亮显示，点击任意站点查看中文换乘说明与日文站名",
+        btnZoomIn: "🔍 放大查看",
+        btnZoomOut: "↩ 恢复全图",
+        lfAll: "全部线路",
+        lfNankai: "NK 南海本线",
+        lfHankai: "HN 阪堺电车",
+        lfYotsubashi: "Y 四桥线",
+        lfMidosuji: "M 御堂筋线",
+        lfChuo: "C 中央线",
+        lfJr: "JR·私铁",
+        svgHintTap: "👆 点击路线图上的站点或景点，下方将显示详细换乘提示",
+        svgHintZoom: "🔍 手机端若字体偏小，可点击右上角“放大查看”并左右滑动浏览",
+        secAirTitle: "机场交通（关西机场 KIX / 伊丹机场 ITM）",
+        secAirSub: "携带大件行李也能顺畅出行的推荐路线",
+        apKixName: "关西国际机场 (KIX)",
+        apKixJp: "関西国際空港 · 南海机场线",
+        apKixRoute: "<strong>住吉大社站 (NK08)</strong> →［南海普通 2站］→ <strong>天下茶屋 (NK05)</strong> →［机场急行 约35分钟］→ <strong>关西机场</strong>",
+        apKixNote: "※住吉大社站配备电梯且仅停普通列车。如需乘坐特急“Rapi:t”，请在天下茶屋站另购特急券。",
+        apItmName: "大阪伊丹机场 (ITM)",
+        apItmJp: "大阪国際空港 (伊丹) · 机场大巴（经难波/梅田）",
+        apItmRoute: "<strong>住吉大社站 (NK08)</strong> →［南海直达10分钟］→ <strong>难波</strong> →［机场大巴 约30分钟］→ <strong>伊丹机场</strong><br><span style=\"color:var(--text-muted); font-size:0.78rem;\">（或从玉出站经西梅田在大阪站前乘机场大巴）</span>",
+        apItmNote: "※行李较多时，从难波（OCAT/难波站前）或大阪站前搭乘机场大巴直达最省力。",
+        btnGoogleRoute: "📍 打开 Google 地图导航",
+        secSpotsTitle: "图解 10大热门景点与换乘指南",
+        secSpotsSub: "可按出发线路筛选，一键打开 Google 地图实时换乘路线",
+        sfAll: "全部 (10)",
+        sfDirect: "⚡ 步行·直达 (4)",
+        sfNk: "🟠 南海本线 (4)",
+        sfHn: "🟢 阪堺电车 (1)",
+        sfY: "🔵 四桥线 (4)",
+        bWalk: "⛩️ 步行直达",
+        bDirect: "⚡ 无需换乘",
+        bTram: "🚋 电车直达",
+        bMetroDirect: "🔵 地铁直达",
+        bTransfer1: "🔄 换乘1次",
+        bTransfer12: "🔄 换乘1〜2次",
+        timeWalk5m: "步行 5分钟",
+        timeDirect10m: "直达 10分钟",
+        timeDirect18m: "直达 18分钟",
+        timeDirect22m: "直达 22分钟",
+        time30m: "约 30分钟",
+        time35m: "约 35分钟",
+        time40m: "约 40分钟",
+        time45m: "约 45分钟",
+        time50m: "约 50分钟",
+        time55m: "约 55分钟",
+        time60m: "约 60分钟",
+        sp1Title: "住吉大社",
+        sp1Jp: "住吉大社 · ⭐ 房东推荐",
+        sp1Route: "🚶 从民宿穿过粉滨商店街与车站即可抵达（步行5分钟）",
+        sp1Desc: "拥有1800年以上历史的大阪著名能量神社，标志性的红色反桥与复古电车街景非常适合晨间散步。",
+        sp2Title: "难波·道顿堀·黑门市场",
+        sp2Jp: "難波・道頓堀 (NK01)",
+        sp2Route: "🟠 南海本线：住吉大社站 (NK08) →［普通5站直达］→ 难波站 (NK01)",
+        sp2Desc: "10分钟直达格力高看板、黑门市场美食街与心斋桥商圈，也是换乘前往奈良与神户的枢纽。",
+        sp3Title: "通天阁·新世界·天王寺",
+        sp3Jp: "通天閣・天王寺 (HN51 / HN01)",
+        sp3Route: "🟢 阪堺电车：住吉鸟居前 (HN12) →［直达］→ 天王寺站前 (HN01) ／ 东粉滨 (HN61) → 惠美须町 (HN51)",
+        sp3Desc: "乘坐大阪独有的复古路面电车，悠闲直达通天阁炸串街与阿倍野展望台（天王寺）。",
+        sp4Title: "梅田·大阪站（新大阪方向）",
+        sp4Jp: "梅田・大阪駅 (Y11 / M16)",
+        sp4Route: "🔵 四桥线：玉出站 (Y19) →［直达8站］→ 西梅田站 (Y11·直通大阪站)",
+        sp4Desc: "直达梅田蓝天大厦、Grand Front与大型百货商圈；前往新干线（新大阪站）换乘御堂筋线仅3站。",
+        sp5Title: "海游馆·天保山",
+        sp5Jp: "海遊館 · 大阪港 (C11)",
+        sp5Route: "🔵 四桥线：玉出 (Y19) → 在本町 (Y13) 换乘中央线 → 大阪港站 (C11)",
+        sp5Desc: "世界最大级别水族馆（鲸鲨必看）与天保山摩天轮，亲子游和雨天行程的绝佳选择。",
+        sp6Title: "大阪城公园",
+        sp6Jp: "大阪城公園 (C18 / C19)",
+        sp6Route: "🔵 四桥线：玉出 (Y19) → 在本町 (Y13) 换乘中央线 → 谷町四丁目 (C18) / 森之宫 (C19)",
+        sp6Desc: "大阪地标天守阁与广阔公园，春季赏樱、秋季赏枫以及前往大阪城音乐厅看演出都非常便捷。",
+        sp7Title: "日本环球影城 (USJ)",
+        sp7Jp: "ユニバーサルシティ (JR)",
+        sp7Route: "🟠 南海本线：住吉大社 (NK08) → 在新今宫 (NK03) 换乘JR环状线 → 西九条 → 环球城站",
+        sp7Desc: "新今宫站南海与JR换乘距离极近，适合清晨早起入园的省时路线。",
+        sp8Title: "神户·三宫·神户港",
+        sp8Jp: "神戸・三宮 (阪神 / JR)",
+        sp8Route: "🟠 南海本线：住吉大社 (NK08) → 在难波换乘阪神难波线快速急行 → 神户三宫",
+        sp8Desc: "轻松一日游览神户港夜景、北野异人馆、南京町中华街与品尝正宗神户牛。",
+        sp9Title: "奈良公园·东大寺",
+        sp9Jp: "奈良公園・東大寺 (近铁)",
+        sp9Route: "🟠 南海本线：住吉大社 (NK08) → 在难波换乘近铁奈良线快速急行 → 近铁奈良",
+        sp9Desc: "近铁奈良站出站即达奈良公园与世界遗产东大寺，与小鹿近距离互动非常方便。",
+        sp10Title: "京都（伏见稻荷·祇园·金阁寺）",
+        sp10Jp: "京都 (JR / 京阪)",
+        sp10Route: "🔵 四桥线：玉出 (Y19) → 从大阪站乘JR新快速至京都站（伏见稻荷/祇园也可从淀屋桥乘京阪电车）",
+        sp10Desc: "JR新快速从大阪站到京都站仅约29分钟，以大阪为据点轻松畅游古都京都。",
+        footerNote: "※所列时间为从最近车站出发的常规乘车与换乘参考时间（可能因时段略有浮动）。"
+      },
+      ko: {
+        pageTitle: "간사이 노선도 & 환승 가이드 | Vollmond Suminoe 101",
+        btnBack: "← 가이드로 돌아가기",
+        topTitle: "간사이 노선도 & 환승 내비",
+        jumpLines: "🚃 가까운 3개 노선",
+        jumpNetwork: "🗺️ 간사이 노선도",
+        jumpAirports: "✈️ 공항 이동",
+        jumpSpots: "📸 주요 명소 10선",
+        heroBadge: "Vollmond Suminoe 101 공식 교통 가이드",
+        heroTitle: "🚃 간사이 노선도 & 주요 명소 환승 내비",
+        heroDesc: "가까운 3개 노선으로 난바 10분·우메다 22분·간사이 공항 45분 만에 이동할 수 있습니다. 아래 노선도의 역을 탭하면 환승 팁과 현지 일본어 역명을 바로 확인할 수 있습니다.",
+        chipNamba: "⚡ 난바 직통 10분",
+        chipTsuten: "🚋 쓰텐카쿠·텐노지 직통 18분",
+        chipUmeda: "🏙️ 우메다 직통 22분",
+        chipKix: "✈️ 간사이공항(KIX) 약 45분",
+        secLinesTitle: "가장 가까운 3개 노선 활용법",
+        secLinesSub: "목적지에 따라 도보 5~11분 거리의 3개 역을 편리하게 선택하세요",
+        l1Badge: "① 난카이 본선 NK",
+        l1Walk: "도보 5분",
+        l1Station: "스미요시타이샤역 (NK08)",
+        l1JpHint: "住吉大社駅 · 가장 가까운 메인 역",
+        l1Local: "⚠️ 보통 열차만 정차",
+        l1Ev: "🛗 엘리베이터 완비",
+        l1Desc: "<strong>난바(직통 10분)</strong>, <strong>간사이 국제공항(덴가차야 환승 약 45분)</strong>, <strong>USJ·나라·고베</strong> 방면으로 가장 빠릅니다.",
+        l2Badge: "② 한카이 전차 HN",
+        l2Walk: "도보 5~7분",
+        l2Station: "스미요시토리이마에 (HN12) / 히가시코하마 (HN61)",
+        l2JpHint: "住吉鳥居前 / 東粉浜 · 레트로 노면전차",
+        l2Direct: "🚋 텐노지·신세카이 직통",
+        l2Desc: "<strong>쓰텐카쿠·신세카이(에비스초 HN51)</strong> 및 <strong>텐노지역 앞(HN01)</strong>까지 직통 약 18분. 텐노지 방면은 <strong>스미요시토리이마에(HN12)</strong> 승차가 직통입니다.",
+        l3Badge: "③ 요쓰바시선 Y",
+        l3Walk: "도보 11분",
+        l3Station: "다마데역 (Y19)",
+        l3JpHint: "玉出駅 · 오사카 메트로 지하철",
+        l3Exit5: "5번 출구 최단거리",
+        l3Exit3: "🛗 3번 출구 엘리베이터",
+        l3Desc: "<strong>우메다(니시우메다 Y11 직통 22분)</strong>·신사이바시(요쓰바시) 직통! 혼마치(Y13)에서 주오선 환승 시 <strong>가이유칸·오사카성</strong>도 편리합니다.",
+        btnOpenStationMap: "📍 구글 지도에서 역 보기",
+        kixBannerTitle: "✈️ [중요] 간사이 국제공항 (KIX) ↔ 숙소 환승 안내",
+        kixBannerGo: "<strong>숙소 → 공항:</strong> 스미요시타이샤역(NK08)에서 <strong>보통 열차</strong>로 2정거장 이동해 <strong>덴가차야역(NK05)</strong>에서 <strong>공항급행</strong>으로 환승하세요(총 약 45분).",
+        kixBannerBack: "<strong>공항 → 숙소:</strong> 공항급행을 타고 <strong>덴가차야역(NK05)</strong>에 내린 뒤, 하행 <strong>보통 열차</strong>로 갈아타고 2정거장 뒤 스미요시타이샤역(NK08)에서 하차하세요.",
+        secMapTitle: "인터랙티브 간사이 노선도",
+        secMapSub: "노선 버튼으로 강조 표시 · 역을 탭하면 환승 팁과 일본어 역명이 표시됩니다",
+        btnZoomIn: "🔍 크게 보기",
+        btnZoomOut: "↩ 전체 보기",
+        lfAll: "전체 노선",
+        lfNankai: "NK 난카이 본선",
+        lfHankai: "HN 한카이 전차",
+        lfYotsubashi: "Y 요쓰바시선",
+        lfMidosuji: "M 미도스지선",
+        lfChuo: "C 주오선",
+        lfJr: "JR·사철",
+        svgHintTap: "👆 노선도의 역이나 관광지를 탭하면 아래에 상세 안내가 표시됩니다",
+        svgHintZoom: "🔍 모바일에서 글자가 작으면 오른쪽 위 「크게 보기」를 눌러 좌우로 스크롤하세요",
+        secAirTitle: "공항 이동 안내 (간사이 KIX · 이타미 ITM)",
+        secAirSub: "큰 캐리어가 있어도 안심할 수 있는 추천 경로",
+        apKixName: "간사이 국제공항 (KIX)",
+        apKixJp: "関西国際空港 · 난카이 공항선",
+        apKixRoute: "<strong>스미요시타이샤역 (NK08)</strong> → [난카이 보통 2정거장] → <strong>덴가차야 (NK05)</strong> → [공항급행 약 35분] → <strong>간사이공항</strong>",
+        apKixNote: "※스미요시타이샤역은 엘리베이터가 있으며 보통 열차만 정차합니다. 특급 「라피트」 이용 시 덴가차야에서 별도 특급권이 필요합니다.",
+        apItmName: "오사카 이타미 공항 (ITM)",
+        apItmJp: "大阪国際空港 (伊丹) · 리무진 버스(난바/우메다 경유)",
+        apItmRoute: "<strong>스미요시타이샤역 (NK08)</strong> → [난카이 직통 10분] → <strong>난바</strong> → [공항 리무진 버스 약 30분] → <strong>이타미공항</strong><br><span style=\"color:var(--text-muted); font-size:0.78rem;\">(또는 다마데역 → 니시우메다 경유 오사카역 앞 버스 이용)</span>",
+        apItmNote: "※짐이 많을 때는 난바(OCAT·난바역 앞) 또는 오사카역 앞에서 공항 리무진 버스를 타면 환승 없이 편안하게 이동할 수 있습니다.",
+        btnGoogleRoute: "📍 구글 지도 경로 검색",
+        secSpotsTitle: "사진으로 보는 주요 명소 10선 & 환승 가이드",
+        secSpotsSub: "이용 노선별로 필터링하고 원탭으로 구글 지도 경로를 열어보세요",
+        sfAll: "전체 (10)",
+        sfDirect: "⚡ 도보·직통 (4)",
+        sfNk: "🟠 난카이 본선 (4)",
+        sfHn: "🟢 한카이 전차 (1)",
+        sfY: "🔵 요쓰바시선 (4)",
+        bWalk: "⛩️ 도보 5분",
+        bDirect: "⚡ 환승 없음",
+        bTram: "🚋 전차 직통",
+        bMetroDirect: "🔵 지하철 직통",
+        bTransfer1: "🔄 환승 1회",
+        bTransfer12: "🔄 환승 1~2회",
+        timeWalk5m: "도보 5분",
+        timeDirect10m: "직통 10분",
+        timeDirect18m: "직통 18분",
+        timeDirect22m: "직통 22분",
+        time30m: "약 30분",
+        time35m: "약 35분",
+        time40m: "약 40분",
+        time45m: "약 45분",
+        time50m: "약 50분",
+        time55m: "약 55분",
+        time60m: "약 60분",
+        sp1Title: "스미요시 타이샤 신사",
+        sp1Jp: "住吉大社 · ⭐ 호스트 추천",
+        sp1Route: "🚶 숙소에서 코하마 상점가와 역을 지나 바로 앞 (도보 5분)",
+        sp1Desc: "1,800년 역사를 자랑하는 오사카 대표 신사. 붉은 아치형 다리(소리하시)와 노면전차 풍경이 아름다워 아침 산책에 최고입니다.",
+        sp2Title: "난바·도톤보리·구로몬 시장",
+        sp2Jp: "難波・道頓堀 (NK01)",
+        sp2Route: "🟠 난카이 본선: 스미요시타이샤역(NK08) → [보통 5정거장 직통] → 난바역(NK01)",
+        sp2Desc: "글리코상 도톤보리, 구로몬 시장 먹거리, 신사이바시 쇼핑까지 직통 10분. 나라·고베 환승 거점이기도 합니다.",
+        sp3Title: "쓰텐카쿠·신세카이·텐노지",
+        sp3Jp: "通天閣・天王寺 (HN51 / HN01)",
+        sp3Route: "🟢 한카이 전차: 스미요시토리이마에(HN12) → [직통] → 텐노지역 앞(HN01) / 히가시코하마(HN61) → 에비스초(HN51)",
+        sp3Desc: "오사카 유일의 레트로 노면전차를 타고 쓰텐카쿠·구시카츠 신세카이 및 아베노 하루카스(텐노지)로 직통 이동합니다.",
+        sp4Title: "우메다·오사카역 (신오사카 방면)",
+        sp4Jp: "梅田・大阪駅 (Y11 / M16)",
+        sp4Route: "🔵 요쓰바시선: 다마데역(Y19) → [직통 8정거장] → 니시우메다역(Y11·오사카역 연결)",
+        sp4Desc: "우메다 스카이빌딩, 그랑프론트 오사카로 환승 없이 직통. 신칸센(신오사카역)은 미도스지선으로 3정거장입니다.",
+        sp5Title: "가이유칸 수족관·덴포잔",
+        sp5Jp: "海遊館 · 오사카코 (C11)",
+        sp5Route: "🔵 요쓰바시선: 다마데(Y19) → 혼마치(Y13)에서 주오선 환승 → 오사카코역(C11)",
+        sp5Desc: "고래상어가 헤엄치는 세계 최대급 수족관과 대관람차. 가족 여행이나 비 오는 날 일정으로 강력 추천합니다.",
+        sp6Title: "오사카성 공원",
+        sp6Jp: "大阪城公園 (C18 / C19)",
+        sp6Route: "🔵 요쓰바시선: 다마데(Y19) → 혼마치(Y13)에서 주오선 환승 → 다니마치욘초메(C18) / 모리노미야(C19)",
+        sp6Desc: "오사카의 상징 천수각과 넓은 공원. 봄 벚꽃과 가을 단풍, 오사카성 홀 공연 방문에도 편리합니다.",
+        sp7Title: "유니버설 스튜디오 재팬 (USJ)",
+        sp7Jp: "ユニバーサルシティ (JR)",
+        sp7Route: "🟠 난카이 본선: 스미요시타이샤(NK08) → 신이마미야(NK03)에서 JR 순환선 환승 → 니시쿠조 → 유니버설시티",
+        sp7Desc: "신이마미야역은 난카이와 JR 환승 동선이 매우 가까워 아침 일찍 오픈런할 때 가장 빠른 추천 경로입니다.",
+        sp8Title: "고베·산노미야·하버랜드",
+        sp8Jp: "神戸・三宮 (한신 / JR)",
+        sp8Route: "🟠 난카이 본선: 스미요시타이샤(NK08) → 난바에서 한신 난바선 쾌속급행 환승 → 고베 산노미야",
+        sp8Desc: "고베 하버랜드 야경, 기타노 이진칸, 차이나타운(난킨마치), 고베규 맛집을 당일치기로 즐길 수 있습니다.",
+        sp9Title: "나라 공원·도다이지",
+        sp9Jp: "奈良公園・東大寺 (긴테쓰)",
+        sp9Route: "🟠 난카이 본선: 스미요시타이샤(NK08) → 난바에서 긴테쓰 나라선 쾌속급행 환승 → 긴테쓰 나라",
+        sp9Desc: "사슴이 반겨주는 나라 공원과 세계유산 도다이지로 이동! 긴테쓰 나라역이 공원 바로 앞이라 관광에 최적입니다.",
+        sp10Title: "교토 (후시미 이나리·기온·금각사)",
+        sp10Jp: "京都 (JR / 게이한)",
+        sp10Route: "🔵 요쓰바시선: 다마데(Y19) → 오사카역에서 JR 신쾌속으로 교토역 (후시미 이나리·기온은 요도야바시에서 게이한선도 편리)",
+        sp10Desc: "JR 신쾌속 이용 시 오사카역에서 교토역까지 약 29분! 오사카 숙소를 거점으로 교토 당일치기 여행이 매우 편리합니다.",
+        footerNote: "※소요 시간은 가장 가까운 역 기준의 평균 승차·환승 시간입니다(시간대에 따라 다소 변동될 수 있습니다)."
+      }
+    };
+
+    /* ==================== SVG LABELS & INTERACTIVE STATION DETAILS (4 LANGUAGES + JP SIGN CHECK) ==================== */
+    const svgLabels = {
+      ja: {
+        svgHouseBadge: "📍 当施設 / YOUR STAY",
+        svgHouseTitle: "フォルモント住之江 101",
+        svgHouseSub: "Vollmond Suminoe 101",
+        svgHouseHint: "3路線へ徒歩 5〜11分",
+        svgDestItmMain: "🛫 伊丹空港 (ITM)", svgDestItmSub: "約55分 · 難波/梅田経由",
+        svgDestKobeMain: "⚓ 神戸・三宮", svgDestKobeSub: "約50分 · 阪神/JR",
+        svgDestUsjMain: "🎢 USJ（ユニバ）", svgDestUsjSub: "約40分 · 西九条乗換",
+        svgDestKaiMain: "🦈 海遊館 (C11)", svgDestKaiSub: "約30分 · 本町乗換",
+        svgDestKyotoMain: "⛩️ 京都エリア", svgDestKyotoSub: "約60分 · JR/京阪",
+        svgDestCastleMain: "🏯 大阪城公園", svgDestCastleSub: "約35分 · 中央線/JR",
+        svgDestNaraMain: "🦌 奈良公園", svgDestNaraSub: "約55分 · 近鉄/JR",
+        svgDestKixMain: "✈️ 関西国際空港 (KIX) · 約45分", svgDestKixSub: "天下茶屋 (NK05) で空港急行に乗換",
+        st_shinosaka_main: "新大阪 (新幹線)", st_shinosaka_sub: "新幹線乗換",
+        st_umeda_main: "梅田・大阪駅", st_umeda_sub: "西梅田へ直通22分",
+        st_nishiumeda_main: "西梅田", st_nishiumeda_sub: "玉出から直通22分",
+        st_yodoyabashi_main: "淀屋橋 (京阪)", st_yodoyabashi_sub: "京都方面乗換",
+        st_nishikujo_main: "西九条", st_nishikujo_sub: "USJ乗換",
+        st_bentencho_main: "弁天町", st_bentencho_sub: "中央線/JR",
+        st_hommachi_main: "本町 (中央線乗換)", st_hommachi_sub: "海遊館・大阪城方面",
+        st_yotsubashi_main: "四ツ橋", st_yotsubashi_sub: "心斎橋すぐ",
+        st_shinsaibashi_main: "心斎橋", st_shinsaibashi_sub: "ショッピング",
+        st_namba_main: "なんば (難波)", st_namba_sub: "⚡ 南海で直通10分",
+        st_daikokucho_main: "大国町", st_daikokucho_sub: "御堂筋線 乗換",
+        st_ebisucho_main: "恵美須町 (通天閣)", st_ebisucho_sub: "阪堺 直通18分",
+        st_shinimamiya_main: "新今宮", st_shinimamiya_sub: "JR乗換 (USJ)",
+        st_dobutsuen_main: "動物園前", st_dobutsuen_sub: "新世界",
+        st_tennoji_main: "天王寺 / 天王寺駅前", st_tennoji_sub: "住吉鳥居前から直通",
+        st_tengachaya_main: "天下茶屋", st_tengachaya_sub: "★ 急行⇔普通 乗換駅",
+        st_tamade_main: "玉出駅 (徒歩11分)", st_tamade_sub: "5番出口最寄 / 3番口🛗EV",
+        st_higashikohama_main: "東粉浜 (徒歩7分)", st_higashikohama_sub: "阪堺電車 · 恵美須町方面",
+        st_sumiyoshi_main: "住吉大社駅 (徒歩5分)", st_sumiyoshi_sub: "※普通のみ停車 · 🛗EV有",
+        st_toriimae_main: "住吉鳥居前 (徒歩5分)", st_toriimae_sub: "⛩️ 住吉大社目の前 · 天王寺直通"
+      },
+      en: {
+        svgHouseBadge: "📍 YOUR STAY",
+        svgHouseTitle: "Vollmond Suminoe 101",
+        svgHouseSub: "フォルモント住之江 101",
+        svgHouseHint: "5–11 min walk to 3 lines",
+        svgDestItmMain: "🛫 Itami Airport (ITM)", svgDestItmSub: "~55m · 伊丹空港 (Bus)",
+        svgDestKobeMain: "⚓ Kobe / Sannomiya", svgDestKobeSub: "~50m · 神戸 (Hanshin/JR)",
+        svgDestUsjMain: "🎢 USJ (Universal)", svgDestUsjSub: "~40m · via Nishikujo",
+        svgDestKaiMain: "🦈 Kaiyukan (C11)", svgDestKaiSub: "~30m · 海遊館 (via Hommachi)",
+        svgDestKyotoMain: "⛩️ Kyoto Area", svgDestKyotoSub: "~60m · 京都 (JR/Keihan)",
+        svgDestCastleMain: "🏯 Osaka Castle", svgDestCastleSub: "~35m · 大阪城 (Chuo/JR)",
+        svgDestNaraMain: "🦌 Nara Park", svgDestNaraSub: "~55m · 奈良 (Kintetsu/JR)",
+        svgDestKixMain: "✈️ Kansai Airport (KIX) · ~45m", svgDestKixSub: "Transfer to Airport Express at Tengachaya (NK05)",
+        st_shinosaka_main: "Shin-Osaka (Shinkansen)", st_shinosaka_sub: "新大阪 · Bullet Train",
+        st_umeda_main: "Umeda / Osaka Sta.", st_umeda_sub: "梅田・大阪 · Direct 22m",
+        st_nishiumeda_main: "Nishi-Umeda", st_nishiumeda_sub: "西梅田 · Direct 22m",
+        st_yodoyabashi_main: "Yodoyabashi", st_yodoyabashi_sub: "淀屋橋 · Keihan to Kyoto",
+        st_nishikujo_main: "Nishikujo", st_nishikujo_sub: "西九条 · USJ Transfer",
+        st_bentencho_main: "Bentencho", st_bentencho_sub: "弁天町 · Chuo/JR",
+        st_hommachi_main: "Hommachi (Transfer)", st_hommachi_sub: "本町 · To Kaiyukan/Castle",
+        st_yotsubashi_main: "Yotsubashi", st_yotsubashi_sub: "四ツ橋 · Shinsaibashi",
+        st_shinsaibashi_main: "Shinsaibashi", st_shinsaibashi_sub: "心斎橋 · Shopping",
+        st_namba_main: "Namba", st_namba_sub: "難波 · ⚡ Direct 10m",
+        st_daikokucho_main: "Daikokucho", st_daikokucho_sub: "大国町 · Midosuji",
+        st_ebisucho_main: "Ebisucho (Tsutenkaku)", st_ebisucho_sub: "恵美須町 · Tram 18m",
+        st_shinimamiya_main: "Shin-Imamiya", st_shinimamiya_sub: "新今宮 · JR (USJ)",
+        st_dobutsuen_main: "Dobutsuen-mae", st_dobutsuen_sub: "動物園前",
+        st_tennoji_main: "Tennoji / Tennoji-ekimae", st_tennoji_sub: "天王寺 · Direct from HN12",
+        st_tengachaya_main: "Tengachaya", st_tengachaya_sub: "天下茶屋 · ★ Express Transfer",
+        st_tamade_main: "Tamade (11m walk)", st_tamade_sub: "玉出 · Exit 5 / Exit 3 🛗EV",
+        st_higashikohama_main: "Higashi-Kohama (7m)", st_higashikohama_sub: "東粉浜 · Hankai Tram",
+        st_sumiyoshi_main: "Sumiyoshitaisha (5m)", st_sumiyoshi_sub: "住吉大社 · Local Only · 🛗EV",
+        st_toriimae_main: "Sumiyoshitoriimae (5m)", st_toriimae_sub: "住吉鳥居前 · Direct to Tennoji"
+      },
+      zh: {
+        svgHouseBadge: "📍 您入住的民宿",
+        svgHouseTitle: "Vollmond Suminoe 101",
+        svgHouseSub: "フォルモント住之江 101",
+        svgHouseHint: "步行5〜11分钟达3条线路",
+        svgDestItmMain: "🛫 伊丹机场 (ITM)", svgDestItmSub: "约55分 · 伊丹空港",
+        svgDestKobeMain: "⚓ 神户·三宫", svgDestKobeSub: "约50分 · 神戸 (阪神/JR)",
+        svgDestUsjMain: "🎢 环球影城 (USJ)", svgDestUsjSub: "约40分 · 西九条换乘",
+        svgDestKaiMain: "🦈 海游馆 (C11)", svgDestKaiSub: "约30分 · 海遊館 (本町换乘)",
+        svgDestKyotoMain: "⛩️ 京都方向", svgDestKyotoSub: "约60分 · 京都 (JR/京阪)",
+        svgDestCastleMain: "🏯 大阪城公园", svgDestCastleSub: "约35分 · 大阪城 (中央线)",
+        svgDestNaraMain: "🦌 奈良公园", svgDestNaraSub: "约55分 · 奈良 (近铁/JR)",
+        svgDestKixMain: "✈️ 关西国际机场 (KIX) · 约45分", svgDestKixSub: "在天下茶屋 (NK05) 换乘机场急行",
+        st_shinosaka_main: "新大阪 (新干线)", st_shinosaka_sub: "新大阪 · 新干线换乘",
+        st_umeda_main: "梅田·大阪站", st_umeda_sub: "梅田・大阪 · 直达22分",
+        st_nishiumeda_main: "西梅田", st_nishiumeda_sub: "西梅田 · 玉出直达22分",
+        st_yodoyabashi_main: "淀屋桥 (京阪)", st_yodoyabashi_sub: "淀屋橋 · 往京都换乘",
+        st_nishikujo_main: "西九条", st_nishikujo_sub: "西九条 · 往USJ换乘",
+        st_bentencho_main: "弁天町", st_bentencho_sub: "弁天町 · 中央线/JR",
+        st_hommachi_main: "本町 (中央线换乘)", st_hommachi_sub: "本町 · 往海游馆/大阪城",
+        st_yotsubashi_main: "四桥", st_yotsubashi_sub: "四ツ橋 · 近心斋桥",
+        st_shinsaibashi_main: "心斋桥", st_shinsaibashi_sub: "心斎橋 · 购物商圈",
+        st_namba_main: "难波", st_namba_sub: "難波 · ⚡ 直达10分",
+        st_daikokucho_main: "大国町", st_daikokucho_sub: "大国町 · 换御堂筋线",
+        st_ebisucho_main: "惠美须町 (通天阁)", st_ebisucho_sub: "恵美須町 · 电车18分",
+        st_shinimamiya_main: "新今宫", st_shinimamiya_sub: "新今宮 · 换JR/USJ",
+        st_dobutsuen_main: "动物园前", st_dobutsuen_sub: "動物園前",
+        st_tennoji_main: "天王寺 / 天王寺站前", st_tennoji_sub: "天王寺 · 住吉鸟居前直达",
+        st_tengachaya_main: "天下茶屋", st_tengachaya_sub: "天下茶屋 · ★ 急行⇔普通换乘",
+        st_tamade_main: "玉出站 (步行11分)", st_tamade_sub: "玉出 · 5号口近 / 3号口🛗电梯",
+        st_higashikohama_main: "东粉滨 (步行7分)", st_higashikohama_sub: "東粉浜 · 阪堺电车",
+        st_sumiyoshi_main: "住吉大社站 (步行5分)", st_sumiyoshi_sub: "住吉大社 · 仅停普通 · 🛗电梯",
+        st_toriimae_main: "住吉鸟居前 (步行5分)", st_toriimae_sub: "住吉鳥居前 · 直达天王寺"
+      },
+      ko: {
+        svgHouseBadge: "📍 숙소 위치",
+        svgHouseTitle: "Vollmond Suminoe 101",
+        svgHouseSub: "フォルモント住之江 101",
+        svgHouseHint: "3개 노선 도보 5~11분",
+        svgDestItmMain: "🛫 이타미 공항 (ITM)", svgDestItmSub: "약55분 · 伊丹空港",
+        svgDestKobeMain: "⚓ 고베·산노미야", svgDestKobeSub: "약50분 · 神戸 (한신/JR)",
+        svgDestUsjMain: "🎢 유니버설 (USJ)", svgDestUsjSub: "약40분 · 니시쿠조 환승",
+        svgDestKaiMain: "🦈 가이유칸 (C11)", svgDestKaiSub: "약30분 · 海遊館 (혼마치 환승)",
+        svgDestKyotoMain: "⛩️ 교토 방면", svgDestKyotoSub: "약60분 · 京都 (JR/게이한)",
+        svgDestCastleMain: "🏯 오사카성 공원", svgDestCastleSub: "약35분 · 大阪城 (주오선)",
+        svgDestNaraMain: "🦌 나라 공원", svgDestNaraSub: "약55분 · 奈良 (긴테쓰/JR)",
+        svgDestKixMain: "✈️ 간사이 국제공항 (KIX) · 약45분", svgDestKixSub: "덴가차야 (NK05) 에서 공항급행 환승",
+        st_shinosaka_main: "신오사카 (신칸센)", st_shinosaka_sub: "新大阪 · 신칸센 환승",
+        st_umeda_main: "우메다·오사카역", st_umeda_sub: "梅田・大阪 · 직통 22분",
+        st_nishiumeda_main: "니시우메다", st_nishiumeda_sub: "西梅田 · 다마데 직통22분",
+        st_yodoyabashi_main: "요도야바시 (게이한)", st_yodoyabashi_sub: "淀屋橋 · 교토 방면 환승",
+        st_nishikujo_main: "니시쿠조", st_nishikujo_sub: "西九条 · USJ 환승",
+        st_bentencho_main: "벤텐초", st_bentencho_sub: "弁天町 · 주오선/JR",
+        st_hommachi_main: "혼마치 (주오선 환승)", st_hommachi_sub: "本町 · 가이유칸/오사카성",
+        st_yotsubashi_main: "요쓰바시", st_yotsubashi_sub: "四ツ橋 · 신사이바시 인접",
+        st_shinsaibashi_main: "신사이바시", st_shinsaibashi_sub: "心斎橋 · 쇼핑 거리",
+        st_namba_main: "난바", st_namba_sub: "難波 · ⚡ 직통10분",
+        st_daikokucho_main: "다이코쿠초", st_daikokucho_sub: "大国町 · 미도스지선",
+        st_ebisucho_main: "에비스초 (쓰텐카쿠)", st_ebisucho_sub: "恵美須町 · 전차18분",
+        st_shinimamiya_main: "신이마미야", st_shinimamiya_sub: "新今宮 · JR (USJ)",
+        st_dobutsuen_main: "도부쓰엔마에", st_dobutsuen_sub: "動物園前",
+        st_tennoji_main: "텐노지 / 텐노지역 앞", st_tennoji_sub: "天王寺 · HN12에서 직통",
+        st_tengachaya_main: "덴가차야", st_tengachaya_sub: "天下茶屋 · ★ 급행⇔보통 환승",
+        st_tamade_main: "다마데역 (도보11분)", st_tamade_sub: "玉出 · 5번출구 / 3번🛗EV",
+        st_higashikohama_main: "히가시코하마 (도보7분)", st_higashikohama_sub: "東粉浜 · 한카이 전차",
+        st_sumiyoshi_main: "스미요시타이샤 (도보5분)", st_sumiyoshi_sub: "住吉大社 · 보통만 정차·🛗EV",
+        st_toriimae_main: "스미요시토리이마에 (5분)", st_toriimae_sub: "住吉鳥居前 · 텐노지 직통"
+      }
+    };
+
+    /* ==================== INTERACTIVE STATION INFO DETAILS ==================== */
+    const stationDetails = {
+      sumiyoshitaisha: {
+        badges: [{ text: "NK08", color: "#ea580c" }],
+        jp: "住吉大社駅",
+        ja: { name: "住吉大社駅（最寄りメイン駅）", time: "🚶 徒歩 5分", desc: "当施設から最も近い南海本線の駅。難波へ直通10分、天下茶屋乗換で関空へ約45分。※普通列車のみ停車・エレベーター完備。" },
+        en: { name: "Sumiyoshitaisha Station (Main Nearest)", time: "🚶 5 min walk", desc: "Your closest Nankai Main Line station: direct 10 min to Namba, ~45 min to KIX via Tengachaya. *Local trains only; elevators available." },
+        zh: { name: "住吉大社站（最近主车站）", time: "🚶 步行 5分钟", desc: "距离民宿最近的南海本线车站：直达难波10分钟，经天下茶屋换乘约45分钟达关西机场。※仅停靠普通列车，配有电梯。" },
+        ko: { name: "스미요시타이샤역 (가장 가까운 메인 역)", time: "🚶 도보 5분", desc: "숙소에서 가장 가까운 난카이 본선 역입니다. 난바 직통 10분, 덴가차야 환승으로 간사이공항 약 45분. ※보통 열차만 정차·엘리베이터 완비." }
+      },
+      toriimae: {
+        badges: [{ text: "HN12", color: "#059669" }],
+        jp: "住吉鳥居前駅",
+        ja: { name: "住吉鳥居前駅（阪堺電車）", time: "🚶 徒歩 5分", desc: "住吉大社の目の前にある路面電車の駅。天王寺駅前 (HN01) へ直通約18分で行けます。" },
+        en: { name: "Sumiyoshitoriimae (Hankai Tram)", time: "🚶 5 min walk", desc: "Retro streetcar stop right in front of Sumiyoshi Taisha Shrine. Direct ~18 min ride to Tennoji-ekimae (HN01)." },
+        zh: { name: "住吉鸟居前站（阪堺电车）", time: "🚶 步行 5分钟", desc: "位于住吉大社正前方的复古路面电车站，可乘车直达天王寺站前 (HN01)，约18分钟。" },
+        ko: { name: "스미요시토리이마에역 (한카이 전차)", time: "🚶 도보 5분", desc: "스미요시 타이샤 바로 앞 노면전차 정류장입니다. 텐노지역 앞(HN01)까지 환승 없이 직통 약 18분 소요됩니다." }
+      },
+      higashikohama: {
+        badges: [{ text: "HN61", color: "#059669" }],
+        jp: "東粉浜駅",
+        ja: { name: "東粉浜駅（阪堺電車）", time: "🚶 徒歩 7分", desc: "粉浜商店街の東側にある路面電車の駅。通天閣・新世界（恵美須町 HN51）方面へ直通できます。" },
+        en: { name: "Higashi-Kohama (Hankai Tram)", time: "🚶 7 min walk", desc: "Streetcar stop on the east side of Kohama Arcade. Direct tram to Ebisucho (HN51) for Tsutenkaku & Shinsekai." },
+        zh: { name: "东粉滨站（阪堺电车）", time: "🚶 步行 7分钟", desc: "位于粉滨商店街东侧的路面电车站，可直达通天阁·新世界（惠美须町 HN51）。" },
+        ko: { name: "히가시코하마역 (한카이 전차)", time: "🚶 도보 7분", desc: "코하마 상점가 동쪽의 노면전차 역입니다. 쓰텐카쿠·신세카이(에비스초 HN51) 방면으로 직통 이동합니다." }
+      },
+      tamade: {
+        badges: [{ text: "Y19", color: "#0284c7" }],
+        jp: "玉出駅",
+        ja: { name: "玉出駅（Osaka Metro 四つ橋線）", time: "🚶 徒歩 11分", desc: "梅田（西梅田 Y11）へ直通22分！5番出口が最寄り、エレベーター利用時は3番出口をご利用ください。" },
+        en: { name: "Tamade Station (Yotsubashi Subway)", time: "🚶 11 min walk", desc: "Direct 22 min to Nishi-Umeda (Y11) & Osaka Station! Exit 5 is closest; use Exit 3 for the elevator." },
+        zh: { name: "玉出站（大阪地铁 四桥线）", time: "🚶 步行 11分钟", desc: "直达西梅田 (Y11) 仅22分钟！5号出口最近，携带大行李请使用配备电梯的3号出口。" },
+        ko: { name: "다마데역 (오사카 메트로 요쓰바시선)", time: "🚶 도보 11분", desc: "니시우메다(Y11) 직통 22분! 5번 출구가 가장 가깝고, 엘리베이터 이용 시 3번 출구를 이용해 주세요." }
+      },
+      house: {
+        badges: [{ text: "STAY", color: "#b8860b" }],
+        jp: "フォルモント住之江 101",
+        ja: { name: "フォルモント住之江 101（当施設）", time: "📍 出発地点", desc: "南海本線（徒歩5分）・阪堺電車（徒歩5〜7分）・四つ橋線（徒歩11分）の3路線が使える好立地です。" },
+        en: { name: "Vollmond Suminoe 101 (Your Stay)", time: "📍 Starting Point", desc: "Ideally located within walking distance of 3 lines: Nankai (5m), Hankai Tram (5–7m), and Yotsubashi Subway (11m)." },
+        zh: { name: "Vollmond Suminoe 101（您入住的民宿）", time: "📍 出发地", desc: "步行即可利用南海本线（5分）、阪堺电车（5〜7分）、地铁四桥线（11分）三条交通干线。" },
+        ko: { name: "Vollmond Suminoe 101 (숙소 위치)", time: "📍 출발지", desc: "난카이 본선(도보 5분), 한카이 전차(5~7분), 요쓰바시선(11분) 3개 노선을 모두 이용 가능한 최적의 위치입니다." }
+      },
+      tengachaya: {
+        badges: [{ text: "NK05", color: "#ea580c" }],
+        jp: "天下茶屋駅",
+        ja: { name: "天下茶屋駅（空港急行 乗換ハブ）", time: "🚃 住吉大社から 2駅", desc: "関空 (KIX) 往復時の最重要乗換駅！住吉大社から普通列車で2駅、ホーム移動で空港急行・特急ラピートに乗換えます。" },
+        en: { name: "Tengachaya (KIX Express Transfer Hub)", time: "🚃 2 stops from NK08", desc: "Key transfer hub for Kansai Airport (KIX): ride Local 2 stops from Sumiyoshitaisha (NK08), then switch to Airport Express or Rapi:t." },
+        zh: { name: "天下茶屋站（机场急行核心换乘站）", time: "🚃 距住吉大社 2站", desc: "往返关西机场的关键换乘站！从住吉大社乘普通列车2站即达，站内换乘机场急行或Rapi:t特急。" },
+        ko: { name: "덴가차야역 (공항급행 핵심 환승역)", time: "🚃 스미요시타이샤에서 2정거장", desc: "간사이공항(KIX) 왕복 시 필수 환승역! 스미요시타이샤에서 보통 열차로 2정거장 이동 후 공항급행·라피트로 갈아타세요." }
+      },
+      namba: {
+        badges: [{ text: "NK01", color: "#ea580c" }, { text: "Y15", color: "#0284c7" }, { text: "M20", color: "#ef4444" }],
+        jp: "なんば駅 (難波)",
+        ja: { name: "なんば・難波（道頓堀・黒門市場）", time: "⚡ 直通 10分", desc: "住吉大社 (NK08) から南海普通で直通10分。道頓堀・黒門市場のほか、奈良（近鉄）・神戸（阪神）への乗換拠点です。" },
+        en: { name: "Namba (Dotonbori & Kuromon Market)", time: "⚡ Direct 10 min", desc: "Direct 10 min from Sumiyoshitaisha (NK08) on Nankai Line. Gateway to Dotonbori, Kuromon Market, and Kintetsu/Hanshin trains to Nara & Kobe." },
+        zh: { name: "难波（道顿堀·黑门市场）", time: "⚡ 直达 10分钟", desc: "从住吉大社 (NK08) 乘南海本线直达10分钟。步行即达道顿堀与黑门市场，也是换乘近铁往奈良、阪神往神户的枢纽。" },
+        ko: { name: "난바 (도톤보리·구로몬 시장)", time: "⚡ 직통 10분", desc: "스미요시타이샤(NK08)에서 난카이선 직통 10분! 도톤보리·구로몬 시장은 물론 나라(긴테쓰)·고베(한신) 환승 거점입니다." }
+      },
+      shinimamiya: {
+        badges: [{ text: "NK03", color: "#ea580c" }, { text: "JR", color: "#64748b" }],
+        jp: "新今宮駅",
+        ja: { name: "新今宮駅（USJ・JR環状線乗換）", time: "🚃 南海 直通 6分", desc: "南海からJR大阪環状線へ最短で乗換えられる駅。USJへ向かう際はここから西九条方面へ乗換えるとスムーズです。" },
+        en: { name: "Shin-Imamiya (JR Transfer for USJ)", time: "🚃 Direct 6 min", desc: "Quickest transfer between Nankai and JR Osaka Loop Line—best route to reach Nishikujo & Universal Studios Japan (USJ)." },
+        zh: { name: "新今宫站（JR换乘往USJ）", time: "🚃 南海直达 6分钟", desc: "南海与JR大阪环状线的最短换乘点，前往环球影城 (USJ) 由此换乘JR至西九条最快捷。" },
+        ko: { name: "신이마미야역 (USJ행 JR 환승)", time: "🚃 난카이 직통 6분", desc: "난카이선에서 JR 오사카 순환선으로 가장 빠르게 갈아타는 역입니다. USJ 이동 시 추천 환승 경로입니다." }
+      },
+      dobutsuen: {
+        badges: [{ text: "M22", color: "#ef4444" }],
+        jp: "動物園前駅",
+        ja: { name: "動物園前駅（新世界・天王寺動物園）", time: "🚃 約 12分", desc: "新今宮駅のすぐ隣。ジャンジャン横丁・通天閣・新世界エリアの南口アクセスに便利です。" },
+        en: { name: "Dobutsuen-mae (Shinsekai South)", time: "🚃 ~12 min", desc: "Right next to Shin-Imamiya Station; convenient southern entrance to Shinsekai, Tsutenkaku & Tennoji Zoo." },
+        zh: { name: "动物园前站（新世界南口）", time: "🚃 约 12分钟", desc: "紧邻新今宫站，步行即可进入新世界美食街、通天阁与天王寺动物园。" },
+        ko: { name: "도부쓰엔마에역 (신세카이 남쪽)", time: "🚃 약 12분", desc: "신이마미야역 바로 옆에 위치하며 신세카이, 쓰텐카쿠, 텐노지 동물원 방문에 편리합니다." }
+      },
+      ebisucho: {
+        badges: [{ text: "HN51", color: "#059669" }],
+        jp: "恵美須町駅",
+        ja: { name: "恵美須町駅（通天閣・新世界）", time: "🚋 阪堺 直通 18分", desc: "東粉浜 (HN61) または住吉鳥居前から阪堺電車で直通。通天閣のすぐ目の前に到着します！" },
+        en: { name: "Ebisucho (Tsutenkaku Tower)", time: "🚋 Direct Tram 18 min", desc: "Direct Hankai Tramway ride right to the foot of Tsutenkaku Tower and Shinsekai." },
+        zh: { name: "惠美须町站（通天阁）", time: "🚋 电车直达 18分钟", desc: "从东粉滨 (HN61) 乘阪堺电车直达，下车即见通天阁与复古新世界街区。" },
+        ko: { name: "에비스초역 (쓰텐카쿠)", time: "🚋 전차 직통 18분", desc: "히가시코하마(HN61)에서 한카이 전차로 직통 이동! 쓰텐카쿠 바로 앞에 도착합니다." }
+      },
+      tennoji: {
+        badges: [{ text: "M23", color: "#ef4444" }, { text: "HN01", color: "#059669" }, { text: "JR", color: "#64748b" }],
+        jp: "天王寺 / 天王寺駅前",
+        ja: { name: "天王寺・天王寺駅前（あべのハルカス）", time: "🚋 住吉鳥居前から直通 18分", desc: "住吉鳥居前 (HN12) から阪堺電車で直通！あべのハルカス・キューズモール・JR大和路線（奈良方面）も利用できます。" },
+        en: { name: "Tennoji / Tennoji-ekimae (Abeno Harukas)", time: "🚋 Direct 18 min from HN12", desc: "Direct tram from Sumiyoshitoriimae (HN12) to Abeno Harukas skyscraper, malls, and JR lines to Nara." },
+        zh: { name: "天王寺 / 天王寺站前（阿倍野展望台）", time: "🚋 住吉鸟居前直达 18分钟", desc: "从住吉鸟居前 (HN12) 乘电车直达阿倍野展望台、Q's Mall购物中心及JR奈良方向。" },
+        ko: { name: "텐노지 / 텐노지역 앞 (아베노 하루카스)", time: "🚋 HN12 직통 18분", desc: "스미요시토리이마에(HN12)에서 전차 직통! 아베노 하루카스 전망대·쇼핑몰 및 JR 나라 방면으로 이동 가능합니다." }
+      },
+      daikokucho: {
+        badges: [{ text: "Y16", color: "#0284c7" }, { text: "M21", color: "#ef4444" }],
+        jp: "大国町駅",
+        ja: { name: "大国町駅（四つ橋線⇔御堂筋線 対面乗換）", time: "🔵 玉出から 3駅", desc: "同じホームの反対側で御堂筋線（心斎橋・梅田・新大阪・天王寺方面）に楽々乗換えできる便利な駅です。" },
+        en: { name: "Daikokucho (Cross-Platform Transfer)", time: "🔵 3 stops from Tamade", desc: "Walk straight across the same platform to transfer between Yotsubashi Line and Midosuji Line (Shinsaibashi / Shin-Osaka)." },
+        zh: { name: "大国町站（同站台轻松换乘御堂筋线）", time: "🔵 距玉出 3站", desc: "四桥线与御堂筋线同站台对面换乘，无需上下楼梯即可换乘前往心斋桥或新大阪。" },
+        ko: { name: "다이코쿠초역 (미도스지선 평면 환승)", time: "🔵 다마데에서 3정거장", desc: "같은 승강장 반대편에서 바로 미도스지선(신사이바시·신오사카 방면)으로 편리하게 갈아탈 수 있습니다." }
+      },
+      yotsubashi: {
+        badges: [{ text: "Y14", color: "#0284c7" }],
+        jp: "四ツ橋駅",
+        ja: { name: "四ツ橋駅（アメ村・堀江・心斎橋直結）", time: "🔵 玉出から直通 14分", desc: "おしゃれな堀江・アメリカ村の目の前。地下通路で心斎橋駅 (M19) ともつながっています。" },
+        en: { name: "Yotsubashi (Amerikamura & Shinsaibashi)", time: "🔵 Direct 14 min", desc: "Right by trendy Horie cafes & Amerikamura, connected underground to Shinsaibashi Station (M19)." },
+        zh: { name: "四桥站（美国村·堀江·连通心斋桥）", time: "🔵 玉出直达 14分钟", desc: "紧邻潮流街区美国村与堀江咖啡街，地下通道直通心斋桥站 (M19)。" },
+        ko: { name: "요쓰바시역 (아메리카무라·신사이바시 연결)", time: "🔵 다마데 직통 14분", desc: "트렌디한 호리에·아메리카무라 바로 앞이며 지하 통로로 신사이바시역(M19)과 연결됩니다." }
+      },
+      shinsaibashi: {
+        badges: [{ text: "M19", color: "#ef4444" }],
+        jp: "心斎橋駅",
+        ja: { name: "心斎橋駅（心斎橋筋商店街・大丸）", time: "🚃 約 16分", desc: "玉出から四つ橋線で四ツ橋駅下車（徒歩連絡）または大国町で御堂筋線乗換でアクセスできます。" },
+        en: { name: "Shinsaibashi (Shopping Arcade)", time: "🚃 ~16 min", desc: "Take Yotsubashi Line to Yotsubashi (short walk underground) or transfer at Daikokucho to Midosuji Line." },
+        zh: { name: "心斋桥站（心斋桥筋商店街）", time: "🚃 约 16分钟", desc: "乘四桥线至四桥站地下步行直达，或在大国町同站台换乘御堂筋线1站即达。" },
+        ko: { name: "신사이바시역 (쇼핑 아케이드)", time: "🚃 약 16분", desc: "요쓰바시선 요쓰바시역 하차(지하 연결) 또는 다이코쿠초역에서 미도스지선으로 환승해 도착합니다." }
+      },
+      hommachi: {
+        badges: [{ text: "Y13", color: "#0284c7" }, { text: "C16", color: "#16a34a" }, { text: "M18", color: "#ef4444" }],
+        jp: "本町駅",
+        ja: { name: "本町駅（中央線乗換：海遊館・大阪城）", time: "🔵 玉出から直通 16分", desc: "四つ橋線から中央線へ乗換える拠点！西向きで海遊館（大阪港 C11）、東向きで大阪城公園（谷町四丁目/森ノ宮）へ。" },
+        en: { name: "Hommachi (Chuo Line Transfer Hub)", time: "🔵 Direct 16 min", desc: "Transfer to Green Chuo Line here: go west to Kaiyukan Aquarium (C11) or east to Osaka Castle Park (C18/C19)." },
+        zh: { name: "本町站（换乘中央线往海游馆/大阪城）", time: "🔵 玉出直达 16分钟", desc: "四桥线换乘中央线的枢纽：向西前往海游馆（大阪港 C11），向东前往大阪城公园。" },
+        ko: { name: "혼마치역 (주오선 환승: 가이유칸·오사카성)", time: "🔵 다마데 직통 16분", desc: "초록색 주오선 환승 거점! 서쪽으로 가이유칸(오사카코 C11), 동쪽으로 오사카성 공원(C18/C19)으로 이동합니다." }
+      },
+      bentencho: {
+        badges: [{ text: "C13", color: "#16a34a" }, { text: "JR", color: "#64748b" }],
+        jp: "弁天町駅",
+        ja: { name: "弁天町駅（中央線・JR環状線）", time: "🚃 約 25分", desc: "本町から中央線西向きで3駅。空庭温泉やJR大阪環状線への乗換駅です。" },
+        en: { name: "Bentencho (Chuo Line / JR Loop)", time: "🚃 ~25 min", desc: "3 stops west of Hommachi on Chuo Line. Home to Solaniwa Onsen and JR Loop Line connection." },
+        zh: { name: "弁天町站（中央线/JR环状线）", time: "🚃 约 25分钟", desc: "从本町乘中央线向西3站，可前往空庭温泉或换乘JR大阪环状线。" },
+        ko: { name: "벤텐초역 (주오선·JR 순환선)", time: "🚃 약 25분", desc: "혼마치에서 주오선 서쪽 3정거장. 소라니와 온천 및 JR 오사카 순환선 환승역입니다." }
+      },
+      nishikujo: {
+        badges: [{ text: "JR", color: "#64748b" }],
+        jp: "西九条駅",
+        ja: { name: "西九条駅（USJゆめ咲線 乗換駅）", time: "🚃 約 25分", desc: "USJ（ユニバーサルシティ駅）へ行くJRゆめ咲線の分岐駅。新今宮からJR環状線で直通アクセスできます。" },
+        en: { name: "Nishikujo (USJ Yumesaki Line Junction)", time: "🚃 ~25 min", desc: "Transfer junction for JR Yumesaki Line to Universal City (USJ). Easily reached from Shin-Imamiya via JR Loop Line." },
+        zh: { name: "西九条站（USJ梦咲线换乘）", time: "🚃 约 25分钟", desc: "换乘JR梦咲线前往环球影城 (USJ) 的中转站，从新今宫乘JR环状线即可直达。" },
+        ko: { name: "니시쿠조역 (USJ 유메사키선 환승)", time: "🚃 약 25분", desc: "USJ(유니버설시티역)로 가는 JR 유메사키선 환승역입니다. 신이마미야에서 JR 순환선으로 이동하세요." }
+      },
+      yodoyabashi: {
+        badges: [{ text: "M17", color: "#ef4444" }],
+        jp: "淀屋橋駅",
+        ja: { name: "淀屋橋駅（京阪電車・京都祇園/伏見稲荷）", time: "🚃 約 20分", desc: "伏見稲荷・祇園四条・清水寺方面へ直通する京阪電車の始発駅。座って京都へ行きたい方におすすめです。" },
+        en: { name: "Yodoyabashi (Keihan Line to Kyoto)", time: "🚃 ~20 min", desc: "Starting terminal for Keihan Railway directly serving Fushimi Inari, Gion-Shijo & Kiyomizu-dera in Kyoto." },
+        zh: { name: "淀屋桥站（京阪电车往京都祇园/伏见稻荷）", time: "🚃 约 20分钟", desc: "直达伏见稻荷、祇园四条的京阪电车始发站，方便舒适坐车前往京都。" },
+        ko: { name: "요도야바시역 (게이한 전철 교토 방면)", time: "🚃 약 20분", desc: "후시미 이나리·기온시조 방면으로 직통하는 게이한 전철 시발역으로 앉아서 편하게 교토로 갈 수 있습니다." }
+      },
+      nishiumeda: {
+        badges: [{ text: "Y11", color: "#0284c7" }],
+        jp: "西梅田駅",
+        ja: { name: "西梅田駅（大阪駅・梅田エリア直結）", time: "⚡ 玉出から直通 22分", desc: "四つ橋線の終点・玉出から乗換なし22分！地下街でJR大阪駅・阪急・阪神梅田駅へ直結しています。" },
+        en: { name: "Nishi-Umeda (Direct to Osaka Sta.)", time: "⚡ Direct 22 min", desc: "Final stop on Yotsubashi Line—22 min direct from Tamade (Y19), linked underground to JR Osaka & Umeda hubs." },
+        zh: { name: "西梅田站（直通大阪站/梅田商圈）", time: "⚡ 玉出直达 22分钟", desc: "四桥线终点站，从玉出站无需换乘直达22分钟，地下街直连JR大阪站与梅田各大百货。" },
+        ko: { name: "니시우메다역 (오사카역·우메다 직결)", time: "⚡ 다마데 직통 22분", desc: "요쓰바시선 종점으로 다마데역에서 환승 없이 22분 직통! 지하 통로로 JR 오사카역과 바로 연결됩니다." }
+      },
+      umeda: {
+        badges: [{ text: "M16", color: "#ef4444" }, { text: "JR", color: "#64748b" }],
+        jp: "梅田・大阪駅",
+        ja: { name: "梅田・JR大阪駅（京都・神戸・伊丹拠点）", time: "⚡ 西梅田まで直通 22分", desc: "西梅田 (Y11) から徒歩すぐ。JR新快速で京都へ29分、また伊丹空港リムジンバスもここから発着します。" },
+        en: { name: "Umeda / JR Osaka Station", time: "⚡ 22 min via Nishi-Umeda", desc: "Steps from Nishi-Umeda (Y11). Take JR Special Rapid to Kyoto (29 min) or Airport Bus to Itami (ITM)." },
+        zh: { name: "梅田·JR大阪站（京都/伊丹枢纽）", time: "⚡ 经西梅田直达 22分钟", desc: "距西梅田 (Y11) 步行即达。乘JR新快速约29分钟到京都站，也可在此搭乘伊丹机场大巴。" },
+        ko: { name: "우메다·JR 오사카역", time: "⚡ 니시우메다 직통 22분", desc: "니시우메다(Y11)에서 도보 바로 연결. JR 신쾌속으로 교토까지 29분, 이타미공항 리무진 버스도 운행합니다." }
+      },
+      shinosaka: {
+        badges: [{ text: "M13", color: "#ef4444" }, { text: "JR", color: "#64748b" }],
+        jp: "新大阪駅",
+        ja: { name: "新大阪駅（東海道・山陽新幹線）", time: "🚃 約 32分", desc: "東京・名古屋・広島・博多方面の新幹線発着駅。玉出→大国町（対面乗換）→御堂筋線で新大阪へ1本で行けます。" },
+        en: { name: "Shin-Osaka (Shinkansen Bullet Train)", time: "🚃 ~32 min", desc: "Shinkansen hub to Tokyo, Nagoya, Hiroshima & Fukuoka. Take Yotsubashi from Tamade → cross-platform transfer at Daikokucho to Midosuji Line." },
+        zh: { name: "新大阪站（新干线枢纽）", time: "🚃 约 32分钟", desc: "前往东京、名古屋、广岛、福冈的新干线车站。从玉出乘四桥线在大国町同站台换乘御堂筋线即可直达。" },
+        ko: { name: "신오사카역 (신칸센 환승역)", time: "🚃 약 32분", desc: "도쿄·나고야·히로시마 방면 신칸센 출발역. 다마데→다이코쿠초(평면 환승)→미도스지선으로 간편하게 이동합니다." }
+      },
+      kix: {
+        badges: [{ text: "KIX", color: "#ea580c" }],
+        jp: "関西国際空港",
+        ja: { name: "関西国際空港 (KIX)", time: "✈️ 約 45分", desc: "住吉大社駅 (NK08) から普通列車で2駅の天下茶屋 (NK05) へ→空港急行に乗換えて直行！" },
+        en: { name: "Kansai Int'l Airport (KIX)", time: "✈️ ~45 min", desc: "Local train 2 stops from Sumiyoshitaisha (NK08) to Tengachaya (NK05), then Airport Express direct to KIX." },
+        zh: { name: "关西国际机场 (KIX)", time: "✈️ 约 45分钟", desc: "从住吉大社 (NK08) 乘普通列车2站到天下茶屋 (NK05)，换乘机场急行直达关西机场。" },
+        ko: { name: "간사이 국제공항 (KIX)", time: "✈️ 약 45분", desc: "스미요시타이샤(NK08)에서 보통 열차로 2정거장(덴가차야 NK05) 이동 후 공항급행 환승!" }
+      },
+      itm: {
+        badges: [{ text: "ITM", color: "#64748b" }],
+        jp: "大阪国際空港 (伊丹)",
+        ja: { name: "大阪国際空港 / 伊丹空港 (ITM)", time: "🛫 約 55分", desc: "住吉大社から難波へ直通10分→難波（OCAT/駅前）からリムジンバス約30分が荷物が多くても快適です。" },
+        en: { name: "Osaka Itami Airport (ITM)", time: "🛫 ~55 min", desc: "Direct 10 min to Namba via Nankai, then ~30 min airport limousine bus straight to the terminal." },
+        zh: { name: "大阪伊丹机场 (ITM)", time: "🛫 约 55分钟", desc: "乘南海10分钟直达难波后，转乘机场大巴约30分钟直达航站楼，携带大行李非常轻松。" },
+        ko: { name: "오사카 이타미 공항 (ITM)", time: "🛫 약 55분", desc: "난카이선으로 난바까지 직통 10분 이동 후 공항 리무진 버스(약 30분)를 타면 가장 편합니다." }
+      },
+      usj: {
+        badges: [{ text: "USJ", color: "#b8860b" }, { text: "JR", color: "#64748b" }],
+        jp: "ユニバーサルシティ",
+        ja: { name: "USJ（ユニバーサル・スタジオ・ジャパン）", time: "🎢 約 40分", desc: "住吉大社 (NK08) → 新今宮でJR環状線乗換 → 西九条でJRゆめ咲線 → ユニバーサルシティ駅。" },
+        en: { name: "Universal Studios Japan (USJ)", time: "🎢 ~40 min", desc: "Sumiyoshitaisha (NK08) → transfer to JR Loop Line at Shin-Imamiya → Nishikujo → Universal City." },
+        zh: { name: "日本环球影城 (USJ)", time: "🎢 约 40分钟", desc: "住吉大社 (NK08) → 新今宫换乘JR环状线 → 西九条换乘JR梦咲线 → 环球城站。" },
+        ko: { name: "유니버설 스튜디오 재팬 (USJ)", time: "🎢 약 40분", desc: "스미요시타이샤(NK08) → 신이마미야에서 JR 환승 → 니시쿠조 → 유니버설시티역." }
+      },
+      kaiyukan: {
+        badges: [{ text: "C11", color: "#16a34a" }],
+        jp: "海遊館・大阪港",
+        ja: { name: "海遊館（大阪港駅 C11）", time: "🦈 約 30分", desc: "玉出 (Y19) から四つ橋線 → 本町 (Y13) で中央線に乗換 → 大阪港駅 (C11) 下車徒歩5分。" },
+        en: { name: "Osaka Aquarium Kaiyukan (C11)", time: "🦈 ~30 min", desc: "Tamade (Y19) on Yotsubashi Line → transfer to Chuo Line at Hommachi (Y13) → Osakako (C11), 5 min walk." },
+        zh: { name: "海游馆（大阪港站 C11）", time: "🦈 约 30分钟", desc: "从玉出 (Y19) 乘四桥线 → 在本町 (Y13) 换乘中央线 → 大阪港站 (C11) 步行5分钟。" },
+        ko: { name: "가이유칸 수족관 (오사카코 C11)", time: "🦈 약 30분", desc: "다마데(Y19) 요쓰바시선 → 혼마치(Y13)에서 주오선 환승 → 오사카코역(C11) 도보 5분." }
+      },
+      castle: {
+        badges: [{ text: "C18", color: "#16a34a" }, { text: "C19", color: "#16a34a" }],
+        jp: "大阪城公園",
+        ja: { name: "大阪城公園", time: "🏯 約 35分", desc: "玉出 (Y19) → 本町 (Y13) で中央線東向きに乗換 → 谷町四丁目 (C18) または森ノ宮 (C19) 下車。" },
+        en: { name: "Osaka Castle Park", time: "🏯 ~35 min", desc: "Tamade (Y19) → transfer to eastbound Chuo Line at Hommachi (Y13) → Tanimachi 4-chome (C18) or Morinomiya (C19)." },
+        zh: { name: "大阪城公园", time: "🏯 约 35分钟", desc: "玉出 (Y19) → 在本町 (Y13) 换乘中央线向东 → 谷町四丁目 (C18) 或森之宫 (C19) 下车。" },
+        ko: { name: "오사카성 공원", time: "🏯 약 35분", desc: "다마데(Y19) → 혼마치(Y13)에서 주오선 동쪽 방면 환승 → 다니마치욘초메(C18) 또는 모리노미야(C19)." }
+      },
+      kobe: {
+        badges: [{ text: "Hanshin", color: "#64748b" }, { text: "JR", color: "#64748b" }],
+        jp: "神戸・三宮",
+        ja: { name: "神戸・三宮・ハーバーランド", time: "⚓ 約 50分", desc: "住吉大社 (NK08) → 難波で阪神なんば線快速急行に乗換えて神戸三宮へ直通！" },
+        en: { name: "Kobe, Sannomiya & Harborland", time: "⚓ ~50 min", desc: "Sumiyoshitaisha (NK08) → transfer at Namba to Hanshin Namba Line Rapid Express directly to Kobe-Sannomiya." },
+        zh: { name: "神户·三宫·神户港", time: "⚓ 约 50分钟", desc: "住吉大社 (NK08) → 在难波换乘阪神难波线快速急行直达神户三宫。" },
+        ko: { name: "고베·산노미야·하버랜드", time: "⚓ 약 50분", desc: "스미요시타이샤(NK08) → 난바에서 한신 난바선 쾌속급행 환승으로 고베 산노미야 직통!" }
+      },
+      nara: {
+        badges: [{ text: "Kintetsu", color: "#64748b" }, { text: "JR", color: "#64748b" }],
+        jp: "奈良公園・東大寺",
+        ja: { name: "奈良公園・東大寺", time: "🦌 約 55分", desc: "住吉大社 (NK08) → 難波で近鉄奈良線快速急行に乗換 → 近鉄奈良駅（奈良公園目の前）。" },
+        en: { name: "Nara Park & Todai-ji", time: "🦌 ~55 min", desc: "Sumiyoshitaisha (NK08) → transfer at Namba to Kintetsu Nara Line Rapid Express → Kintetsu-Nara (right at the park)." },
+        zh: { name: "奈良公园·东大寺", time: "🦌 约 55分钟", desc: "住吉大社 (NK08) → 在难波换乘近铁奈良线快速急行 → 近铁奈良站（出站即奈良公园）。" },
+        ko: { name: "나라 공원·도다이지", time: "🦌 약 55분", desc: "스미요시타이샤(NK08) → 난바에서 긴테쓰 나라선 쾌속급행 환승 → 긴테쓰 나라역(공원 바로 앞)." }
+      },
+      kyoto: {
+        badges: [{ text: "JR", color: "#64748b" }, { text: "Keihan", color: "#64748b" }],
+        jp: "京都エリア",
+        ja: { name: "京都（伏見稲荷・祇園・金閣寺）", time: "⛩️ 約 60分", desc: "玉出 (Y19) → 西梅田／大阪駅からJR新快速で京都駅へ約29分。祇園・伏見稲荷なら淀屋橋から京阪電車も便利です。" },
+        en: { name: "Kyoto (Fushimi Inari, Gion, Kinkaku-ji)", time: "⛩️ ~60 min", desc: "Tamade (Y19) → Nishi-Umeda / JR Osaka Sta. → JR Special Rapid to Kyoto (29m), or Keihan Line from Yodoyabashi for Gion/Fushimi Inari." },
+        zh: { name: "京都（伏见稻荷·祇园·金阁寺）", time: "⛩️ 约 60分钟", desc: "玉出 (Y19) → 西梅田/大阪站乘JR新快速约29分钟抵京都站；去伏见稻荷/祇园也可从淀屋桥乘京阪电车。" },
+        ko: { name: "교토 (후시미 이나리·기온·금각사)", time: "⛩️ 약 60분", desc: "다마데(Y19) → 니시우메다/오사카역에서 JR 신쾌속으로 교토역 약 29분. 기온·후시미 이나리는 요도야바시 게이한선도 편리합니다." }
+      }
+    };
+
+    let currentLang = 'ja';
+    let activeStationId = 'sumiyoshitaisha';
+    let activeLineFilter = 'all';
+    let isZoomed = false;
+
+    function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get('lang');
+      let saved = '';
+      try { saved = localStorage.getItem('vollmond_lang') || ''; } catch (e) {}
+      if (qLang && i18nRoute[qLang]) {
+        setLang(qLang);
+      } else if (saved && i18nRoute[saved]) {
+        setLang(saved);
+      } else {
+        setLang('ja');
+      }
     }
-  }, { passive: true });
 
-  document.addEventListener('touchend', () => {
-    initialPinchDist = null;
-  });
+    function setLang(lang) {
+      if (!i18nRoute[lang]) lang = 'ja';
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('vollmond_lang', lang); } catch (e) {}
 
-  window.addEventListener('resize', applyMapScale);
-  window.addEventListener('DOMContentLoaded', applyMapScale);
-  window.addEventListener('load', applyMapScale);
-  applyMapScale();
-  setTimeout(applyMapScale, 150);
-</script>
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
 
+      const dict = i18nRoute[lang];
+      document.title = dict.pageTitle;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      // Update zoom button text according to current zoom state
+      updateZoomButtonLabel();
+
+      // Update SVG labels
+      const svgDict = svgLabels[lang] || svgLabels.ja;
+      Object.entries(svgDict).forEach(([id, text]) => {
+        const node = document.getElementById(id);
+        if (node) node.textContent = text;
+      });
+
+      // Re-render selected station detail box
+      renderStationInfo(activeStationId);
+    }
+
+    function updateZoomButtonLabel() {
+      const btn = document.getElementById('zoomToggleBtn');
+      const dict = i18nRoute[currentLang] || i18nRoute.ja;
+      if (btn) {
+        btn.textContent = isZoomed ? dict.btnZoomOut : dict.btnZoomIn;
+        btn.classList.toggle('zoomed', isZoomed);
+      }
+    }
+
+    function toggleMapZoom() {
+      isZoomed = !isZoomed;
+      const stage = document.getElementById('svgStage');
+      if (stage) {
+        stage.classList.toggle('zoomed', isZoomed);
+        if (isZoomed) {
+          setTimeout(() => {
+            stage.scrollTo({ left: Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2), behavior: 'smooth' });
+          }, 60);
+        } else {
+          stage.scrollTo({ left: 0, behavior: 'smooth' });
+        }
+      }
+      updateZoomButtonLabel();
+    }
+
+    function filterLine(line) {
+      activeLineFilter = (line !== 'all' && activeLineFilter === line) ? 'all' : line;
+      document.querySelectorAll('#lineFilterBar .lf-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-line') === activeLineFilter);
+      });
+
+      const lines = document.querySelectorAll('#routeSvg .net-line');
+      const nodes = document.querySelectorAll('#routeSvg .st-hit');
+
+      if (activeLineFilter === 'all') {
+        lines.forEach(el => el.classList.remove('dimmed'));
+        nodes.forEach(el => el.classList.remove('dimmed'));
+      } else {
+        lines.forEach(el => {
+          const tags = (el.getAttribute('data-lines') || '').split(' ');
+          el.classList.toggle('dimmed', !tags.includes(activeLineFilter));
+        });
+        nodes.forEach(el => {
+          const tags = (el.getAttribute('data-lines') || '').split(' ');
+          el.classList.toggle('dimmed', !tags.includes(activeLineFilter));
+        });
+      }
+    }
+
+    function selectStation(stationId) {
+      if (!stationDetails[stationId]) return;
+      activeStationId = stationId;
+      document.querySelectorAll('#routeSvg .st-hit').forEach(el => {
+        el.classList.toggle('selected', el.getAttribute('data-station') === stationId);
+      });
+      renderStationInfo(stationId);
+    }
+
+    function renderStationInfo(stationId) {
+      const info = stationDetails[stationId] || stationDetails.sumiyoshitaisha;
+      const loc = info[currentLang] || info.ja;
+      const head = document.getElementById('siHead');
+      const desc = document.getElementById('siDesc');
+      const time = document.getElementById('siTime');
+      if (!head || !desc || !time) return;
+
+      const badgesHtml = info.badges.map(b =>
+        '<span class="si-badge" style="background:' + b.color + ';">' + b.text + '</span>'
+      ).join('');
+      const jpSuffix = (currentLang !== 'ja' && info.jp)
+        ? '<span class="si-jp">(' + info.jp + ')</span>'
+        : '';
+
+      head.innerHTML = badgesHtml + '<span class="si-name">' + loc.name + '</span>' + jpSuffix;
+      desc.textContent = loc.desc;
+      time.textContent = loc.time;
+    }
+
+    function filterSpots(tag) {
+      document.querySelectorAll('#spotFilterBar .sf-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-filter') === tag);
+      });
+      document.querySelectorAll('#spotsGrid .spot-card').forEach(card => {
+        const tags = (card.getAttribute('data-tags') || '').split(' ');
+        const show = (tag === 'all') || tags.includes(tag);
+        card.classList.toggle('hidden-spot', !show);
+      });
+    }
+
+    // Safe Scroll-Spy for Sticky Jump Bar (horizontal scroll only; never alters vertical scroll inside iframe)
+    let spyRaf = false;
+    let lastActiveJumpId = '';
+    function updateJumpSpy() {
+      const secs = Array.from(document.querySelectorAll('[data-sec]'));
+      if (!secs.length) return;
+      const offset = 150;
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+      const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      let activeId = secs[0].id;
+      if (window.innerHeight + scrollTop >= docH - 24) {
+        activeId = secs[secs.length - 1].id;
+      } else {
+        for (const s of secs) {
+          if (s.getBoundingClientRect().top <= offset) activeId = s.id;
+        }
+      }
+      let activePill = null;
+      document.querySelectorAll('.jump-pill').forEach(p => {
+        const isActive = p.getAttribute('data-jump') === activeId;
+        p.classList.toggle('active', isActive);
+        if (isActive) activePill = p;
+      });
+      if (activePill && activeId !== lastActiveJumpId) {
+        lastActiveJumpId = activeId;
+        const bar = document.querySelector('.jump-bar');
+        if (bar && bar.scrollWidth > bar.clientWidth) {
+          const targetLeft = activePill.offsetLeft - (bar.clientWidth - activePill.offsetWidth) / 2;
+          bar.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!spyRaf) {
+        spyRaf = true;
+        requestAnimationFrame(() => {
+          try { updateJumpSpy(); } finally { spyRaf = false; }
+        });
+      }
+    }, { passive: true });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLang();
+      if (window.location.hash) {
+        const target = document.querySelector(window.location.hash);
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+      }
+      setTimeout(updateJumpSpy, 150);
+    });
+  </script>
 </body>
 </html>

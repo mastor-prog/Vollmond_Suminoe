@@ -4,62 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>粉浜商店街 お散歩マップ | Kohama Arcade Walking Map - Vollmond Suminoe 101</title>
+  <meta name="description" content="フォルモント住之江 101 から徒歩2分。粉浜商店街（1〜5番街）・南海本線・阪堺電車・住吉大社の全体位置関係がわかる4言語対応インタラクティブお散歩＆グルメマップ。">
   <meta name="theme-color" content="#0f141c">
   <meta property="og:title" content="粉浜商店街 お散歩＆グルメマップ | Vollmond Suminoe 101">
-  <meta property="og:description" content="フォルモント住之江 101 から徒歩2分。屋根付きアーケード「粉浜商店街」の食べ歩き・お惣菜・木曜営業スポットをまとめたお散歩マップ。">
+  <meta property="og:description" content="フォルモント住之江 101 から徒歩2分。屋根付きアーケード「粉浜商店街」と周辺16スポットの全体マップ＆木曜営業フィルター（日・英・中・韓対応）。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/kohama_arcade.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f141c' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='34' font-weight='800' fill='%23d4af37'%3EV%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-main: #0f141c;
       --bg-card: #18202c;
-      --bg-panel: #131a24;
+      --bg-panel: #131a25;
       --bg-glass: rgba(15, 20, 28, 0.94);
       --accent-gold: #d4af37;
       --accent-gold-light: #f5e7b2;
       --accent-gold-dark: #aa8625;
-      --warm-amber: #f59e0b;
-      --arcade-roof: #92400e;
       --text-main: #f8fafc;
       --text-sub: #cbd5e1;
       --text-muted: #94a3b8;
       --border-gold: rgba(212, 175, 55, 0.35);
-      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-subtle: rgba(255, 255, 255, 0.11);
       --thu-open-bg: rgba(16, 185, 129, 0.16);
       --thu-open-border: rgba(52, 211, 153, 0.45);
       --thu-open-text: #6ee7b7;
       --thu-closed-bg: rgba(239, 68, 68, 0.14);
       --thu-closed-border: rgba(248, 113, 113, 0.38);
       --thu-closed-text: #fca5a5;
+      --c-nankai: #f97316;
+      --c-hankai: #10b981;
       --radius-sm: 10px;
       --radius-md: 16px;
-      --radius-lg: 22px;
+      --radius-lg: 20px;
       --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 102px;
+      scroll-padding-top: 118px;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
-      font-family: 'Poppins', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR', sans-serif;
+      font-family: 'Poppins', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       background: radial-gradient(circle at top center, #1b2432 0%, #0f141c 58%);
       color: var(--text-main);
-      line-height: 1.55;
+      line-height: 1.58;
       min-height: 100vh;
-      padding-bottom: 48px;
+      overflow-x: clip;
+      padding-bottom: 52px;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -69,21 +68,21 @@
       transition: var(--transition);
     }
 
-    /* Sticky Top Bar */
+    /* Sticky Top Bar (Unified with route_map.html & appliances.html) */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 200;
       background: var(--bg-glass);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-gold);
-      padding: 10px 14px;
     }
 
     .topbar-inner {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -93,7 +92,7 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
@@ -101,25 +100,19 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid var(--accent-gold);
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
       color: var(--accent-gold-light);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       white-space: nowrap;
-      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .back-btn:hover {
-      background: var(--accent-gold);
-      color: #000;
-    }
-
-    body.in-iframe .standalone-only {
-      display: none !important;
-    }
+    .back-btn:hover { background: var(--accent-gold); color: #000; }
+    body.in-iframe .standalone-only { display: none !important; }
 
     .brand-mini {
       display: flex;
@@ -135,7 +128,7 @@
       background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
       color: #000;
       font-weight: 900;
-      font-size: 14px;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -143,8 +136,8 @@
     }
 
     .brand-name {
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-size: 0.94rem;
+      font-weight: 800;
       color: #fff;
       white-space: nowrap;
       overflow: hidden;
@@ -153,10 +146,11 @@
 
     .lang-selector {
       display: flex;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(255, 255, 255, 0.06);
       padding: 3px;
       border-radius: 999px;
       border: 1px solid var(--border-subtle);
+      gap: 2px;
       flex-shrink: 0;
     }
 
@@ -166,82 +160,81 @@
       color: var(--text-sub);
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 5px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
       cursor: pointer;
       transition: var(--transition);
     }
 
     .lang-btn.active {
-      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      background: var(--accent-gold);
       color: #000;
     }
 
-    /* Sticky Zone Jump Bar */
+    /* Sticky Jump Bar */
     .zone-jump-bar {
-      max-width: 980px;
-      margin: 7px auto 0;
-      padding-top: 7px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 6px 14px 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
       display: flex;
-      gap: 5px;
+      gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
+      -ms-overflow-style: none;
     }
 
-    .zone-jump-bar::-webkit-scrollbar {
-      display: none;
-    }
+    .zone-jump-bar::-webkit-scrollbar { display: none; }
 
     .z-jump-btn {
-      flex: 1 0 auto;
-      text-align: center;
-      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-sub);
-      background: rgba(0, 0, 0, 0.42);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-subtle);
-      padding: 5px 9px;
+      padding: 5px 11px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: var(--transition);
     }
 
-    .z-jump-btn:hover,
+    .z-jump-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-light);
+    }
+
     .z-jump-btn.active {
       background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
       border-color: var(--accent-gold);
       color: #000;
     }
 
-    @media (min-width: 781px) {
-      .mobile-zone-only {
-        display: none !important;
-      }
-    }
-
     .container {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 16px 14px 0;
+      padding: 18px 14px 0;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    /* Hero Card with Nano Banana Pro Illustration */
+    /* Hero Card */
     .hero-card {
       position: relative;
       border-radius: var(--radius-lg);
       overflow: hidden;
       border: 1.5px solid var(--border-gold);
       background: var(--bg-card);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
     }
 
     .hero-media {
       position: relative;
-      height: 210px;
+      height: 195px;
       overflow: hidden;
       background: linear-gradient(135deg, #1b2432, #0f141c);
     }
@@ -288,22 +281,22 @@
       color: var(--accent-gold-light);
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       margin-bottom: 8px;
       backdrop-filter: blur(6px);
     }
 
     .hero-title {
-      font-size: 1.48rem;
+      font-size: 1.44rem;
       font-weight: 900;
       color: #fff;
-      line-height: 1.25;
+      line-height: 1.26;
       margin-bottom: 6px;
     }
 
     .hero-sub {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-sub);
       line-height: 1.55;
     }
@@ -324,7 +317,7 @@
     }
 
     .stat-val {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--accent-gold-light);
       display: block;
@@ -337,19 +330,19 @@
       margin-top: 2px;
     }
 
-    /* Quick Filter Bar */
+    /* Filter Panel */
     .filter-panel {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 14px 16px;
     }
 
     .filter-label {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent-gold-light);
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
 
     .filter-pills {
@@ -364,7 +357,7 @@
       color: var(--text-sub);
       padding: 7px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       cursor: pointer;
       transition: var(--transition);
@@ -379,7 +372,7 @@
       background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
       border-color: var(--accent-gold);
       color: #000;
-      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.32);
+      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3);
     }
 
     .f-pill.thu-special.active {
@@ -388,41 +381,119 @@
       color: #032419;
     }
 
-    /* Spatial Schematic Corridor Map */
-    .map-board {
-      background: linear-gradient(180deg, #161f2b 0%, #111822 100%);
-      border: 1.5px solid var(--border-gold);
-      border-radius: var(--radius-lg);
-      padding: 16px 12px 20px;
-      position: relative;
-      overflow: hidden;
+    .phrase-trigger-btn {
+      width: 100%;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.13);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
     }
 
-    .map-header-row {
+    .phrase-trigger-btn:hover { background: var(--accent-gold); color: #000; }
+
+    /* Interactive Overview SVG Map Section */
+    .sec-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    .sec-card.gold-frame {
+      border-color: var(--border-gold);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .sec-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .zoom-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .zoom-toggle-btn:hover,
+    .zoom-toggle-btn.zoomed {
+      background: var(--accent-gold);
+      color: #000;
+    }
+
+    .map-legend-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding: 0 4px;
+      gap: 8px;
+      margin-bottom: 11px;
+      font-size: 0.73rem;
+      color: var(--text-sub);
     }
 
-    .map-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--accent-gold-light);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .compass-legend {
+    .legend-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.72rem;
-      color: var(--text-sub);
+      gap: 7px;
     }
 
     .legend-chip {
@@ -442,170 +513,205 @@
       display: inline-block;
     }
 
-    /* North / South Terminal Bars */
-    .terminal-bar {
+    /* SVG Stage */
+    .svg-stage {
+      background: radial-gradient(circle at 50% 45%, #162133 0%, #0b111b 82%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .svg-canvas-wrap {
+      width: 100%;
+      min-width: 100%;
+      transition: min-width 0.25s ease;
+    }
+
+    .svg-stage.zoomed .svg-canvas-wrap {
+      min-width: 980px;
+    }
+
+    .overview-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .map-pin {
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+
+    .map-pin.dimmed {
+      opacity: 0.2;
+    }
+
+    .map-pin .pin-frame {
+      transition: stroke-width 0.18s ease, filter 0.18s ease;
+    }
+
+    .map-pin:hover .pin-frame,
+    .map-pin.selected .pin-frame {
+      stroke: #fde047 !important;
+      stroke-width: 3.2px !important;
+    }
+
+    .svg-hint-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
-      background: rgba(237, 108, 0, 0.14);
-      border: 1px solid rgba(237, 108, 0, 0.45);
-      border-radius: var(--radius-sm);
-      padding: 9px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #fdba74;
+      margin-top: 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
     }
 
-    .terminal-bar.south {
-      background: rgba(212, 175, 55, 0.13);
-      border-color: var(--border-gold);
-      color: var(--accent-gold-light);
+    /* Selected Spot Info Panel (Under SVG Map) */
+    .selected-spot-box {
+      margin-top: 12px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.11), rgba(15, 20, 28, 0.94));
+      border: 1px solid var(--border-gold);
+      border-radius: 13px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .terminal-tag {
-      background: rgba(0, 0, 0, 0.45);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.72rem;
+    .ss-main {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .ss-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .ss-title {
+      font-size: 0.98rem;
+      font-weight: 800;
       color: #fff;
+    }
+
+    .ss-jp {
+      font-size: 0.77rem;
+      color: var(--accent-gold-light);
+      font-weight: 700;
+    }
+
+    .ss-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .ss-desc {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.52;
+    }
+
+    .ss-warn {
+      margin-top: 5px;
+      font-size: 0.75rem;
+      color: #fca5a5;
+      font-weight: 700;
+    }
+
+    .ss-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      align-self: center;
+    }
+
+    .ss-walk {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.76rem;
+      font-weight: 800;
       white-space: nowrap;
     }
 
-    /* Schematic 3-Column Map Layout (West | Covered Arcade Spine | East Railway) */
-    .corridor-grid {
-      display: grid;
-      grid-template-columns: 165px minmax(0, 1fr) 150px;
-      gap: 10px;
-      margin: 12px 0;
-      align-items: stretch;
-      position: relative;
-    }
-
-    .col-heading {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      text-align: center;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
-      margin-bottom: 8px;
-    }
-
-    .west-col, .east-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* Arcade Spine Column */
-    .arcade-col {
-      position: relative;
-      background: linear-gradient(180deg, rgba(212, 175, 55, 0.09) 0%, rgba(180, 83, 9, 0.08) 50%, rgba(212, 175, 55, 0.09) 100%);
-      border: 2px solid rgba(212, 175, 55, 0.42);
-      border-radius: var(--radius-md);
-      padding: 10px 10px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .arcade-roof-banner {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(180, 83, 9, 0.3));
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      border-radius: 8px;
-      padding: 6px 10px;
-      text-align: center;
-      font-size: 0.78rem;
+    .ss-map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      color: #000;
+      font-size: 0.77rem;
       font-weight: 800;
-      color: var(--accent-gold-light);
+      white-space: nowrap;
+    }
+
+    /* Spot List Section (Zone-Grouped 2-Col Grid) */
+    .zone-block {
+      margin-bottom: 18px;
+    }
+
+    .zone-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .zone-block.is-empty {
+      display: none;
     }
 
     .zone-divider {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-top: 4px;
+      gap: 9px;
+      margin-bottom: 11px;
     }
 
     .zone-pill {
       background: var(--accent-gold);
       color: #000;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 900;
-      padding: 2px 9px;
+      padding: 4px 11px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    .zone-pill.sub {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text-sub);
-    }
+    .zone-pill.west { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .zone-pill.east { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
 
     .zone-line {
       height: 1px;
       flex: 1;
-      background: rgba(212, 175, 55, 0.28);
+      background: rgba(212, 175, 55, 0.25);
     }
 
-    /* Base Apartment Hub Card */
-    .home-hub {
-      background: linear-gradient(135deg, #272010, #171c26);
-      border: 2px solid var(--accent-gold);
-      border-radius: var(--radius-md);
-      padding: 11px;
-      box-shadow: 0 0 22px rgba(212, 175, 55, 0.22);
-      position: relative;
+    .spots-list-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
     }
 
-    .home-hub-badge {
-      display: inline-block;
-      background: var(--accent-gold);
-      color: #000;
-      font-size: 0.68rem;
-      font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-bottom: 5px;
-    }
-
-    .home-hub-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.25;
-    }
-
-    .home-hub-sub {
-      font-size: 0.72rem;
-      color: var(--accent-gold-light);
-      margin-top: 4px;
-      line-height: 1.35;
-    }
-
-    .walk-arrow-tag {
-      margin-top: 7px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.71rem;
-      font-weight: 700;
-      color: #fde047;
-      background: rgba(253, 224, 71, 0.12);
-      border: 1px dashed rgba(253, 224, 71, 0.45);
-      padding: 3px 7px;
-      border-radius: 6px;
-    }
-
-    /* Interactive Spot Node Cards */
     .spot-node {
-      background: rgba(15, 20, 28, 0.88);
+      background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 10px 11px;
+      border-radius: 13px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -614,12 +720,11 @@
 
     .spot-node:hover {
       border-color: var(--accent-gold);
-      background: rgba(24, 34, 48, 0.96);
       transform: translateY(-1px);
     }
 
     .spot-node.is-highlight {
-      border-left: 3px solid var(--accent-gold);
+      border-left: 3.5px solid var(--accent-gold);
     }
 
     .spot-node.is-hidden {
@@ -630,36 +735,36 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
 
     .spot-title-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       min-width: 0;
     }
 
     .spot-ico {
-      font-size: 1.15rem;
+      font-size: 1.16rem;
       line-height: 1;
       flex-shrink: 0;
     }
 
     .spot-name {
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: #fff;
-      line-height: 1.25;
+      line-height: 1.28;
     }
 
     .walk-pill {
-      font-size: 0.67rem;
+      font-size: 0.69rem;
       font-weight: 700;
       color: var(--accent-gold-light);
       background: rgba(212, 175, 55, 0.14);
       border: 1px solid rgba(212, 175, 55, 0.32);
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -673,7 +778,7 @@
     }
 
     .badge-thu-open {
-      font-size: 0.67rem;
+      font-size: 0.68rem;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
@@ -683,7 +788,7 @@
     }
 
     .badge-thu-closed {
-      font-size: 0.67rem;
+      font-size: 0.68rem;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
@@ -693,7 +798,7 @@
     }
 
     .badge-host-pick {
-      font-size: 0.67rem;
+      font-size: 0.68rem;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
@@ -702,18 +807,19 @@
     }
 
     .badge-hours {
-      font-size: 0.69rem;
+      font-size: 0.71rem;
       color: var(--text-sub);
     }
 
     .spot-desc {
-      font-size: 0.76rem;
+      font-size: 0.79rem;
       color: var(--text-sub);
-      line-height: 1.45;
+      line-height: 1.48;
+      flex: 1;
     }
 
     .spot-warn {
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       color: #fca5a5;
       font-weight: 700;
     }
@@ -722,14 +828,38 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       margin-top: 2px;
     }
 
     .spot-tag {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--accent-gold);
       font-weight: 600;
+    }
+
+    .foot-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pin-focus-btn {
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--accent-gold-light);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .pin-focus-btn:hover {
+      background: var(--accent-gold);
+      color: #000;
     }
 
     .gmap-btn {
@@ -741,7 +871,7 @@
       color: #fff;
       padding: 4px 9px;
       border-radius: 8px;
-      font-size: 0.7rem;
+      font-size: 0.71rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -752,38 +882,16 @@
       color: #000;
     }
 
-    /* East Railway Strip */
-    .rail-pill {
-      background: rgba(237, 108, 0, 0.12);
-      border: 1px solid rgba(237, 108, 0, 0.35);
-      border-radius: 10px;
-      padding: 8px 9px;
-      font-size: 0.73rem;
-      color: #fed7aa;
-    }
-
-    .rail-pill strong {
-      color: #fff;
-      display: block;
-      font-size: 0.78rem;
-    }
-
-    .rail-pill.hankai {
-      background: rgba(16, 185, 129, 0.1);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: #a7f3d0;
-    }
-
-    /* Tips Grid */
+    /* Tips Card */
     .tips-card {
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 18px;
     }
 
     .tips-title {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--accent-gold-light);
       margin-bottom: 12px;
@@ -802,20 +910,20 @@
       background: rgba(0, 0, 0, 0.3);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 11px 12px;
+      padding: 12px;
     }
 
     .tip-head {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 800;
       color: #fff;
       margin-bottom: 4px;
     }
 
     .tip-body {
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       color: var(--text-sub);
-      line-height: 1.48;
+      line-height: 1.5;
     }
 
     .footer-actions {
@@ -833,9 +941,10 @@
       gap: 7px;
       padding: 11px 18px;
       border-radius: 12px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 800;
       cursor: pointer;
+      border: none;
     }
 
     .cta-gold {
@@ -849,30 +958,7 @@
       color: var(--accent-gold-light);
     }
 
-    /* Point-and-Show Phrase Modal inside Kohama Map */
-    .phrase-trigger-btn {
-      width: 100%;
-      margin-top: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid var(--accent-gold);
-      color: var(--accent-gold-light);
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .phrase-trigger-btn:hover {
-      background: var(--accent-gold);
-      color: #000;
-    }
-
+    /* Phrase Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -885,9 +971,7 @@
       padding: 16px;
     }
 
-    .modal-overlay.active {
-      display: flex;
-    }
+    .modal-overlay.active { display: flex; }
 
     .modal-card {
       background: var(--bg-card);
@@ -929,7 +1013,7 @@
     }
 
     .phrase-jp {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 800;
       color: var(--accent-gold-light);
       line-height: 1.35;
@@ -948,57 +1032,36 @@
       font-weight: 600;
     }
 
-    html[lang="ja"] .phrase-trans {
-      display: none;
+    html[lang="ja"] .phrase-trans { display: none; }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .hero-media { height: 165px; }
+      .hero-title { font-size: 1.22rem; }
+      .hero-stats { gap: 6px; }
+      .stat-val { font-size: 0.84rem; }
+      .stat-lbl { font-size: 0.66rem; }
+      .spots-list-grid { grid-template-columns: minmax(0, 1fr); }
+      .tips-grid { grid-template-columns: minmax(0, 1fr); }
+      .ss-actions { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
     }
 
-    /* Mobile Adaptation: Stack West -> Arcade -> East neatly while preserving spatial clarity */
-    @media (max-width: 780px) {
-      .hero-media {
-        height: 165px;
-      }
-
-      .hero-title {
-        font-size: 1.24rem;
-      }
-
-      .hero-stats {
-        gap: 6px;
-      }
-
-      .stat-val {
-        font-size: 0.84rem;
-      }
-
-      .stat-lbl {
-        font-size: 0.66rem;
-      }
-
-      .corridor-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
-      }
-
-      .west-col {
-        order: 1;
-      }
-
-      .arcade-col {
-        order: 2;
-      }
-
-      .east-col {
-        order: 3;
-      }
-
-      .tips-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 8px 10px; gap: 6px; }
+      .topbar-left { gap: 6px; }
+      .back-btn { padding: 5px 8px; font-size: 0.7rem; }
+      .brand-badge { width: 26px; height: 26px; font-size: 0.82rem; }
+      .brand-name { font-size: 0.82rem; }
+      .lang-btn { padding: 4px 7px; font-size: 0.7rem; }
+      .container { padding: 14px 10px 0; gap: 15px; }
+      .sec-card, .tips-card { padding: 14px 12px; }
+      .svg-stage.zoomed .svg-canvas-wrap { min-width: 900px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- ==================== STICKY HEADER ==================== -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
@@ -1008,25 +1071,24 @@
           <div class="brand-name" data-i18n="topBrand">粉浜商店街 お散歩マップ</div>
         </div>
       </div>
-      <div class="lang-selector">
+      <div class="lang-selector" role="group" aria-label="Language Selector">
         <button type="button" class="lang-btn active" data-lang="ja" onclick="setLanguage('ja')">JP</button>
         <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button type="button" class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">CN</button>
         <button type="button" class="lang-btn" data-lang="ko" onclick="setLanguage('ko')">KR</button>
       </div>
     </div>
-    <nav class="zone-jump-bar" aria-label="Area Quick Jump">
-      <a href="#zone-west" class="z-jump-btn mobile-zone-only" data-zone-link="zone-west" data-i18n="jWest">🏠 西側・宿</a>
-      <a href="#zone-5" class="z-jump-btn active" data-zone-link="zone-5" data-i18n="j5">北・5番街</a>
-      <a href="#zone-3" class="z-jump-btn" data-zone-link="zone-3" data-i18n="j3">★3番街</a>
-      <a href="#zone-1" class="z-jump-btn" data-zone-link="zone-1" data-i18n="j1">南・1〜2番街</a>
-      <a href="#zone-east" class="z-jump-btn mobile-zone-only" data-zone-link="zone-east" data-i18n="jEast">⛩️ 東側・駅</a>
+    <nav class="zone-jump-bar" aria-label="Section Navigation">
+      <a href="#sec-overview" class="z-jump-btn active" data-zone-link="sec-overview" data-i18n="jOverview">🗺️ 全体マップ</a>
+      <a href="#zone-arcade" class="z-jump-btn" data-zone-link="zone-arcade" data-i18n="jArcade">🏮 商店街 (1〜5番街)</a>
+      <a href="#zone-west" class="z-jump-btn" data-zone-link="zone-west" data-i18n="jWest">🏠 西側・宿周辺</a>
+      <a href="#zone-east" class="z-jump-btn" data-zone-link="zone-east" data-i18n="jEast">⛩️ 東側・駅・大社</a>
       <a href="#zone-tips" class="z-jump-btn" data-zone-link="zone-tips" data-i18n="jTips">💡 Tips</a>
     </nav>
   </header>
 
   <main class="container">
-    <!-- Hero Visual Card -->
+    <!-- ==================== HERO VISUAL CARD ==================== -->
     <section class="hero-card">
       <div class="hero-media">
         <img src="assets/kohama_arcade.jpg?v=2" alt="Kohama Shopping Street Illustration" width="1200" height="670" loading="eager" decoding="async">
@@ -1054,104 +1116,369 @@
       </div>
     </section>
 
-    <!-- Category & Thursday Filter -->
+    <!-- ==================== FILTER BAR (SYNCED TO SVG MAP + LIST) ==================== -->
     <section class="filter-panel">
-      <div class="filter-label" data-i18n="filterTitle">🔍 目的や曜日に合わせてスポットを絞り込む</div>
+      <div class="filter-label" data-i18n="filterTitle">🔍 目的・曜日で絞り込む（下の全体マップ＆一覧が連動します）</div>
       <div class="filter-pills">
-        <button type="button" class="f-pill active" data-filter="all" onclick="applyMapFilter('all', this)" data-i18n="fAll">すべて表示</button>
+        <button type="button" class="f-pill active" data-filter="all" onclick="applyMapFilter('all', this)" data-i18n="fAll">すべて表示 (16)</button>
+        <button type="button" class="f-pill" data-filter="host" onclick="applyMapFilter('host', this)" data-i18n="fHost">⭐ ホストおすすめ (3)</button>
+        <button type="button" class="f-pill thu-special" data-filter="thu-open" onclick="applyMapFilter('thu-open', this)" data-i18n="fThuOpen">✅ 木曜も営業中</button>
         <button type="button" class="f-pill" data-filter="deli" onclick="applyMapFilter('deli', this)" data-i18n="fDeli">🍱 お惣菜・部屋食</button>
         <button type="button" class="f-pill" data-filter="snack" onclick="applyMapFilter('snack', this)" data-i18n="fSnack">🍡 食べ歩き・甘味</button>
         <button type="button" class="f-pill" data-filter="dining" onclick="applyMapFilter('dining', this)" data-i18n="fDining">🍽️ 食事・喫茶</button>
-        <button type="button" class="f-pill" data-filter="daily" onclick="applyMapFilter('daily', this)" data-i18n="fDaily">🛒 買い物・銭湯</button>
-        <button type="button" class="f-pill thu-special" data-filter="thu-open" onclick="applyMapFilter('thu-open', this)" data-i18n="fThuOpen">✅ 木曜も営業中</button>
+        <button type="button" class="f-pill" data-filter="daily" onclick="applyMapFilter('daily', this)" data-i18n="fDaily">🛒 スーパー・日用品</button>
       </div>
       <button type="button" class="phrase-trigger-btn" onclick="togglePhraseModal(true)" data-i18n="btnOpenPhraseCard">🗣️ お店でそのまま見せられる「指差し日本語カード」を開く</button>
     </section>
 
-    <!-- Interactive Schematic Street Map -->
-    <section class="map-board">
-      <div class="map-header-row">
-        <div class="map-title" data-i18n="mapHeading">🗺️ 位置関係マップ（北：粉浜駅 ↕ 南：住吉大社駅）</div>
-        <div class="compass-legend">
+    <!-- ==================== SECTION 1: INTERACTIVE OVERVIEW SVG MAP ==================== -->
+    <section class="sec-card gold-frame" id="sec-overview" data-zone-spy="sec-overview">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <div class="sec-ico">🗺️</div>
+          <div>
+            <h2 class="sec-title" data-i18n="mapHeading">粉浜商店街 ＆ 周辺 全体位置マップ</h2>
+            <p class="sec-sub" data-i18n="mapSub">西：宿・生活エリア ｜ 中央：商店街アーケード（北5番街 ↕ 南1番街） ｜ 東：南海線・阪堺電車・住吉大社</p>
+          </div>
+        </div>
+        <button type="button" class="zoom-toggle-btn" id="zoomToggleBtn" onclick="toggleMapZoom()" data-i18n="btnZoomIn">🔍 拡大表示</button>
+      </div>
+
+      <div class="map-legend-row">
+        <div class="legend-group">
           <span class="legend-chip"><span class="dot" style="background:#34d399;"></span><span data-i18n="legThuOpen">木曜営業</span></span>
           <span class="legend-chip"><span class="dot" style="background:#f87171;"></span><span data-i18n="legThuClosed">木曜定休</span></span>
+          <span class="legend-chip"><span class="dot" style="background:#d4af37;"></span><span data-i18n="legHost">⭐ ホストおすすめ</span></span>
+        </div>
+        <div class="legend-group">
+          <span class="legend-chip"><span class="dot" style="background:#f97316;"></span><span data-i18n="legNankai">南海本線</span></span>
+          <span class="legend-chip"><span class="dot" style="background:#10b981;"></span><span data-i18n="legHankai">阪堺電車</span></span>
         </div>
       </div>
 
-      <!-- NORTH TERMINAL -->
-      <div class="terminal-bar">
-        <span data-i18n="northBar">⬆️ 北端：南海本線「粉浜駅 (NK07)」・駅前通り側</span>
-        <span class="terminal-tag" data-i18n="northTag">徒歩 約6〜7分</span>
+      <div class="svg-stage" id="svgStage">
+        <div class="svg-canvas-wrap">
+          <svg class="overview-svg" id="kohamaSvg" viewBox="0 0 1180 1110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kohama Shopping Street and Surroundings Overview Map">
+            <defs>
+              <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+              </pattern>
+              <pattern id="arcadeRoof" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="20" stroke="rgba(212,175,55,0.08)" stroke-width="4"/>
+              </pattern>
+              <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f5e7b2"/>
+                <stop offset="100%" stop-color="#d4af37"/>
+              </linearGradient>
+              <linearGradient id="stayCardBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2b2412"/>
+                <stop offset="100%" stop-color="#141a24"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Background Grid -->
+            <rect x="0" y="0" width="1180" height="1110" fill="url(#mapGrid)"/>
+
+            <!-- ==================== AREA HEADER STRIPS & COMPASS ==================== -->
+            <rect x="24" y="18" width="254" height="36" rx="10" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.34)" stroke-width="1.2"/>
+            <text id="svgColWest" x="151" y="41" text-anchor="middle" font-size="13" font-weight="800" fill="#7dd3fc">西側｜宿・生活エリア</text>
+
+            <rect x="304" y="18" width="322" height="36" rx="10" fill="rgba(212,175,55,0.16)" stroke="rgba(212,175,55,0.52)" stroke-width="1.5"/>
+            <text id="svgColArcade" x="465" y="41" text-anchor="middle" font-size="13.5" font-weight="900" fill="#f5e7b2">☔ 粉浜商店街アーケード（北 ↕ 南）</text>
+
+            <rect x="652" y="18" width="446" height="36" rx="10" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.34)" stroke-width="1.2"/>
+            <text id="svgColEast" x="875" y="41" text-anchor="middle" font-size="13" font-weight="800" fill="#6ee7b7">東側｜南海線・阪堺電車・住吉大社</text>
+
+            <!-- Compass Badge (Top Right) -->
+            <circle cx="1134" cy="36" r="19" fill="#131c2b" stroke="#d4af37" stroke-width="1.8"/>
+            <text x="1134" y="33" text-anchor="middle" font-size="11" font-weight="900" fill="#fde047">N</text>
+            <text x="1134" y="46" text-anchor="middle" font-size="10" font-weight="900" fill="#cbd5e1">▲</text>
+
+            <!-- ==================== ROADS & COVERED ARCADE SPINE ==================== -->
+            <!-- Subtle West Road (Route 26 hint) -->
+            <rect x="24" y="72" width="12" height="1010" rx="6" fill="rgba(148,163,184,0.12)"/>
+            <!-- East-West Cross Streets (North: Kohama Sta., Mid: Home->3rd St, South: 1st St->Shrine) -->
+            <path d="M 36 134 L 1148 134" stroke="rgba(148,163,184,0.16)" stroke-width="16" stroke-linecap="round"/>
+            <path d="M 36 915 L 1148 915" stroke="rgba(212,175,55,0.16)" stroke-width="18" stroke-linecap="round"/>
+
+            <!-- Covered Arcade Canopy Background -->
+            <rect x="304" y="72" width="322" height="1010" rx="18" fill="rgba(212,175,55,0.06)" stroke="rgba(212,175,55,0.42)" stroke-width="2"/>
+            <rect x="304" y="72" width="322" height="1010" rx="18" fill="url(#arcadeRoof)"/>
+
+            <!-- 3rd Street Highlight Glow Box (Closest to Apartment) -->
+            <rect x="312" y="492" width="306" height="252" rx="14" fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.48)" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+            <!-- Arcade Zone Dividers -->
+            <rect x="320" y="84" width="144" height="22" rx="11" fill="rgba(255,255,255,0.14)"/>
+            <text id="svgZoneNorth" x="392" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#e2e8f0">粉浜駅前エリア</text>
+
+            <rect x="320" y="190" width="154" height="22" rx="11" fill="#d4af37"/>
+            <text id="svgZone5" x="397" y="205" text-anchor="middle" font-size="11" font-weight="900" fill="#0f141c">5番街・粉浜2丁目</text>
+
+            <rect x="320" y="500" width="214" height="23" rx="11.5" fill="url(#goldBorder)"/>
+            <text id="svgZone3" x="427" y="516" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f141c">★ 3番街（宿から徒歩2分！）</text>
+
+            <rect x="320" y="760" width="96" height="22" rx="11" fill="#d4af37"/>
+            <text id="svgZone2" x="368" y="775" text-anchor="middle" font-size="11" font-weight="900" fill="#0f141c">2番街</text>
+
+            <rect x="320" y="868" width="176" height="22" rx="11" fill="#d4af37"/>
+            <text id="svgZone1" x="408" y="883" text-anchor="middle" font-size="11" font-weight="900" fill="#0f141c">1番街（住吉大社駅側）</text>
+
+            <!-- ==================== RAILWAYS (EAST SIDE) ==================== -->
+            <!-- Nankai Main Line (Orange, X=674) -->
+            <path d="M 674 72 L 674 1082" stroke="#f97316" stroke-width="11" stroke-linecap="round"/>
+            <path d="M 674 72 L 674 1082" stroke="#fed7aa" stroke-width="2" stroke-dasharray="10 10" opacity="0.5"/>
+
+            <!-- Hankai Tramway (Emerald, X=964) -->
+            <path d="M 964 72 L 964 1082" stroke="#10b981" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 964 72 L 964 1082" stroke="#ecfdf5" stroke-width="2.5" stroke-dasharray="9 9" opacity="0.7"/>
+
+            <!-- Golden Walking Routes from Apartment -->
+            <!-- Main route: Apartment (278,582) -> 3rd St (314,582) -->
+            <path d="M 278 582 L 314 582" stroke="#fde047" stroke-width="7" stroke-linecap="round"/>
+            <!-- Walk south to Sumiyoshi Shrine (1st St -> Nankai -> Hankai -> Shrine) -->
+            <path d="M 626 915 L 986 915" stroke="#d4af37" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+            <!-- Walk west to Lawson & south to Kinsho -->
+            <path d="M 156 508 L 156 440" stroke="#d4af37" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.8"/>
+            <path d="M 156 660 L 156 882" stroke="#d4af37" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.8"/>
+
+            <!-- ==================== STATION NODES ON RAILWAYS ==================== -->
+            <!-- Nankai Kohama Sta. (NK07) -->
+            <g class="map-pin" data-spot="sta_kohama" onclick="selectMapSpot('sta_kohama')">
+              <circle cx="674" cy="134" r="13" fill="#f97316" stroke="#ffffff" stroke-width="3.5"/>
+              <rect class="pin-frame" x="698" y="102" width="234" height="58" rx="11" fill="#24160c" stroke="#f97316" stroke-width="2"/>
+              <rect x="708" y="111" width="38" height="16" rx="4" fill="#ea580c"/><text x="727" y="123" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">NK07</text>
+              <text id="svgStaKohamaMain" x="752" y="124" font-size="13.5" font-weight="900" fill="#fdba74">南海 粉浜駅</text>
+              <text id="svgStaKohamaSub" x="708" y="147" font-size="11" font-weight="600" fill="#fed7aa">商店街北端 · 普通のみ停車</text>
+            </g>
+
+            <!-- Nankai Sumiyoshitaisha Sta. (NK08) -->
+            <g class="map-pin" data-spot="sta_sumiyoshi" onclick="selectMapSpot('sta_sumiyoshi')">
+              <circle cx="674" cy="870" r="14" fill="#f97316" stroke="#fde047" stroke-width="4"/>
+              <rect class="pin-frame" x="698" y="810" width="234" height="62" rx="11" fill="#24160c" stroke="#d4af37" stroke-width="2.2"/>
+              <rect x="708" y="820" width="38" height="16" rx="4" fill="#ea580c"/><text x="727" y="832" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">NK08</text>
+              <text id="svgStaSumiMain" x="752" y="833" font-size="13.5" font-weight="900" fill="#fde047">南海 住吉大社駅</text>
+              <text id="svgStaSumiSub" x="708" y="857" font-size="11" font-weight="700" fill="#fdba74">最寄り駅 徒歩5分 · 🛗EV有</text>
+            </g>
+
+            <!-- Hankai Higashi-Kohama (HN61) -->
+            <g class="map-pin" data-spot="sta_higashikohama" onclick="selectMapSpot('sta_higashikohama')">
+              <circle cx="964" cy="400" r="12" fill="#10b981" stroke="#ffffff" stroke-width="3.5"/>
+              <rect class="pin-frame" x="984" y="366" width="178" height="62" rx="11" fill="#0d231c" stroke="#10b981" stroke-width="1.8"/>
+              <rect x="994" y="376" width="38" height="16" rx="4" fill="#059669"/><text x="1013" y="388" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">HN61</text>
+              <text id="svgStaHigashiMain" x="1038" y="389" font-size="12" font-weight="800" fill="#6ee7b7">東粉浜</text>
+              <text id="svgStaHigashiSub" x="994" y="413" font-size="11" font-weight="600" fill="#a7f3d0">阪堺電車 · 徒歩7分</text>
+            </g>
+
+            <!-- Hankai Sumiyoshitoriimae (HN12) -->
+            <g class="map-pin" data-spot="sta_toriimae" onclick="selectMapSpot('sta_toriimae')">
+              <circle cx="964" cy="915" r="13" fill="#10b981" stroke="#ffffff" stroke-width="3.5"/>
+              <rect class="pin-frame" x="760" y="998" width="194" height="58" rx="11" fill="#0d231c" stroke="#10b981" stroke-width="1.8"/>
+              <path d="M 964 928 L 964 1027 L 954 1027" stroke="#10b981" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+              <rect x="770" y="1008" width="40" height="16" rx="4" fill="#059669"/><text x="790" y="1020" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">HN12</text>
+              <text id="svgStaToriiMain" x="816" y="1021" font-size="13" font-weight="800" fill="#6ee7b7">住吉鳥居前</text>
+              <text id="svgStaToriiSub" x="770" y="1044" font-size="11" font-weight="600" fill="#a7f3d0">路面電車 · 天王寺直通</text>
+            </g>
+
+            <!-- ==================== APARTMENT BASE HUB (WEST) ==================== -->
+            <g class="map-pin" data-spot="home" onclick="selectMapSpot('home')">
+              <rect class="pin-frame" x="42" y="510" width="236" height="148" rx="16" fill="url(#stayCardBg)" stroke="url(#goldBorder)" stroke-width="3"/>
+              <rect x="56" y="524" width="130" height="22" rx="11" fill="#d4af37"/>
+              <text id="svgHomeBadge" x="121" y="539" text-anchor="middle" font-size="11" font-weight="900" fill="#0f141c">🏠 ご宿泊先 / STAY</text>
+              <text id="svgHomeTitle" x="56" y="574" font-size="16.5" font-weight="900" fill="#ffffff">フォルモント住之江 101</text>
+              <text id="svgHomeSub" x="56" y="595" font-size="11.5" font-weight="700" fill="#f5e7b2">Vollmond Suminoe 101</text>
+              <rect x="56" y="612" width="208" height="30" rx="8" fill="rgba(253,224,71,0.15)" stroke="rgba(253,224,71,0.5)" stroke-dasharray="4 3"/>
+              <text id="svgHomeWalk" x="160" y="632" text-anchor="middle" font-size="12" font-weight="800" fill="#fde047">👉 東へ徒歩2分で3番街</text>
+            </g>
+
+            <!-- ==================== 16 INTERACTIVE SPOT PINS ==================== -->
+            <!-- WEST 1: Lawson -->
+            <g class="map-pin spot-pin" data-spot="lawson" data-cats="daily" data-thu="open" data-host="no" onclick="selectMapSpot('lawson')">
+              <rect class="pin-frame" x="44" y="366" width="232" height="68" rx="12" fill="#121a26" stroke="#34d399" stroke-width="2"/>
+              <circle cx="62" cy="390" r="6" fill="#34d399"/>
+              <text id="pin_lawson_main" x="76" y="395" font-size="13.5" font-weight="800" fill="#ffffff">🏪 ローソン 粉浜西3</text>
+              <text id="pin_lawson_sub" x="58" y="420" font-size="11" font-weight="600" fill="#94a3b8">24h・ATM · 徒歩3分</text>
+            </g>
+
+            <!-- WEST 2: Kinsho -->
+            <g class="map-pin spot-pin" data-spot="kinsho" data-cats="daily deli" data-thu="open" data-host="no" onclick="selectMapSpot('kinsho')">
+              <rect class="pin-frame" x="44" y="882" width="232" height="70" rx="12" fill="#121a26" stroke="#34d399" stroke-width="2"/>
+              <circle cx="62" cy="906" r="6" fill="#34d399"/>
+              <text id="pin_kinsho_main" x="76" y="911" font-size="13.5" font-weight="800" fill="#ffffff">🛒 近商ストア 住吉店</text>
+              <text id="pin_kinsho_sub" x="58" y="936" font-size="11" font-weight="600" fill="#94a3b8">9:00–21:50 · 徒歩5分</text>
+            </g>
+
+            <!-- ARCADE NORTH: Daikoku Drug -->
+            <g class="map-pin spot-pin" data-spot="daikoku" data-cats="daily" data-thu="open" data-host="no" onclick="selectMapSpot('daikoku')">
+              <rect class="pin-frame" x="320" y="114" width="290" height="58" rx="11" fill="#111824" stroke="#34d399" stroke-width="2"/>
+              <circle cx="337" cy="136" r="5.5" fill="#34d399"/>
+              <text id="pin_daikoku_main" x="350" y="141" font-size="13.5" font-weight="800" fill="#ffffff">💊 ダイコクドラッグ</text>
+              <text id="pin_daikoku_sub" x="334" y="161" font-size="11" font-weight="600" fill="#94a3b8">9:05–19:50 · 薬・100均</text>
+            </g>
+
+            <!-- ARCADE 5TH ST: BaFIT -->
+            <g class="map-pin spot-pin" data-spot="bafit" data-cats="dining" data-thu="open" data-host="no" onclick="selectMapSpot('bafit')">
+              <rect class="pin-frame" x="320" y="220" width="290" height="58" rx="11" fill="#111824" stroke="#34d399" stroke-width="2"/>
+              <circle cx="337" cy="242" r="5.5" fill="#34d399"/>
+              <text id="pin_bafit_main" x="350" y="247" font-size="13.5" font-weight="800" fill="#ffffff">🍜 濃厚担担麺 BaFIT</text>
+              <text id="pin_bafit_sub" x="334" y="267" font-size="11" font-weight="600" fill="#6ee7b7">木曜営業 · 〜20:30</text>
+            </g>
+
+            <!-- ARCADE 5TH ST: Hinode Onsen -->
+            <g class="map-pin spot-pin" data-spot="hinode" data-cats="daily" data-thu="open" data-host="no" onclick="selectMapSpot('hinode')">
+              <rect class="pin-frame" x="320" y="286" width="290" height="58" rx="11" fill="#111824" stroke="#34d399" stroke-width="2"/>
+              <circle cx="337" cy="308" r="5.5" fill="#34d399"/>
+              <text id="pin_hinode_main" x="350" y="313" font-size="13.5" font-weight="800" fill="#ffffff">♨️ 日之出温泉（銭湯）</text>
+              <text id="pin_hinode_sub" x="334" y="333" font-size="11" font-weight="600" fill="#6ee7b7">木曜営業 · 15:00–22:00</text>
+            </g>
+
+            <!-- ARCADE 5TH ST: Sunrose -->
+            <g class="map-pin spot-pin" data-spot="sunrose" data-cats="dining" data-thu="closed" data-host="no" onclick="selectMapSpot('sunrose')">
+              <rect class="pin-frame" x="320" y="352" width="290" height="58" rx="11" fill="#111824" stroke="#f87171" stroke-width="1.8"/>
+              <circle cx="337" cy="374" r="5.5" fill="#f87171"/>
+              <text id="pin_sunrose_main" x="350" y="379" font-size="13.5" font-weight="800" fill="#ffffff">☕ 純喫茶 サンローズ</text>
+              <text id="pin_sunrose_sub" x="334" y="399" font-size="11" font-weight="600" fill="#fca5a5">木曜休 · モーニング (喫煙可)</text>
+            </g>
+
+            <!-- ARCADE 5TH ST: Uchiyama -->
+            <g class="map-pin spot-pin" data-spot="uchiyama" data-cats="deli snack" data-thu="closed" data-host="no" onclick="selectMapSpot('uchiyama')">
+              <rect class="pin-frame" x="320" y="418" width="290" height="58" rx="11" fill="#111824" stroke="#f87171" stroke-width="1.8"/>
+              <circle cx="337" cy="440" r="5.5" fill="#f87171"/>
+              <text id="pin_uchiyama_main" x="350" y="445" font-size="13.5" font-weight="800" fill="#ffffff">🥔 コロッケ・すし 内山</text>
+              <text id="pin_uchiyama_sub" x="334" y="465" font-size="11" font-weight="600" fill="#fca5a5">木曜休 · コロッケ＆巻寿司</text>
+            </g>
+
+            <!-- ARCADE 3RD ST: Uogen Suisan -->
+            <g class="map-pin spot-pin" data-spot="uogen" data-cats="dining" data-thu="closed" data-host="no" onclick="selectMapSpot('uogen')">
+              <rect class="pin-frame" x="320" y="532" width="290" height="60" rx="11" fill="#111824" stroke="#f87171" stroke-width="1.8"/>
+              <circle cx="337" cy="554" r="5.5" fill="#f87171"/>
+              <text id="pin_uogen_main" x="350" y="559" font-size="13.5" font-weight="800" fill="#ffffff">🐟 魚源水産</text>
+              <text id="pin_uogen_sub" x="334" y="580" font-size="11" font-weight="600" fill="#cbd5e1">徒歩2分 · 海鮮定食 〜23:00</text>
+            </g>
+
+            <!-- ARCADE 3RD ST: Okazu no Jun -->
+            <g class="map-pin spot-pin" data-spot="jun" data-cats="deli" data-thu="closed" data-host="no" onclick="selectMapSpot('jun')">
+              <rect class="pin-frame" x="320" y="600" width="290" height="60" rx="11" fill="#111824" stroke="#f87171" stroke-width="1.8"/>
+              <circle cx="337" cy="622" r="5.5" fill="#f87171"/>
+              <text id="pin_jun_main" x="350" y="627" font-size="13.5" font-weight="800" fill="#ffffff">🍱 おかずのじゅん</text>
+              <text id="pin_jun_sub" x="334" y="648" font-size="11" font-weight="600" fill="#cbd5e1">徒歩2分 · 手作りお惣菜</text>
+            </g>
+
+            <!-- ARCADE 3RD ST: Cabbage House (HOST PICK!) -->
+            <g class="map-pin spot-pin selected" data-spot="cabbage" data-cats="snack deli" data-thu="closed" data-host="yes" onclick="selectMapSpot('cabbage')">
+              <rect class="pin-frame" x="320" y="668" width="290" height="66" rx="12" fill="#211b0d" stroke="#d4af37" stroke-width="2.4"/>
+              <circle cx="337" cy="692" r="5.5" fill="#f87171"/>
+              <text id="pin_cabbage_main" x="350" y="697" font-size="14" font-weight="900" fill="#fef08a">🐙 キャベツハウス ⭐</text>
+              <text id="pin_cabbage_sub" x="334" y="720" font-size="11" font-weight="700" fill="#f5e7b2">徒歩2分 · ホストおすすめ たこ焼き</text>
+            </g>
+
+            <!-- ARCADE 2ND ST: Igawa Tofu -->
+            <g class="map-pin spot-pin" data-spot="igawa" data-cats="deli" data-thu="closed" data-host="no" onclick="selectMapSpot('igawa')">
+              <rect class="pin-frame" x="320" y="790" width="290" height="58" rx="11" fill="#111824" stroke="#f87171" stroke-width="1.8"/>
+              <circle cx="337" cy="812" r="5.5" fill="#f87171"/>
+              <text id="pin_igawa_main" x="350" y="817" font-size="13.5" font-weight="800" fill="#ffffff">🧈 井川とうふ店</text>
+              <text id="pin_igawa_sub" x="334" y="837" font-size="11" font-weight="600" fill="#fca5a5">木曜休 · 朝7:00〜 老舗豆腐</text>
+            </g>
+
+            <!-- ARCADE 1ST ST: Terada-en -->
+            <g class="map-pin spot-pin" data-spot="terada" data-cats="snack daily" data-thu="closed" data-host="no" onclick="selectMapSpot('terada')">
+              <rect class="pin-frame" x="320" y="898" width="290" height="58" rx="11" fill="#111824" stroke="#f87171" stroke-width="1.8"/>
+              <circle cx="337" cy="920" r="5.5" fill="#f87171"/>
+              <text id="pin_terada_main" x="350" y="925" font-size="13.5" font-weight="800" fill="#ffffff">🍵 寺田園茶舗</text>
+              <text id="pin_terada_sub" x="334" y="945" font-size="11" font-weight="600" fill="#fca5a5">木曜休 · 老舗日本茶</text>
+            </g>
+
+            <!-- ARCADE 1ST ST: Imoyoshi -->
+            <g class="map-pin spot-pin" data-spot="imoyoshi" data-cats="snack" data-thu="closed" data-host="no" onclick="selectMapSpot('imoyoshi')">
+              <rect class="pin-frame" x="320" y="964" width="290" height="60" rx="11" fill="#111824" stroke="#f87171" stroke-width="1.8"/>
+              <circle cx="337" cy="986" r="5.5" fill="#f87171"/>
+              <text id="pin_imoyoshi_main" x="350" y="991" font-size="13.5" font-weight="800" fill="#ffffff">🍠 芋よし 住吉大社店</text>
+              <text id="pin_imoyoshi_sub" x="334" y="1012" font-size="11" font-weight="600" fill="#cbd5e1">木曜休 · お芋スイーツ食べ歩き</text>
+            </g>
+
+            <!-- EAST 1 (NEW!): Konomiya Kohama (Right at Kohama Sta.) -->
+            <g class="map-pin spot-pin" data-spot="konomiya" data-cats="daily deli" data-thu="open" data-host="no" onclick="selectMapSpot('konomiya')">
+              <rect class="pin-frame" x="698" y="174" width="234" height="68" rx="12" fill="#11211c" stroke="#34d399" stroke-width="2.2"/>
+              <circle cx="715" cy="198" r="5.5" fill="#34d399"/>
+              <text id="pin_konomiya_main" x="728" y="203" font-size="13.5" font-weight="900" fill="#ffffff">🛒 コノミヤ 粉浜店</text>
+              <text id="pin_konomiya_sub" x="711" y="227" font-size="11" font-weight="700" fill="#6ee7b7">9:00–22:00 · 粉浜駅すぐ</text>
+            </g>
+
+            <!-- EAST 2: Yaroku Honten (HOST PICK!) -->
+            <g class="map-pin spot-pin" data-spot="yaroku" data-cats="dining" data-thu="open" data-host="yes" onclick="selectMapSpot('yaroku')">
+              <rect class="pin-frame" x="698" y="534" width="234" height="74" rx="12" fill="#211b0d" stroke="#d4af37" stroke-width="2.4"/>
+              <circle cx="715" cy="558" r="5.5" fill="#34d399"/>
+              <text id="pin_yaroku_main" x="728" y="563" font-size="14" font-weight="900" fill="#fef08a">🍽️ 洋食やろく 本店 ⭐</text>
+              <text id="pin_yaroku_sub" x="711" y="587" font-size="11" font-weight="700" fill="#f5e7b2">木曜営業 · 名物 玉子コロッケ</text>
+            </g>
+
+            <!-- EAST 3: VIE DE FRANCE (Under Sumiyoshitaisha Sta.) -->
+            <g class="map-pin spot-pin" data-spot="vie" data-cats="dining snack" data-thu="open" data-host="no" onclick="selectMapSpot('vie')">
+              <rect class="pin-frame" x="698" y="882" width="234" height="64" rx="12" fill="#121a26" stroke="#34d399" stroke-width="2"/>
+              <circle cx="715" cy="906" r="5.5" fill="#34d399"/>
+              <text id="pin_vie_main" x="728" y="911" font-size="13" font-weight="800" fill="#ffffff">🥐 ヴィ・ド・フランス</text>
+              <text id="pin_vie_sub" x="711" y="934" font-size="11" font-weight="600" fill="#6ee7b7">7:00〜 毎日営業 · 駅1F</text>
+            </g>
+
+            <!-- EAST 4: Sumiyoshi Taisha Grand Shrine (HOST PICK!) -->
+            <g class="map-pin spot-pin" data-spot="shrine" data-cats="snack" data-thu="open" data-host="yes" onclick="selectMapSpot('shrine')">
+              <rect class="pin-frame" x="986" y="782" width="170" height="222" rx="16" fill="#281614" stroke="#d4af37" stroke-width="2.6"/>
+              <text x="1071" y="828" text-anchor="middle" font-size="34">⛩️</text>
+              <rect x="1008" y="844" width="126" height="20" rx="10" fill="#d4af37"/>
+              <text id="pin_shrine_badge" x="1071" y="858" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f141c">⭐ ホストおすすめ</text>
+              <text id="pin_shrine_main" x="1071" y="894" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fef08a">住吉大社</text>
+              <text id="pin_shrine_jp" x="1071" y="914" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f5e7b2">徒歩 5分</text>
+              <text id="pin_shrine_sub1" x="1071" y="948" text-anchor="middle" font-size="11" font-weight="600" fill="#cbd5e1">1番街から東へすぐ</text>
+              <text id="pin_shrine_sub2" x="1071" y="968" text-anchor="middle" font-size="11" font-weight="700" fill="#6ee7b7">毎日開門 6:00〜</text>
+            </g>
+          </svg>
+        </div>
       </div>
 
-      <div class="corridor-grid">
-        <!-- WEST COLUMN: Apartment & Daily Life -->
-        <div id="zone-west" class="west-col" data-zone-spy="zone-west">
-          <div class="col-heading" data-i18n="colWest">西側｜宿・生活エリア</div>
+      <div class="svg-hint-bar">
+        <span data-i18n="svgHintTap">👆 地図上のピンをタップすると、すぐ下に営業時間・行き方・地図リンクが表示されます</span>
+        <span data-i18n="svgHintZoom">🔍 スマホで文字が小さい場合は右上の「拡大表示」で横スクロールできます</span>
+      </div>
 
-          <div class="home-hub">
-            <span class="home-hub-badge" data-i18n="hubBadge">🏠 BASE / ご宿泊先</span>
-            <div class="home-hub-title" data-i18n="hubTitle">フォルモント住之江 101</div>
-            <div class="home-hub-sub" data-i18n="hubAddr">住之江区粉浜3-7-20<br>商店街の中ほどに位置</div>
-            <div class="walk-arrow-tag" data-i18n="hubArrow">👉 東へ徒歩2分で「3番街」</div>
-          </div>
-
-          <article class="spot-node" data-cats="daily" data-thu="open">
-            <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">🏪</span>
-                <div class="spot-name" data-i18n="sLawsonName">ローソン 粉浜西三丁目店</div>
-              </div>
-              <span class="walk-pill" data-i18n="w3m">徒歩3分</span>
-            </div>
-            <div class="spot-meta">
-              <span class="badge-thu-open" data-i18n="thuOpen">木曜営業</span>
-              <span class="badge-hours" data-i18n="sLawsonHrs">24時間営業・ATM</span>
-            </div>
-            <p class="spot-desc" data-i18n="sLawsonDesc">深夜の買い物や日本円のATM引き出しに便利。</p>
-            <div class="spot-foot">
-              <span class="spot-tag" data-i18n="tagWest">粉浜西3丁目</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3+%E7%B2%89%E6%B5%9C%E8%A5%BF%E4%B8%89%E4%B8%81%E7%9B%AE%E5%BA%97" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
-            </div>
-          </article>
-
-          <article class="spot-node" data-cats="daily deli" data-thu="open">
-            <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">🛒</span>
-                <div class="spot-name" data-i18n="sKinshoName">近商ストア 住吉店</div>
-              </div>
-              <span class="walk-pill" data-i18n="w5m">徒歩5分</span>
-            </div>
-            <div class="spot-meta">
-              <span class="badge-thu-open" data-i18n="thuOpen">木曜営業</span>
-              <span class="badge-hours">9:00–21:50</span>
-            </div>
-            <p class="spot-desc" data-i18n="sKinshoDesc">生鮮・お弁当・お惣菜が充実。商店街が閉まる夜20時以降の買い物にも重宝します。</p>
-            <div class="spot-foot">
-              <span class="spot-tag" data-i18n="tagSouthWest">住吉大社駅 西側</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%BF%91%E5%95%86%E3%82%B9%E3%83%88%E3%82%A2+%E4%BD%8F%E5%90%89%E5%BA%97" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
-            </div>
-          </article>
+      <!-- Dynamic Selected Spot Detail Card -->
+      <div class="selected-spot-box" id="selectedSpotBox">
+        <div class="ss-main">
+          <div class="ss-head" id="ssHead"></div>
+          <div class="ss-meta" id="ssMeta"></div>
+          <p class="ss-desc" id="ssDesc"></p>
+          <p class="ss-warn" id="ssWarn" style="display:none;"></p>
         </div>
+        <div class="ss-actions">
+          <span class="ss-walk" id="ssWalk"></span>
+          <a class="ss-map-btn" id="ssMapBtn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenGmap">📍 Googleマップ ↗</a>
+        </div>
+      </div>
+    </section>
 
-        <!-- CENTER SPINE: KOHAMA COVERED ARCADE (NORTH -> SOUTH) -->
-        <div class="arcade-col">
-          <div class="col-heading" data-i18n="colCenter">中央｜粉浜商店街アーケード（北 → 南）</div>
-          <div class="arcade-roof-banner" data-i18n="arcadeBanner">☔ 屋根付きアーケード（北：粉浜駅側 〜 南：住吉大社駅側）</div>
-
-          <!-- Station Entrance / North -->
-          <div class="zone-divider">
-            <span class="zone-pill sub" data-i18n="zNorth">粉浜駅前エリア</span>
-            <span class="zone-line"></span>
+    <!-- ==================== SECTION 2: ORGANIZED SPOT LIST (SYNCED WITH FILTERS) ==================== -->
+    <section class="sec-card" id="sec-list">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <div class="sec-ico">📋</div>
+          <div>
+            <h2 class="sec-title" data-i18n="listTitle">全16スポット詳細一覧（エリア別）</h2>
+            <p class="sec-sub" data-i18n="listSub">上のカテゴリー・木曜フィルターと連動。「地図で見る」で上のマップの位置へハイライトできます</p>
           </div>
+        </div>
+      </div>
 
-          <article class="spot-node" data-cats="daily" data-thu="open">
+      <!-- ZONE A: ARCADE (1st - 5th St.) -->
+      <div class="zone-block" id="zone-arcade" data-zone-spy="zone-arcade">
+        <div class="zone-divider">
+          <span class="zone-pill" data-i18n="zArcadeHead">🏮 中央｜粉浜商店街アーケード（北：粉浜駅前 〜 5番街 → ★3番街 → 南：1番街）</span>
+          <span class="zone-line"></span>
+        </div>
+        <div class="spots-list-grid">
+
+          <!-- Daikoku -->
+          <article class="spot-node" data-cats="daily" data-thu="open" data-host="no">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">💊</span>
-                <div class="spot-name" data-i18n="sDaikokuName">ダイコクドラッグ 粉浜駅前店</div>
-              </div>
+              <div class="spot-title-row"><span class="spot-ico">💊</span><div class="spot-name" data-i18n="sDaikokuName">ダイコクドラッグ 粉浜駅前店</div></div>
               <span class="walk-pill" data-i18n="w6m">徒歩6分</span>
             </div>
             <div class="spot-meta">
@@ -1161,22 +1488,17 @@
             <p class="spot-desc" data-i18n="sDaikokuDesc">医薬品・コスメ・お菓子・100円ショップ併設で日用品調達に便利。</p>
             <div class="spot-foot">
               <span class="spot-tag" data-i18n="tagEkimae">粉浜駅前</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%80%E3%82%A4%E3%82%B3%E3%82%AF%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0+%E7%B2%89%E6%B5%9C%E9%A7%85%E5%89%8D%E5%BA%97" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('daikoku')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%80%E3%82%A4%E3%82%B3%E3%82%AF%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0+%E7%B2%89%E6%B5%9C%E9%A7%85%E5%89%8D%E5%BA%97" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
 
-          <!-- 5th Street & Kohama 2-chome -->
-          <div id="zone-5" class="zone-divider" data-zone-spy="zone-5">
-            <span class="zone-pill" data-i18n="z5">5番街・粉浜2丁目</span>
-            <span class="zone-line"></span>
-          </div>
-
-          <article class="spot-node is-highlight" data-cats="dining" data-thu="open">
+          <!-- BaFIT -->
+          <article class="spot-node is-highlight" data-cats="dining" data-thu="open" data-host="no">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">🍜</span>
-                <div class="spot-name" data-i18n="sBafitName">濃厚担担麺 BaFIT（バフィット）</div>
-              </div>
+              <div class="spot-title-row"><span class="spot-ico">🍜</span><div class="spot-name" data-i18n="sBafitName">濃厚担担麺 BaFIT（バフィット）</div></div>
               <span class="walk-pill" data-i18n="w6m">徒歩6分</span>
             </div>
             <div class="spot-meta">
@@ -1185,17 +1507,18 @@
             </div>
             <p class="spot-desc" data-i18n="sBafitDesc">クリーミーでスパイスの効いた人気担々麺専門店。木曜日の夕食にも頼れる一軒です。</p>
             <div class="spot-foot">
-              <span class="spot-tag" data-i18n="tagKohama2">粉浜2丁目</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%BF%83%E5%8E%9A%E6%8B%85%E6%8B%85%E9%BA%BA+BaFIT+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C2-1-13" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <span class="spot-tag" data-i18n="tagKohama2">5番街・粉浜2丁目</span>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('bafit')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%BF%83%E5%8E%9A%E6%8B%85%E6%8B%85%E9%BA%BA+BaFIT+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C2-1-13" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
 
-          <article class="spot-node" data-cats="daily" data-thu="open">
+          <!-- Hinode Onsen -->
+          <article class="spot-node" data-cats="daily" data-thu="open" data-host="no">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">♨️</span>
-                <div class="spot-name" data-i18n="sHinodeName">天然温泉・サウナ「日之出温泉」</div>
-              </div>
+              <div class="spot-title-row"><span class="spot-ico">♨️</span><div class="spot-name" data-i18n="sHinodeName">天然温泉・サウナ「日之出温泉」</div></div>
               <span class="walk-pill" data-i18n="w5m">徒歩5分</span>
             </div>
             <div class="spot-meta">
@@ -1204,17 +1527,18 @@
             </div>
             <p class="spot-desc" data-i18n="sHinodeDesc">露天風呂やサウナを備えた地元で人気のレトロ銭湯。旅の疲れを癒せます。</p>
             <div class="spot-foot">
-              <span class="spot-tag" data-i18n="tagKohama2">粉浜2丁目</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E4%B9%8B%E5%87%BA%E6%B8%A9%E6%B3%89+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C2-1-25" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <span class="spot-tag" data-i18n="tagKohama2">5番街・粉浜2丁目</span>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('hinode')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E4%B9%8B%E5%87%BA%E6%B8%A9%E6%B3%89+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C2-1-25" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
 
-          <article class="spot-node" data-cats="dining" data-thu="closed">
+          <!-- Sunrose -->
+          <article class="spot-node" data-cats="dining" data-thu="closed" data-host="no">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">☕</span>
-                <div class="spot-name" data-i18n="sSunroseName">老舗純喫茶「サンローズ」</div>
-              </div>
+              <div class="spot-title-row"><span class="spot-ico">☕</span><div class="spot-name" data-i18n="sSunroseName">老舗純喫茶「サンローズ」</div></div>
               <span class="walk-pill" data-i18n="w4m">徒歩4分</span>
             </div>
             <div class="spot-meta">
@@ -1225,16 +1549,17 @@
             <p class="spot-warn" data-i18n="sSunroseWarn">⚠️全席喫煙可のため非喫煙者・お子様連れはご注意ください</p>
             <div class="spot-foot">
               <span class="spot-tag" data-i18n="tag5">5番街</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%96%AB%E8%8C%B6%E3%82%B5%E3%83%B3%E3%83%AD%E3%83%BC%E3%82%BA+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C2-13-2" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('sunrose')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%96%AB%E8%8C%B6%E3%82%B5%E3%83%B3%E3%83%AD%E3%83%BC%E3%82%BA+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C2-13-2" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
 
-          <article class="spot-node is-highlight" data-cats="deli snack" data-thu="closed">
+          <!-- Uchiyama -->
+          <article class="spot-node is-highlight" data-cats="deli snack" data-thu="closed" data-host="no">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">🥔</span>
-                <div class="spot-name" data-i18n="sUchiyamaName">コロッケ・すし工房 内山</div>
-              </div>
+              <div class="spot-title-row"><span class="spot-ico">🥔</span><div class="spot-name" data-i18n="sUchiyamaName">コロッケ・すし工房 内山</div></div>
               <span class="walk-pill" data-i18n="w4m">徒歩4分</span>
             </div>
             <div class="spot-meta">
@@ -1244,22 +1569,17 @@
             <p class="spot-desc" data-i18n="sUchiyamaDesc">商店街王道の揚げたてコロッケや巻き寿司・お惣菜が揃う人気店。食べ歩きにも部屋食にも◎</p>
             <div class="spot-foot">
               <span class="spot-tag" data-i18n="tag5">5番街</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%AD%E3%83%83%E3%82%B1+%E3%81%99%E3%81%97%E5%B7%A5%E6%88%BF+%E5%86%85%E5%B1%B1+%E7%B2%89%E6%B5%9C" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('uchiyama')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%AD%E3%83%83%E3%82%B1+%E3%81%99%E3%81%97%E5%B7%A5%E6%88%BF+%E5%86%85%E5%B1%B1+%E7%B2%89%E6%B5%9C" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
 
-          <!-- 3rd Street (Closest to Apartment!) -->
-          <div id="zone-3" class="zone-divider" data-zone-spy="zone-3">
-            <span class="zone-pill" data-i18n="z3">★ 3番街（宿から一番近いエリア！）</span>
-            <span class="zone-line"></span>
-          </div>
-
-          <article class="spot-node is-highlight" data-cats="dining" data-thu="closed">
+          <!-- Uogen -->
+          <article class="spot-node is-highlight" data-cats="dining" data-thu="closed" data-host="no">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">🐟</span>
-                <div class="spot-name" data-i18n="sUogenName">魚源水産（うおげんすいさん）</div>
-              </div>
+              <div class="spot-title-row"><span class="spot-ico">🐟</span><div class="spot-name" data-i18n="sUogenName">魚源水産（うおげんすいさん）</div></div>
               <span class="walk-pill" data-i18n="w2m">徒歩2分</span>
             </div>
             <div class="spot-meta">
@@ -1268,17 +1588,18 @@
             </div>
             <p class="spot-desc" data-i18n="sUogenDesc">鮮魚店直営の新鮮な海鮮定食やマグロ料理が人気。夜23時まで営業しており夕食にも便利です。</p>
             <div class="spot-foot">
-              <span class="spot-tag" data-i18n="tag3">3番街</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%AD%9A%E6%BA%90%E6%B0%B4%E7%94%A3+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-8-7" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <span class="spot-tag" data-i18n="tag3">★ 3番街（宿すぐ）</span>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('uogen')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%AD%9A%E6%BA%90%E6%B0%B4%E7%94%A3+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-8-7" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
 
-          <article class="spot-node is-highlight" data-cats="deli" data-thu="closed">
+          <!-- Okazu no Jun -->
+          <article class="spot-node is-highlight" data-cats="deli" data-thu="closed" data-host="no">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">🍱</span>
-                <div class="spot-name" data-i18n="sJunName">おかずのじゅん</div>
-              </div>
+              <div class="spot-title-row"><span class="spot-ico">🍱</span><div class="spot-name" data-i18n="sJunName">おかずのじゅん</div></div>
               <span class="walk-pill" data-i18n="w2m">徒歩2分</span>
             </div>
             <div class="spot-meta">
@@ -1287,17 +1608,18 @@
             </div>
             <p class="spot-desc" data-i18n="sJunDesc">米油100%の揚げ物や手作りのお惣菜が並ぶ地元密着のおかず屋さん。お部屋の電子レンジで温めて部屋食に最適！</p>
             <div class="spot-foot">
-              <span class="spot-tag" data-i18n="tag3">3番街</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%8B%E3%81%9A%E3%81%AE%E3%81%98%E3%82%85%E3%82%93+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-9-26" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <span class="spot-tag" data-i18n="tag3">★ 3番街（宿すぐ）</span>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('jun')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%8B%E3%81%9A%E3%81%AE%E3%81%98%E3%82%85%E3%82%93+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-9-26" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
 
-          <article class="spot-node is-highlight" data-cats="snack deli" data-thu="closed">
+          <!-- Cabbage House -->
+          <article class="spot-node is-highlight" data-cats="snack deli" data-thu="closed" data-host="yes">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">🐙</span>
-                <div class="spot-name" data-i18n="sCabbageName">キャベツハウス</div>
-              </div>
+              <div class="spot-title-row"><span class="spot-ico">🐙</span><div class="spot-name" data-i18n="sCabbageName">キャベツハウス</div></div>
               <span class="walk-pill" data-i18n="w2m">徒歩2分</span>
             </div>
             <div class="spot-meta">
@@ -1307,23 +1629,18 @@
             </div>
             <p class="spot-desc" data-i18n="sCabbageDesc">宿から出てすぐ！安くておいしい焼きたてアツアツの大阪名物たこ焼き・お好み焼きを気軽にテイクアウトできます。</p>
             <div class="spot-foot">
-              <span class="spot-tag" data-i18n="tag3">3番街</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E3%83%8F%E3%82%A6%E3%82%B9+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-9-31" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <span class="spot-tag" data-i18n="tag3">★ 3番街（宿すぐ）</span>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('cabbage')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E3%83%8F%E3%82%A6%E3%82%B9+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-9-31" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
 
-          <!-- 2nd Street -->
-          <div id="zone-1" class="zone-divider" data-zone-spy="zone-1">
-            <span class="zone-pill" data-i18n="z2">2番街</span>
-            <span class="zone-line"></span>
-          </div>
-
-          <article class="spot-node" data-cats="deli" data-thu="closed">
+          <!-- Igawa Tofu -->
+          <article class="spot-node" data-cats="deli" data-thu="closed" data-host="no">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">🧈</span>
-                <div class="spot-name" data-i18n="sIgawaName">井川とうふ店</div>
-              </div>
+              <div class="spot-title-row"><span class="spot-ico">🧈</span><div class="spot-name" data-i18n="sIgawaName">井川とうふ店</div></div>
               <span class="walk-pill" data-i18n="w3m">徒歩3分</span>
             </div>
             <div class="spot-meta">
@@ -1333,22 +1650,17 @@
             <p class="spot-desc" data-i18n="sIgawaDesc">朝早くから開いている老舗の豆腐店。名物の厚揚げや手づくり豆腐は地元の人にも評判です。</p>
             <div class="spot-foot">
               <span class="spot-tag" data-i18n="tag2">2番街</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%95%E5%B7%9D%E3%81%A8%E3%81%86%E3%81%B5%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('igawa')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%95%E5%B7%9D%E3%81%A8%E3%81%86%E3%81%B5%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
 
-          <!-- 1st Street (Sumiyoshi Shrine Side) -->
-          <div class="zone-divider">
-            <span class="zone-pill" data-i18n="z1">1番街（住吉大社駅側）</span>
-            <span class="zone-line"></span>
-          </div>
-
-          <article class="spot-node" data-cats="snack daily" data-thu="closed">
+          <!-- Terada-en -->
+          <article class="spot-node" data-cats="snack daily" data-thu="closed" data-host="no">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">🍵</span>
-                <div class="spot-name" data-i18n="sTeradaName">寺田園茶舗（てらだえん）</div>
-              </div>
+              <div class="spot-title-row"><span class="spot-ico">🍵</span><div class="spot-name" data-i18n="sTeradaName">寺田園茶舗（てらだえん）</div></div>
               <span class="walk-pill" data-i18n="w4m">徒歩4分</span>
             </div>
             <div class="spot-meta">
@@ -1358,16 +1670,17 @@
             <p class="spot-desc" data-i18n="sTeradaDesc">戦前から続く老舗のお茶屋さん。香り高い日本茶のお土産や和のドリンクが人気です。</p>
             <div class="spot-foot">
               <span class="spot-tag" data-i18n="tag1">1番街</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%AF%BA%E7%94%B0%E5%9C%92%E8%8C%B6%E8%88%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('terada')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%AF%BA%E7%94%B0%E5%9C%92%E8%8C%B6%E8%88%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
 
-          <article class="spot-node is-highlight" data-cats="snack" data-thu="closed">
+          <!-- Imoyoshi -->
+          <article class="spot-node is-highlight" data-cats="snack" data-thu="closed" data-host="no">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">🍠</span>
-                <div class="spot-name" data-i18n="sImoyoshiName">芋よし 住吉大社店</div>
-              </div>
+              <div class="spot-title-row"><span class="spot-ico">🍠</span><div class="spot-name" data-i18n="sImoyoshiName">芋よし 住吉大社店</div></div>
               <span class="walk-pill" data-i18n="w4m">徒歩4分</span>
             </div>
             <div class="spot-meta">
@@ -1377,26 +1690,97 @@
             <p class="spot-desc" data-i18n="sImoyoshiDesc">お芋スイーツ専門店。「芋んぶらん」や大学芋など、住吉大社参拝の行き帰りの食べ歩きに大人気！</p>
             <div class="spot-foot">
               <span class="spot-tag" data-i18n="tag1">1番街</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%8A%8B%E3%82%88%E3%81%97+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-16-5" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('imoyoshi')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%8A%8B%E3%82%88%E3%81%97+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-16-5" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ZONE B: WEST (HOME & CONVENIENCE) -->
+      <div class="zone-block" id="zone-west" data-zone-spy="zone-west">
+        <div class="zone-divider">
+          <span class="zone-pill west" data-i18n="zWestHead">🏠 西側｜宿・生活エリア（24時間コンビニ・スーパー）</span>
+          <span class="zone-line"></span>
+        </div>
+        <div class="spots-list-grid">
+          <!-- Lawson -->
+          <article class="spot-node" data-cats="daily" data-thu="open" data-host="no">
+            <div class="spot-top">
+              <div class="spot-title-row"><span class="spot-ico">🏪</span><div class="spot-name" data-i18n="sLawsonName">ローソン 粉浜西三丁目店</div></div>
+              <span class="walk-pill" data-i18n="w3m">徒歩3分</span>
+            </div>
+            <div class="spot-meta">
+              <span class="badge-thu-open" data-i18n="thuOpen">木曜営業</span>
+              <span class="badge-hours" data-i18n="sLawsonHrs">24時間営業・ATM</span>
+            </div>
+            <p class="spot-desc" data-i18n="sLawsonDesc">深夜の買い物や日本円のATM引き出しに便利。</p>
+            <div class="spot-foot">
+              <span class="spot-tag" data-i18n="tagWest">粉浜西3丁目</span>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('lawson')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3+%E7%B2%89%E6%B5%9C%E8%A5%BF%E4%B8%89%E4%B8%81%E7%9B%AE%E5%BA%97" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kinsho -->
+          <article class="spot-node" data-cats="daily deli" data-thu="open" data-host="no">
+            <div class="spot-top">
+              <div class="spot-title-row"><span class="spot-ico">🛒</span><div class="spot-name" data-i18n="sKinshoName">近商ストア 住吉店</div></div>
+              <span class="walk-pill" data-i18n="w5m">徒歩5分</span>
+            </div>
+            <div class="spot-meta">
+              <span class="badge-thu-open" data-i18n="thuOpen">木曜営業</span>
+              <span class="badge-hours">9:00–21:50</span>
+            </div>
+            <p class="spot-desc" data-i18n="sKinshoDesc">生鮮・お弁当・お惣菜が充実。商店街が閉まる夜20時以降の買い物にも重宝します。</p>
+            <div class="spot-foot">
+              <span class="spot-tag" data-i18n="tagSouthWest">住吉大社駅 西側</span>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('kinsho')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%BF%91%E5%95%86%E3%82%B9%E3%83%88%E3%82%A2+%E4%BD%8F%E5%90%89%E5%BA%97" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
         </div>
+      </div>
 
-        <!-- EAST COLUMN: Nankai Tracks, Hankai Tram & Sumiyoshi Taisha -->
-        <div id="zone-east" class="east-col" data-zone-spy="zone-east">
-          <div class="col-heading" data-i18n="colEast">東側｜駅・住吉大社エリア</div>
+      <!-- ZONE C: EAST (STATIONS, KONOMIYA, YAROKU, SHRINE) -->
+      <div class="zone-block" id="zone-east" data-zone-spy="zone-east">
+        <div class="zone-divider">
+          <span class="zone-pill east" data-i18n="zEastHead">⛩️ 東側｜南海駅・東粉浜・住吉大社エリア</span>
+          <span class="zone-line"></span>
+        </div>
+        <div class="spots-list-grid">
 
-          <div class="rail-pill">
-            <strong data-i18n="eKohamaSta">🚃 南海「粉浜駅 (NK07)」</strong>
-            <span data-i18n="eKohamaSub">商店街北端すぐ（普通のみ停車）</span>
-          </div>
-
-          <article class="spot-node is-highlight" data-cats="dining" data-thu="open">
+          <!-- NEW: Konomiya Kohama -->
+          <article class="spot-node is-highlight" data-cats="daily deli" data-thu="open" data-host="no">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">🍽️</span>
-                <div class="spot-name" data-i18n="sYarokuName">洋食やろく 本店</div>
+              <div class="spot-title-row"><span class="spot-ico">🛒</span><div class="spot-name" data-i18n="sKonomiyaName">スーパー「コノミヤ 粉浜店」</div></div>
+              <span class="walk-pill" data-i18n="w5m">徒歩5〜6分</span>
+            </div>
+            <div class="spot-meta">
+              <span class="badge-thu-open" data-i18n="thuOpen">木曜営業</span>
+              <span class="badge-hours">9:00–22:00</span>
+            </div>
+            <p class="spot-desc" data-i18n="sKonomiyaDesc">南海「粉浜駅」すぐ（ショップ南海粉浜1F）。生鮮食品やお惣菜・お弁当が豊富で、夜22時まで営業しています。</p>
+            <div class="spot-foot">
+              <span class="spot-tag" data-i18n="tagKonomiya">粉浜駅すぐ・東粉浜3丁目</span>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('konomiya')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%8E%E3%83%9F%E3%83%A4+%E7%B2%89%E6%B5%9C%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E5%90%89%E5%8C%BA%E6%9D%B1%E7%B2%89%E6%B5%9C3-23-23" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
               </div>
+            </div>
+          </article>
+
+          <!-- Yaroku -->
+          <article class="spot-node is-highlight" data-cats="dining" data-thu="open" data-host="yes">
+            <div class="spot-top">
+              <div class="spot-title-row"><span class="spot-ico">🍽️</span><div class="spot-name" data-i18n="sYarokuName">洋食やろく 本店</div></div>
               <span class="walk-pill" data-i18n="w5m">徒歩5分</span>
             </div>
             <div class="spot-meta">
@@ -1407,21 +1791,17 @@
             <p class="spot-desc" data-i18n="sYarokuDesc">ホストも何度も通うお気に入り！昭和10年創業、名物「玉子コロッケ」で有名な行列のできる老舗洋食店。</p>
             <div class="spot-foot">
               <span class="spot-tag" data-i18n="tagEast">東粉浜3丁目</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%B4%8B%E9%A3%9F%E3%82%84%E3%82%8D%E3%81%8F+%E6%9C%AC%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E5%90%89%E5%8C%BA%E6%9D%B1%E7%B2%89%E6%B5%9C3-30-16" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('yaroku')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%B4%8B%E9%A3%9F%E3%82%84%E3%82%8D%E3%81%8F+%E6%9C%AC%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E5%90%89%E5%8C%BA%E6%9D%B1%E7%B2%89%E6%B5%9C3-30-16" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
 
-          <div class="rail-pill">
-            <strong data-i18n="eSumiyoshiSta">🚃 南海「住吉大社駅 (NK08)」</strong>
-            <span data-i18n="eSumiyoshiSub">宿の最寄り駅（徒歩5分・普通のみ）</span>
-          </div>
-
-          <article class="spot-node" data-cats="dining snack" data-thu="open">
+          <!-- VIE DE FRANCE -->
+          <article class="spot-node" data-cats="dining snack" data-thu="open" data-host="no">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">🥐</span>
-                <div class="spot-name" data-i18n="sVieName">ヴィ・ド・フランス</div>
-              </div>
+              <div class="spot-title-row"><span class="spot-ico">🥐</span><div class="spot-name" data-i18n="sVieName">ヴィ・ド・フランス</div></div>
               <span class="walk-pill" data-i18n="w5m">徒歩5分</span>
             </div>
             <div class="spot-meta">
@@ -1431,21 +1811,17 @@
             <p class="spot-desc" data-i18n="sVieDesc">住吉大社駅高架下。全席禁煙で朝7時から焼きたてパンとコーヒーが楽しめます。</p>
             <div class="spot-foot">
               <span class="spot-tag" data-i18n="tagSta">住吉大社駅1F</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%B4%E3%82%A3%E3%83%BB%E3%83%89%E3%83%BB%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('vie')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%B4%E3%82%A3%E3%83%BB%E3%83%89%E3%83%BB%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
 
-          <div class="rail-pill hankai">
-            <strong data-i18n="eHankai">🚋 阪堺電車（路面電車）</strong>
-            <span data-i18n="eHankaiSub">住吉鳥居前 (HN12) / 東粉浜 (HN61)</span>
-          </div>
-
-          <article class="spot-node is-highlight" data-cats="snack" data-thu="open">
+          <!-- Sumiyoshi Taisha -->
+          <article class="spot-node is-highlight" data-cats="snack" data-thu="open" data-host="yes">
             <div class="spot-top">
-              <div class="spot-title-row">
-                <span class="spot-ico">⛩️</span>
-                <div class="spot-name" data-i18n="sShrineName">住吉大社（すみよしたいしゃ）</div>
-              </div>
+              <div class="spot-title-row"><span class="spot-ico">⛩️</span><div class="spot-name" data-i18n="sShrineName">住吉大社（すみよしたいしゃ）</div></div>
               <span class="walk-pill" data-i18n="w5m">徒歩5分</span>
             </div>
             <div class="spot-meta">
@@ -1456,26 +1832,24 @@
             <p class="spot-desc" data-i18n="sShrineDesc">1番街を抜けて東へすぐ！太鼓橋と国宝本殿の参拝と商店街歩きをセットで楽しめます。</p>
             <div class="spot-foot">
               <span class="spot-tag" data-i18n="tagShrine">東側へすぐ</span>
-              <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              <div class="foot-btns">
+                <button type="button" class="pin-focus-btn" onclick="focusSpotOnMap('shrine')" data-i18n="btnFocusMap">🗺️ 位置</button>
+                <a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE" target="_blank" rel="noopener noreferrer" data-i18n="btnMap">地図 ↗</a>
+              </div>
             </div>
           </article>
-        </div>
-      </div>
 
-      <!-- SOUTH TERMINAL -->
-      <div class="terminal-bar south">
-        <span data-i18n="southBar">⬇️ 南端：南海本線「住吉大社駅 (NK08)」・住吉大社方面</span>
-        <span class="terminal-tag" data-i18n="southTag">徒歩 約4〜5分</span>
+        </div>
       </div>
     </section>
 
-    <!-- Local Tips -->
+    <!-- ==================== LOCAL TIPS ==================== -->
     <section id="zone-tips" class="tips-card" data-zone-spy="zone-tips">
       <h2 class="tips-title" data-i18n="tipsTitle">💡 粉浜商店街を120%楽しむためのローカルTips</h2>
       <div class="tips-grid">
         <div class="tip-box">
           <div class="tip-head" data-i18n="tip1Head">🗓️ 木曜日はお休みの個人店が多め</div>
-          <p class="tip-body" data-i18n="tip1Body">たこ焼き・お惣菜・お芋スイーツ・純喫茶など多くの老舗が<strong>木曜定休</strong>です。木曜日に滞在される場合は上の「✅ 木曜も営業中」ボタンをご活用ください（BaFIT・やろく・近商ストア等は営業しています）。</p>
+          <p class="tip-body" data-i18n="tip1Body">たこ焼き・お惣菜・お芋スイーツ・純喫茶など多くの老舗が<strong>木曜定休</strong>です。木曜日に滞在される場合は上の「✅ 木曜も営業中」ボタンをご活用ください（BaFIT・やろく・コノミヤ・近商ストア等は営業しています）。</p>
         </div>
         <div class="tip-box">
           <div class="tip-head" data-i18n="tip2Head">💴 現金（日本円）があると安心</div>
@@ -1553,6 +1927,11 @@
         btnBackGuide: "← ガイドに戻る",
         btnBackGuideFooter: "← 宿泊ガイドに戻る",
         topBrand: "粉浜商店街 お散歩マップ",
+        jOverview: "🗺️ 全体マップ",
+        jArcade: "🏮 商店街 (1〜5番街)",
+        jWest: "🏠 西側・宿周辺",
+        jEast: "⛩️ 東側・駅・大社",
+        jTips: "💡 Tips",
         heroPill: "☔ 雨の日も濡れずに散策・宿から徒歩約2分",
         heroTitle: "粉浜商店街 お散歩＆グルメマップ",
         heroSub: "フォルモント住之江 101 から東へ歩いて約2分。南海本線「粉浜駅」から「住吉大社駅」まで南北に続くレトロなアーケード街で、食べ歩き・お部屋用のお惣菜・下町グルメを楽しめます。",
@@ -1562,33 +1941,32 @@
         statRoofLbl: "雨の日でも傘いらず",
         statThuVal: "木曜は定休店多め",
         statThuLbl: "下の木曜フィルターが便利",
-        filterTitle: "🔍 目的や曜日に合わせてスポットを絞り込む",
-        fAll: "すべて表示",
+        filterTitle: "🔍 目的・曜日で絞り込む（下の全体マップ＆一覧が連動します）",
+        fAll: "すべて表示 (16)",
+        fHost: "⭐ ホストおすすめ (3)",
+        fThuOpen: "✅ 木曜も営業中",
         fDeli: "🍱 お惣菜・部屋食",
         fSnack: "🍡 食べ歩き・甘味",
         fDining: "🍽️ 食事・喫茶",
-        fDaily: "🛒 買い物・銭湯",
-        fThuOpen: "✅ 木曜も営業中",
-        mapHeading: "🗺️ 位置関係マップ（北：粉浜駅 ↕ 南：住吉大社駅）",
+        fDaily: "🛒 スーパー・日用品",
+        mapHeading: "粉浜商店街 ＆ 周辺 全体位置マップ",
+        mapSub: "西：宿・生活エリア ｜ 中央：商店街アーケード（北5番街 ↕ 南1番街） ｜ 東：南海線・阪堺電車・住吉大社",
+        btnZoomIn: "🔍 拡大表示",
+        btnZoomOut: "↩ 全体表示",
         legThuOpen: "木曜営業",
         legThuClosed: "木曜定休",
-        northBar: "⬆️ 北端：南海本線「粉浜駅 (NK07)」・駅前通り側",
-        northTag: "徒歩 約6〜7分",
-        southBar: "⬇️ 南端：南海本線「住吉大社駅 (NK08)」・住吉大社方面",
-        southTag: "徒歩 約4〜5分",
-        colWest: "西側｜宿・生活エリア",
-        colCenter: "中央｜粉浜商店街アーケード（北 → 南）",
-        colEast: "東側｜駅・住吉大社エリア",
-        arcadeBanner: "☔ 屋根付きアーケード（北：粉浜駅側 〜 南：住吉大社駅側）",
-        hubBadge: "🏠 BASE / ご宿泊先",
-        hubTitle: "フォルモント住之江 101",
-        hubAddr: "住之江区粉浜3-7-20<br>商店街の中ほどに位置",
-        hubArrow: "👉 東へ徒歩2分で「3番街」",
-        zNorth: "粉浜駅前エリア",
-        z5: "5番街・粉浜2丁目",
-        z3: "★ 3番街（宿から一番近いエリア！）",
-        z2: "2番街",
-        z1: "1番街（住吉大社駅側）",
+        legHost: "⭐ ホストおすすめ",
+        legNankai: "南海本線",
+        legHankai: "阪堺電車",
+        svgHintTap: "👆 地図上のピンをタップすると、すぐ下に営業時間・行き方・地図リンクが表示されます",
+        svgHintZoom: "🔍 スマホで文字が小さい場合は右上の「拡大表示」で横スクロールできます",
+        btnOpenGmap: "📍 Googleマップ ↗",
+        listTitle: "全16スポット詳細一覧（エリア別）",
+        listSub: "上のカテゴリー・木曜フィルターと連動。「🗺️ 位置」で上の全体マップ上の場所をハイライトできます",
+        zArcadeHead: "🏮 中央｜粉浜商店街アーケード（北：粉浜駅前 〜 5番街 → ★3番街 → 南：1番街）",
+        zWestHead: "🏠 西側｜宿・生活エリア（24時間コンビニ・スーパー）",
+        zEastHead: "⛩️ 東側｜南海駅・東粉浜・住吉大社エリア",
+        btnFocusMap: "🗺️ 位置",
         w2m: "徒歩2分",
         w3m: "徒歩3分",
         w4m: "徒歩4分",
@@ -1607,11 +1985,12 @@
         tagWest: "粉浜西3丁目",
         tagSouthWest: "住吉大社駅 西側",
         tagEkimae: "粉浜駅前",
-        tagKohama2: "粉浜2丁目",
+        tagKohama2: "5番街・粉浜2丁目",
         tag5: "5番街",
-        tag3: "3番街",
+        tag3: "★ 3番街（宿すぐ）",
         tag2: "2番街",
         tag1: "1番街",
+        tagKonomiya: "粉浜駅すぐ・東粉浜3丁目",
         tagEast: "東粉浜3丁目",
         tagSta: "住吉大社駅1F",
         tagShrine: "東側へすぐ",
@@ -1620,6 +1999,8 @@
         sLawsonDesc: "深夜の買い物や日本円のATM引き出しに便利。",
         sKinshoName: "近商ストア 住吉店",
         sKinshoDesc: "生鮮・お弁当・お惣菜が充実。商店街が閉まる夜20時以降の買い物にも重宝します。",
+        sKonomiyaName: "スーパー「コノミヤ 粉浜店」",
+        sKonomiyaDesc: "南海「粉浜駅」すぐ（ショップ南海粉浜1F）。生鮮食品やお惣菜・お弁当が豊富で、夜22時まで営業しています。",
         sDaikokuName: "ダイコクドラッグ 粉浜駅前店",
         sDaikokuDesc: "医薬品・コスメ・お菓子・100円ショップ併設で日用品調達に便利。",
         sBafitName: "濃厚担担麺 BaFIT（バフィット）",
@@ -1645,22 +2026,16 @@
         sTeradaDesc: "戦前から続く老舗のお茶屋さん。香り高い日本茶のお土産や和のドリンクが人気です。",
         sImoyoshiName: "芋よし 住吉大社店",
         sImoyoshiDesc: "お芋スイーツ専門店。「芋んぶらん」や大学芋など、住吉大社参拝の行き帰りの食べ歩きに大人気！",
-        eKohamaSta: "🚃 南海「粉浜駅 (NK07)」",
-        eKohamaSub: "商店街北端すぐ（普通のみ停車）",
         sYarokuName: "洋食やろく 本店",
         sYarokuDesc: "ホストも何度も通うお気に入り！昭和10年創業、名物「玉子コロッケ」で有名な行列のできる老舗洋食店。",
-        eSumiyoshiSta: "🚃 南海「住吉大社駅 (NK08)」",
-        eSumiyoshiSub: "宿の最寄り駅（徒歩5分・普通のみ）",
         sVieName: "ヴィ・ド・フランス",
         sVieDesc: "住吉大社駅高架下。全席禁煙で朝7時から焼きたてパンとコーヒーが楽しめます。",
-        eHankai: "🚋 阪堺電車（路面電車）",
-        eHankaiSub: "住吉鳥居前 (HN12) / 東粉浜 (HN61)",
         sShrineName: "住吉大社（すみよしたいしゃ）",
         sShrineHrs: "6:00（10–3月 6:30）–17:00",
         sShrineDesc: "1番街を抜けて東へすぐ！太鼓橋と国宝本殿の参拝と商店街歩きをセットで楽しめます。",
         tipsTitle: "💡 粉浜商店街を120%楽しむためのローカルTips",
         tip1Head: "🗓️ 木曜日はお休みの個人店が多め",
-        tip1Body: "たこ焼き・お惣菜・お芋スイーツ・純喫茶など多くの老舗が<strong>木曜定休</strong>です。木曜日に滞在される場合は上の「✅ 木曜も営業中」ボタンをご活用ください（BaFIT・やろく・近商ストア等は営業しています）。",
+        tip1Body: "たこ焼き・お惣菜・お芋スイーツ・純喫茶など多くの老舗が<strong>木曜定休</strong>です。木曜日に滞在される場合は上の「✅ 木曜も営業中」ボタンをご活用ください（BaFIT・やろく・コノミヤ・近商ストア等は営業しています）。",
         tip2Head: "💴 現金（日本円）があると安心",
         tip2Body: "昔ながらの個人商店ではクレジットカードや電子マネーが使えないお店も多いです。お散歩前に<strong>ローソン（徒歩3分）のATM</strong>や小銭をご用意いただくと安心です。",
         tip3Head: "🌙 夜は18〜19時台で閉まり始めます",
@@ -1668,12 +2043,6 @@
         tip4Head: "☔ 雨の日こそ商店街＆住吉大社へ",
         tip4Body: "お部屋の玄関に<strong>無料の貸出傘</strong>をご用意しています。アーケード内に入れば傘を閉じて濡れずにグルメやお買い物を楽しめます。",
         btnGoogleMyMap: "📍 Google My Maps で全体を見る ↗",
-        jWest: "🏠 西側・宿",
-        j5: "北・5番街",
-        j3: "★3番街",
-        j1: "南・1〜2番街",
-        jEast: "⛩️ 東側・駅",
-        jTips: "💡 Tips",
         btnOpenPhraseCard: "🗣️ お店でそのまま見せられる「指差し日本語カード」を開く",
         btnOpenPhraseShort: "🗣️ 指差し日本語カード",
         phraseModalTitle: "🗣️ お店・商店街で使える指差し日本語カード",
@@ -1690,6 +2059,11 @@
         btnBackGuide: "← Back to Guide",
         btnBackGuideFooter: "← Back to Guest Guide",
         topBrand: "Kohama Arcade Walking Map",
+        jOverview: "🗺️ Overview Map",
+        jArcade: "🏮 Arcade (1–5th St.)",
+        jWest: "🏠 West / Stay",
+        jEast: "⛩️ East / Shrine",
+        jTips: "💡 Tips",
         heroPill: "☔ Covered Arcade · 2 Min Walk from Room 101",
         heroTitle: "Kohama Shopping Street Walking & Food Map",
         heroSub: "Just 2 minutes east on foot from Vollmond Suminoe 101. Stretching north–south between Kohama and Sumiyoshitaisha Stations, this nostalgic covered arcade is full of Osaka street food, homestyle deli sides, and local charm.",
@@ -1699,33 +2073,32 @@
         statRoofLbl: "Great even on rainy days",
         statThuVal: "Many Closed Thu",
         statThuLbl: "Use the 'Open Thu' filter",
-        filterTitle: "🔍 Filter Spots by Purpose or Day",
-        fAll: "Show All",
+        filterTitle: "🔍 Filter Spots (Syncs with Both Overview Map & List Below)",
+        fAll: "Show All (16)",
+        fHost: "⭐ Host Picks (3)",
+        fThuOpen: "✅ Open on Thursdays",
         fDeli: "🍱 Deli & Takeout",
         fSnack: "🍡 Street Snacks & Sweets",
         fDining: "🍽️ Dining & Cafe",
-        fDaily: "🛒 Groceries & Bath",
-        fThuOpen: "✅ Open on Thursdays",
-        mapHeading: "🗺️ Street Layout Map (North: Kohama Sta. ↕ South: Sumiyoshitaisha)",
+        fDaily: "🛒 Supermarkets & Daily",
+        mapHeading: "Kohama Arcade & Surroundings Overview Map",
+        mapSub: "West: Your Stay & Convenience | Center: Covered Arcade (5th ↔ 1st St.) | East: Trains & Shrine",
+        btnZoomIn: "🔍 Zoom Map",
+        btnZoomOut: "↩ Fit Screen",
         legThuOpen: "Open Thu",
         legThuClosed: "Closed Thu",
-        northBar: "⬆️ North End: Nankai 'Kohama Sta. (NK07)'",
-        northTag: "~6–7 min walk",
-        southBar: "⬇️ South End: Nankai 'Sumiyoshitaisha Sta. (NK08)' & Shrine",
-        southTag: "~4–5 min walk",
-        colWest: "West | Apartment & Daily",
-        colCenter: "Center | Kohama Arcade (North → South)",
-        colEast: "East | Stations & Shrine",
-        arcadeBanner: "☔ Covered Arcade (North: Kohama Sta. ↔ South: Sumiyoshitaisha Sta.)",
-        hubBadge: "🏠 YOUR STAY / BASE",
-        hubTitle: "Vollmond Suminoe 101",
-        hubAddr: "3-7-20 Kohama, Suminoe-ku<br>Right beside the center of the arcade",
-        hubArrow: "👉 Walk 2 min East to 3rd St.",
-        zNorth: "Kohama Station Area",
-        z5: "5th Street / Kohama 2-chome",
-        z3: "★ 3rd Street (Closest to Room 101!)",
-        z2: "2nd Street",
-        z1: "1st Street (Near Sumiyoshi Shrine)",
+        legHost: "⭐ Host Pick",
+        legNankai: "Nankai Line",
+        legHankai: "Hankai Tram",
+        svgHintTap: "👆 Tap any pin on the map to see hours, description, and Google Maps link below",
+        svgHintZoom: "🔍 Tap \"Zoom Map\" above on mobile to scroll smoothly at larger text size",
+        btnOpenGmap: "📍 Google Maps ↗",
+        listTitle: "All 16 Spots Directory (By Area)",
+        listSub: "Synced with the filters above — tap \"🗺️ Pin\" to highlight a spot on the overview map",
+        zArcadeHead: "🏮 Center | Kohama Covered Arcade (North: 5th St. → ★3rd St. → South: 1st St.)",
+        zWestHead: "🏠 West | Your Stay & Convenience (24h Store / Supermarket)",
+        zEastHead: "⛩️ East | Nankai Stations, Higashi-Kohama & Sumiyoshi Shrine",
+        btnFocusMap: "🗺️ Pin",
         w2m: "2 min",
         w3m: "3 min",
         w4m: "4 min",
@@ -1744,11 +2117,12 @@
         tagWest: "Kohama Nishi 3",
         tagSouthWest: "West of Shrine Sta.",
         tagEkimae: "Kohama Sta. Front",
-        tagKohama2: "Kohama 2-chome",
+        tagKohama2: "5th St. / Kohama 2",
         tag5: "5th St.",
-        tag3: "3rd St.",
+        tag3: "★ 3rd St. (Closest)",
         tag2: "2nd St.",
         tag1: "1st St.",
+        tagKonomiya: "At Kohama Sta.",
         tagEast: "Higashi-Kohama",
         tagSta: "Station 1F",
         tagShrine: "Just East",
@@ -1757,6 +2131,8 @@
         sLawsonDesc: "Convenient for late-night drinks/snacks and withdrawing JPY cash at the ATM.",
         sKinshoName: "KINSHO Supermarket (Sumiyoshi)",
         sKinshoDesc: "Fresh groceries, bento, and deli dishes. Great after arcade shops close around 20:00.",
+        sKonomiyaName: "Supermarket \"Konomiya Kohama\"",
+        sKonomiyaDesc: "Right at Nankai Kohama Station (Shop Nankai 1F). Great selection of groceries, bento, and deli dishes—open until 22:00.",
         sDaikokuName: "Daikoku Drug (Kohama Sta. Front)",
         sDaikokuDesc: "Medicine, cosmetics, snacks, plus a 100-yen shop inside.",
         sBafitName: "Rich Tantanmen BaFIT",
@@ -1782,22 +2158,16 @@
         sTeradaDesc: "Historic Japanese tea merchant since pre-war times. Great for tea gifts and matcha drinks.",
         sImoyoshiName: "Imoyoshi (Sweet Potato Sweets)",
         sImoyoshiDesc: "Specialty sweet potato desserts ('Imo-nt Blanc', candied sweet potato)—perfect while visiting Sumiyoshi Shrine!",
-        eKohamaSta: "🚃 Nankai 'Kohama Sta. (NK07)'",
-        eKohamaSub: "North arcade gate (Local trains only)",
         sYarokuName: "Yaroku Honten (Western Food)",
         sYarokuDesc: "A personal favorite the host visits often! Founded in 1935, famous for its signature egg croquettes.",
-        eSumiyoshiSta: "🚃 Nankai 'Sumiyoshitaisha Sta.'",
-        eSumiyoshiSub: "Nearest station (5 min walk / Local only)",
         sVieName: "VIE DE FRANCE Bakery Cafe",
         sVieDesc: "Under Sumiyoshitaisha Station. 100% non-smoking with fresh bread & coffee from 7:00 AM.",
-        eHankai: "🚋 Hankai Streetcar",
-        eHankaiSub: "Sumiyoshitoriimae / Higashi-Kohama",
         sShrineName: "Sumiyoshi-taisha Grand Shrine",
         sShrineHrs: "6:00 (Oct–Mar 6:30)–17:00",
         sShrineDesc: "Just east of 1st Street! Pair the iconic arched bridge & shrine visit with an arcade stroll.",
         tipsTitle: "💡 Local Tips for Enjoying Kohama Arcade",
         tip1Head: "🗓️ Many Shops Close on Thursdays",
-        tip1Body: "Several long-running family shops (takoyaki, deli, sweets, kissaten) are <strong>closed on Thursdays</strong>. Use the <strong>✅ Open on Thursdays</strong> filter above if visiting on a Thursday!",
+        tip1Body: "Several long-running family shops (takoyaki, deli, sweets, kissaten) are <strong>closed on Thursdays</strong>. Use the <strong>✅ Open on Thursdays</strong> filter above (BaFIT, Yaroku, Konomiya &amp; KINSHO stay open).",
         tip2Head: "💴 Bring Japanese Cash (Yen)",
         tip2Body: "Many small traditional stalls accept <strong>cash only</strong>. Grab yen at the <strong>Lawson ATM (3 min walk)</strong> before strolling.",
         tip3Head: "🌙 Evening Hours (Most Close 18:00–19:30)",
@@ -1805,12 +2175,6 @@
         tip4Head: "☔ Ideal Rainy-Day Plan",
         tip4Body: "Borrow the <strong>free umbrellas</strong> at the apartment entrance—once inside the covered arcade, you can walk and shop completely dry.",
         btnGoogleMyMap: "📍 Open Full Area Map (Google My Maps) ↗",
-        jWest: "🏠 West / Stay",
-        j5: "North · 5th St.",
-        j3: "★ 3rd St.",
-        j1: "South · 1–2nd St.",
-        jEast: "⛩️ East / Shrine",
-        jTips: "💡 Tips",
         btnOpenPhraseCard: "🗣️ Open Point & Show Japanese Phrase Cards",
         btnOpenPhraseShort: "🗣️ Japanese Phrases",
         phraseModalTitle: "🗣️ Point-and-Show Japanese Phrases",
@@ -1827,6 +2191,11 @@
         btnBackGuide: "← 返回指南",
         btnBackGuideFooter: "← 返回住宿指南",
         topBrand: "粉滨商业街 漫步美食地图",
+        jOverview: "🗺️ 全景位置图",
+        jArcade: "🏮 商业街 (1〜5番街)",
+        jWest: "🏠 西侧·民宿周边",
+        jEast: "⛩️ 东侧·车站·大社",
+        jTips: "💡 实用贴士",
         heroPill: "☔ 全天候带顶棚 · 步行约2分钟即达",
         heroTitle: "粉滨商业街 散步＆美食地图",
         heroSub: "从 Vollmond Suminoe 101 向东步行仅约2分钟。连接南海本线“粉滨站”与“住吉大社站”的昭和复古拱廊商业街，集结了大阪地道小吃、熟食菜肴与老字号美味。",
@@ -1836,33 +2205,32 @@
         statRoofLbl: "雨天漫步免打伞",
         statThuVal: "周四公休店铺较多",
         statThuLbl: "善用下方“周四营业”筛选",
-        filterTitle: "🔍 按需求或星期筛选推荐店铺",
-        fAll: "全部显示",
+        filterTitle: "🔍 按目的或星期筛选（上方全景地图与下方列表同步联动）",
+        fAll: "全部显示 (16)",
+        fHost: "⭐ 房东推荐 (3)",
+        fThuOpen: "✅ 周四也营业",
         fDeli: "🍱 熟食·带回房间吃",
         fSnack: "🍡 边走边吃·甜品",
         fDining: "🍽️ 正餐·咖啡馆",
         fDaily: "🛒 超市·药妆·钱汤",
-        fThuOpen: "✅ 周四也营业",
-        mapHeading: "🗺️ 位置关系示意图（北：粉滨站 ↕ 南：住吉大社站）",
+        mapHeading: "粉滨商业街与周边 全景位置示意图",
+        mapSub: "西：民宿与生活区 ｜ 中央：拱廊商业街（北5番街 ↕ 南1番街） ｜ 东：南海线·阪堺电车·住吉大社",
+        btnZoomIn: "🔍 放大查看",
+        btnZoomOut: "↩ 恢复全图",
         legThuOpen: "周四营业",
         legThuClosed: "周四休息",
-        northBar: "⬆️ 北端：南海本线“粉滨站 (NK07)”・站前通方向",
-        northTag: "步行约6–7分钟",
-        southBar: "⬇️ 南端：南海本线“住吉大社站 (NK08)”・住吉大社方向",
-        southTag: "步行约4–5分钟",
-        colWest: "西侧｜民宿与生活区",
-        colCenter: "中央｜粉滨商业街拱廊（北 → 南）",
-        colEast: "东侧｜车站与住吉大社",
-        arcadeBanner: "☔ 带顶棚商业街（北：粉滨站侧 ～ 南：住吉大社站侧）",
-        hubBadge: "🏠 BASE / 您的住处",
-        hubTitle: "フォルモント住之江 101",
-        hubAddr: "住之江区粉滨3-7-20<br>紧邻商业街中段",
-        hubArrow: "👉 向东步行2分钟即达“3番街”",
-        zNorth: "粉滨站前区域",
-        z5: "5番街・粉滨2丁目",
-        z3: "★ 3番街（距离民宿最近！）",
-        z2: "2番街",
-        z1: "1番街（靠近住吉大社站）",
+        legHost: "⭐ 房东推荐",
+        legNankai: "南海本线",
+        legHankai: "阪堺电车",
+        svgHintTap: "👆 点击地图上的标注点，下方即刻显示营业时间、介绍与谷歌地图链接",
+        svgHintZoom: "🔍 手机端若字体偏小，可点击右上角“放大查看”并左右滑动浏览",
+        btnOpenGmap: "📍 Google 地图 ↗",
+        listTitle: "全部16处推荐店铺详情（按区域）",
+        listSub: "与上方筛选按钮同步；点击“🗺️ 位置”可在上方全景图中高亮该店位置",
+        zArcadeHead: "🏮 中央｜粉滨商业街拱廊（北：粉滨站前 ～ 5番街 → ★3番街 → 南：1番街）",
+        zWestHead: "🏠 西侧｜民宿与生活区（24小时便利店·超市）",
+        zEastHead: "⛩️ 东侧｜南海车站·东粉滨·住吉大社区域",
+        btnFocusMap: "🗺️ 位置",
         w2m: "步行2分",
         w3m: "步行3分",
         w4m: "步行4分",
@@ -1881,11 +2249,12 @@
         tagWest: "粉滨西3丁目",
         tagSouthWest: "住吉大社站西侧",
         tagEkimae: "粉滨站前",
-        tagKohama2: "粉滨2丁目",
+        tagKohama2: "5番街・粉滨2丁目",
         tag5: "5番街",
-        tag3: "3番街",
+        tag3: "★ 3番街（距民宿最近）",
         tag2: "2番街",
         tag1: "1番街",
+        tagKonomiya: "粉滨站旁・东粉滨3丁目",
         tagEast: "东粉滨3丁目",
         tagSta: "住吉大社站1F",
         tagShrine: "向东即达",
@@ -1894,6 +2263,8 @@
         sLawsonDesc: "方便深夜购物及使用ATM提取日元现金。",
         sKinshoName: "KINSHO 超市（近商住吉店）",
         sKinshoDesc: "生鲜食材、便当与熟食丰富。商业街19点后陆续打烊时非常方便。",
+        sKonomiyaName: "超市 “Konomiya（コノミヤ）粉滨店”",
+        sKonomiyaDesc: "紧邻南海“粉滨站”（Shop Nankai 1楼）。生鲜食材、熟食与便当种类丰富，营业至22:00。",
         sDaikokuName: "大国药妆 粉滨站前店",
         sDaikokuDesc: "医药品、化妆品、零食齐全，还附设100日元百元店。",
         sBafitName: "浓厚担担面 BaFIT",
@@ -1919,22 +2290,16 @@
         sTeradaDesc: "战前创业的老牌茶叶店，适合购买日本茶伴手礼与茶饮。",
         sImoyoshiName: "芋吉（芋よし）住吉大社店",
         sImoyoshiDesc: "红薯甜品专门店。“红薯蒙布朗”与拔丝地瓜是参拜住吉大社时的热门小吃！",
-        eKohamaSta: "🚃 南海“粉滨站 (NK07)”",
-        eKohamaSub: "商业街北端即达（仅停普通列车）",
         sYarokuName: "老字号西餐“弥六 (Yaroku) 本店”",
         sYarokuDesc: "房东多次回访的私藏名店！创业于1935年，以招牌「鸡蛋可乐饼」闻名的人气老字号洋食店。",
-        eSumiyoshiSta: "🚃 南海“住吉大社站 (NK08)”",
-        eSumiyoshiSub: "最近车站（步行5分・仅停普通）",
         sVieName: "VIE DE FRANCE 烘焙咖啡",
         sVieDesc: "位于住吉大社站高架下。全面禁烟，早7点起供应现烤面包与咖啡。",
-        eHankai: "🚋 阪堺电车（有轨电车）",
-        eHankaiSub: "住吉鸟居前 (HN12) / 东粉滨 (HN61)",
         sShrineName: "住吉大社",
         sShrineHrs: "6:00（10–3月 6:30）–17:00",
         sShrineDesc: "穿过1番街向东即达！非常适合将太鼓桥参拜与商业街散步连成一线。",
         tipsTitle: "💡 畅游粉滨商业街的实用贴士",
         tip1Head: "🗓️ 许多老字号周四公休",
-        tip1Body: "章鱼烧、熟食店、红薯甜品和老咖啡馆等多在<strong>周四休息</strong>。若周四前往，请点击上方<strong>“✅ 周四也营业”</strong>按钮筛选（BaFIT、弥六、近商超市正常营业）。",
+        tip1Body: "章鱼烧、熟食店、红薯甜品和老咖啡馆等多在<strong>周四休息</strong>。若周四前往，请点击上方<strong>“✅ 周四也营业”</strong>按钮筛选（BaFIT、弥六、Konomiya、近商超市正常营业）。",
         tip2Head: "💴 建议随身准备日元现金",
         tip2Body: "传统个人小店多仅收<strong>现金</strong>。出发散步前可先在<strong>Lawson便利店（步行3分钟）ATM</strong>取现或备些零钱。",
         tip3Head: "🌙 多数店铺18〜19点左右打烊",
@@ -1942,12 +2307,6 @@
         tip4Head: "☔ 下雨天也能舒适散步",
         tip4Body: "玄关处备有<strong>免费借用雨伞</strong>，进入带顶棚的商业街后即可收起雨伞，淋不到雨地自在逛吃。",
         btnGoogleMyMap: "📍 在 Google My Maps 查看全景地图 ↗",
-        jWest: "🏠 西侧·民宿",
-        j5: "北·5番街",
-        j3: "★3番街",
-        j1: "南·1–2番街",
-        jEast: "⛩️ 东侧·神社",
-        jTips: "💡 实用贴士",
         btnOpenPhraseCard: "🗣️ 打开“指读日语卡片”（可直接出示给店员）",
         btnOpenPhraseShort: "🗣️ 指读日语卡片",
         phraseModalTitle: "🗣️ 商业街·餐厅指读日语卡片",
@@ -1964,6 +2323,11 @@
         btnBackGuide: "← 가이드로 돌아가기",
         btnBackGuideFooter: "← 숙소 가이드로 돌아가기",
         topBrand: "고하마 상점가 산책 지도",
+        jOverview: "🗺️ 전체 위치 지도",
+        jArcade: "🏮 상점가 (1~5번가)",
+        jWest: "🏠 서쪽·숙소 주변",
+        jEast: "⛩️ 동쪽·역·신사",
+        jTips: "💡 로컬 팁",
         heroPill: "☔ 지붕 있는 아케이드 · 숙소에서 도보 2분",
         heroTitle: "고하마 상점가 산책 & 먹거리 지도",
         heroSub: "볼몬드 스미노에 101에서 동쪽으로 도보 약 2분! 난카이 본선 '고하마역'부터 '스미요시타이샤역'까지 이어지는 정겨운 아케이드 상점가에서 길거리 간식과 현지 반찬, 로컬 맛집을 즐겨보세요.",
@@ -1973,33 +2337,32 @@
         statRoofLbl: "비 오는 날도 우산 불필요",
         statThuVal: "목요일 휴무 매장 다수",
         statThuLbl: "아래 '목요일 영업' 필터 추천",
-        filterTitle: "🔍 목적 또는 요일에 맞춰 매장 필터링",
-        fAll: "전체 보기",
+        filterTitle: "🔍 목적·요일별 필터 (전체 위치 지도와 아래 목록이 함께 연동됩니다)",
+        fAll: "전체 보기 (16)",
+        fHost: "⭐ 호스트 추천 (3)",
+        fThuOpen: "✅ 목요일도 영업 중",
         fDeli: "🍱 반찬·객실 식사",
         fSnack: "🍡 길거리 간식·디저트",
         fDining: "🍽️ 식사·카페",
         fDaily: "🛒 마트·쇼핑·목욕탕",
-        fThuOpen: "✅ 목요일도 영업 중",
-        mapHeading: "🗺️ 위치 관계 안내도 (북: 고하마역 ↕ 남: 스미요시타이샤역)",
+        mapHeading: "고하마 상점가 & 주변 전체 위치 안내도",
+        mapSub: "서쪽: 숙소·생활 ｜ 중앙: 상점가 아케이드 (북 5번가 ↕ 남 1번가) ｜ 동쪽: 난카이선·한카이 전차·스미요시타이샤",
+        btnZoomIn: "🔍 크게 보기",
+        btnZoomOut: "↩ 전체 보기",
         legThuOpen: "목요일 영업",
         legThuClosed: "목요일 휴무",
-        northBar: "⬆️ 북쪽 끝: 난카이 본선 '고하마역 (NK07)' 방향",
-        northTag: "도보 약 6–7분",
-        southBar: "⬇️ 남쪽 끝: 난카이 본선 '스미요시타이샤역 (NK08)' & 신사",
-        southTag: "도보 약 4–5분",
-        colWest: "서쪽｜숙소·생활 구역",
-        colCenter: "중앙｜고하마 상점가 아케이드 (북 → 남)",
-        colEast: "동쪽｜전철역·스미요시타이샤",
-        arcadeBanner: "☔ 지붕 있는 아케이드 (북: 고하마역 측 ~ 남: 스미요시타이샤역 측)",
-        hubBadge: "🏠 BASE / 숙소 위치",
-        hubTitle: "볼몬드 스미노에 101",
-        hubAddr: "스미노에구 고하마 3-7-20<br>상점가 중심부 바로 옆",
-        hubArrow: "👉 동쪽 도보 2분이면 '3번가'",
-        zNorth: "고하마역 앞 구역",
-        z5: "5번가 · 고하마 2초메",
-        z3: "★ 3번가 (숙소에서 가장 가까운 구역!)",
-        z2: "2번가",
-        z1: "1번가 (스미요시타이샤역 측)",
+        legHost: "⭐ 호스트 추천",
+        legNankai: "난카이 본선",
+        legHankai: "한카이 전차",
+        svgHintTap: "👆 지도 위의 핀을 탭하면 바로 아래에 영업시간·안내·구글 지도 버튼이 표시됩니다",
+        svgHintZoom: "🔍 모바일에서 글자가 작으면 오른쪽 위 「크게 보기」를 눌러 좌우로 스크롤하세요",
+        btnOpenGmap: "📍 구글 지도 ↗",
+        listTitle: "전체 16곳 상세 목록 (구역별)",
+        listSub: "위 필터 버튼과 연동됩니다. 「🗺️ 위치」를 누르면 위 전체 지도에서 해당 위치를 강조합니다",
+        zArcadeHead: "🏮 중앙｜고하마 상점가 아케이드 (북: 고하마역 앞 ~ 5번가 → ★3번가 → 남: 1번가)",
+        zWestHead: "🏠 서쪽｜숙소·생활 구역 (24시간 편의점·마트)",
+        zEastHead: "⛩️ 동쪽｜난카이역·히가시고하마·스미요시타이샤",
+        btnFocusMap: "🗺️ 위치",
         w2m: "도보 2분",
         w3m: "도보 3분",
         w4m: "도보 4분",
@@ -2018,11 +2381,12 @@
         tagWest: "고하마니시 3초메",
         tagSouthWest: "스미요시타이샤역 서쪽",
         tagEkimae: "고하마역 앞",
-        tagKohama2: "고하마 2초메",
+        tagKohama2: "5번가 · 고하마 2초메",
         tag5: "5번가",
-        tag3: "3번가",
+        tag3: "★ 3번가 (숙소 바로 앞)",
         tag2: "2번가",
         tag1: "1번가",
+        tagKonomiya: "고하마역 바로 앞",
         tagEast: "히가시고하마 3초메",
         tagSta: "역사 1층",
         tagShrine: "동쪽 바로",
@@ -2031,6 +2395,8 @@
         sLawsonDesc: "심야 쇼핑 및 ATM에서 엔화 현금을 인출하기에 편리합니다.",
         sKinshoName: "KINSHO 슈퍼마켓 스미요시점",
         sKinshoDesc: "신선식품과 도시락·반찬이 다양합니다. 상점가가 닫는 20시 이후 쇼핑에 좋습니다.",
+        sKonomiyaName: "슈퍼마켓 「코노미야(Konomiya) 고하마점」",
+        sKonomiyaDesc: "난카이 「고하마역」 바로 앞(숍 난카이 1층). 신선식품과 반찬·도시락이 풍부하며 밤 22시까지 영업합니다.",
         sDaikokuName: "다이코쿠 드럭 고하마역 앞점",
         sDaikokuDesc: "의약품·화장품·간식과 함께 100엔숍이 병설되어 편리합니다.",
         sBafitName: "진한 탄탄멘 BaFIT",
@@ -2056,22 +2422,16 @@
         sTeradaDesc: "전쟁 전부터 이어진 전통 찻집. 향긋한 일본 차 기념품과 말차 음료가 인기입니다.",
         sImoyoshiName: "이모요시 (고구마 디저트)",
         sImoyoshiDesc: "고구마 디저트 전문점! '고구마 몽블랑'과 맛탕 등 스미요시타이샤 참배길 간식으로 최고입니다.",
-        eKohamaSta: "🚃 난카이 '고하마역 (NK07)'",
-        eKohamaSub: "상점가 북쪽 입구 (보통열차만 정차)",
         sYarokuName: "전통 양식당 '야로쿠 본점'",
         sYarokuDesc: "호스트도 여러 번 다녀온 추천 맛집! 1935년 창업, 명물 「타마고 고로케」로 유명한 전통 양식당.",
-        eSumiyoshiSta: "🚃 난카이 '스미요시타이샤역 (NK08)'",
-        eSumiyoshiSub: "가장 가까운 역 (도보 5분·보통열차만)",
         sVieName: "비드프랑스 (VIE DE FRANCE)",
         sVieDesc: "스미요시타이샤역 고가 아래 위치. 전석 금연이며 아침 7시부터 갓 구운 빵을 즐길 수 있습니다.",
-        eHankai: "🚋 한카이 전차 (노면전차)",
-        eHankaiSub: "스미요시토리이마에 / 히가시고하마",
         sShrineName: "스미요시타이샤 신사",
         sShrineHrs: "6:00 (10–3월 6:30)–17:00",
         sShrineDesc: "1번가를 지나 동쪽으로 바로! 붉은 태고교 참배와 상점가 산책을 함께 즐겨보세요.",
         tipsTitle: "💡 고하마 상점가 120% 즐기기 로컬 팁",
         tip1Head: "🗓️ 목요일에는 휴무인 개인 매장이 많습니다",
-        tip1Body: "타코야끼·반찬·디저트·다방 등 많은 노포가 <strong>목요일 정기휴무</strong>입니다. 목요일에 방문하실 때는 위 <strong>'✅ 목요일도 영업 중'</strong> 필터를 꼭 눌러 확인해 보세요!",
+        tip1Body: "타코야끼·반찬·디저트·다방 등 많은 노포가 <strong>목요일 정기휴무</strong>입니다. 목요일에 방문하실 때는 위 <strong>'✅ 목요일도 영업 중'</strong> 필터를 꼭 눌러 확인해 보세요(BaFIT·야로쿠·코노미야·KINSHO 정상 영업).",
         tip2Head: "💴 일본 엔화 현금을 챙기면 든든해요",
         tip2Body: "오래된 개인 점포는 <strong>현금 결제만</strong> 가능한 곳이 많습니다. 산책 전 <strong>로손 편의점(도보 3분) ATM</strong>에서 현금을 준비하시면 편리합니다.",
         tip3Head: "🌙 저녁 18~19시경 문을 닫는 곳이 많습니다",
@@ -2079,12 +2439,6 @@
         tip4Head: "☔ 비 오는 날 산책 코스로도 최고!",
         tip4Body: "현관에 비치된 <strong>무료 대여 우산</strong>을 들고 나와 아케이드 안으로 들어가면 비를 맞지 않고 여유롭게 구경할 수 있습니다.",
         btnGoogleMyMap: "📍 Google My Maps 전체 지도 열기 ↗",
-        jWest: "🏠 서쪽·숙소",
-        j5: "북·5번가",
-        j3: "★3번가",
-        j1: "남·1–2번가",
-        jEast: "⛩️ 동쪽·신사",
-        jTips: "💡 로컬 팁",
         btnOpenPhraseCard: "🗣️ 상점에서 바로 보여주는 '손가락 일본어 카드' 열기",
         btnOpenPhraseShort: "🗣️ 손가락 일본어 카드",
         phraseModalTitle: "🗣️ 상점가·식당용 손가락 일본어 카드",
@@ -2099,25 +2453,243 @@
       }
     };
 
+    /* ==================== SVG OVERVIEW MAP LABELS (4 LANGUAGES) ==================== */
+    const svgOverviewLabels = {
+      ja: {
+        svgColWest: "西側｜宿・生活エリア",
+        svgColArcade: "☔ 粉浜商店街アーケード（北 ↕ 南）",
+        svgColEast: "東側｜南海線・阪堺電車・住吉大社",
+        svgZoneNorth: "粉浜駅前エリア",
+        svgZone5: "5番街・粉浜2丁目",
+        svgZone3: "★ 3番街（宿から徒歩2分！）",
+        svgZone2: "2番街",
+        svgZone1: "1番街（住吉大社駅側）",
+        svgStaKohamaMain: "南海 粉浜駅", svgStaKohamaSub: "商店街北端 · 普通のみ停車",
+        svgStaSumiMain: "南海 住吉大社駅", svgStaSumiSub: "最寄り駅 徒歩5分 · 🛗EV有",
+        svgStaHigashiMain: "東粉浜", svgStaHigashiSub: "阪堺電車 · 徒歩7分",
+        svgStaToriiMain: "住吉鳥居前", svgStaToriiSub: "路面電車 · 天王寺直通",
+        svgHomeBadge: "🏠 ご宿泊先 / STAY",
+        svgHomeTitle: "フォルモント住之江 101",
+        svgHomeSub: "Vollmond Suminoe 101",
+        svgHomeWalk: "👉 東へ徒歩2分で3番街",
+        pin_lawson_main: "🏪 ローソン 粉浜西3", pin_lawson_sub: "24h・ATM · 徒歩3分",
+        pin_kinsho_main: "🛒 近商ストア 住吉店", pin_kinsho_sub: "9:00–21:50 · 徒歩5分",
+        pin_daikoku_main: "💊 ダイコクドラッグ", pin_daikoku_sub: "9:05–19:50 · 薬・100均",
+        pin_bafit_main: "🍜 濃厚担担麺 BaFIT", pin_bafit_sub: "木曜営業 · 〜20:30",
+        pin_hinode_main: "♨️ 日之出温泉（銭湯）", pin_hinode_sub: "木曜営業 · 15:00–22:00",
+        pin_sunrose_main: "☕ 純喫茶 サンローズ", pin_sunrose_sub: "木曜休 · モーニング (喫煙可)",
+        pin_uchiyama_main: "🥔 コロッケ・すし 内山", pin_uchiyama_sub: "木曜休 · コロッケ＆巻寿司",
+        pin_uogen_main: "🐟 魚源水産", pin_uogen_sub: "徒歩2分 · 海鮮定食 〜23:00",
+        pin_jun_main: "🍱 おかずのじゅん", pin_jun_sub: "徒歩2分 · 手作りお惣菜",
+        pin_cabbage_main: "🐙 キャベツハウス ⭐", pin_cabbage_sub: "徒歩2分 · ホストおすすめ たこ焼き",
+        pin_igawa_main: "🧈 井川とうふ店", pin_igawa_sub: "木曜休 · 朝7:00〜 老舗豆腐",
+        pin_terada_main: "🍵 寺田園茶舗", pin_terada_sub: "木曜休 · 老舗日本茶",
+        pin_imoyoshi_main: "🍠 芋よし 住吉大社店", pin_imoyoshi_sub: "木曜休 · お芋スイーツ食べ歩き",
+        pin_konomiya_main: "🛒 コノミヤ 粉浜店", pin_konomiya_sub: "9:00–22:00 · 粉浜駅すぐ",
+        pin_yaroku_main: "🍽️ 洋食やろく 本店 ⭐", pin_yaroku_sub: "木曜営業 · 名物 玉子コロッケ",
+        pin_vie_main: "🥐 ヴィ・ド・フランス", pin_vie_sub: "7:00〜 毎日営業 · 駅1F",
+        pin_shrine_badge: "⭐ ホストおすすめ", pin_shrine_main: "住吉大社", pin_shrine_jp: "徒歩 5分",
+        pin_shrine_sub1: "1番街から東へすぐ", pin_shrine_sub2: "毎日開門 6:00〜"
+      },
+      en: {
+        svgColWest: "West | Stay & Daily",
+        svgColArcade: "☔ Kohama Covered Arcade (N ↕ S)",
+        svgColEast: "East | Trains & Sumiyoshi Shrine",
+        svgZoneNorth: "Kohama Sta. Area",
+        svgZone5: "5th St. / Kohama 2",
+        svgZone3: "★ 3rd St. (2 min walk!)",
+        svgZone2: "2nd St.",
+        svgZone1: "1st St. (Shrine Side)",
+        svgStaKohamaMain: "Kohama Sta.", svgStaKohamaSub: "粉浜駅 · North Gate (Local)",
+        svgStaSumiMain: "Sumiyoshitaisha", svgStaSumiSub: "住吉大社駅 · 5m walk · 🛗EV",
+        svgStaHigashiMain: "Higashi-Kohama", svgStaHigashiSub: "東粉浜 · Tram 7m",
+        svgStaToriiMain: "Torii-mae", svgStaToriiSub: "住吉鳥居前 · To Tennoji",
+        svgHomeBadge: "🏠 YOUR STAY",
+        svgHomeTitle: "Vollmond Suminoe 101",
+        svgHomeSub: "フォルモント住之江 101",
+        svgHomeWalk: "👉 2 min East to 3rd St.",
+        pin_lawson_main: "🏪 Lawson (24h)", pin_lawson_sub: "ローソン · ATM · 3m walk",
+        pin_kinsho_main: "🛒 KINSHO Market", pin_kinsho_sub: "近商ストア · til 21:50",
+        pin_daikoku_main: "💊 Daikoku Drug", pin_daikoku_sub: "ダイコク · Pharmacy & 100¥",
+        pin_bafit_main: "🍜 Tantanmen BaFIT", pin_bafit_sub: "Open Thu · til 20:30",
+        pin_hinode_main: "♨️ Hinode Onsen", pin_hinode_sub: "日之出温泉 · Open Thu 15–22h",
+        pin_sunrose_main: "☕ Cafe Sunrose", pin_sunrose_sub: "Closed Thu · Smoking OK",
+        pin_uchiyama_main: "🥔 Uchiyama Deli", pin_uchiyama_sub: "内山 · Croquette & Sushi",
+        pin_uogen_main: "🐟 Uogen Suisan", pin_uogen_sub: "魚源水産 · Seafood til 23:00",
+        pin_jun_main: "🍱 Okazu no Jun", pin_jun_sub: "おかずのじゅん · 2m · Deli",
+        pin_cabbage_main: "🐙 Cabbage House ⭐", pin_cabbage_sub: "2m · Host Pick Takoyaki",
+        pin_igawa_main: "🧈 Igawa Tofu", pin_igawa_sub: "井川とうふ · Open 7:00+",
+        pin_terada_main: "🍵 Terada-en Tea", pin_terada_sub: "寺田園 · Japanese Tea",
+        pin_imoyoshi_main: "🍠 Imoyoshi Sweets", pin_imoyoshi_sub: "芋よし · Sweet Potato",
+        pin_konomiya_main: "🛒 Konomiya Market", pin_konomiya_sub: "コノミヤ · 9–22h · At Sta.",
+        pin_yaroku_main: "🍽️ Yaroku Honten ⭐", pin_yaroku_sub: "洋食やろく · Open Thu",
+        pin_vie_main: "🥐 VIE DE FRANCE", pin_vie_sub: "7:00+ Daily · Sta. 1F",
+        pin_shrine_badge: "⭐ Host Pick", pin_shrine_main: "Sumiyoshi", pin_shrine_jp: "住吉大社 · 5m",
+        pin_shrine_sub1: "Just East of 1st St.", pin_shrine_sub2: "Open Daily 6:00+"
+      },
+      zh: {
+        svgColWest: "西侧｜民宿与生活区",
+        svgColArcade: "☔ 粉滨商业街拱廊（北 ↕ 南）",
+        svgColEast: "东侧｜南海线·阪堺电车·住吉大社",
+        svgZoneNorth: "粉滨站前区域",
+        svgZone5: "5番街・粉滨2丁目",
+        svgZone3: "★ 3番街（步行2分钟即达！）",
+        svgZone2: "2番街",
+        svgZone1: "1番街（住吉大社侧）",
+        svgStaKohamaMain: "南海 粉滨站", svgStaKohamaSub: "粉浜駅 · 商业街北端",
+        svgStaSumiMain: "南海 住吉大社站", svgStaSumiSub: "住吉大社駅 · 步行5分 · 🛗电梯",
+        svgStaHigashiMain: "东粉滨", svgStaHigashiSub: "東粉浜 · 步行7分",
+        svgStaToriiMain: "住吉鸟居前", svgStaToriiSub: "住吉鳥居前 · 直达天王寺",
+        svgHomeBadge: "🏠 您的住处 / STAY",
+        svgHomeTitle: "Vollmond Suminoe 101",
+        svgHomeSub: "フォルモント住之江 101",
+        svgHomeWalk: "👉 向东步行2分达3番街",
+        pin_lawson_main: "🏪 Lawson 便利店", pin_lawson_sub: "ローソン · 24h·ATM · 3分",
+        pin_kinsho_main: "🛒 KINSHO 近商超市", pin_kinsho_sub: "近商ストア · 至21:50",
+        pin_daikoku_main: "💊 大国药妆店", pin_daikoku_sub: "ダイコク · 药品与百元店",
+        pin_bafit_main: "🍜 担担面 BaFIT", pin_bafit_sub: "周四营业 · 至20:30",
+        pin_hinode_main: "♨️ 日之出温泉", pin_hinode_sub: "日之出温泉 · 周四营业",
+        pin_sunrose_main: "☕ 纯咖啡 Sunrose", pin_sunrose_sub: "周四休 · 全席可吸烟",
+        pin_uchiyama_main: "🥔 可乐饼 内山", pin_uchiyama_sub: "内山 · 可乐饼与寿司",
+        pin_uogen_main: "🐟 鱼源水产", pin_uogen_sub: "魚源水産 · 海鲜至23:00",
+        pin_jun_main: "🍱 熟食 Okazu no Jun", pin_jun_sub: "おかずのじゅん · 步行2分",
+        pin_cabbage_main: "🐙 Cabbage House ⭐", pin_cabbage_sub: "步行2分 · 房东推荐章鱼烧",
+        pin_igawa_main: "🧈 井川豆腐店", pin_igawa_sub: "井川とうふ · 早7点起",
+        pin_terada_main: "🍵 寺田园茶铺", pin_terada_sub: "寺田園 · 老牌日本茶",
+        pin_imoyoshi_main: "🍠 芋吉 红薯甜品", pin_imoyoshi_sub: "芋よし · 参拜必吃甜品",
+        pin_konomiya_main: "🛒 Konomiya 超市", pin_konomiya_sub: "コノミヤ · 9–22点 · 站旁",
+        pin_yaroku_main: "🍽️ 洋食弥六 本店 ⭐", pin_yaroku_sub: "洋食やろく · 周四营业",
+        pin_vie_main: "🥐 VIE DE FRANCE", pin_vie_sub: "早7点起 · 每日营业",
+        pin_shrine_badge: "⭐ 房东推荐", pin_shrine_main: "住吉大社", pin_shrine_jp: "住吉大社 · 5分",
+        pin_shrine_sub1: "穿过1番街即达", pin_shrine_sub2: "每日开放 6:00起"
+      },
+      ko: {
+        svgColWest: "서쪽｜숙소·생활 구역",
+        svgColArcade: "☔ 고하마 상점가 아케이드 (북 ↕ 남)",
+        svgColEast: "동쪽｜난카이선·한카이 전차·신사",
+        svgZoneNorth: "고하마역 앞",
+        svgZone5: "5번가 · 고하마 2",
+        svgZone3: "★ 3번가 (도보 2분 바로 앞!)",
+        svgZone2: "2번가",
+        svgZone1: "1번가 (신사 방면)",
+        svgStaKohamaMain: "난카이 고하마역", svgStaKohamaSub: "粉浜駅 · 상점가 북쪽",
+        svgStaSumiMain: "스미요시타이샤역", svgStaSumiSub: "住吉大社駅 · 5분 · 🛗EV",
+        svgStaHigashiMain: "히가시고하마", svgStaHigashiSub: "東粉浜 · 도보 7분",
+        svgStaToriiMain: "스미요시토리이마에", svgStaToriiSub: "住吉鳥居前 · 텐노지 직통",
+        svgHomeBadge: "🏠 숙소 / STAY",
+        svgHomeTitle: "Vollmond Suminoe 101",
+        svgHomeSub: "フォルモント住之江 101",
+        svgHomeWalk: "👉 동쪽 도보 2분 → 3번가",
+        pin_lawson_main: "🏪 로손 편의점", pin_lawson_sub: "ローソン · 24h·ATM · 3분",
+        pin_kinsho_main: "🛒 KINSHO 마트", pin_kinsho_sub: "近商ストア · ~21:50",
+        pin_daikoku_main: "💊 다이코쿠 드럭", pin_daikoku_sub: "ダイコク · 약국·100엔숍",
+        pin_bafit_main: "🍜 탄탄멘 BaFIT", pin_bafit_sub: "목요일 영업 · ~20:30",
+        pin_hinode_main: "♨️ 히노데 온천", pin_hinode_sub: "日之出温泉 · 목요일 영업",
+        pin_sunrose_main: "☕ 다방 산로즈", pin_sunrose_sub: "목 휴무 · 전석 흡연 가능",
+        pin_uchiyama_main: "🥔 고로케 우치야마", pin_uchiyama_sub: "内山 · 고로케·스시",
+        pin_uogen_main: "🐟 우오겐 수산", pin_uogen_sub: "魚源水産 · 해산물 ~23:00",
+        pin_jun_main: "🍱 오카즈노 준", pin_jun_sub: "おかずのじゅん · 도보 2분",
+        pin_cabbage_main: "🐙 양배추 하우스 ⭐", pin_cabbage_sub: "2분 · 호스트 추천 타코야끼",
+        pin_igawa_main: "🧈 이가와 두부점", pin_igawa_sub: "井川とうふ · 아침 7시~",
+        pin_terada_main: "🍵 테라다엔 차포", pin_terada_sub: "寺田園 · 전통 일본 차",
+        pin_imoyoshi_main: "🍠 이모요시 디저트", pin_imoyoshi_sub: "芋よし · 고구마 디저트",
+        pin_konomiya_main: "🛒 코노미야 마트", pin_konomiya_sub: "コノミヤ · 9–22시 · 역 앞",
+        pin_yaroku_main: "🍽️ 양식당 야로쿠 ⭐", pin_yaroku_sub: "洋食やろく · 목요일 영업",
+        pin_vie_main: "🥐 비드프랑스", pin_vie_sub: "아침 7시~ 매일 영업",
+        pin_shrine_badge: "⭐ 호스트 추천", pin_shrine_main: "스미요시타이샤", pin_shrine_jp: "住吉大社 · 5분",
+        pin_shrine_sub1: "1번가에서 동쪽 바로", pin_shrine_sub2: "매일 개문 6:00~"
+      }
+    };
+
+    /* ==================== INTERACTIVE PIN METADATA (SHARED WITH i18nMap) ==================== */
+    const spotCatalog = {
+      home: {
+        ico: "🏠", jp: "フォルモント住之江 101",
+        custom: {
+          ja: { name: "フォルモント住之江 101（ご宿泊先）", walk: "📍 出発地点", hours: "住之江区粉浜3-7-20", desc: "東へ徒歩2分で粉浜商店街「3番街」へ出られます。雨の日は玄関の無料貸出傘をご利用ください。" },
+          en: { name: "Vollmond Suminoe 101 (Your Stay)", walk: "📍 Starting Point", hours: "3-7-20 Kohama, Suminoe-ku", desc: "Walk 2 min east straight into 3rd Street of Kohama Arcade. Free umbrellas are ready at the entrance on rainy days." },
+          zh: { name: "Vollmond Suminoe 101（您入住的民宿）", walk: "📍 出发地", hours: "住之江区粉滨3-7-20", desc: "向东步行2分钟即达粉滨商业街“3番街”。下雨天可免费借用玄关处的雨伞。" },
+          ko: { name: "Vollmond Suminoe 101 (숙소 위치)", walk: "📍 출발지", hours: "스미노에구 고하마 3-7-20", desc: "동쪽으로 도보 2분이면 고하마 상점가 '3번가'에 닿습니다. 비 오는 날은 현관 무료 우산을 이용하세요." }
+        },
+        url: "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20"
+      },
+      sta_kohama: {
+        ico: "🚃", jp: "南海 粉浜駅 (NK07)",
+        custom: {
+          ja: { name: "南海本線「粉浜駅 (NK07)」", walk: "徒歩 6分", hours: "普通列車のみ停車", desc: "粉浜商店街の北端に位置する駅。改札を出てすぐ東隣にスーパー「コノミヤ 粉浜店」（〜22:00）があります。" },
+          en: { name: "Nankai Kohama Station (NK07)", walk: "6 min walk", hours: "Local Trains Only", desc: "Located at the north end of Kohama Arcade. Supermarket Konomiya (open until 22:00) is right outside the gate." },
+          zh: { name: "南海本线“粉滨站 (NK07)”", walk: "步行 6分", hours: "仅停靠普通列车", desc: "位于粉滨商业街北端，出站即达超市“Konomiya 粉滨店”（营业至22:00）。" },
+          ko: { name: "난카이 본선 「고하마역 (NK07)」", walk: "도보 6분", hours: "보통 열차만 정차", desc: "고하마 상점가 북쪽 끝에 있으며 개찰구 바로 옆에 슈퍼마켓 '코노미야 고하마점'(~22:00)이 있습니다." }
+        },
+        url: "https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E6%B5%B7+%E7%B2%89%E6%B5%9C%E9%A7%85"
+      },
+      sta_sumiyoshi: {
+        ico: "🚃", jp: "南海 住吉大社駅 (NK08)",
+        custom: {
+          ja: { name: "南海本線「住吉大社駅 (NK08)」", walk: "徒歩 5分", hours: "普通列車のみ・🛗EV有", desc: "当施設の最寄りメイン駅！難波へ直通10分、天下茶屋乗換で関空へ約45分。1F高架下に「ヴィ・ド・フランス」があります。" },
+          en: { name: "Nankai Sumiyoshitaisha Sta. (NK08)", walk: "5 min walk", hours: "Local Only · 🛗 Elevator", desc: "Your main nearest station! Direct 10 min to Namba, ~45 min to KIX via Tengachaya. VIE DE FRANCE bakery is on 1F." },
+          zh: { name: "南海本线“住吉大社站 (NK08)”", walk: "步行 5分", hours: "仅停普通 · 🛗有电梯", desc: "距离民宿最近的主车站！直达难波10分钟，天下茶屋换乘约45分钟到关空。高架1楼有烘焙咖啡店。" },
+          ko: { name: "난카이 본선 「스미요시타이샤역 (NK08)」", walk: "도보 5분", hours: "보통만 정차 · 🛗엘리베이터", desc: "숙소에서 가장 가까운 메인 역! 난바 직통 10분, 덴가차야 환승 간사이공항 약 45분. 1층에 베이커리 카페가 있습니다." }
+        },
+        url: "https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E6%B5%B7+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE%E9%A7%85"
+      },
+      sta_higashikohama: {
+        ico: "🚋", jp: "阪堺電車 東粉浜駅 (HN61)",
+        custom: {
+          ja: { name: "阪堺電車「東粉浜駅 (HN61)」", walk: "徒歩 7分", hours: "路面電車", desc: "通天閣・新世界（恵美須町 HN51）方面へ直通のレトロな路面電車駅です。" },
+          en: { name: "Hankai Tram Higashi-Kohama (HN61)", walk: "7 min walk", hours: "Retro Streetcar", desc: "Direct streetcar stop toward Tsutenkaku & Shinsekai (Ebisucho HN51)." },
+          zh: { name: "阪堺电车“东粉滨站 (HN61)”", walk: "步行 7分", hours: "复古有轨电车", desc: "可乘复古路面电车直达通天阁·新世界（惠美须町 HN51）。" },
+          ko: { name: "한카이 전차 「히가시고하마역 (HN61)」", walk: "도보 7분", hours: "레트로 노면전차", desc: "쓰텐카쿠·신세카이(에비스초 HN51) 방면으로 직통하는 노면전차 역입니다." }
+        },
+        url: "https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E5%A0%BA%E9%9B%BB%E8%BB%8A+%E6%9D%B1%E7%B2%89%E6%B5%9C%E9%A7%85"
+      },
+      sta_toriimae: {
+        ico: "🚋", jp: "阪堺電車 住吉鳥居前駅 (HN12)",
+        custom: {
+          ja: { name: "阪堺電車「住吉鳥居前駅 (HN12)」", walk: "徒歩 5分", hours: "路面電車・天王寺直通", desc: "住吉大社の大鳥居の目の前！天王寺駅前 (HN01) へ直通約18分で行けます。" },
+          en: { name: "Hankai Tram Sumiyoshitoriimae (HN12)", walk: "5 min walk", hours: "Direct to Tennoji", desc: "Right in front of Sumiyoshi Taisha's main torii gate! Direct ~18 min to Tennoji-ekimae (HN01)." },
+          zh: { name: "阪堺电车“住吉鸟居前站 (HN12)”", walk: "步行 5分", hours: "直达天王寺", desc: "就在住吉大社大鸟居正前方！乘电车直达天王寺站前 (HN01) 约18分钟。" },
+          ko: { name: "한카이 전차 「스미요시토리이마에역 (HN12)」", walk: "도보 5분", hours: "텐노지 직통", desc: "스미요시타이샤 대도리이 바로 앞! 텐노지역 앞(HN01)까지 직통 약 18분입니다." }
+        },
+        url: "https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E5%A0%BA%E9%9B%BB%E8%BB%8A+%E4%BD%8F%E5%90%89%E9%B3%A5%E5%B1%85%E5%89%8D%E9%A7%85"
+      },
+      lawson: { ico: "🏪", jp: "ローソン 粉浜西三丁目店", nameKey: "sLawsonName", descKey: "sLawsonDesc", walkKey: "w3m", thu: "open", thuKey: "thuOpen", hrsKey: "sLawsonHrs", url: "https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3+%E7%B2%89%E6%B5%9C%E8%A5%BF%E4%B8%89%E4%B8%81%E7%9B%AE%E5%BA%97" },
+      kinsho: { ico: "🛒", jp: "近商ストア 住吉店", nameKey: "sKinshoName", descKey: "sKinshoDesc", walkKey: "w5m", thu: "open", thuKey: "thuOpen", hrsText: "9:00–21:50", url: "https://www.google.com/maps/search/?api=1&query=%E8%BF%91%E5%95%86%E3%82%B9%E3%83%88%E3%82%A2+%E4%BD%8F%E5%90%89%E5%BA%97" },
+      konomiya: { ico: "🛒", jp: "コノミヤ 粉浜店", nameKey: "sKonomiyaName", descKey: "sKonomiyaDesc", walkKey: "w5m", thu: "open", thuKey: "thuOpen", hrsText: "9:00–22:00", url: "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%8E%E3%83%9F%E3%83%A4+%E7%B2%89%E6%B5%9C%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E5%90%89%E5%8C%BA%E6%9D%B1%E7%B2%89%E6%B5%9C3-23-23" },
+      daikoku: { ico: "💊", jp: "ダイコクドラッグ 粉浜駅前店", nameKey: "sDaikokuName", descKey: "sDaikokuDesc", walkKey: "w6m", thu: "open", thuKey: "thuOpen", hrsText: "9:05–19:50", url: "https://www.google.com/maps/search/?api=1&query=%E3%83%80%E3%82%A4%E3%82%B3%E3%82%AF%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0+%E7%B2%89%E6%B5%9C%E9%A7%85%E5%89%8D%E5%BA%97" },
+      bafit: { ico: "🍜", jp: "濃厚担担麺 BaFIT", nameKey: "sBafitName", descKey: "sBafitDesc", walkKey: "w6m", thu: "open", thuKey: "thuOpenNote", hrsText: "11:00–15:00 / 17:00–20:30", url: "https://www.google.com/maps/search/?api=1&query=%E6%BF%83%E5%8E%9A%E6%8B%85%E6%8B%85%E9%BA%BA+BaFIT+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C2-1-13" },
+      hinode: { ico: "♨️", jp: "日之出温泉", nameKey: "sHinodeName", descKey: "sHinodeDesc", walkKey: "w5m", thu: "open", thuKey: "thuOpenMon", hrsText: "15:00–22:00", url: "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E4%B9%8B%E5%87%BA%E6%B8%A9%E6%B3%89+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C2-1-25" },
+      sunrose: { ico: "☕", jp: "純喫茶 サンローズ", nameKey: "sSunroseName", descKey: "sSunroseDesc", warnKey: "sSunroseWarn", walkKey: "w4m", thu: "closed", thuKey: "thuClosed", hrsKey: "sSunroseHrs", url: "https://www.google.com/maps/search/?api=1&query=%E5%96%AB%E8%8C%B6%E3%82%B5%E3%83%B3%E3%83%AD%E3%83%BC%E3%82%BA+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C2-13-2" },
+      uchiyama: { ico: "🥔", jp: "コロッケ・すし工房 内山", nameKey: "sUchiyamaName", descKey: "sUchiyamaDesc", walkKey: "w4m", thu: "closed", thuKey: "thuClosedIrreg", hrsText: "9:30–17:30", url: "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%AD%E3%83%83%E3%82%B1+%E3%81%99%E3%81%97%E5%B7%A5%E6%88%BF+%E5%86%85%E5%B1%B1+%E7%B2%89%E6%B5%9C" },
+      uogen: { ico: "🐟", jp: "魚源水産", nameKey: "sUogenName", descKey: "sUogenDesc", walkKey: "w2m", thu: "closed", thuKey: "thuClosed", hrsText: "11:00–14:00 / 17:00–23:00", url: "https://www.google.com/maps/search/?api=1&query=%E9%AD%9A%E6%BA%90%E6%B0%B4%E7%94%A3+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-8-7" },
+      jun: { ico: "🍱", jp: "おかずのじゅん", nameKey: "sJunName", descKey: "sJunDesc", walkKey: "w2m", thu: "closed", thuKey: "thuClosed", hrsText: "10:30–18:00", url: "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%8B%E3%81%9A%E3%81%AE%E3%81%98%E3%82%85%E3%82%93+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-9-26" },
+      cabbage: { ico: "🐙", jp: "キャベツハウス", host: true, nameKey: "sCabbageName", descKey: "sCabbageDesc", walkKey: "w2m", thu: "closed", thuKey: "thuClosed", hrsText: "10:00–19:00", url: "https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E3%83%8F%E3%82%A6%E3%82%B9+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-9-31" },
+      igawa: { ico: "🧈", jp: "井川とうふ店", nameKey: "sIgawaName", descKey: "sIgawaDesc", walkKey: "w3m", thu: "closed", thuKey: "thuClosed", hrsText: "7:00–19:00", url: "https://www.google.com/maps/search/?api=1&query=%E4%BA%95%E5%B7%9D%E3%81%A8%E3%81%86%E3%81%B5%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C" },
+      terada: { ico: "🍵", jp: "寺田園茶舗", nameKey: "sTeradaName", descKey: "sTeradaDesc", walkKey: "w4m", thu: "closed", thuKey: "thuClosed", hrsKey: "sTeradaHrs", url: "https://www.google.com/maps/search/?api=1&query=%E5%AF%BA%E7%94%B0%E5%9C%92%E8%8C%B6%E8%88%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C" },
+      imoyoshi: { ico: "🍠", jp: "芋よし 住吉大社店", nameKey: "sImoyoshiName", descKey: "sImoyoshiDesc", walkKey: "w4m", thu: "closed", thuKey: "thuClosed", hrsText: "10:00–18:00", url: "https://www.google.com/maps/search/?api=1&query=%E8%8A%8B%E3%82%88%E3%81%97+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-16-5" },
+      yaroku: { ico: "🍽️", jp: "洋食やろく 本店", host: true, nameKey: "sYarokuName", descKey: "sYarokuDesc", walkKey: "w5m", thu: "open", thuKey: "thuOpenWed", hrsText: "11:00–13:30 / 17:00–19:30", url: "https://www.google.com/maps/search/?api=1&query=%E6%B4%8B%E9%A3%9F%E3%82%84%E3%82%8D%E3%81%8F+%E6%9C%AC%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E5%90%89%E5%8C%BA%E6%9D%B1%E7%B2%89%E6%B5%9C3-30-16" },
+      vie: { ico: "🥐", jp: "ヴィ・ド・フランス", nameKey: "sVieName", descKey: "sVieDesc", walkKey: "w5m", thu: "open", thuKey: "thuAlways", hrsText: "7:00〜", url: "https://www.google.com/maps/search/?api=1&query=%E3%83%B4%E3%82%A3%E3%83%BB%E3%83%89%E3%83%BB%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE" },
+      shrine: { ico: "⛩️", jp: "住吉大社", host: true, nameKey: "sShrineName", descKey: "sShrineDesc", walkKey: "w5m", thu: "open", thuKey: "thuAlwaysShrine", hrsKey: "sShrineHrs", url: "https://www.google.com/maps/search/?api=1&query=%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE" }
+    };
+
     let currentLang = 'ja';
     let currentFilter = 'all';
+    let selectedSpotId = 'cabbage';
+    let isZoomed = false;
 
     function detectInitialLang() {
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get('lang');
       if (urlLang && i18nMap[urlLang]) return urlLang;
-
       try {
         const saved = localStorage.getItem('vollmond_lang');
         if (saved && i18nMap[saved]) return saved;
       } catch (e) {}
-
       try {
         if (window.parent && window.parent !== window && window.parent.currentLang && i18nMap[window.parent.currentLang]) {
           return window.parent.currentLang;
         }
       } catch (e) {}
-
       const navLang = (navigator.language || navigator.userLanguage || 'ja').toLowerCase();
       if (navLang.startsWith('en')) return 'en';
       if (navLang.startsWith('zh')) return 'zh';
@@ -2137,10 +2709,114 @@
       const dict = i18nMap[currentLang] || i18nMap.ja;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-          el.innerHTML = dict[key];
-        }
+        if (dict[key]) el.innerHTML = dict[key];
       });
+
+      const svgDict = svgOverviewLabels[currentLang] || svgOverviewLabels.ja;
+      Object.entries(svgDict).forEach(([id, text]) => {
+        const node = document.getElementById(id);
+        if (node) node.textContent = text;
+      });
+
+      updateZoomButtonLabel();
+      renderSelectedSpot(selectedSpotId);
+    }
+
+    function updateZoomButtonLabel() {
+      const btn = document.getElementById('zoomToggleBtn');
+      const dict = i18nMap[currentLang] || i18nMap.ja;
+      if (btn) {
+        btn.textContent = isZoomed ? dict.btnZoomOut : dict.btnZoomIn;
+        btn.classList.toggle('zoomed', isZoomed);
+      }
+    }
+
+    function toggleMapZoom() {
+      isZoomed = !isZoomed;
+      const stage = document.getElementById('svgStage');
+      if (stage) {
+        stage.classList.toggle('zoomed', isZoomed);
+        if (isZoomed) {
+          setTimeout(() => {
+            stage.scrollTo({ left: Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2), behavior: 'smooth' });
+          }, 60);
+        } else {
+          stage.scrollTo({ left: 0, behavior: 'smooth' });
+        }
+      }
+      updateZoomButtonLabel();
+    }
+
+    function selectMapSpot(spotId) {
+      if (!spotCatalog[spotId]) return;
+      selectedSpotId = spotId;
+      document.querySelectorAll('#kohamaSvg .map-pin').forEach(el => {
+        el.classList.toggle('selected', el.getAttribute('data-spot') === spotId);
+      });
+      renderSelectedSpot(spotId);
+    }
+
+    function focusSpotOnMap(spotId) {
+      selectMapSpot(spotId);
+      const sec = document.getElementById('sec-overview');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderSelectedSpot(spotId) {
+      const item = spotCatalog[spotId] || spotCatalog.cabbage;
+      const dict = i18nMap[currentLang] || i18nMap.ja;
+      const head = document.getElementById('ssHead');
+      const meta = document.getElementById('ssMeta');
+      const desc = document.getElementById('ssDesc');
+      const warn = document.getElementById('ssWarn');
+      const walk = document.getElementById('ssWalk');
+      const mapBtn = document.getElementById('ssMapBtn');
+      if (!head || !meta || !desc || !walk || !mapBtn) return;
+
+      let name, descText, walkText, hoursText = '', warnText = '';
+      let metaHtml = '';
+
+      if (item.custom) {
+        const loc = item.custom[currentLang] || item.custom.ja;
+        name = loc.name;
+        descText = loc.desc;
+        walkText = loc.walk;
+        hoursText = loc.hours;
+        if (hoursText) metaHtml = '<span class="badge-hours">' + hoursText + '</span>';
+      } else {
+        name = dict[item.nameKey] || item.jp;
+        descText = dict[item.descKey] || '';
+        walkText = dict[item.walkKey] || '';
+        hoursText = item.hrsKey ? (dict[item.hrsKey] || '') : (item.hrsText || '');
+        warnText = item.warnKey ? (dict[item.warnKey] || '') : '';
+        if (item.host) {
+          metaHtml += '<span class="badge-host-pick">' + dict.badgeHostPick + '</span>';
+        }
+        if (item.thu === 'open') {
+          metaHtml += '<span class="badge-thu-open">' + (dict[item.thuKey] || dict.thuOpen) + '</span>';
+        } else if (item.thu === 'closed') {
+          metaHtml += '<span class="badge-thu-closed">' + (dict[item.thuKey] || dict.thuClosed) + '</span>';
+        }
+        if (hoursText) {
+          metaHtml += '<span class="badge-hours">' + hoursText + '</span>';
+        }
+      }
+
+      const jpHint = (currentLang !== 'ja' && item.jp && !name.includes(item.jp))
+        ? '<span class="ss-jp">(' + item.jp + ')</span>'
+        : '';
+
+      head.innerHTML = '<span style="font-size:1.15rem;">' + item.ico + '</span><span class="ss-title">' + name + '</span>' + jpHint;
+      meta.innerHTML = metaHtml;
+      desc.textContent = descText;
+      if (warnText) {
+        warn.style.display = 'block';
+        warn.textContent = warnText;
+      } else {
+        warn.style.display = 'none';
+      }
+      walk.textContent = walkText;
+      mapBtn.setAttribute('href', item.url);
     }
 
     function applyMapFilter(filter, btnEl) {
@@ -2149,18 +2825,38 @@
         btn.classList.toggle('active', btn === btnEl);
       });
 
-      document.querySelectorAll('.spot-node').forEach(node => {
-        const cats = (node.getAttribute('data-cats') || '').split(/\s+/);
-        const thu = node.getAttribute('data-thu');
+      const matches = (catsStr, thu, host) => {
+        const cats = (catsStr || '').split(/\s+/);
+        if (filter === 'all') return true;
+        if (filter === 'host') return host === 'yes';
+        if (filter === 'thu-open') return thu === 'open';
+        return cats.includes(filter);
+      };
 
-        let show = true;
-        if (filter === 'thu-open') {
-          show = (thu === 'open');
-        } else if (filter !== 'all') {
-          show = cats.includes(filter);
+      // 1. Update SVG map pins (dim non-matching)
+      let firstMatchedPin = null;
+      document.querySelectorAll('#kohamaSvg .spot-pin').forEach(pin => {
+        const ok = matches(pin.getAttribute('data-cats'), pin.getAttribute('data-thu'), pin.getAttribute('data-host'));
+        pin.classList.toggle('dimmed', !ok);
+        if (ok && !firstMatchedPin) firstMatchedPin = pin.getAttribute('data-spot');
+      });
+      if (firstMatchedPin) {
+        const curEl = document.querySelector('#kohamaSvg .spot-pin[data-spot="' + selectedSpotId + '"]');
+        if (curEl && curEl.classList.contains('dimmed')) {
+          selectMapSpot(firstMatchedPin);
         }
+      }
 
-        node.classList.toggle('is-hidden', !show);
+      // 2. Update list cards
+      document.querySelectorAll('.spot-node').forEach(node => {
+        const ok = matches(node.getAttribute('data-cats'), node.getAttribute('data-thu'), node.getAttribute('data-host'));
+        node.classList.toggle('is-hidden', !ok);
+      });
+
+      // 3. Hide empty zone blocks
+      document.querySelectorAll('.zone-block').forEach(block => {
+        const visibleCount = block.querySelectorAll('.spot-node:not(.is-hidden)').length;
+        block.classList.toggle('is-empty', visibleCount === 0);
       });
     }
 
@@ -2183,18 +2879,16 @@
       }
     }
 
+    // Safe Scroll-Spy for Sticky Jump Bar (horizontal bar scroll only; never alters vertical scroll inside iframe)
+    let zoneSpyRaf = false;
+    let lastActiveZone = '';
     function updateZoneSpy() {
-      const isDesktop3Col = window.innerWidth > 780;
-      const markers = Array.from(document.querySelectorAll('[data-zone-spy]')).filter(el => {
-        const id = el.getAttribute('data-zone-spy');
-        if (isDesktop3Col && (id === 'zone-west' || id === 'zone-east')) return false;
-        return true;
-      });
+      const markers = Array.from(document.querySelectorAll('[data-zone-spy]')).filter(el => !el.classList.contains('is-empty'));
       if (!markers.length) return;
 
       const topbar = document.querySelector('.topbar');
-      const offset = (topbar ? topbar.offsetHeight : 96) + Math.min(120, Math.round(window.innerHeight * 0.2));
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const offset = (topbar ? topbar.offsetHeight : 104) + 46;
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
       const docHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
 
       let activeId = markers[0].getAttribute('data-zone-spy');
@@ -2202,32 +2896,35 @@
         activeId = markers[markers.length - 1].getAttribute('data-zone-spy');
       } else {
         for (const el of markers) {
-          if (el.getBoundingClientRect().top <= offset) {
-            activeId = el.getAttribute('data-zone-spy');
-          }
+          if (el.getBoundingClientRect().top <= offset) activeId = el.getAttribute('data-zone-spy');
         }
       }
+
+      let activeBtn = null;
       document.querySelectorAll('.z-jump-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-zone-link') === activeId);
+        const isActive = btn.getAttribute('data-zone-link') === activeId;
+        btn.classList.toggle('active', isActive);
+        if (isActive) activeBtn = btn;
       });
+
+      if (activeBtn && activeId !== lastActiveZone) {
+        lastActiveZone = activeId;
+        const bar = document.querySelector('.zone-jump-bar');
+        if (bar && bar.scrollWidth > bar.clientWidth) {
+          const targetLeft = activeBtn.offsetLeft - (bar.clientWidth - activeBtn.offsetWidth) / 2;
+          bar.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+      }
     }
 
-    let zoneSpyRaf = false;
-    function scheduleZoneSpy() {
+    window.addEventListener('scroll', () => {
       if (!zoneSpyRaf) {
         zoneSpyRaf = true;
         requestAnimationFrame(() => {
-          try {
-            updateZoneSpy();
-          } finally {
-            zoneSpyRaf = false;
-          }
+          try { updateZoneSpy(); } finally { zoneSpyRaf = false; }
         });
       }
-    }
-    window.addEventListener('scroll', scheduleZoneSpy, { passive: true });
-    document.addEventListener('scroll', scheduleZoneSpy, { passive: true });
-    window.addEventListener('resize', scheduleZoneSpy, { passive: true });
+    }, { passive: true });
 
     document.addEventListener('DOMContentLoaded', () => {
       setLanguage(detectInitialLang());
