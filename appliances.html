@@ -597,6 +597,7 @@
       <a href="#hotwater" class="jump-pill" data-jump="hotwater" data-i18n="jHotwater">🚿 給湯器</a>
       <a href="#washer" class="jump-pill" data-jump="washer" data-i18n="jWasher">👕 洗濯乾燥機</a>
       <a href="#dehumidifier" class="jump-pill" data-jump="dehumidifier" data-i18n="jDehumidifier">💧 除湿機</a>
+      <a href="#futondryer" class="jump-pill" data-jump="futondryer" data-i18n="jFuton">🛏️ 布団・靴乾燥</a>
       <a href="#tv" class="jump-pill" data-jump="tv" data-i18n="jTv">📺 テレビ</a>
       <a href="#dishwasher" class="jump-pill" data-jump="dishwasher" data-i18n="jDishwasher">✨ 食洗機</a>
       <a href="#microwave" class="jump-pill" data-jump="microwave" data-i18n="jMicrowave">🍱 レンジ</a>
@@ -771,6 +772,7 @@
         </div>
         <span class="app-model">タンスのゲン 79700006</span>
       </div>
+      <div class="alert info" data-i18n="dehLocation"><strong>📍 保管場所：</strong><strong>ウォークインクローゼット内</strong>に収納しております（物干しスタンド・サーキュレーターと一緒に置いてあります）。ご自由にお使いください。</div>
       <div class="photo-grid two-col">
         <figure class="photo-tile" onclick="openLightbox(this)">
           <div class="photo-img-box light-bg"><img src="assets/appliances/dehumidifier.jpg" alt="Dehumidifier Body" width="766" height="960" loading="eager" decoding="async"></div>
@@ -793,6 +795,53 @@
         <div class="step-row">
           <span class="step-num">3</span>
           <div class="step-body" data-i18n="dehStep3">「満水」ランプが点灯して止まったら、本体下部のタンクを引き出して水を捨ててください。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Futon & Shoe Dryer -->
+    <section id="futondryer" class="app-card" data-app-sec="futondryer">
+      <div class="app-head">
+        <div class="app-head-left">
+          <div class="app-ico">🛏️</div>
+          <div>
+            <h2 class="app-title" data-i18n="ftTitle">布団・くつ乾燥機</h2>
+          </div>
+        </div>
+        <span class="app-model">MITSUBISHI AD-U50</span>
+      </div>
+      <div class="alert info" data-i18n="ftLocation"><strong>📍 保管場所：</strong><strong>ウォークインクローゼット内</strong>に収納しております（付属の乾燥マットも本体内に入っています）。寒い夜の布団あたためや、雨で濡れた靴の乾燥にご自由にお使いください。</div>
+
+      <div class="photo-grid" style="grid-template-columns: minmax(0, 280px);">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box cover tall"><img src="assets/appliances/futon_dryer.jpg" alt="MITSUBISHI AD-U50 Futon and Shoe Dryer Dial" width="720" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="ftCapDial">本体＆操作ダイヤル</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="steps">
+        <div class="step-row">
+          <span class="step-num">1</span>
+          <div class="step-body" data-i18n="ftStep1"><strong>布団乾燥の準備：</strong>本体から付属の乾燥マットを取り出して敷き布団の上に広げ、ホースをしっかり差し込んで上から掛け布団をかけます。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">2</span>
+          <div class="step-body" data-i18n="ftStep2"><strong>ダイヤルを回して開始：</strong>コンセントを挿し、就寝前の温めは <span class="jp-key heat">冬・あたため</span>、しっかり乾燥は <span class="jp-key heat">冬・綿・羊毛・羽毛（60）</span> に合わせます（※夏は最後に冷風仕上げになる <span class="jp-key cool">夏・60〜120</span> をご利用ください）。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">3</span>
+          <div class="step-body" data-i18n="ftStep3"><strong>終了と片付け：</strong>時間が来るとダイヤルが <span class="jp-key">切</span> に戻り自動停止します。熱が冷めてからマットをたたんで本体へお戻しください。</div>
+        </div>
+      </div>
+
+      <div class="two-col-info">
+        <div class="sub-box">
+          <div class="sub-box-title" data-i18n="ftShoeTitle">👟 雨で濡れた靴・スニーカーの乾燥</div>
+          <p data-i18n="ftShoeDesc">乾燥マットは使わず、ホース先端の一体型ノズルを靴のつま先まで差し込み、ダイヤルを <span class="jp-key heat">冬・120 くつ・小物</span> に合わせます（※革靴・ビニール靴など熱に弱い靴は <span class="jp-key cool">送風</span> をご使用ください）。</p>
+        </div>
+        <div class="sub-box">
+          <div class="sub-box-title" data-i18n="ftWarnTitle">⚠️ 安全上のご注意</div>
+          <p data-i18n="ftWarnDesc">運転中は吸気口・吹き出し口を布団や壁でふさがないでください。使用後は必ず <span class="jp-key">切</span> を確認し、コンセントから電源プラグを抜いてください。</p>
         </div>
       </div>
     </section>
@@ -1019,6 +1068,7 @@
         jHotwater: "🚿 給湯器",
         jWasher: "👕 洗濯乾燥機",
         jDehumidifier: "💧 除湿機",
+        jFuton: "🛏️ 布団・靴乾燥",
         jTv: "📺 テレビ",
         jDishwasher: "✨ 食洗機",
         jMicrowave: "🍱 レンジ",
@@ -1058,11 +1108,22 @@
         washStandDesc: "浴室乾燥のほか、<strong>ウォークインクローゼット内</strong>に物干しスタンド・ピンチハンガー・除湿機・サーキュレーターをご用意しています。",
         washCapStand: "ウォークインクローゼット内（物干し一式）",
         dehTitle: "除湿機（部屋干し・湿気対策）",
+        dehLocation: "<strong>📍 保管場所：</strong><strong>ウォークインクローゼット内</strong>に収納しております（物干しスタンド・サーキュレーターと一緒に置いてあります）。ご自由にお使いください。",
         dehCapBody: "本体",
         dehCapPanel: "操作パネル",
         dehStep1: "<strong>上部のフラップ（羽）を手で開けて</strong>から、<span class=\"jp-key\">電源</span> ボタンを押します。",
         dehStep2: "洗濯物を乾かすときは <span class=\"jp-key\">モード（田マーク）</span> を押し、「衣類乾燥」ランプを点灯させます。",
         dehStep3: "「満水」ランプが点灯して止まったら、本体下部のタンクを引き出して水を捨ててください。",
+        ftTitle: "布団・くつ乾燥機",
+        ftLocation: "<strong>📍 保管場所：</strong><strong>ウォークインクローゼット内</strong>に収納しております（付属の乾燥マットも本体内に入っています）。寒い夜の布団あたためや、雨で濡れた靴の乾燥にご自由にお使いください。",
+        ftCapDial: "本体＆操作ダイヤル",
+        ftStep1: "<strong>布団乾燥の準備：</strong>本体から付属の乾燥マットを取り出して敷き布団の上に広げ、ホースをしっかり差し込んで上から掛け布団をかけます。",
+        ftStep2: "<strong>ダイヤルを回して開始：</strong>コンセントを挿し、就寝前の温めは <span class=\"jp-key heat\">冬・あたため</span>、しっかり乾燥は <span class=\"jp-key heat\">冬・綿・羊毛・羽毛（60）</span> に合わせます（※夏は最後に冷風仕上げになる <span class=\"jp-key cool\">夏・60〜120</span> をご利用ください）。",
+        ftStep3: "<strong>終了と片付け：</strong>時間が来るとダイヤルが <span class=\"jp-key\">切</span> に戻り自動停止します。熱が冷めてからマットをたたんで本体へお戻しください。",
+        ftShoeTitle: "👟 雨で濡れた靴・スニーカーの乾燥",
+        ftShoeDesc: "乾燥マットは使わず、ホース先端の一体型ノズルを靴のつま先まで差し込み、ダイヤルを <span class=\"jp-key heat\">冬・120 くつ・小物</span> に合わせます（※革靴・ビニール靴など熱に弱い靴は <span class=\"jp-key cool\">送風</span> をご使用ください）。",
+        ftWarnTitle: "⚠️ 安全上のご注意",
+        ftWarnDesc: "運転中は吸気口・吹き出し口を布団や壁でふさがないでください。使用後は必ず <span class=\"jp-key\">切</span> を確認し、コンセントから電源プラグを抜いてください。",
         tvTitle: "スマートテレビ",
         tvStep1: "リモコンの <span class=\"jp-key\">電源</span> を入れ、見たい動画アプリの専用ボタンを押すか <span class=\"jp-key\">🏠 ホーム</span> からアプリを選びます。",
         tvStep2: "スマホ画面の共有（Apple AirPlay / キャスト機能）にも対応しています。",
@@ -1106,6 +1167,7 @@
         jHotwater: "🚿 Hot Water",
         jWasher: "👕 Washer",
         jDehumidifier: "💧 Dehumidifier",
+        jFuton: "🛏️ Futon &amp; Shoe Dryer",
         jTv: "📺 TV",
         jDishwasher: "✨ Dishwasher",
         jMicrowave: "🍱 Microwave",
@@ -1145,11 +1207,22 @@
         washStandDesc: "In addition to the bathroom dryer, a <strong>folding drying stand, pinch hanger, dehumidifier, and circulator fan</strong> are in the <strong>walk-in closet</strong>.",
         washCapStand: "Walk-in Closet (Drying Set)",
         dehTitle: "Dehumidifier (Indoor Drying)",
+        dehLocation: "<strong>📍 Where to Find:</strong> Stored inside the <strong>walk-in closet</strong> (alongside the drying stand and circulator fan). Feel free to use it.",
         dehCapBody: "Main Unit",
         dehCapPanel: "Control Panel",
         dehStep1: "<strong>Open the top air flap by hand first</strong>, then press <span class=\"jp-key\">電源</span> (Power).",
         dehStep2: "For drying laundry, press <span class=\"jp-key\">モード (4-square icon)</span> until the 衣類乾燥 (Laundry) light turns on.",
         dehStep3: "If the 満水 (Full Tank) light blinks and stops, pull out the bottom water tank and empty it.",
+        ftTitle: "Futon &amp; Shoe Dryer",
+        ftLocation: "<strong>📍 Where to Find:</strong> Stored inside the <strong>walk-in closet</strong> (the drying mat is stored inside the unit). Great for warming bedding on cold nights or drying wet shoes after rainy sightseeing!",
+        ftCapDial: "Main Unit &amp; Control Dial",
+        ftStep1: "<strong>Prep for Bedding:</strong> Take out the drying mat from the unit, spread it over the mattress, connect the hose firmly, and cover with the duvet.",
+        ftStep2: "<strong>Turn Dial to Start:</strong> Plug in and turn the dial to <span class=\"jp-key heat\">冬・あたため (Winter Warm-up)</span> before sleep, or <span class=\"jp-key heat\">冬・綿・羊毛・羽毛 60</span> for full drying (*in summer, use the blue <span class=\"jp-key cool\">夏 60–120</span> side for a cool-air finish).",
+        ftStep3: "<strong>Auto Stop &amp; Storage:</strong> The dial returns to <span class=\"jp-key\">切 (OFF)</span> automatically when done. Let the mat cool before folding it back into the unit.",
+        ftShoeTitle: "👟 Drying Wet Shoes / Sneakers",
+        ftShoeDesc: "No mat needed! Pull out the built-in shoe nozzle at the tip of the hose, insert it into the shoe, and set the dial to <span class=\"jp-key heat\">冬・120 くつ・小物</span> (*for leather or heat-sensitive shoes, use cool air <span class=\"jp-key cool\">送風</span> only).",
+        ftWarnTitle: "⚠️ Safety Reminder",
+        ftWarnDesc: "Do not block the air intake or outlet with blankets or walls during use. Always confirm the dial is at <span class=\"jp-key\">切</span> and unplug the power cord after use.",
         tvTitle: "Smart TV",
         tvStep1: "Press <span class=\"jp-key\">電源 (Power)</span>, then press a direct streaming app button or <span class=\"jp-key\">🏠 Home</span>.",
         tvStep2: "Supports smartphone screen mirroring via Apple AirPlay and Cast.",
@@ -1193,6 +1266,7 @@
         jHotwater: "🚿 热水器",
         jWasher: "👕 洗衣烘干机",
         jDehumidifier: "💧 除湿机",
+        jFuton: "🛏️ 烘被·烘鞋机",
         jTv: "📺 智能电视",
         jDishwasher: "✨ 洗碗机",
         jMicrowave: "🍱 微波烤箱",
@@ -1232,11 +1306,22 @@
         washStandDesc: "除浴室烘干外，<strong>步入式衣帽间</strong>内还备有折叠晾衣架、夹子衣架、除湿机与循环扇，欢迎自由使用。",
         washCapStand: "步入式衣帽间（晾衣用品）",
         dehTitle: "除湿机（室内干衣・除湿）",
+        dehLocation: "<strong>📍 存放位置：</strong>存放在<strong>步入式衣帽间</strong>内（与折叠晾衣架、循环扇放在一起），欢迎自由使用。",
         dehCapBody: "主机外观",
         dehCapPanel: "操作面板",
         dehStep1: "先<strong>用手打开顶部导风板</strong>，再按 <span class=\"jp-key\">電源</span> 键开机。",
         dehStep2: "烘干衣物时按 <span class=\"jp-key\">モード（田字键）</span>，点亮「衣類乾燥」指示灯。",
         dehStep3: "若「満水」灯亮起并停机，请拉出底部水箱倒水。",
+        ftTitle: "烘被・烘鞋机",
+        ftLocation: "<strong>📍 存放位置：</strong>存放在<strong>步入式衣帽间</strong>内（配套烘被垫收纳于机身内）。非常适合冬夜暖被或雨天烘干运动鞋，欢迎自由使用。",
+        ftCapDial: "机身与旋转刻度盘",
+        ftStep1: "<strong>烘被准备：</strong>从机身取出配套烘被垫平铺在床垫上，将软管牢固插入进风口后盖上被子。",
+        ftStep2: "<strong>旋钮启动：</strong>插上电源后旋转旋钮：睡前暖被请转至 <span class=\"jp-key heat\">冬・あたため（暖被）</span>，彻底除湿烘干请转至 <span class=\"jp-key heat\">冬・綿・羊毛・羽毛（60）</span>（※夏季可使用带冷风收尾的蓝色 <span class=\"jp-key cool\">夏・60〜120</span> 侧）。",
+        ftStep3: "<strong>自动停止与收纳：</strong>结束后旋钮会自动回到 <span class=\"jp-key\">切（关）</span> 并停止。请待烘被垫冷却后再折叠放回机身内。",
+        ftShoeTitle: "👟 雨天烘干运动鞋",
+        ftShoeDesc: "无需使用烘被垫！拉出软管前端一体式烘鞋喷嘴伸入鞋内，将旋钮转至 <span class=\"jp-key heat\">冬・120 くつ・小物</span>（※皮鞋或不耐热材质请使用 <span class=\"jp-key cool\">送風（冷风）</span> 模式）。",
+        ftWarnTitle: "⚠️ 安全提示",
+        ftWarnDesc: "运行时切勿用被子或杂物遮挡进风口与出风口。使用完毕请确认旋钮已回 <span class=\"jp-key\">切</span> 并拔掉电源插头。",
         tvTitle: "智能电视",
         tvStep1: "按遥控器 <span class=\"jp-key\">電源</span> 开机，可按直达应用键或 <span class=\"jp-key\">🏠 主页</span> 选择视频应用。",
         tvStep2: "支持手机投屏（Apple AirPlay / Cast 投屏功能）。",
@@ -1280,6 +1365,7 @@
         jHotwater: "🚿 보일러",
         jWasher: "👕 세탁건조기",
         jDehumidifier: "💧 제습기",
+        jFuton: "🛏️ 이불·신발 건조기",
         jTv: "📺 TV",
         jDishwasher: "✨ 식기세척기",
         jMicrowave: "🍱 전자레인지",
@@ -1319,11 +1405,22 @@
         washStandDesc: "욕실 건조기 외에도 <strong>워크인 클로젯</strong> 안에 빨래 건조대·집게 행거·제습기·서큘레이터가 준비되어 있습니다.",
         washCapStand: "워크인 클로젯 (건조 용품 일체)",
         dehTitle: "제습기 (실내 건조·습기 제거)",
+        dehLocation: "<strong>📍 보관 위치:</strong> <strong>워크인 클로젯(드레스룸)</strong> 안에 보관되어 있습니다(빨래 건조대·서큘레이터와 함께 배치). 자유롭게 이용해 주세요.",
         dehCapBody: "본체",
         dehCapPanel: "조작 패널",
         dehStep1: "<strong>상단 플랩(날개)을 손으로 먼저 연 뒤</strong> <span class=\"jp-key\">電源</span> 버튼을 누릅니다.",
         dehStep2: "빨래 건조 시 <span class=\"jp-key\">モード(네모 4개)</span>를 눌러 「衣類乾燥(의류 건조)」에 불이 들어오게 합니다.",
         dehStep3: "「満水(만수)」 표시등이 켜지며 멈추면 하단 물통을 빼서 물을 비워주세요.",
+        ftTitle: "이불·신발 건조기",
+        ftLocation: "<strong>📍 보관 위치:</strong> <strong>워크인 클로젯(드레스룸)</strong> 안에 보관되어 있습니다(전용 건조 매트도 본체 안에 수납). 추운 밤 이불 데우기나 비 온 날 젖은 신발 건조에 자유롭게 이용해 주세요.",
+        ftCapDial: "본체 및 조작 다이얼",
+        ftStep1: "<strong>이불 건조 준비:</strong> 본체에서 전용 건조 매트를 꺼내 매트리스 위에 펼치고, 호스를 단단히 꽂은 뒤 이불을 덮어주세요.",
+        ftStep2: "<strong>다이얼로 작동 시작:</strong> 전원 플러그를 꽂고 취침 전 데우기는 <span class=\"jp-key heat\">冬・あたため(겨울·데우기)</span>, 본격 건조는 <span class=\"jp-key heat\">冬・綿・羊毛・羽毛(60)</span>에 맞춥니다 (※여름에는 마지막에 찬바람 마무리가 되는 파란색 <span class=\"jp-key cool\">夏 60~120</span> 사용).",
+        ftStep3: "<strong>종료 및 정리:</strong> 시간이 지나면 다이얼이 <span class=\"jp-key\">切(꺼짐)</span>으로 돌아가며 자동 정지합니다. 열기가 식은 뒤 매트를 접어 본체에 넣어주세요.",
+        ftShoeTitle: "👟 비에 젖은 운동화·신발 건조",
+        ftShoeDesc: "건조 매트 없이 호스 끝의 일체형 신발 노즐을 신발 안쪽까지 넣고 다이얼을 <span class=\"jp-key heat\">冬・120 くつ・小物</span>에 맞춥니다 (※가죽 구두 등 열에 약한 신발은 <span class=\"jp-key cool\">送風(송풍)</span>만 사용하세요).",
+        ftWarnTitle: "⚠️ 안전 주의사항",
+        ftWarnDesc: "작동 중 흡입구·배출구가 이불이나 벽에 막히지 않게 주의해 주세요. 사용 후에는 반드시 <span class=\"jp-key\">切</span> 상태를 확인하고 전원 플러그를 뽑아주세요.",
         tvTitle: "스마트 TV",
         tvStep1: "리모컨 <span class=\"jp-key\">電源</span>을 켜고 전용 앱 버튼 또는 <span class=\"jp-key\">🏠 홈</span> 버튼에서 원하는 앱을 선택합니다.",
         tvStep2: "스마트폰 화면 공유(Apple AirPlay / 캐스트) 기능도 지원합니다.",
