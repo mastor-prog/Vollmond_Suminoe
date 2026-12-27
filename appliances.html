@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家電・キッチン操作ガイド | フォルモント住之江 101 (Vollmond Suminoe 101)</title>
+  <meta name="description" content="フォルモント住之江 101 のエアコン・給湯器・洗濯乾燥機・食洗機・オーブンレンジ・炊飯器・除湿機・スマートテレビ・キッチン収納の写真付き操作マニュアル。">
+  <meta name="theme-color" content="#0f141c">
+  <meta property="og:title" content="家電・キッチン操作ガイド | フォルモント住之江 101">
+  <meta property="og:description" content="写真付きでわかりやすいお部屋の家電・キッチン設備の公式操作マニュアル（日・英・中・韓対応）。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/ch2_room.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f141c' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='34' font-weight='800' fill='%23d4af37'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0f141c;
+      --bg-card: #18202c;
+      --bg-panel: #131a25;
+      --bg-glass: rgba(15, 20, 28, 0.94);
+      --accent-gold: #d4af37;
+      --accent-gold-light: #f5e7b2;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-gold: rgba(212, 175, 55, 0.32);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.42);
+      --danger-text: #fca5a5;
+      --info-bg: rgba(56, 189, 248, 0.1);
+      --info-border: rgba(56, 189, 248, 0.34);
+      --info-text: #7dd3fc;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.38);
+      --warn-text: #fde047;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 118px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Poppins', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .back-btn:hover { background: var(--accent-gold); color: #000; }
+    body.in-iframe .back-btn { display: none !important; }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-gold), #a67c00);
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .top-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-selector {
+      display: flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active { background: var(--accent-gold); color: #000; }
+
+    /* Sticky Appliance Jump Bar */
+    .jump-bar {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 6px 14px 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .jump-bar::-webkit-scrollbar { display: none; }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-sub);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .jump-pill:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-light);
+    }
+
+    .jump-pill.active {
+      background: linear-gradient(135deg, var(--accent-gold), #b8860b);
+      border-color: var(--accent-gold);
+      color: #000;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Intro Hero */
+    .intro-card {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(20, 27, 38, 0.96) 55%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .intro-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .intro-title {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .intro-desc {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+    }
+
+    /* Appliance Cards */
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    .app-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .app-head-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .app-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .app-model {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-gold-light);
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Alert Boxes */
+    .alert {
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .alert.danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #fecaca;
+    }
+
+    .alert.danger strong { color: #ff8a8a; }
+
+    .alert.warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #fef3c7;
+    }
+
+    .alert.warn strong { color: var(--warn-text); }
+
+    .alert.info {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: #e0f2fe;
+    }
+
+    .alert.info strong { color: var(--info-text); }
+
+    /* Step Cards */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      color: #000;
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-body {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      min-width: 0;
+      flex: 1;
+    }
+
+    .step-body strong { color: #fff; }
+
+    .jp-key {
+      display: inline-block;
+      padding: 1px 6px;
+      margin: 0 2px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .jp-key.cool { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.55); color: #bae6fd; }
+    .jp-key.heat { background: rgba(249, 115, 22, 0.22); border-color: rgba(249, 115, 22, 0.55); color: #fed7aa; }
+    .jp-key.gold { background: rgba(212, 175, 55, 0.26); border-color: rgba(212, 175, 55, 0.65); color: #fef08a; }
+
+    /* Photo Grids (Tap to Zoom) */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+
+    .photo-grid.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .photo-tile {
+      background: #0d131c;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-tile:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .photo-img-box {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      background: #0a0f17;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-img-box.tall { height: 210px; }
+    .photo-img-box.wide { height: 145px; }
+    .photo-img-box.light-bg { background: #f8fafc; padding: 6px; }
+
+    .photo-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .photo-img-box.cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-cap {
+      padding: 6px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.03);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .zoom-hint {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .two-col-info {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .sub-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .sub-box-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--accent-gold-light);
+      margin-bottom: 6px;
+    }
+
+    .sub-box p {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .page-foot {
+      text-align: center;
+      padding: 18px 14px 36px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 8px;
+    }
+
+    .foot-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-gold), #b8860b);
+      color: #000;
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-decoration: none;
+    }
+
+    body.in-iframe .foot-back { display: none !important; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(6, 10, 16, 0.92);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 78vh;
+      border-radius: 12px;
+      border: 2px solid var(--border-gold);
+      background: #fff;
+      object-fit: contain;
+    }
+
+    .lightbox-cap {
+      color: var(--accent-gold-light);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      padding: 7px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.18);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 106px; }
+      .top-bar-inner { padding: 8px 10px; }
+      .top-title { font-size: 0.84rem; }
+      .jump-bar { padding: 5px 10px 7px; }
+      .wrap { padding: 14px 10px 40px; gap: 14px; }
+      .app-card { padding: 15px 13px; }
+      .two-col-info { grid-template-columns: 1fr; }
+      .photo-img-box { height: 150px; }
+      .photo-img-box.tall { height: 185px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header & Jump Bar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <a href="index.html#manual" class="back-btn" data-i18n="btnBack">← ガイドに戻る</a>
+        <div class="brand-mark">V</div>
+        <div class="top-title" data-i18n="topTitle">家電・キッチン操作ガイド</div>
+      </div>
+      <div class="lang-selector">
+        <button type="button" class="lang-btn active" data-lang="ja" onclick="setLang('ja')">JP</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">CN</button>
+        <button type="button" class="lang-btn" data-lang="ko" onclick="setLang('ko')">KR</button>
+      </div>
+    </div>
+    <nav class="jump-bar" aria-label="Appliance Quick Jump">
+      <a href="#ac" class="jump-pill active" data-jump="ac" data-i18n="jAc">❄️ エアコン</a>
+      <a href="#hotwater" class="jump-pill" data-jump="hotwater" data-i18n="jHotwater">🚿 給湯器</a>
+      <a href="#washer" class="jump-pill" data-jump="washer" data-i18n="jWasher">👕 洗濯乾燥機</a>
+      <a href="#dehumidifier" class="jump-pill" data-jump="dehumidifier" data-i18n="jDehumidifier">💧 除湿機</a>
+      <a href="#tv" class="jump-pill" data-jump="tv" data-i18n="jTv">📺 テレビ</a>
+      <a href="#dishwasher" class="jump-pill" data-jump="dishwasher" data-i18n="jDishwasher">✨ 食洗機</a>
+      <a href="#microwave" class="jump-pill" data-jump="microwave" data-i18n="jMicrowave">🍱 レンジ</a>
+      <a href="#ricecooker" class="jump-pill" data-jump="ricecooker" data-i18n="jRicecooker">🍚 炊飯器</a>
+      <a href="#kitchenware" class="jump-pill" data-jump="kitchenware" data-i18n="jKitchen">🍳 食器・収納</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- Intro -->
+    <section class="intro-card">
+      <span class="intro-badge" data-i18n="introBadge">Vollmond Suminoe 101 公式マニュアル</span>
+      <h1 class="intro-title" data-i18n="introTitle">📖 写真付き 家電・キッチン操作ガイド</h1>
+      <p class="intro-desc" data-i18n="introDesc">上のアイコンから知りたい家電へすぐ移動できます。各写真はタップすると大きく拡大表示できます。</p>
+    </section>
+
+    <!-- 1. Air Conditioner -->
+    <section id="ac" class="app-card" data-app-sec="ac">
+      <div class="app-head">
+        <div class="app-head-left">
+          <div class="app-ico">❄️</div>
+          <div>
+            <h2 class="app-title" data-i18n="acTitle">エアコン</h2>
+          </div>
+        </div>
+        <span class="app-model">SHARP / HITACHI</span>
+      </div>
+      <div class="steps">
+        <div class="step-row">
+          <span class="step-num">1</span>
+          <div class="step-body" data-i18n="acStep1">冷やすときは <span class="jp-key cool">冷房</span>、温めるときは <span class="jp-key heat">暖房</span> ボタンを押します。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">2</span>
+          <div class="step-body" data-i18n="acStep2">温度調節は <span class="jp-key">温度 / 室温 ∧ ∨</span> ボタンで調整します。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">3</span>
+          <div class="step-body" data-i18n="acStep3">消すときは <span class="jp-key">停止</span> ボタンを押してください。（※運転中は窓を閉め、外出時はOFFにご協力ください）</div>
+        </div>
+      </div>
+      <div class="photo-grid two-col">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box tall light-bg"><img src="assets/appliances/remote_ac_sharp.jpg" alt="SHARP AC Remote" width="311" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span>SHARP</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box tall light-bg"><img src="assets/appliances/remote_ac_hitachi.jpg" alt="HITACHI AC Remote" width="430" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span>HITACHI</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Hot Water & Fire Safety -->
+    <section id="hotwater" class="app-card" data-app-sec="hotwater">
+      <div class="app-head">
+        <div class="app-head-left">
+          <div class="app-ico">🚿</div>
+          <div>
+            <h2 class="app-title" data-i18n="hwTitle">給湯器（お湯・お風呂）</h2>
+          </div>
+        </div>
+        <span class="app-model" data-i18n="hwModel">キッチン・浴室パネル</span>
+      </div>
+      <div class="steps">
+        <div class="step-row">
+          <span class="step-num">1</span>
+          <div class="step-body" data-i18n="hwStep1"><span class="jp-key">運転</span> ボタンを押して電源を入れ、<span class="jp-key">給湯 ∧ ∨</span> でお湯の温度を調節します。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">2</span>
+          <div class="step-body" data-i18n="hwStep2">浴槽にお湯を張るときは、栓を閉めてから <span class="jp-key gold">自動</span> を押します。温め直しは <span class="jp-key">おいだき</span> を押してください。</div>
+        </div>
+      </div>
+      <div class="photo-grid two-col">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box light-bg"><img src="assets/appliances/hot_water_kitchen.jpg" alt="Kitchen Hot Water Panel" width="960" height="958" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="hwCapKitchen">キッチンパネル</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box light-bg"><img src="assets/appliances/hot_water_bath.jpg" alt="Bathroom Hot Water Panel" width="960" height="565" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="hwCapBath">浴室パネル</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+      <div class="alert danger" style="margin-bottom:8px;" data-i18n="hwWarn"><strong>⚠️ 空焚き厳禁：</strong>浴槽にお湯が入っていない状態で「おいだき」を押さないでください。</div>
+      <div class="alert warn" style="margin-bottom:0;" data-i18n="fireWarn"><strong>🔥 火災防止のお願い：</strong>ヘアアイロンや調理家電は使用後、必ずコンセントを抜いてください。</div>
+    </section>
+
+    <!-- 3. Washer & Dryer -->
+    <section id="washer" class="app-card" data-app-sec="washer">
+      <div class="app-head">
+        <div class="app-head-left">
+          <div class="app-ico">👕</div>
+          <div>
+            <h2 class="app-title" data-i18n="washTitle">洗濯乾燥機 &amp; 洗濯物の干し方</h2>
+          </div>
+        </div>
+        <span class="app-model">TOSHIBA AW-8VH4</span>
+      </div>
+      <div class="alert danger" data-i18n="washCapWarn"><strong>⚠️ 乾燥容量の注意：</strong>洗濯は8kgまでですが、<strong>乾燥は4.5kg（半分以下）</strong>までです。詰め込みすぎると乾かずシワや故障の原因になります。</div>
+
+      <div class="photo-grid two-col">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box light-bg"><img src="assets/appliances/washing_machine.jpg" alt="TOSHIBA Washing Machine" width="527" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="washCapBody">洗濯機本体</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box light-bg"><img src="assets/appliances/washing_machine_panel.jpg" alt="Washing Machine Panel" width="960" height="271" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="washCapPanel">操作パネル</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="steps">
+        <div class="step-row">
+          <span class="step-num">1</span>
+          <div class="step-body" data-i18n="washStep1">洗濯物を入れ、<strong>ふたを開けたまま</strong> <span class="jp-key">入</span>（電源ON）を押します。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">2</span>
+          <div class="step-body" data-i18n="washStep2">コースを選びます：<span class="jp-key gold">洗乾</span>（洗濯〜乾燥） または <span class="jp-key">洗濯</span>（洗濯のみ）。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">3</span>
+          <div class="step-body" data-i18n="washStep3"><span class="jp-key gold">スタート</span> を押します。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">4</span>
+          <div class="step-body" data-i18n="washStep4">洗剤量が表示されたら洗剤・柔軟剤を入れ、<strong>内ふた・外ふたを確実に閉めます</strong>。</div>
+        </div>
+      </div>
+
+      <div class="alert danger" style="margin-top:12px;" data-i18n="washPodWarn"><strong>⚠️ ジェルボール等について：</strong>ジェルボール洗剤は投入口には入れず、<strong>直接洗濯槽の中</strong>へ入れてください。また洗剤・柔軟剤の入れすぎは水漏れの原因になるため、上限線（MAX）を守ってください。</div>
+
+      <div class="photo-grid two-col">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box light-bg"><img src="assets/appliances/detergent_tray.jpg" alt="Detergent Tray" width="755" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="washCapDet">洗剤・漂白剤トレイ（手前に引く）</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box light-bg"><img src="assets/appliances/softener_case.jpg" alt="Softener Case" width="820" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="washCapSoft">柔軟剤ケース（MAX線まで）</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="two-col-info">
+        <div class="sub-box">
+          <div class="sub-box-title" data-i18n="washNoDryTitle">🚫 乾燥NGの衣類</div>
+          <p data-i18n="washNoDryDesc">ウール・シルク・革・レースなど熱に弱い衣類は縮むため、乾燥機に入れず部屋干しまたは浴室乾燥をご利用ください。</p>
+        </div>
+        <div class="sub-box">
+          <div class="sub-box-title" data-i18n="washStandTitle">🧺 部屋干し・浴室乾燥のご案内</div>
+          <p data-i18n="washStandDesc">浴室乾燥のほか、<strong>ウォークインクローゼット内</strong>に物干しスタンド・ピンチハンガー・除湿機・サーキュレーターをご用意しています。</p>
+        </div>
+      </div>
+
+      <div class="photo-grid" style="grid-template-columns: minmax(0, 280px);">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box cover tall"><img src="assets/laundry_stand.jpg" alt="Walk-in closet laundry stand" width="720" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="washCapStand">ウォークインクローゼット内（物干し一式）</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. Dehumidifier -->
+    <section id="dehumidifier" class="app-card" data-app-sec="dehumidifier">
+      <div class="app-head">
+        <div class="app-head-left">
+          <div class="app-ico">💧</div>
+          <div>
+            <h2 class="app-title" data-i18n="dehTitle">除湿機（部屋干し・湿気対策）</h2>
+          </div>
+        </div>
+        <span class="app-model">タンスのゲン 79700006</span>
+      </div>
+      <div class="photo-grid two-col">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box light-bg"><img src="assets/appliances/dehumidifier.jpg" alt="Dehumidifier Body" width="766" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="dehCapBody">本体</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box cover"><img src="assets/appliances/dehumidifier_panel.jpg" alt="Dehumidifier Panel" width="960" height="634" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="dehCapPanel">操作パネル</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+      <div class="steps">
+        <div class="step-row">
+          <span class="step-num">1</span>
+          <div class="step-body" data-i18n="dehStep1"><strong>上部のフラップ（羽）を手で開けて</strong>から、<span class="jp-key">電源</span> ボタンを押します。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">2</span>
+          <div class="step-body" data-i18n="dehStep2">洗濯物を乾かすときは <span class="jp-key">モード（田マーク）</span> を押し、「衣類乾燥」ランプを点灯させます。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">3</span>
+          <div class="step-body" data-i18n="dehStep3">「満水」ランプが点灯して止まったら、本体下部のタンクを引き出して水を捨ててください。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Smart TV -->
+    <section id="tv" class="app-card" data-app-sec="tv">
+      <div class="app-head">
+        <div class="app-head-left">
+          <div class="app-ico">📺</div>
+          <div>
+            <h2 class="app-title" data-i18n="tvTitle">スマートテレビ</h2>
+          </div>
+        </div>
+        <span class="app-model">Hisense 65E60N</span>
+      </div>
+      <div class="photo-grid" style="grid-template-columns: minmax(0, 420px);">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box wide light-bg"><img src="assets/appliances/tv.jpg" alt="Hisense 65E60N Smart TV" width="960" height="404" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span>Hisense 65E60N</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+      <div class="steps">
+        <div class="step-row">
+          <span class="step-num">1</span>
+          <div class="step-body" data-i18n="tvStep1">リモコンの <span class="jp-key">電源</span> を入れ、見たい動画アプリの専用ボタンを押すか <span class="jp-key">🏠 ホーム</span> からアプリを選びます。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">2</span>
+          <div class="step-body" data-i18n="tvStep2">スマホ画面の共有（Apple AirPlay / キャスト機能）にも対応しています。</div>
+        </div>
+      </div>
+      <div class="alert danger" style="margin-top:12px; margin-bottom:0;" data-i18n="tvWarn"><strong>⚠️ 退室前のログアウト必須：</strong>Netflix・YouTube・Prime Video等にご自身のアカウントでログインされた場合は、個人情報保護のため退室前に必ずログアウトしてください。</div>
+    </section>
+
+    <!-- 6. Dishwasher -->
+    <section id="dishwasher" class="app-card" data-app-sec="dishwasher">
+      <div class="app-head">
+        <div class="app-head-left">
+          <div class="app-ico">✨</div>
+          <div>
+            <h2 class="app-title" data-i18n="dwTitle">食洗機（タンク式）</h2>
+          </div>
+        </div>
+        <span class="app-model">IRIS OHYAMA ISHT-5000-W</span>
+      </div>
+      <div class="alert danger" data-i18n="dwSoapWarn"><strong>🚫 食洗機専用洗剤のみ使用！</strong>一般の食器用液体洗剤を入れると泡が溢れて故障の原因になります。必ず専用の食洗機洗剤のみをご使用ください。</div>
+
+      <div class="photo-grid two-col">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box cover"><img src="assets/appliances/dishwasher.jpg" alt="Dishwasher Unit" width="960" height="640" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="dwCapBody">食洗機本体</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box cover"><img src="assets/appliances/detergent_port.jpg" alt="Detergent Port" width="960" height="354" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="dwCapDet">扉内側の洗剤くぼみ</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="steps">
+        <div class="step-row">
+          <span class="step-num">1</span>
+          <div class="step-body" data-i18n="dwStep1"><strong>排水ホース確認：</strong>ホースの先端がシンク（流し台）に入っていることを確認します。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">2</span>
+          <div class="step-body" data-i18n="dwStep2"><strong>専用洗剤を入れる：</strong>専用洗剤（約6g / 1個）を扉内側のくぼみに直接入れます。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">3</span>
+          <div class="step-body" data-i18n="dwStep3"><strong>給水（5L）：</strong>付属カップを使い、本体上部の給水口から水を5L注ぎます（満水になると「ピピピッ♪」と鳴ります）。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">4</span>
+          <div class="step-body" data-i18n="dwStep4"><strong>運転開始：</strong><span class="jp-key">電源</span> ▶ <span class="jp-key">コース</span> ▶ <span class="jp-key gold">スタート</span> の順に押します。</div>
+        </div>
+      </div>
+
+      <div class="photo-grid">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box light-bg"><img src="assets/appliances/water_cup.jpg" alt="Water Cup" width="421" height="414" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="dwCapCup">付属給水カップ</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box cover"><img src="assets/appliances/water_port.jpg" alt="Water Port" width="960" height="422" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="dwCapPort">上部の給水口</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box light-bg"><img src="assets/appliances/dishwasher_btn.jpg" alt="Dishwasher Control Buttons" width="960" height="540" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="dwCapBtn">操作パネル</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+      <div class="alert warn" style="margin-bottom:0;" data-i18n="dwFireWarn"><strong>⚠️ 設置場所注意：</strong>コンロの火に近づけないでください。</div>
+    </section>
+
+    <!-- 7. Microwave Oven -->
+    <section id="microwave" class="app-card" data-app-sec="microwave">
+      <div class="app-head">
+        <div class="app-head-left">
+          <div class="app-ico">🍱</div>
+          <div>
+            <h2 class="app-title" data-i18n="mwTitle">オーブンレンジ</h2>
+          </div>
+        </div>
+        <span class="app-model">YAMAZEN YRP-F181TV</span>
+      </div>
+      <div class="alert danger" data-i18n="mwMetalWarn"><strong>🚫 金属・アルミホイル禁止：</strong>レンジ機能（温め）で金属容器やアルミホイルを使用すると火花・火災の原因になります。絶対に入れないでください。</div>
+
+      <div class="photo-grid" style="grid-template-columns: minmax(0, 360px);">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box light-bg"><img src="assets/appliances/microwave.jpg" alt="YAMAZEN Microwave Oven" width="960" height="650" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span>YAMAZEN YRP-F181TV</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="two-col-info">
+        <div class="sub-box">
+          <div class="sub-box-title" data-i18n="mwWarmTitle">♨️ レンジ（温め）</div>
+          <p data-i18n="mwWarmDesc">食品を庫内の中央に置き、<span class="jp-key gold">スタート / あたため</span> を押すだけで自動温めできます。手動の場合は <span class="jp-key">レンジ / 出力切替</span> を押し、ダイヤルでワット数・時間を合わせてスタート。</p>
+        </div>
+        <div class="sub-box">
+          <div class="sub-box-title" data-i18n="mwOvenTitle">🍞 オーブン・トースト</div>
+          <p data-i18n="mwOvenDesc"><span class="jp-key">オートメニュー</span> を押し、ダイヤルでメニュー（トースト等）を選んでスタート（※途中でブザーが鳴ったら裏返してください）。使用中は本体が熱くなるためご注意ください。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Rice Cooker -->
+    <section id="ricecooker" class="app-card" data-app-sec="ricecooker">
+      <div class="app-head">
+        <div class="app-head-left">
+          <div class="app-ico">🍚</div>
+          <div>
+            <h2 class="app-title" data-i18n="rcTitle">炊飯器（3合炊き）</h2>
+          </div>
+        </div>
+        <span class="app-model">IRIS OHYAMA RC-MSA30</span>
+      </div>
+      <div class="photo-grid" style="grid-template-columns: minmax(0, 300px);">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box light-bg"><img src="assets/appliances/rice_cooker.jpg" alt="IRIS OHYAMA Rice Cooker" width="817" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span>IRIS OHYAMA RC-MSA30</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+      <div class="steps">
+        <div class="step-row">
+          <span class="step-num">1</span>
+          <div class="step-body" data-i18n="rcStep1">お米を研いで目盛りまで水を入れ、内釜をセットしてふたをカチッと閉めます。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">2</span>
+          <div class="step-body" data-i18n="rcStep2"><span class="jp-key">選択</span> ボタンで炊きたいコース（「白米」など）に合わせます。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">3</span>
+          <div class="step-body" data-i18n="rcStep3"><span class="jp-key gold">炊飯</span> を押して開始（取り消しは <span class="jp-key">保温 / 取消</span>）。使用後は内釜と内ぶたを軽く洗ってください。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Kitchenware & Storage -->
+    <section id="kitchenware" class="app-card" data-app-sec="kitchenware">
+      <div class="app-head">
+        <div class="app-head-left">
+          <div class="app-ico">🍳</div>
+          <div>
+            <h2 class="app-title" data-i18n="kwTitle">調理器具・食器の収納 &amp; 片付けのお願い</h2>
+          </div>
+        </div>
+        <span class="app-model" data-i18n="kwModel">キッチンガイド</span>
+      </div>
+      <div class="alert info" data-i18n="kwLeaveNote"><strong>🍽️ 使用後の片付けについて：</strong>ご使用になった調理器具や食器は、<strong>軽くすすいで写真のように水切りラックの上へ置くだけでOK</strong>です（収納は清掃時にホストが行います）。</div>
+
+      <div class="photo-grid" style="grid-template-columns: minmax(0, 260px);">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box cover"><img src="assets/appliances/dishes_placement.jpg" alt="Dish Drying Rack Placement" width="720" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="kwCapLeave">使用後は水切りラックの上へ</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="photo-grid two-col">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box cover"><img src="assets/appliances/kitchen_top.jpg" alt="Kitchen Drawer" width="720" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="kwCapTop">引き出し（カトラリー等）</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box cover"><img src="assets/appliances/kitchen_middle.jpg" alt="Under Sink Storage" width="720" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="kwCapMid">シンク下（食器・ボウル）</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box cover"><img src="assets/appliances/kitchen_left.jpg" alt="Under Stove Storage" width="720" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="kwCapLeft">コンロ下（鍋・フライパン）</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box cover"><img src="assets/appliances/kitchen_right.jpg" alt="Under Sink Right Storage" width="720" height="960" loading="eager" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="kwCapRight">シンク下（右）</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-foot">
+    <a href="index.html#manual" class="foot-back" data-i18n="btnBackFooter">← 宿泊ガイドに戻る</a>
+    <div>© フォルモント住之江 101 / Vollmond Suminoe 101</div>
+  </footer>
+
+  <!-- Lightbox Modal for Enlarged Appliance Photos -->
+  <div id="lightbox" class="lightbox" onclick="if(event.target===this)closeLightbox()">
+    <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="">
+    <div id="lightboxCap" class="lightbox-cap"></div>
+    <button type="button" class="lightbox-close" onclick="closeLightbox()" data-i18n="btnClose">✕ 閉じる</button>
+  </div>
+
+  <script>
+    if (window.self !== window.top) {
+      document.body.classList.add('in-iframe');
+    }
+
+    const i18nApp = {
+      ja: {
+        btnBack: "← ガイドに戻る",
+        btnBackFooter: "← 宿泊ガイドに戻る",
+        topTitle: "家電・キッチン操作ガイド",
+        jAc: "❄️ エアコン",
+        jHotwater: "🚿 給湯器",
+        jWasher: "👕 洗濯乾燥機",
+        jDehumidifier: "💧 除湿機",
+        jTv: "📺 テレビ",
+        jDishwasher: "✨ 食洗機",
+        jMicrowave: "🍱 レンジ",
+        jRicecooker: "🍚 炊飯器",
+        jKitchen: "🍳 食器・収納",
+        introBadge: "Vollmond Suminoe 101 公式マニュアル",
+        introTitle: "📖 写真付き 家電・キッチン操作ガイド",
+        introDesc: "上のアイコンから知りたい家電へすぐ移動できます。各写真はタップすると大きく拡大表示できます。",
+        tapZoom: "🔍 拡大",
+        btnClose: "✕ 閉じる",
+        acTitle: "エアコン",
+        acStep1: "冷やすときは <span class=\"jp-key cool\">冷房</span>、温めるときは <span class=\"jp-key heat\">暖房</span> ボタンを押します。",
+        acStep2: "温度調節は <span class=\"jp-key\">温度 / 室温 ∧ ∨</span> ボタンで調整します。",
+        acStep3: "消すときは <span class=\"jp-key\">停止</span> ボタンを押してください。（※運転中は窓を閉め、外出時はOFFにご協力ください）",
+        hwTitle: "給湯器（お湯・お風呂）",
+        hwModel: "キッチン・浴室パネル",
+        hwStep1: "<span class=\"jp-key\">運転</span> ボタンを押して電源を入れ、<span class=\"jp-key\">給湯 ∧ ∨</span> でお湯の温度を調節します。",
+        hwStep2: "浴槽にお湯を張るときは、栓を閉めてから <span class=\"jp-key gold\">自動</span> を押します。温め直しは <span class=\"jp-key\">おいだき</span> を押してください。",
+        hwCapKitchen: "キッチンパネル",
+        hwCapBath: "浴室パネル",
+        hwWarn: "<strong>⚠️ 空焚き厳禁：</strong>浴槽にお湯が入っていない状態で「おいだき」を押さないでください。",
+        fireWarn: "<strong>🔥 火災防止のお願い：</strong>ヘアアイロンや調理家電は使用後、必ずコンセントを抜いてください。",
+        washTitle: "洗濯乾燥機 &amp; 洗濯物の干し方",
+        washCapWarn: "<strong>⚠️ 乾燥容量の注意：</strong>洗濯は8kgまでですが、<strong>乾燥は4.5kg（半分以下）</strong>までです。詰め込みすぎると乾かずシワや故障の原因になります。",
+        washCapBody: "洗濯機本体",
+        washCapPanel: "操作パネル",
+        washStep1: "洗濯物を入れ、<strong>ふたを開けたまま</strong> <span class=\"jp-key\">入</span>（電源ON）を押します。",
+        washStep2: "コースを選びます：<span class=\"jp-key gold\">洗乾</span>（洗濯〜乾燥） または <span class=\"jp-key\">洗濯</span>（洗濯のみ）。",
+        washStep3: "<span class=\"jp-key gold\">スタート</span> を押します。",
+        washStep4: "洗剤量が表示されたら洗剤・柔軟剤を入れ、<strong>内ふた・外ふたを確実に閉めます</strong>。",
+        washPodWarn: "<strong>⚠️ ジェルボール等について：</strong>ジェルボール洗剤は投入口には入れず、<strong>直接洗濯槽の中</strong>へ入れてください。また洗剤・柔軟剤の入れすぎは水漏れの原因になるため、上限線（MAX）を守ってください。",
+        washCapDet: "洗剤・漂白剤トレイ（手前に引く）",
+        washCapSoft: "柔軟剤ケース（MAX線まで）",
+        washNoDryTitle: "🚫 乾燥NGの衣類",
+        washNoDryDesc: "ウール・シルク・革・レースなど熱に弱い衣類は縮むため、乾燥機に入れず部屋干しまたは浴室乾燥をご利用ください。",
+        washStandTitle: "🧺 部屋干し・浴室乾燥のご案内",
+        washStandDesc: "浴室乾燥のほか、<strong>ウォークインクローゼット内</strong>に物干しスタンド・ピンチハンガー・除湿機・サーキュレーターをご用意しています。",
+        washCapStand: "ウォークインクローゼット内（物干し一式）",
+        dehTitle: "除湿機（部屋干し・湿気対策）",
+        dehCapBody: "本体",
+        dehCapPanel: "操作パネル",
+        dehStep1: "<strong>上部のフラップ（羽）を手で開けて</strong>から、<span class=\"jp-key\">電源</span> ボタンを押します。",
+        dehStep2: "洗濯物を乾かすときは <span class=\"jp-key\">モード（田マーク）</span> を押し、「衣類乾燥」ランプを点灯させます。",
+        dehStep3: "「満水」ランプが点灯して止まったら、本体下部のタンクを引き出して水を捨ててください。",
+        tvTitle: "スマートテレビ",
+        tvStep1: "リモコンの <span class=\"jp-key\">電源</span> を入れ、見たい動画アプリの専用ボタンを押すか <span class=\"jp-key\">🏠 ホーム</span> からアプリを選びます。",
+        tvStep2: "スマホ画面の共有（Apple AirPlay / キャスト機能）にも対応しています。",
+        tvWarn: "<strong>⚠️ 退室前のログアウト必須：</strong>Netflix・YouTube・Prime Video等にご自身のアカウントでログインされた場合は、個人情報保護のため退室前に必ずログアウトしてください。",
+        dwTitle: "食洗機（タンク式）",
+        dwSoapWarn: "<strong>🚫 食洗機専用洗剤のみ使用！</strong>一般の食器用液体洗剤を入れると泡が溢れて故障の原因になります。必ず専用の食洗機洗剤のみをご使用ください。",
+        dwCapBody: "食洗機本体",
+        dwCapDet: "扉内側の洗剤くぼみ",
+        dwStep1: "<strong>排水ホース確認：</strong>ホースの先端がシンク（流し台）に入っていることを確認します。",
+        dwStep2: "<strong>専用洗剤を入れる：</strong>専用洗剤（約6g / 1個）を扉内側のくぼみに直接入れます。",
+        dwStep3: "<strong>給水（5L）：</strong>付属カップを使い、本体上部の給水口から水を5L注ぎます（満水になると「ピピピッ♪」と鳴ります）。",
+        dwStep4: "<strong>運転開始：</strong><span class=\"jp-key\">電源</span> ▶ <span class=\"jp-key\">コース</span> ▶ <span class=\"jp-key gold\">スタート</span> の順に押します。",
+        dwCapCup: "付属給水カップ",
+        dwCapPort: "上部の給水口",
+        dwCapBtn: "操作パネル",
+        dwFireWarn: "<strong>⚠️ 設置場所注意：</strong>コンロの火に近づけないでください。",
+        mwTitle: "オーブンレンジ",
+        mwMetalWarn: "<strong>🚫 金属・アルミホイル禁止：</strong>レンジ機能（温め）で金属容器やアルミホイルを使用すると火花・火災の原因になります。絶対に入れないでください。",
+        mwWarmTitle: "♨️ レンジ（温め）",
+        mwWarmDesc: "食品を庫内の中央に置き、<span class=\"jp-key gold\">スタート / あたため</span> を押すだけで自動温めできます。手動の場合は <span class=\"jp-key\">レンジ / 出力切替</span> を押し、ダイヤルでワット数・時間を合わせてスタート。",
+        mwOvenTitle: "🍞 オーブン・トースト",
+        mwOvenDesc: "<span class=\"jp-key\">オートメニュー</span> を押し、ダイヤルでメニュー（トースト等）を選んでスタート（※途中でブザーが鳴ったら裏返してください）。使用中は本体が熱くなるためご注意ください。",
+        rcTitle: "炊飯器（3合炊き）",
+        rcStep1: "お米を研いで目盛りまで水を入れ、内釜をセットしてふたをカチッと閉めます。",
+        rcStep2: "<span class=\"jp-key\">選択</span> ボタンで炊きたいコース（「白米」など）に合わせます。",
+        rcStep3: "<span class=\"jp-key gold\">炊飯</span> を押して開始（取り消しは <span class=\"jp-key\">保温 / 取消</span>）。使用後は内釜と内ぶたを軽く洗ってください。",
+        kwTitle: "調理器具・食器の収納 &amp; 片付けのお願い",
+        kwModel: "キッチンガイド",
+        kwLeaveNote: "<strong>🍽️ 使用後の片付けについて：</strong>ご使用になった調理器具や食器は、<strong>軽くすすいで写真のように水切りラックの上へ置くだけでOK</strong>です（収納は清掃時にホストが行います）。",
+        kwCapLeave: "使用後は水切りラックの上へ",
+        kwCapTop: "引き出し（カトラリー等）",
+        kwCapMid: "シンク下（食器・ボウル）",
+        kwCapLeft: "コンロ下（鍋・フライパン）",
+        kwCapRight: "シンク下（右）"
+      },
+      en: {
+        btnBack: "← Back to Guide",
+        btnBackFooter: "← Back to Guest Guide",
+        topTitle: "Appliances & Kitchen Manual",
+        jAc: "❄️ AC",
+        jHotwater: "🚿 Hot Water",
+        jWasher: "👕 Washer",
+        jDehumidifier: "💧 Dehumidifier",
+        jTv: "📺 TV",
+        jDishwasher: "✨ Dishwasher",
+        jMicrowave: "🍱 Microwave",
+        jRicecooker: "🍚 Rice Cooker",
+        jKitchen: "🍳 Kitchenware",
+        introBadge: "Vollmond Suminoe 101 Official Manual",
+        introTitle: "📖 Photo Guide: Appliances & Kitchen",
+        introDesc: "Tap any icon above to jump straight to an appliance. Tap any photo to enlarge it.",
+        tapZoom: "🔍 Zoom",
+        btnClose: "✕ Close",
+        acTitle: "Air Conditioner",
+        acStep1: "Press <span class=\"jp-key cool\">冷房 (Blue)</span> for COOL, or <span class=\"jp-key heat\">暖房 (Red/Orange)</span> for HEAT.",
+        acStep2: "Adjust temperature with <span class=\"jp-key\">温度 / 室温 ∧ ∨</span>.",
+        acStep3: "Press <span class=\"jp-key\">停止</span> to turn OFF. (Please keep windows closed while running and turn OFF when leaving.)",
+        hwTitle: "Hot Water & Bath Panel",
+        hwModel: "Kitchen / Bath Panels",
+        hwStep1: "Press <span class=\"jp-key\">運転 (Power)</span> to turn ON and adjust water temperature with <span class=\"jp-key\">給湯 ∧ ∨</span>.",
+        hwStep2: "To fill the tub automatically, close the drain plug and press <span class=\"jp-key gold\">自動 (Auto)</span>. Press <span class=\"jp-key\">おいだき</span> to reheat bath water.",
+        hwCapKitchen: "Kitchen Panel",
+        hwCapBath: "Bathroom Panel",
+        hwWarn: "<strong>⚠️ Never Heat Empty Tub:</strong> Do NOT press おいだき (Reheat) when there is no water in the bathtub.",
+        fireWarn: "<strong>🔥 Fire Safety:</strong> Always unplug hair irons and small appliances immediately after use.",
+        washTitle: "Washer & Dryer / Laundry Drying",
+        washCapWarn: "<strong>⚠️ Drying Capacity Limit:</strong> Washing holds up to 8kg, but <strong>drying is limited to 4.5kg (under half full)</strong>. Overloading prevents drying and causes wrinkles.",
+        washCapBody: "Washer Body",
+        washCapPanel: "Control Panel",
+        washStep1: "Put laundry inside, keep the <strong>lid OPEN</strong>, and press <span class=\"jp-key\">入</span> (Power ON).",
+        washStep2: "Choose mode: <span class=\"jp-key gold\">洗乾</span> (Wash &amp; Dry) or <span class=\"jp-key\">洗濯</span> (Wash Only).",
+        washStep3: "Press <span class=\"jp-key gold\">スタート</span> (Start).",
+        washStep4: "When detergent amount appears, add detergent/softener and <strong>close both inner and outer lids firmly</strong>.",
+        washPodWarn: "<strong>⚠️ Gel Ball Pods:</strong> Put detergent pods <strong>directly into the washing drum</strong>, NOT in the dispenser tray. Do not exceed the MAX line to avoid leaks.",
+        washCapDet: "Detergent Tray (Pull forward)",
+        washCapSoft: "Softener Case (Up to MAX line)",
+        washNoDryTitle: "🚫 Do Not Tumble Dry",
+        washNoDryDesc: "Do not dry wool, silk, leather, lace, or heat-sensitive fabrics (they may shrink). Use air-drying or the bathroom dryer instead.",
+        washStandTitle: "🧺 Air-Drying & Bathroom Dryer",
+        washStandDesc: "In addition to the bathroom dryer, a <strong>folding drying stand, pinch hanger, dehumidifier, and circulator fan</strong> are in the <strong>walk-in closet</strong>.",
+        washCapStand: "Walk-in Closet (Drying Set)",
+        dehTitle: "Dehumidifier (Indoor Drying)",
+        dehCapBody: "Main Unit",
+        dehCapPanel: "Control Panel",
+        dehStep1: "<strong>Open the top air flap by hand first</strong>, then press <span class=\"jp-key\">電源</span> (Power).",
+        dehStep2: "For drying laundry, press <span class=\"jp-key\">モード (4-square icon)</span> until the 衣類乾燥 (Laundry) light turns on.",
+        dehStep3: "If the 満水 (Full Tank) light blinks and stops, pull out the bottom water tank and empty it.",
+        tvTitle: "Smart TV",
+        tvStep1: "Press <span class=\"jp-key\">電源 (Power)</span>, then press a direct streaming app button or <span class=\"jp-key\">🏠 Home</span>.",
+        tvStep2: "Supports smartphone screen mirroring via Apple AirPlay and Cast.",
+        tvWarn: "<strong>⚠️ Log Out Before Check-out:</strong> If you sign in to Netflix, YouTube, Prime Video, etc., please be sure to log out before leaving.",
+        dwTitle: "Countertop Dishwasher",
+        dwSoapWarn: "<strong>🚫 Dishwasher Detergent ONLY!</strong> Never use regular liquid dish soap — excessive suds will overflow and damage the machine.",
+        dwCapBody: "Dishwasher Unit",
+        dwCapDet: "Detergent Slot (Inner Door)",
+        dwStep1: "<strong>Check Drain Hose:</strong> Make sure the end of the drain hose is placed inside the kitchen sink.",
+        dwStep2: "<strong>Add Dishwasher Detergent:</strong> Place ~6g (or 1 tablet) into the recess on the inside of the door.",
+        dwStep3: "<strong>Pour 5L Water:</strong> Use the included cup to pour 5L into the top hole until it beeps (full).",
+        dwStep4: "<strong>Start:</strong> Press <span class=\"jp-key\">電源 (Power)</span> ▶ <span class=\"jp-key\">コース (Mode)</span> ▶ <span class=\"jp-key gold\">スタート (Start)</span>.",
+        dwCapCup: "Measuring Cup",
+        dwCapPort: "Top Water Inlet",
+        dwCapBtn: "Control Buttons",
+        dwFireWarn: "<strong>⚠️ Heat Caution:</strong> Keep the dishwasher away from stove flames.",
+        mwTitle: "Microwave Oven",
+        mwMetalWarn: "<strong>🚫 NO METAL OR FOIL:</strong> Never place metal dishes or aluminum foil inside during Microwave mode — it causes sparks and fire!",
+        mwWarmTitle: "♨️ Microwave (Reheat)",
+        mwWarmDesc: "Place food in the center and simply press <span class=\"jp-key gold\">スタート / あたため</span> for auto warm. For manual mode, press <span class=\"jp-key\">レンジ / 出力切替</span>, turn the dial for wattage/time, and press Start.",
+        mwOvenTitle: "🍞 Oven &amp; Toast",
+        mwOvenDesc: "Press <span class=\"jp-key\">オートメニュー</span>, choose a menu (e.g., Toast) with the dial, and press Start (flip food when it beeps). The exterior gets very hot during oven use.",
+        rcTitle: "Rice Cooker (3-Cup)",
+        rcStep1: "Rinse rice, add water up to the inner scale line, set the pot inside, and close the lid firmly.",
+        rcStep2: "Press <span class=\"jp-key\">選択 (Select)</span> to choose a mode (e.g., 白米 White Rice).",
+        rcStep3: "Press <span class=\"jp-key gold\">炊飯 (Cook)</span> to start (press <span class=\"jp-key\">保温 / 取消</span> to cancel). Please rinse the inner pot and lid after use.",
+        kwTitle: "Kitchenware Storage &amp; Cleanup",
+        kwModel: "Kitchen Guide",
+        kwLeaveNote: "<strong>🍽️ After Cooking / Dining:</strong> Simply <strong>rinse used dishes and utensils and leave them on the drying rack</strong> as shown below — our host/staff will inspect and put them away.",
+        kwCapLeave: "Leave Rinsed Dishes Here",
+        kwCapTop: "Top Drawer (Cutlery)",
+        kwCapMid: "Under Sink (Plates &amp; Bowls)",
+        kwCapLeft: "Under Stove (Pots &amp; Pans)",
+        kwCapRight: "Under Sink (Right)"
+      },
+      zh: {
+        btnBack: "← 返回指南",
+        btnBackFooter: "← 返回住宿指南",
+        topTitle: "家电与厨房操作指南",
+        jAc: "❄️ 空调",
+        jHotwater: "🚿 热水器",
+        jWasher: "👕 洗衣烘干机",
+        jDehumidifier: "💧 除湿机",
+        jTv: "📺 智能电视",
+        jDishwasher: "✨ 洗碗机",
+        jMicrowave: "🍱 微波烤箱",
+        jRicecooker: "🍚 电饭煲",
+        jKitchen: "🍳 餐具收纳",
+        introBadge: "Vollmond Suminoe 101 官方手册",
+        introTitle: "📖 图文版 家电与厨房操作指南",
+        introDesc: "点击上方图标可快速跳转至对应家电。点击任意照片即可放大查看。",
+        tapZoom: "🔍 放大",
+        btnClose: "✕ 关闭",
+        acTitle: "空调",
+        acStep1: "制冷按 <span class=\"jp-key cool\">冷房（蓝）</span>，制热按 <span class=\"jp-key heat\">暖房（红/橙）</span>。",
+        acStep2: "按 <span class=\"jp-key\">温度 / 室温 ∧ ∨</span> 调节温度。",
+        acStep3: "关闭请按 <span class=\"jp-key\">停止</span>。（※开空调时请关闭窗户，外出时请关闭电源）",
+        hwTitle: "热水器（热水与泡澡）",
+        hwModel: "厨房 / 浴室面板",
+        hwStep1: "按 <span class=\"jp-key\">運転（电源）</span> 开启，使用 <span class=\"jp-key\">給湯 ∧ ∨</span> 调节水温。",
+        hwStep2: "放洗澡水时先塞好浴缸塞再按 <span class=\"jp-key gold\">自動</span>；重新加热请按 <span class=\"jp-key\">おいだき</span>。",
+        hwCapKitchen: "厨房控制面板",
+        hwCapBath: "浴室控制面板",
+        hwWarn: "<strong>⚠️ 严禁空烧：</strong>浴缸内无水时切勿按下「おいだき（再加热）」。",
+        fireWarn: "<strong>🔥 防火安全：</strong>使用完卷发棒、直发器等电器后请务必及时拔掉插头。",
+        washTitle: "洗烘一体机 &amp; 衣物晾晒",
+        washCapWarn: "<strong>⚠️ 烘干容量注意：</strong>洗涤最多8kg，但<strong>烘干上限为4.5kg（不到一半）</strong>。装得太满会导致无法烘干或起皱。",
+        washCapBody: "洗衣机外观",
+        washCapPanel: "操作面板",
+        washStep1: "放入衣物，<strong>保持机盖打开</strong>并按下 <span class=\"jp-key\">入</span>（电源开）。",
+        washStep2: "选择模式：<span class=\"jp-key gold\">洗乾</span>（洗+烘） 或 <span class=\"jp-key\">洗濯</span>（仅洗涤）。",
+        washStep3: "按下 <span class=\"jp-key gold\">スタート</span>（开始）。",
+        washStep4: "屏幕显示洗涤剂用量后加入洗衣液/柔顺剂，并<strong>务必关紧内盖与外盖</strong>。",
+        washPodWarn: "<strong>⚠️ 洗衣凝珠注意：</strong>洗衣凝珠请<strong>直接投入洗衣桶内</strong>，切勿放入洗涤剂槽。洗涤剂请勿超过上限线（MAX），以免漏水。",
+        washCapDet: "洗涤剂托盘（向外拉出）",
+        washCapSoft: "柔顺剂槽（勿超MAX线）",
+        washNoDryTitle: "🚫 不可烘干的衣物",
+        washNoDryDesc: "羊毛、丝绸、皮革、蕾丝等不耐热衣物易缩水变形，请勿烘干，改用晾衣架或浴室烘干功能。",
+        washStandTitle: "🧺 室内晾晒与浴室烘干",
+        washStandDesc: "除浴室烘干外，<strong>步入式衣帽间</strong>内还备有折叠晾衣架、夹子衣架、除湿机与循环扇，欢迎自由使用。",
+        washCapStand: "步入式衣帽间（晾衣用品）",
+        dehTitle: "除湿机（室内干衣・除湿）",
+        dehCapBody: "主机外观",
+        dehCapPanel: "操作面板",
+        dehStep1: "先<strong>用手打开顶部导风板</strong>，再按 <span class=\"jp-key\">電源</span> 键开机。",
+        dehStep2: "烘干衣物时按 <span class=\"jp-key\">モード（田字键）</span>，点亮「衣類乾燥」指示灯。",
+        dehStep3: "若「満水」灯亮起并停机，请拉出底部水箱倒水。",
+        tvTitle: "智能电视",
+        tvStep1: "按遥控器 <span class=\"jp-key\">電源</span> 开机，可按直达应用键或 <span class=\"jp-key\">🏠 主页</span> 选择视频应用。",
+        tvStep2: "支持手机投屏（Apple AirPlay / Cast 投屏功能）。",
+        tvWarn: "<strong>⚠️ 退房前务必退出账号：</strong>若登录了 Netflix、YouTube、Prime Video 等个人账号，为保护隐私退房前请务必退出登录。",
+        dwTitle: "台式洗碗机（水箱式）",
+        dwSoapWarn: "<strong>🚫 仅限洗碗机专用洗涤剂！</strong>使用普通手洗洗洁精会导致泡沫溢出并损坏机器。",
+        dwCapBody: "洗碗机本体",
+        dwCapDet: "门内侧洗涤剂凹槽",
+        dwStep1: "<strong>确认排水管：</strong>确保排水软管末端已放入厨房水槽内。",
+        dwStep2: "<strong>放入专用洗涤剂：</strong>将约6g（或1粒）洗碗机专用洗剂直接放入门内侧凹槽。",
+        dwStep3: "<strong>加水5L：</strong>用附带水杯从顶部加水口倒入5L水，水满时会发出蜂鸣提示音。",
+        dwStep4: "<strong>开始运行：</strong>依次按下 <span class=\"jp-key\">電源</span> ▶ <span class=\"jp-key\">コース（模式）</span> ▶ <span class=\"jp-key gold\">スタート（开始）</span>。",
+        dwCapCup: "附带加水杯",
+        dwCapPort: "顶部加水口",
+        dwCapBtn: "操作按键",
+        dwFireWarn: "<strong>⚠️ 远离明火：</strong>请勿让洗碗机靠近燃气灶火焰。",
+        mwTitle: "微波烤箱",
+        mwMetalWarn: "<strong>🚫 严禁放入金属或铝箔：</strong>微波加热模式下放入金属器皿或铝箔纸会引起火花甚至火灾！",
+        mwWarmTitle: "♨️ 微波加热",
+        mwWarmDesc: "将食物放在中央，直接按 <span class=\"jp-key gold\">スタート / あたため</span> 即可自动加热。手动模式请按 <span class=\"jp-key\">レンジ / 出力切替</span>，旋转旋钮设功率和时间后开始。",
+        mwOvenTitle: "🍞 烤箱 / 烤面包",
+        mwOvenDesc: "按 <span class=\"jp-key\">オートメニュー</span>，旋转旋钮选择菜单后按开始（※中途听到提示音请翻面）。烤箱工作时机身发烫请勿触碰。",
+        rcTitle: "电饭煲（3合容量）",
+        rcStep1: "淘米并加水至对应刻度线，放好内锅并扣紧锅盖。",
+        rcStep2: "按 <span class=\"jp-key\">選択</span> 键选择煮饭模式（如「白米」）。",
+        rcStep3: "按 <span class=\"jp-key gold\">炊飯</span> 开始煮饭（取消请按 <span class=\"jp-key\">保温 / 取消</span>）。使用后请清洗内锅与内盖。",
+        kwTitle: "厨具餐具收纳 &amp; 清理说明",
+        kwModel: "厨房指南",
+        kwLeaveNote: "<strong>🍽️ 使用后的清理：</strong>用过的厨具和餐具只需<strong>简单冲洗后如图所示放在沥水架上即可</strong>，后续收纳由房东在清扫时统一整理。",
+        kwCapLeave: "冲洗后置于沥水架上",
+        kwCapTop: "顶层抽屉（餐具刀叉）",
+        kwCapMid: "水槽下（碗盘）",
+        kwCapLeft: "灶台下（锅具）",
+        kwCapRight: "水槽下（右侧）"
+      },
+      ko: {
+        btnBack: "← 가이드로 돌아가기",
+        btnBackFooter: "← 숙박 가이드로 돌아가기",
+        topTitle: "가전·주방 사용 가이드",
+        jAc: "❄️ 에어컨",
+        jHotwater: "🚿 보일러",
+        jWasher: "👕 세탁건조기",
+        jDehumidifier: "💧 제습기",
+        jTv: "📺 TV",
+        jDishwasher: "✨ 식기세척기",
+        jMicrowave: "🍱 전자레인지",
+        jRicecooker: "🍚 전기밥솥",
+        jKitchen: "🍳 식기·수납",
+        introBadge: "Vollmond Suminoe 101 공식 매뉴얼",
+        introTitle: "📖 사진으로 보는 가전·주방 사용 가이드",
+        introDesc: "위 아이콘을 누르면 원하는 가전으로 바로 이동합니다. 각 사진을 탭하면 크게 확대해서 볼 수 있습니다.",
+        tapZoom: "🔍 확대",
+        btnClose: "✕ 닫기",
+        acTitle: "에어컨",
+        acStep1: "냉방은 <span class=\"jp-key cool\">冷房(파란색)</span>, 난방은 <span class=\"jp-key heat\">暖房(빨간/주황)</span> 버튼을 누릅니다.",
+        acStep2: "온도는 <span class=\"jp-key\">温度 / 室温 ∧ ∨</span> 버튼으로 조절합니다.",
+        acStep3: "끌 때는 <span class=\"jp-key\">停止</span> 버튼을 눌러주세요. (※사용 중 창문을 닫고 외출 시 전원을 꺼주세요)",
+        hwTitle: "보일러 (온수·목욕)",
+        hwModel: "주방 / 욕실 패널",
+        hwStep1: "<span class=\"jp-key\">運転(전원)</span>을 켜고 <span class=\"jp-key\">給湯 ∧ ∨</span>로 온수 온도를 조절합니다.",
+        hwStep2: "욕조에 물을 받을 때는 마개를 닫고 <span class=\"jp-key gold\">自動</span>을 누릅니다. 재가열은 <span class=\"jp-key\">おいだき</span>를 눌러주세요.",
+        hwCapKitchen: "주방 패널",
+        hwCapBath: "욕실 패널",
+        hwWarn: "<strong>⚠️ 빈 욕조 가열 금지:</strong> 욕조에 물이 없는 상태에서 「おいだき(재가열)」를 누르지 마세요.",
+        fireWarn: "<strong>🔥 화재 예방:</strong> 고데기 등 전열기구는 사용 후 반드시 콘센트를 뽑아주세요.",
+        washTitle: "세탁 건조기 &amp; 빨래 건조 안내",
+        washCapWarn: "<strong>⚠️ 건조 용량 주의:</strong> 세탁은 8kg까지 가능하지만 <strong>건조는 4.5kg(절반 이하)</strong>까지만 가능합니다. 과다 투입 시 마르지 않거나 주름이 생깁니다.",
+        washCapBody: "세탁기 본체",
+        washCapPanel: "조작 패널",
+        washStep1: "세탁물을 넣고 <strong>뚜껑을 연 상태</strong>에서 <span class=\"jp-key\">入</span>(전원 ON)을 누릅니다.",
+        washStep2: "코스를 선택합니다: <span class=\"jp-key gold\">洗乾</span>(세탁+건조) 또는 <span class=\"jp-key\">洗濯</span>(세탁만).",
+        washStep3: "<span class=\"jp-key gold\">スタート</span>(시작) 버튼을 누릅니다.",
+        washStep4: "세제량이 표시되면 세제·유연제를 넣고 <strong>안뚜껑과 겉뚜껑을 확실히 닫아주세요</strong>.",
+        washPodWarn: "<strong>⚠️ 캡슐형 세제 주의:</strong> 캡슐 세제는 투입구가 아닌 <strong>세탁조 안에 직접</strong> 넣어주세요. 누수 방지를 위해 적정량(MAX 선 이하)만 사용해 주세요.",
+        washCapDet: "세제·표백제 트레이 (앞으로 당김)",
+        washCapSoft: "섬유유연제 투입구 (MAX 선까지)",
+        washNoDryTitle: "🚫 건조 불가 의류",
+        washNoDryDesc: "울·실크·가죽·레이스 등 열에 약한 옷은 줄어들 수 있으므로 건조기 대신 실내 건조나 욕실 건조기를 이용해 주세요.",
+        washStandTitle: "🧺 실내 건조 &amp; 욕실 건조기",
+        washStandDesc: "욕실 건조기 외에도 <strong>워크인 클로젯</strong> 안에 빨래 건조대·집게 행거·제습기·서큘레이터가 준비되어 있습니다.",
+        washCapStand: "워크인 클로젯 (건조 용품 일체)",
+        dehTitle: "제습기 (실내 건조·습기 제거)",
+        dehCapBody: "본체",
+        dehCapPanel: "조작 패널",
+        dehStep1: "<strong>상단 플랩(날개)을 손으로 먼저 연 뒤</strong> <span class=\"jp-key\">電源</span> 버튼을 누릅니다.",
+        dehStep2: "빨래 건조 시 <span class=\"jp-key\">モード(네모 4개)</span>를 눌러 「衣類乾燥(의류 건조)」에 불이 들어오게 합니다.",
+        dehStep3: "「満水(만수)」 표시등이 켜지며 멈추면 하단 물통을 빼서 물을 비워주세요.",
+        tvTitle: "스마트 TV",
+        tvStep1: "리모컨 <span class=\"jp-key\">電源</span>을 켜고 전용 앱 버튼 또는 <span class=\"jp-key\">🏠 홈</span> 버튼에서 원하는 앱을 선택합니다.",
+        tvStep2: "스마트폰 화면 공유(Apple AirPlay / 캐스트) 기능도 지원합니다.",
+        tvWarn: "<strong>⚠️ 퇴실 전 로그아웃 필수:</strong> Netflix·YouTube·Prime Video 등에 개인 계정으로 로그인하셨다면 퇴실 전 반드시 로그아웃해 주세요.",
+        dwTitle: "식기세척기 (물탱크식)",
+        dwSoapWarn: "<strong>🚫 식기세척기 전용 세제만 사용!</strong> 일반 주방 세제를 넣으면 거품이 넘쳐 고장의 원인이 됩니다.",
+        dwCapBody: "식기세척기 본체",
+        dwCapDet: "문 안쪽 세제 투입 홈",
+        dwStep1: "<strong>배수 호스 확인:</strong> 배수 호스 끝이 싱크대 안에 들어가 있는지 확인합니다.",
+        dwStep2: "<strong>전용 세제 투입:</strong> 전용 세제(약 6g / 1개)를 문 안쪽 홈에 직접 넣습니다.",
+        dwStep3: "<strong>물 채우기(5L):</strong> 동봉된 컵으로 상단 급수구에 물 5L를 붓습니다(만수 시 삐삐삐 알림음).",
+        dwStep4: "<strong>작동 시작:</strong> <span class=\"jp-key\">電源(전원)</span> ▶ <span class=\"jp-key\">コース(코스)</span> ▶ <span class=\"jp-key gold\">スタート(시작)</span> 순으로 누릅니다.",
+        dwCapCup: "전용 급수 컵",
+        dwCapPort: "상단 급수구",
+        dwCapBtn: "조작 버튼",
+        dwFireWarn: "<strong>⚠️ 화기 주의:</strong> 가스레인지 불 가까이 두지 마세요.",
+        mwTitle: "오븐 전자레인지",
+        mwMetalWarn: "<strong>🚫 금속·알루미늄 호일 절대 금지:</strong> 전자레인지 데우기 모드에서 금속이나 호일을 넣으면 불꽃·화재의 원인이 됩니다.",
+        mwWarmTitle: "♨️ 전자레인지 (데우기)",
+        mwWarmDesc: "음식을 중앙에 놓고 <span class=\"jp-key gold\">スタート / あたため</span>만 누르면 자동 데우기가 됩니다. 수동 설정은 <span class=\"jp-key\">レンジ / 出力切替</span> 후 다이얼로 시간 설정.",
+        mwOvenTitle: "🍞 오븐·토스트",
+        mwOvenDesc: "<span class=\"jp-key\">オートメニュー</span>를 눌러 다이얼로 메뉴 선택 후 시작(※중간 알림음이 울리면 뒤집어주세요). 사용 중 본체가 매우 뜨거우니 주의하세요.",
+        rcTitle: "전기밥솥 (3인용)",
+        rcStep1: "쌀을 씻어 눈금에 맞춰 물을 넣고 내솥을 장착한 뒤 뚜껑을 딸깍 닫습니다.",
+        rcStep2: "<span class=\"jp-key\">選択</span> 버튼으로 원하는 코스(「白米」 백미 등)를 선택합니다.",
+        rcStep3: "<span class=\"jp-key gold\">炊飯</span>을 눌러 취사 시작(취소는 <span class=\"jp-key\">保温 / 取消</span>). 사용 후 내솥과 속뚜껑을 씻어주세요.",
+        kwTitle: "조리기구·식기 수납 &amp; 정리 안내",
+        kwModel: "주방 가이드",
+        kwLeaveNote: "<strong>🍽️ 사용 후 정리 방법:</strong> 사용하신 조리기구와 식기는 <strong>가볍게 헹구어 사진처럼 식기 건조대 위에 올려두시면 됩니다</strong> (정리·수납은 호스트가 확인 후 진행합니다).",
+        kwCapLeave: "헹군 후 건조대 위에 올려주세요",
+        kwCapTop: "서랍 (수저·커트러리)",
+        kwCapMid: "싱크대 아래 (그릇·볼)",
+        kwCapLeft: "가스레인지 아래 (냄비·프라이팬)",
+        kwCapRight: "싱크대 아래 (오른쪽)"
+      }
+    };
+
+    let currentLang = 'ja';
+
+    function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get('lang');
+      let saved = '';
+      try { saved = localStorage.getItem('vollmond_lang') || ''; } catch (e) {}
+      if (qLang && i18nApp[qLang]) {
+        setLang(qLang);
+      } else if (saved && i18nApp[saved]) {
+        setLang(saved);
+      } else {
+        setLang('ja');
+      }
+    }
+
+    function setLang(lang) {
+      if (!i18nApp[lang]) lang = 'ja';
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('vollmond_lang', lang); } catch (e) {}
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      const dict = i18nApp[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+    }
+
+    function openLightbox(tile) {
+      const img = tile.querySelector('img');
+      const cap = tile.querySelector('.photo-cap span:first-child');
+      if (!img) return;
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightboxCap').textContent = cap ? cap.textContent : '';
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Scroll-spy for sticky appliance jump pills (horizontal bar scroll only; never alters vertical scroll)
+    let spyRaf = false;
+    let lastActiveJumpId = '';
+    function updateJumpSpy() {
+      const secs = Array.from(document.querySelectorAll('[data-app-sec]'));
+      if (!secs.length) return;
+      const offset = 140;
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+      const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      let activeId = secs[0].id;
+      if (window.innerHeight + scrollTop >= docH - 24) {
+        activeId = secs[secs.length - 1].id;
+      } else {
+        for (const s of secs) {
+          if (s.getBoundingClientRect().top <= offset) activeId = s.id;
+        }
+      }
+      let activePill = null;
+      document.querySelectorAll('.jump-pill').forEach(p => {
+        const isActive = p.getAttribute('data-jump') === activeId;
+        p.classList.toggle('active', isActive);
+        if (isActive) activePill = p;
+      });
+      if (activePill && activeId !== lastActiveJumpId) {
+        lastActiveJumpId = activeId;
+        const bar = document.querySelector('.jump-bar');
+        if (bar && bar.scrollWidth > bar.clientWidth) {
+          const targetLeft = activePill.offsetLeft - (bar.clientWidth - activePill.offsetWidth) / 2;
+          bar.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!spyRaf) {
+        spyRaf = true;
+        requestAnimationFrame(() => {
+          try { updateJumpSpy(); } finally { spyRaf = false; }
+        });
+      }
+    }, { passive: true });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLang();
+      if (window.location.hash) {
+        const target = document.querySelector(window.location.hash);
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+      }
+      setTimeout(updateJumpSpy, 150);
+    });
+  </script>
+</body>
+</html>

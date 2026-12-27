@@ -542,6 +542,123 @@
       line-height: 1.48;
     }
 
+    .photo-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .photo-pair-item {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .photo-pair-item img {
+      width: 100%;
+      max-width: 100%;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .appliance-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+
+    .appliance-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .appliance-chip:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-light);
+      transform: translateY(-1px);
+    }
+
+    .garbage-box-flex {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .garbage-box-flex img {
+      width: 128px;
+      height: 128px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      flex-shrink: 0;
+    }
+
+    .garbage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .garbage-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .garbage-ico { font-size: 1.4rem; margin-bottom: 4px; }
+    .garbage-lbl { font-size: 0.78rem; font-weight: 700; color: #fff; line-height: 1.3; }
+    .garbage-sub { font-size: 0.7rem; color: var(--text-sub); margin-top: 2px; }
+
+    .pet-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pet-step {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 640px) {
+      .photo-pair { grid-template-columns: 1fr; }
+      .garbage-box-flex { flex-direction: column; align-items: flex-start; }
+      .garbage-box-flex img { width: 100%; max-width: 240px; height: auto; }
+      .garbage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     /* Quick Action Grid */
     .quick-actions {
       display: grid;
@@ -2860,9 +2977,9 @@
       <span class="bnav-icon">🗺️</span>
       <span data-i18n="bnavMap">周辺・路線</span>
     </a>
-    <a href="https://mastor-prog.github.io/house-guide/" target="_blank" rel="noopener noreferrer" class="bnav-item">
+    <a href="appliances.html" target="_blank" rel="noopener noreferrer" class="bnav-item">
       <span class="bnav-icon">📖</span>
-      <span data-i18n="bnavManual">マニュアル</span>
+      <span data-i18n="bnavManual">家電ガイド</span>
     </a>
     <button type="button" class="bnav-item" onclick="toggleMobileMenu()">
       <span class="bnav-icon">☰</span>
@@ -2925,8 +3042,9 @@
           </div>
           <ul class="nav-sublist">
             <li><a href="#wifi" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 3C6.95 3 2.55 5.4 0 9l2.25 3C4.24 9.1 7.89 7 12 7s7.76 2.1 9.75 5L24 9c-2.55-3.6-6.95-6-12-6zm0 6c-3.16 0-6.03 1.34-8.06 3.5L6.19 15.5C7.66 14 9.7 13 12 13s4.34 1 5.81 2.5l2.25-3C18.03 10.34 15.16 9 12 9zm0 6c-1.38 0-2.63.56-3.54 1.46L12 21l3.54-4.54C14.63 15.56 13.38 15 12 15z"/></svg><span data-i18n="navWifi">Wi-Fi &amp; 設備</span></a></li>
-            <li><a href="#manual" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg><span data-i18n="navManualCard">ハウスマニュアル</span></a></li>
+            <li><a href="#manual" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg><span data-i18n="navManualCard">家電・キッチン操作</span></a></li>
             <li><a href="#amenities" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 2h1.5v3l1.5-1.5 1.5 1.5V5H17v6h-5V5zm-5 2h3v2H7V7zm0 4h3v2H7v-2zm0 4h10v2H7v-2z"/></svg><span data-i18n="navAmenities">備品・アメニティ</span></a></li>
+            <li><a href="#garbage" class="nav-link"><svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg><span data-i18n="navGarbage">ゴミの分別・出し方</span></a></li>
             <li><a href="#rules" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg><span data-i18n="navRules">ハウスルール</span></a></li>
             <li><a href="#culture" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93z"/></svg><span data-i18n="navCulture">日本滞在マナー</span></a></li>
           </ul>
@@ -2962,6 +3080,7 @@
         <div class="nav-map-shortcuts">
           <div class="nav-map-shortcuts-lbl" data-i18n="navMapShortcutLabel">🗺️ 専用マップをすぐ開く</div>
           <div class="nav-map-btn-row">
+            <a href="appliances.html" class="nav-map-chip" onclick="toggleMobileMenu(false)" data-i18n="navOpenAppliancesShort">📖 家電ガイド ↗</a>
             <a href="kohama_map.html" class="nav-map-chip" onclick="toggleMobileMenu(false)" data-i18n="navOpenKohamaShort">🏮 商店街マップ ↗</a>
             <a href="route_map.html" class="nav-map-chip" onclick="toggleMobileMenu(false)" data-i18n="navOpenRouteShort">🚃 関西路線図 ↗</a>
           </div>
@@ -2993,9 +3112,9 @@
         </div>
 
         <div class="quick-actions">
-          <a href="https://mastor-prog.github.io/house-guide/" target="_blank" rel="noopener noreferrer" class="action-btn" style="background: linear-gradient(135deg, rgba(212,175,55,0.25), rgba(184,134,11,0.25)); border: 1px solid var(--accent-gold);">
+          <a href="appliances.html" target="_blank" rel="noopener noreferrer" class="action-btn" style="background: linear-gradient(135deg, rgba(212,175,55,0.25), rgba(184,134,11,0.25)); border: 1px solid var(--accent-gold);">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
-            <span data-i18n="quickManual">ハウスマニュアル</span>
+            <span data-i18n="quickManual">家電・キッチン</span>
           </a>
           <a href="#checkin" class="action-btn">
             <svg viewBox="0 0 24 24"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
@@ -3164,6 +3283,10 @@
                 <div style="font-size:0.85rem; color:var(--accent-gold-light);" data-i18n="lblKeyCode">🔑 キーボックスの暗証番号について</div>
                 <div style="font-size:0.9rem; color:var(--text-sub); margin-top:6px;" data-i18n="lblKeyNotice">セキュリティのため、<strong>【チェックイン前日の朝10:00】</strong>にメッセージにて暗証番号をお送りいたしますのでご安心ください。届いたメッセージをご確認ください。</div>
               </div>
+              <div class="alert-box alert-warning" style="margin-top:10px;">
+                <div class="alert-icon" style="font-size:1.1rem;">🚫</div>
+                <div style="font-size:0.84rem;" data-i18n="deliveryBoxWarn"><strong>宅配ボックスは使用禁止（居住者専用）：</strong>エントランス付近の宅配ボックスは常住者専用のため、ご利用はお控えください。</div>
+              </div>
             </div>
           </div>
 
@@ -3171,7 +3294,24 @@
             <div class="step-number">2</div>
             <div class="step-content">
               <div class="step-title" data-i18n="step2EntranceTitle">マンションエントランス（オートロック）の解錠</div>
-              <p class="step-desc" data-i18n="step2EntranceDesc">エントランス操作パネルにある鍵穴に鍵を差し込み、右に回してオートロックを解錠して中へお入りください。</p>
+              <p class="step-desc" data-i18n="step2EntranceDesc">エントランス操作パネルにある鍵穴に鍵を差し込み、右に回してオートロックを解錠して中へお入りください。（※室内から解錠する場合は「101」を呼び出し、室内インターホンで「通話」→「解錠」を押します）</p>
+              <details class="photo-guide-details">
+                <summary class="photo-guide-summary">
+                  <span data-i18n="entrancePhotoToggle">📷 エントランス・室内インターホンの写真を見る</span>
+                </summary>
+                <div class="photo-guide-body">
+                  <div class="photo-pair">
+                    <div class="photo-pair-item">
+                      <img src="assets/appliances/entrance.jpg" alt="Entrance Auto-lock Panel" width="778" height="960" loading="eager" decoding="async">
+                      <div class="photo-guide-caption" data-i18n="entrancePhotoCap1">① 外から：鍵穴に差し込み右へ回して解錠</div>
+                    </div>
+                    <div class="photo-pair-item">
+                      <img src="assets/appliances/intercom.jpg" alt="Indoor Intercom" width="638" height="960" loading="eager" decoding="async" style="object-fit:contain; background:#fff;">
+                      <div class="photo-guide-caption" data-i18n="entrancePhotoCap2">② 室内から：「101」呼出→「通話」→「解錠」</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -3200,6 +3340,15 @@
               <p style="font-size:0.85rem; color:var(--accent-gold-light);" data-i18n="step3Tip">
                 ※事前登録済みの方は、画面のQRコードをカメラにかざすだけでスムーズに完了できます。
               </p>
+              <details class="photo-guide-details">
+                <summary class="photo-guide-summary">
+                  <span data-i18n="manekeyPhotoToggle">📷 タブレット（maneKEY）の実物写真を見る</span>
+                </summary>
+                <div class="photo-guide-body">
+                  <img src="assets/appliances/manekey.jpg" alt="maneKEY Check-in Tablet" width="960" height="954" loading="eager" decoding="async">
+                  <div class="photo-guide-caption" data-i18n="manekeyPhotoCap">リビング設置のタブレット（maneKEY）：言語を選び、画面の案内に従って登録してください。</div>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -3270,19 +3419,30 @@
         </div>
       </section>
 
-      <!-- House Manual Card -->
+      <!-- House Manual / Appliance & Kitchen Guide Hub -->
       <section id="manual" class="card" data-phase="room" data-spy-cat="room" data-spy-title="manualTitle" style="background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(20,25,35,0.95));">
         <div class="card-header">
           <div class="card-icon" style="background:rgba(212,175,55,0.2); color:var(--accent-gold);">📖</div>
           <div>
-            <h2 class="card-title" data-i18n="manualTitle">WEB版 ハウスマニュアル</h2>
-            <span class="place-tag" style="background:rgba(212,175,55,0.2); color:var(--accent-gold); margin-top:4px;" data-i18n="manualTag">家電・設備・分別</span>
+            <h2 class="card-title" data-i18n="manualTitle">写真付き 家電・キッチン操作ガイド</h2>
+            <span class="place-tag" style="background:rgba(212,175,55,0.2); color:var(--accent-gold); margin-top:4px;" data-i18n="manualTag">全9カテゴリ・タップで写真拡大</span>
           </div>
         </div>
-        <p style="font-size:0.95rem; color:var(--text-sub); margin-bottom:16px; line-height:1.6;" data-i18n="manualDesc">
-          エアコンや洗濯機などの家電の使い方、お部屋の設備の操作方法、ゴミの分別ルールなど、快適なご滞在に必要なすべての情報を網羅した公式オンラインガイドです。
+        <p style="font-size:0.9rem; color:var(--text-sub); margin-bottom:4px; line-height:1.6;" data-i18n="manualDesc">
+          エアコン・給湯器・洗濯乾燥機・食洗機・レンジ・炊飯器・除湿機・テレビ・キッチン収納の使い方を写真付きでまとめました。知りたい家電を直接タップできます。
         </p>
-        <a href="https://mastor-prog.github.io/house-guide/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:linear-gradient(135deg, var(--accent-gold), #b8860b); color:#000; font-weight:700; display:inline-flex; align-items:center; gap:8px;" data-i18n="btnOpenManual">WEB版ハウスマニュアルを開く ↗</a>
+        <div class="appliance-chip-grid">
+          <a href="appliances.html#ac" target="_blank" rel="noopener noreferrer" class="appliance-chip" data-i18n="appChipAc">❄️ エアコン</a>
+          <a href="appliances.html#hotwater" target="_blank" rel="noopener noreferrer" class="appliance-chip" data-i18n="appChipHw">🚿 給湯器</a>
+          <a href="appliances.html#washer" target="_blank" rel="noopener noreferrer" class="appliance-chip" data-i18n="appChipWash">👕 洗濯乾燥機</a>
+          <a href="appliances.html#dehumidifier" target="_blank" rel="noopener noreferrer" class="appliance-chip" data-i18n="appChipDeh">💧 除湿機</a>
+          <a href="appliances.html#tv" target="_blank" rel="noopener noreferrer" class="appliance-chip" data-i18n="appChipTv">📺 テレビ</a>
+          <a href="appliances.html#dishwasher" target="_blank" rel="noopener noreferrer" class="appliance-chip" data-i18n="appChipDw">✨ 食洗機</a>
+          <a href="appliances.html#microwave" target="_blank" rel="noopener noreferrer" class="appliance-chip" data-i18n="appChipMw">🍱 レンジ</a>
+          <a href="appliances.html#ricecooker" target="_blank" rel="noopener noreferrer" class="appliance-chip" data-i18n="appChipRc">🍚 炊飯器</a>
+          <a href="appliances.html#kitchenware" target="_blank" rel="noopener noreferrer" class="appliance-chip" data-i18n="appChipKw">🍳 食器・収納</a>
+        </div>
+        <a href="appliances.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:linear-gradient(135deg, var(--accent-gold), #b8860b); color:#000; font-weight:700; display:inline-flex; align-items:center; gap:8px;" data-i18n="btnOpenManual">家電・キッチン操作ガイドをすべて見る ↗</a>
       </section>
 
       <!-- Amenities & Items Quick Guide -->
@@ -3312,7 +3472,7 @@
             <div class="rule-icon" style="font-size:1.5rem;">🧺</div>
             <div>
               <div class="rule-title" data-i18n="amTowelTitle">タオル類（バス / フェイス）</div>
-              <div class="rule-desc" data-i18n="amTowelDesc">洗濯機上のランドリーラック最上段に人数分ご用意しております。</div>
+              <div class="rule-desc" data-i18n="amTowelDesc">洗濯機上ランドリーラック最上段に1人1セットご用意しています。※連泊中の交換はございませんが、室内の洗濯乾燥機を自由にご利用いただけます。</div>
             </div>
           </div>
 
@@ -3320,7 +3480,7 @@
             <div class="rule-icon" style="font-size:1.5rem;">👕</div>
             <div>
               <div class="rule-title" data-i18n="amLaundryTitle">洗濯・乾燥・物干しスタンド</div>
-              <div class="rule-desc" data-i18n="amLaundryDesc">洗濯機上ラック中段に洗剤・バスケットがあります。<strong>洗濯機は乾燥機能付き</strong>で、<strong>浴室乾燥</strong>も利用可能です。部屋干し用の<strong>物干しスタンド・ピンチハンガー・除湿機・サーキュレーター</strong>は<strong>ウォークインクローゼット内</strong>にご用意しています。</div>
+              <div class="rule-desc" data-i18n="amLaundryDesc">洗濯機上ラック中段に洗剤・バスケットがあります。<strong>洗濯機は乾燥機能付き</strong>で、<strong>浴室乾燥</strong>も利用可能です。部屋干し用の<strong>物干しスタンド・ピンチハンガー・除湿機・サーキュレーター</strong>は<strong>ウォークインクローゼット内</strong>にご用意しています（<a href="appliances.html#washer" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold); text-decoration:underline;">洗濯乾燥機の使い方を見る ↗</a>）。</div>
               <details class="photo-guide-details">
                 <summary class="photo-guide-summary">
                   <span data-i18n="amLaundryPhotoToggle">📷 保管場所の写真を見る（ウォークインクローゼット）</span>
@@ -3377,7 +3537,7 @@
             <div class="rule-icon" style="font-size:1.5rem;">📺</div>
             <div>
               <div class="rule-title" data-i18n="amRemoteTitle">各種リモコン（エアコン / TV）</div>
-              <div class="rule-desc" data-i18n="amRemoteDesc">ダイニングテーブルの上（ハウスガイド横）に並べて設置しております。</div>
+              <div class="rule-desc" data-i18n="amRemoteDesc">ダイニングテーブルの上に並べて設置しております。</div>
             </div>
           </div>
 
@@ -3385,7 +3545,7 @@
             <div class="rule-icon" style="font-size:1.5rem;">🍳</div>
             <div>
               <div class="rule-title" data-i18n="amKitchenTitle">キッチン備品 & 調理家電</div>
-              <div class="rule-desc" data-i18n="amKitchenDesc">シンク下に食器・鍋、引き出しにカトラリー、家電ラックに電子レンジ・ケトル・炊飯器がございます。</div>
+              <div class="rule-desc" data-i18n="amKitchenDesc">シンク下に食器・鍋、引き出しにカトラリー、家電ラックにレンジ・ケトル・炊飯器・食洗機がございます。使用後の食器は軽くすすいで水切りラックへ置くだけでOKです（<a href="appliances.html#kitchenware" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold); text-decoration:underline;">収納写真を見る ↗</a>）。</div>
             </div>
           </div>
 
@@ -3406,6 +3566,57 @@
           </div>
         </div>
         <button type="button" id="toggleAmenitiesBtn" class="collapse-toggle-btn" onclick="toggleExtraItems('amenities')" data-i18n="btnShowAllAmenities">▼ すべての備品・アメニティを見る（全12項目）</button>
+      </section>
+
+      <!-- Garbage Sorting & Collection Box Guide (Unified from House Guide) -->
+      <section id="garbage" class="card phase-card-room" data-phase="room" data-spy-cat="room" data-spy-title="garbageTitle">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(212,175,55,0.16); color:var(--accent-gold);">🗑️</div>
+          <div>
+            <h2 class="card-title" data-i18n="garbageTitle">ゴミの分別 &amp; 出し方ガイド</h2>
+            <span style="font-size:0.8rem; color:var(--text-sub);" data-i18n="garbageSub">Garbage Sorting &amp; Disposal Guide</span>
+          </div>
+        </div>
+
+        <div class="garbage-box-flex">
+          <img src="assets/appliances/garbage_box.jpg" alt="Outdoor Garbage Collection Box" width="720" height="960" loading="eager" decoding="async">
+          <div style="font-size:0.86rem; color:var(--text-sub); line-height:1.6;">
+            <p style="margin-bottom:8px;" data-i18n="garbageRuleStay"><strong>🗓️ 滞在中（長期滞在・生ゴミ）：</strong>袋の口を固く縛って<strong>【建物前の専用ゴミ収集ボックス】</strong>へお出しください。（月〜土収集 ／ <span style="color:#ff8a80; font-weight:700;">日曜日の排出は不可</span>）</p>
+            <p style="margin:0;" data-i18n="garbageRuleOut"><strong>🚪 チェックアウト時：</strong>外の収集ボックスへ出さず、<strong>室内のゴミ箱・袋にまとめたままでOK</strong>です（清掃スタッフが回収します）。</p>
+          </div>
+        </div>
+
+        <div class="garbage-grid">
+          <div class="garbage-item">
+            <div class="garbage-ico">🔥</div>
+            <div class="garbage-lbl" data-i18n="garbBurn">可燃ゴミ</div>
+            <div class="garbage-sub" data-i18n="garbBurnSub">一般・生ゴミ</div>
+          </div>
+          <div class="garbage-item">
+            <div class="garbage-ico">♻️</div>
+            <div class="garbage-lbl" data-i18n="garbPlas">プラ・容器</div>
+            <div class="garbage-sub" data-i18n="garbPlasSub">包装・トレイ</div>
+          </div>
+          <div class="garbage-item">
+            <div class="garbage-ico">🥫</div>
+            <div class="garbage-lbl" data-i18n="garbCan">缶・ビン</div>
+            <div class="garbage-sub" data-i18n="garbCanSub">軽くすすぐ</div>
+          </div>
+          <div class="garbage-item">
+            <div class="garbage-ico">🧃</div>
+            <div class="garbage-lbl" data-i18n="garbPet">ペットボトル</div>
+            <div class="garbage-sub" data-i18n="garbPetSub">下記3ステップ</div>
+          </div>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); border-radius:10px; padding:11px 12px;">
+          <div style="font-size:0.84rem; font-weight:700; color:var(--accent-gold-light);" data-i18n="petTitle">🧃 ペットボトルの出し方（キャップ・ラベルは「プラ・容器」へ）</div>
+          <div class="pet-steps">
+            <div class="pet-step" data-i18n="petStep1">1. キャップを外す</div>
+            <div class="pet-step" data-i18n="petStep2">2. ラベルを剥がす</div>
+            <div class="pet-step" data-i18n="petStep3">3. 軽く潰す</div>
+          </div>
+        </div>
       </section>
 
 
@@ -3459,7 +3670,12 @@
           </div>
         </div>
 
-        <div class="alert-box alert-warning" style="margin-top:16px; margin-bottom:0;">
+        <div class="alert-box alert-info" style="margin-top:14px; margin-bottom:0;">
+          <div class="alert-icon" style="font-size:1.1rem;">🔥</div>
+          <div style="font-size:0.84rem;" data-i18n="ruleFireSafety"><strong>火災防止・省エネのお願い：</strong>ヘアアイロンや調理家電は使用後必ずコンセントを抜いてください。エアコン使用時は窓を閉め、外出時はOFFにご協力ください。</div>
+        </div>
+
+        <div class="alert-box alert-warning" style="margin-top:12px; margin-bottom:0;">
           <div class="alert-icon"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></div>
           <div>
             <strong data-i18n="rulePenaltyTitle">違約金規定（30,000円）:</strong><br>
@@ -3626,7 +3842,7 @@
                   <span class="place-tag" data-i18n="placeFoodTag">洋食・名物玉子コロッケ</span>
                 </div>
               </div>
-              <p class="place-desc" style="margin-top:8px;" data-i18n="placeFoodDesc">ホストも何度も通うお気に入りの老舗洋食店（創業昭和10年）。名物の玉子コロッケやオムライスが絶品です。（営業時間 11:00-13:30, 17:00-19:30 ※売切次第終了 ／ <span style="color:#ff5252; font-weight:bold;">火曜はランチのみ・水曜定休日</span> ／ 徒歩約6分）</p>
+              <p class="place-desc" style="margin-top:8px;" data-i18n="placeFoodDesc">ホストも何度も通うお気に入りの老舗洋食店（創業昭和10年）。名物の玉子コロッケやオムライスが絶品です。（営業時間 11:00-13:30, 17:00-19:30 ※売切次第終了 ／ <span style="color:#ff5252; font-weight:bold;">火曜はランチのみ・水曜定休日</span> ／ 徒歩約5分）</p>
             </div>
             <a href="https://www.google.com/maps/search/%E6%B4%8B%E9%A3%9F%E3%82%84%E3%82%8D%E3%81%8F/@34.6128,135.4925,17z" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnMapOpen">Googleマップで見る ↗</a>
           </div>
@@ -4035,7 +4251,7 @@
         <ul class="co-checklist">
           <li class="co-check-item" data-co-step="1" onclick="toggleCheckoutStep(1)">
             <span class="co-check-box" aria-hidden="true">✓</span>
-            <span class="co-step-text" data-i18n="coStep1"><strong>お忘れ物確認:</strong> スマホ充電器、服、洗面用具。</span>
+            <span class="co-step-text" data-i18n="coStep1"><strong>お忘れ物・室内の確認:</strong> パスポート・充電器等の忘れ物確認。使用済タオルは洗濯機上のかごへ、使用済食器は軽くすすいで水切りラックへ（※シーツ類は剥がす必要ありません）。</span>
           </li>
           <li class="co-check-item" data-co-step="2" onclick="toggleCheckoutStep(2)">
             <span class="co-check-box" aria-hidden="true">✓</span>
@@ -4051,7 +4267,7 @@
           </li>
           <li class="co-check-item" data-co-step="5" onclick="toggleCheckoutStep(5)">
             <span class="co-check-box" aria-hidden="true">✓</span>
-            <span class="co-step-text" data-i18n="coStep4"><strong>ゴミの処理（退室時）:</strong> <strong>チェックアウト時は</strong>外のゴミ捨て場へ出さず、室内のゴミ箱・袋にまとめたままでOKです（清掃スタッフが回収します）。可能な範囲で「燃えるゴミ」と「缶・ビン・ペットボトル」の分別にご協力ください。（※滞在中に溜まったゴミは建物前の専用ゴミ収集箱へ出せます）</span>
+            <span class="co-step-text" data-i18n="coStep4"><strong>ゴミの処理（退室時）:</strong> <strong>チェックアウト時は</strong>外のゴミ捨て場へ出さず、室内のゴミ箱・袋にまとめたままでOKです（清掃スタッフが回収します）。可能な範囲で「燃えるゴミ」と「缶・ビン・ペットボトル」の分別にご協力ください。（※滞在中に溜まったゴミは建物前の専用ゴミ収集ボックスへ出せます）</span>
           </li>
           <li class="co-check-item" data-co-step="6" onclick="toggleCheckoutStep(6)">
             <span class="co-check-box" aria-hidden="true">✓</span>
@@ -4059,15 +4275,6 @@
           </li>
         </ul>
         <div id="coDoneBanner" class="co-done-banner" data-i18n="coDoneBanner">🎉 すべての確認が完了しました！ご滞在ありがとうございました。お気をつけてお帰りください。</div>
-
-        <div style="margin-top:20px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.1);">
-          <p style="font-size:0.85rem; color:var(--text-sub); margin-bottom:10px;" data-i18n="checkoutManualNote">
-            ※チェックアウト手順や写真付き詳細ガイドは、ハウスマニュアルをご参照ください。
-          </p>
-          <a href="https://mastor-prog.github.io/house-guide/#checkout" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="display:inline-flex; align-items:center; gap:6px; color:var(--accent-gold); border-color:var(--accent-gold);" data-i18n="btnCheckoutManual">
-            📖 ハウスマニュアル「9. Check-out / チェックアウト」を見る ↗
-          </a>
-        </div>
       </section>
 
       <!-- FAQ & Emergency Help -->
@@ -4139,7 +4346,7 @@
               <span data-i18n="faq1Q">Q. 滞在中のゴミが溜まった場合はどうすればいいですか？</span>
               <span class="faq-toggle">▼</span>
             </div>
-            <div class="faq-body" data-i18n="faq1A"><strong>滞在中に溜まったゴミ</strong>は袋にまとめて【建物前の専用ゴミ収集箱】にお出しください。（※日曜日の回収はございませんので、日曜日の排出はお控えください。なお、<strong>チェックアウト時のゴミは室内にまとめたままでOK</strong>です。）<br>※ゴミの分別ルールや詳細については、<a href="https://mastor-prog.github.io/house-guide/#garbage" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold); text-decoration:underline; font-weight:600;">ハウスマニュアル「5. Garbage / ゴミの分別」 ↗</a> をご参照ください。</div>
+            <div class="faq-body" data-i18n="faq1A"><strong>滞在中に溜まったゴミ</strong>は袋にまとめて【建物前の専用ゴミ収集ボックス】にお出しください。（※日曜日の回収はございませんので、日曜日の排出はお控えください。なお、<strong>チェックアウト時のゴミは室内にまとめたままでOK</strong>です。）<br>※分別ルールや収集ボックスの写真は <a href="#garbage" style="color:var(--accent-gold); text-decoration:underline; font-weight:600;">ゴミの分別 &amp; 出し方ガイド ↑</a> をご確認ください。</div>
           </div>
 
           <div class="faq-item" onclick="toggleFaq(this)">
@@ -4147,7 +4354,7 @@
               <span data-i18n="faqFoodWasteQ">Q. 生ゴミを捨てる場所は別にありますか？</span>
               <span class="faq-toggle">▼</span>
             </div>
-            <div class="faq-body" data-i18n="faqFoodWasteA">生ゴミ専用のゴミ箱は設けておりませんので、<strong>「もえるゴミ（Burnable / General Waste）」</strong>のゴミ箱へお捨ていただけます。<br>室内に放置するとにおいの原因になりますので、袋の口を固く縛ったうえで、定期的に【建物前の専用ゴミ収集箱】へお出しください。（※日曜日の回収はございませんので、日曜日の排出はお控えください。）</div>
+            <div class="faq-body" data-i18n="faqFoodWasteA">生ゴミ専用のゴミ箱は設けておりませんので、<strong>「もえるゴミ（Burnable / General Waste）」</strong>のゴミ箱へお捨ていただけます。<br>室内に放置するとにおいの原因になりますので、袋の口を固く縛ったうえで、定期的に【建物前の専用ゴミ収集ボックス】へお出しください。（※日曜日の回収はございませんので、日曜日の排出はお控えください。）</div>
           </div>
         </div>
 
@@ -4172,6 +4379,9 @@
               <strong style="color:#fff;" data-i18n="sosQuakeTitle">🛟 地震・災害時の避難目安:</strong><br>
               <span style="font-size:0.78rem; color:var(--text-sub);" data-i18n="sosQuakeNote">揺れが収まるまで頭を保護し、屋外避難が必要な場合は近くの広い公園<strong>「住吉公園」</strong>（徒歩約5分）へ避難してください。</span>
             </div>
+          </div>
+          <div style="margin-top:12px; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); font-size:0.82rem; color:var(--text-sub); line-height:1.55;" data-i18n="sosHostNote">
+            💬 <strong>ホストへのお問い合わせ・設備トラブル時：</strong>ご予約サイト（Airbnb / Booking.com 等）のメッセージ機能よりご連絡ください。
           </div>
         </div>
 
@@ -4200,21 +4410,52 @@
     "navCheckin": "チェックイン方法",
     "navWifi": "Wi-Fi &amp; 設備",
     "navRules": "ハウスルール",
+    "sosHostNote": "💬 <strong>ホストへのお問い合わせ・設備トラブル時：</strong>ご予約サイト（Airbnb / Booking.com 等）のメッセージ機能よりご連絡ください。",
+    "ruleFireSafety": "<strong>火災防止・省エネのお願い：</strong>ヘアアイロンや調理家電は使用後必ずコンセントを抜いてください。エアコン使用時は窓を閉め、外出時はOFFにご協力ください。",
+    "petStep3": "3. 軽く潰す",
+    "petStep2": "2. ラベルを剥がす",
+    "petStep1": "1. キャップを外す",
+    "petTitle": "🧃 ペットボトルの出し方（キャップ・ラベルは「プラ・容器」へ）",
+    "garbPetSub": "下記3ステップ",
+    "garbPet": "ペットボトル",
+    "garbCanSub": "軽くすすぐ",
+    "garbCan": "缶・ビン",
+    "garbPlasSub": "包装・トレイ",
+    "garbPlas": "プラ・容器",
+    "garbBurnSub": "一般・生ゴミ",
+    "garbBurn": "可燃ゴミ",
+    "garbageRuleOut": "<strong>🚪 チェックアウト時：</strong>外の収集ボックスへ出さず、<strong>室内のゴミ箱・袋にまとめたままでOK</strong>です（清掃スタッフが回収します）。",
+    "garbageRuleStay": "<strong>🗓️ 滞在中（長期滞在・生ゴミ）：</strong>袋の口を固く縛って<strong>【建物前の専用ゴミ収集ボックス】</strong>へお出しください。（月〜土収集 ／ <span style=\"color:#ff8a80; font-weight:700;\">日曜日の排出は不可</span>）",
+    "garbageSub": "Garbage Sorting &amp; Disposal Guide",
+    "garbageTitle": "ゴミの分別 &amp; 出し方ガイド",
+    "appChipKw": "🍳 食器・収納",
+    "appChipRc": "🍚 炊飯器",
+    "appChipMw": "🍱 レンジ",
+    "appChipDw": "✨ 食洗機",
+    "appChipTv": "📺 テレビ",
+    "appChipDeh": "💧 除湿機",
+    "appChipWash": "👕 洗濯乾燥機",
+    "appChipHw": "🚿 給湯器",
+    "appChipAc": "❄️ エアコン",
+    "manekeyPhotoCap": "リビング設置のタブレット（maneKEY）：言語を選び、画面の案内に従って登録してください。",
+    "manekeyPhotoToggle": "📷 タブレット（maneKEY）の実物写真を見る",
+    "entrancePhotoCap2": "② 室内から：「101」呼出→「通話」→「解錠」",
+    "entrancePhotoCap1": "① 外から：鍵穴に差し込み右へ回して解錠",
+    "entrancePhotoToggle": "📷 エントランス・室内インターホンの写真を見る",
+    "deliveryBoxWarn": "<strong>宅配ボックスは使用禁止（居住者専用）：</strong>エントランス付近の宅配ボックスは常住者専用のため、ご利用はお控えください。",
+    "navOpenAppliancesShort": "📖 家電ガイド ↗",
+    "navGarbage": "ゴミの分別・出し方",
     "navNearby": "周辺検索・マップ",
     "navCheckout": "チェックアウト",
     "navFaq": "FAQ &amp; 緊急ヘルプ",
     "heroBadge": "ゲストポータル Webガイド",
     "heroTitle": "フォルモント住之江 101 へようこそ！",
-    "heroSub": "ご滞在を快適にお過ごしいただくためのポータルサイトです",
     "quickTaxi": "タクシー画面",
     "quickWifi": "Wi-Fi情報",
     "quickCheckin": "入室方法",
     "quickHelp": "緊急連絡先",
-    "cardAddressTitle": "所在地 & アクセス概要",
-    "cardAddressDesc": "〒559-0001 大阪府大阪市住之江区粉浜3丁目7-20 フォルモント住之江 101号室",
     "btnCopyAddress": "住所をコピーする",
     "btnOpenMap": "マップを表示",
-    "btnTaxiCard": "タクシー運転手に見せる画面を表示",
     "smartCheckinTitle": "事前登録（スマートチェックイン）",
     "smartCheckinBadge": "必須・前日まで",
     "smartCheckinSub": "当日の部屋タブレットの入力時間を大幅短縮できます",
@@ -4224,10 +4465,8 @@
     "lblAddress": "📍 所在地",
     "btnPhotoGuide": "写真付き道順ガイド",
     "lblTrain": "🚃 最寄り駅＆関西空港からのアクセス",
-    "stationSumiyoshi": "<strong>南海本線「住吉大社（すみよしたいしゃ）駅」</strong>（徒歩5分 / なんば直通 約10分）",
     "kixRouteTitle": "✈️ 関西国際空港（KIX）からの到着ルート（約45分）:",
     "kixRouteDesc": "南海電鉄「ラピート」または「空港急行」で<strong>「天下茶屋駅 (NK05)」</strong>へ。天下茶屋駅で<strong>普通列車（各駅停車）</strong>にお乗り換えの上、<strong>「住吉大社駅 (NK08)」</strong>（徒歩5分）でお降りください。",
-    "lblTransitGuide": "⏱ 主要スポットへの所要時間目安（路線マップ準拠）",
     "transitSumiyoshi": "住吉大社・路面電車",
     "transitNamba": "難波・道頓堀・黒門市場",
     "transitTsutenkaku": "通天閣・天王寺",
@@ -4242,13 +4481,10 @@
     "transitKyoto": "京都（JR・京阪線）",
     "timeWalk5m": "徒歩5分",
     "timeDirect10m": "直通 約10分",
-    "time10m": "約10分",
     "time18m": "約18分",
     "timeDirect22m": "直通 約22分",
-    "time25m": "約22分",
     "time30m": "約30分",
     "time35m": "約35分",
-    "time40m": "約40分",
     "time45m": "約45分",
     "time50m": "約50分",
     "time55m": "約55分",
@@ -4264,7 +4500,7 @@
     "lblKeyCode": "🔑 キーボックスの暗証番号について",
     "lblKeyNotice": "セキュリティのため、<strong>【チェックイン前日の朝10:00】</strong>にメッセージにて暗証番号をお送りいたしますのでご安心ください。届いたメッセージをご確認ください。",
     "step2EntranceTitle": "マンションエントランス（オートロック）の解錠",
-    "step2EntranceDesc": "エントランス操作パネルにある鍵穴に鍵を差し込み、右に回してオートロックを解錠して中へお入りください。",
+    "step2EntranceDesc": "エントランス操作パネルにある鍵穴に鍵を差し込み、右に回してオートロックを解錠して中へお入りください。（※室内から解錠する場合は「101」を呼び出し、室内インターホンで「通話」→「解錠」を押します）",
     "step2Title": "お部屋の鍵を開けて入室する",
     "step2Desc": "鍵を使って101号室のドアを開けてお入りください。玄関で必ず靴を脱いで上がってください。",
     "lockWarnTitle": "【101号室の玄関ドア】はオートロックではありません:",
@@ -4302,23 +4538,18 @@
     "placeSuperTitle": "スーパー「KINSHO（近商ストア 住吉店）」",
     "placeSuperTag": "食料品・日用品",
     "placeSuperDesc": "最寄りの便利なスーパーマーケット「近商ストア住吉店」。新鮮な食料品やお惣菜・お弁当が揃っています。（営業時間 9:00〜21:50 ／ 徒歩約5〜6分）",
-    "btnSearchSuper": "ルートを見る ↗",
     "placeStoreTitle": "コンビニ「ローソン 粉浜西三丁目店」",
     "placeStoreTag": "24時間営業・ATM",
     "placeStoreDesc": "深夜の買い物やATMでの現金引き出しに便利です。（24時間営業 ／ 徒歩約3〜4分）",
-    "btnSearchStore": "ルートを見る ↗",
     "placeDrugTitle": "ドラッグストア「ダイコクドラッグ 粉浜駅前店」",
     "placeDrugTag": "医薬品・100円ショップ併設・免税",
     "placeDrugDesc": "医薬品や化粧品、日用品、お菓子に加え、100円ショップも併設された便利な店舗です。（営業時間 9:05〜19:50 ／ 粉浜駅前・徒歩約6〜7分）",
-    "btnSearchDrug": "「ダイコクドラッグ」の地図を見る ↗",
     "placeFoodTitle": "老舗洋食「やろく（弥六）本店」",
     "placeFoodTag": "洋食・名物玉子コロッケ",
-    "placeFoodDesc": "ホストも何度も通うお気に入りの老舗洋食店（創業昭和10年）。名物の玉子コロッケやオムライスが絶品です。（営業時間 11:00-13:30, 17:00-19:30 ※売切次第終了 ／ <span style=\"color:#ff5252; font-weight:bold;\">火曜はランチのみ・水曜定休日</span> ／ 徒歩約6分）",
-    "btnSearchFood": "「やろく」の地図・詳細を見る ↗",
+    "placeFoodDesc": "ホストも何度も通うお気に入りの老舗洋食店（創業昭和10年）。名物の玉子コロッケやオムライスが絶品です。（営業時間 11:00-13:30, 17:00-19:30 ※売切次第終了 ／ <span style=\"color:#ff5252; font-weight:bold;\">火曜はランチのみ・水曜定休日</span> ／ 徒歩約5分）",
     "placeTakoTitle": "たこ焼き・粉もの「キャベツハウス」",
     "placeTakoTag": "たこ焼き・安くておいしい大阪名物",
     "placeTakoDesc": "安くて美味しいと評判！粉浜商店街（3番街）にある地元で人気のたこ焼き店で、焼きたてアツアツの本場たこ焼きが気軽に味わえます。（営業時間 10:00〜19:00 ／ 木曜定休 ／ 徒歩約2分）",
-    "btnSearchTako": "「キャベツハウス」の地図を見る ↗",
     "cultureTitle": "🇯🇵 日本滞在マナー &amp; ミニガイド",
     "cultureSub": "Japan Travel Etiquette Tips",
     "cul1Title": "玄関での靴の脱ぎ方とスリッパ",
@@ -4331,21 +4562,19 @@
     "checkoutSub": "Check-out Checklist",
     "checkoutTimeTitle": "チェックアウト時間: 10:00 AM まで",
     "checkoutTimeDesc": "清掃スタッフの準備のため、お時間厳守でのご出発をお願いいたします。",
-    "coTvWarnTitle": "⚠️ スマートテレビのログアウトをお忘れなく:",
-    "coTvWarnDesc": "Netflix、YouTube、Prime Video等にご自身のアカウントでログインされた場合は、個人情報保護のため退室前に必ずログアウトしてください。",
     "checkoutListTitle": "📋 退出時チェックリスト（全6項目）",
-    "coStep1": "<strong>お忘れ物確認:</strong> スマホ充電器、服、洗面用具。",
+    "coStep1": "<strong>お忘れ物・室内の確認:</strong> パスポート・充電器等の忘れ物確認。使用済タオルは洗濯機上のかごへ、使用済食器は軽くすすいで水切りラックへ（※シーツ類は剥がす必要ありません）。",
     "coStep2": "<strong>電源・エアコンオフ:</strong> 電気、エアコン、給湯器を全て切り、全ての窓を施錠。",
     "coStep3": "<strong>タブレット操作:</strong> リビングのタブレットで「チェックアウト」操作を完了。",
-    "coStep4": "<strong>ゴミの処理（退室時）:</strong> <strong>チェックアウト時は</strong>外のゴミ捨て場へ出さず、室内のゴミ箱・袋にまとめたままでOKです（清掃スタッフが回収します）。可能な範囲で「燃えるゴミ」と「缶・ビン・ペットボトル」の分別にご協力ください。（※滞在中に溜まったゴミは建物前の専用ゴミ収集箱へ出せます）",
+    "coStep4": "<strong>ゴミの処理（退室時）:</strong> <strong>チェックアウト時は</strong>外のゴミ捨て場へ出さず、室内のゴミ箱・袋にまとめたままでOKです（清掃スタッフが回収します）。可能な範囲で「燃えるゴミ」と「缶・ビン・ペットボトル」の分別にご協力ください。（※滞在中に溜まったゴミは建物前の専用ゴミ収集ボックスへ出せます）",
     "coStep5": "<strong>施錠 &amp; 鍵の返却:</strong> 101号室の玄関ドアを施錠し、鍵は建物外のキーボックスへ戻してダイヤル番号を必ず崩してください。（※101号室の玄関ドアはオートロックではないため、必ず施錠をご確認ください）",
     "faqTitle": "FAQ (よくある質問) &amp; サポート",
     "faqSub": "Troubleshooting &amp; Support",
     "btnChatbot": "24時間 サポートチャットボットを開く",
     "faq1Q": "Q. 滞在中のゴミが溜まった場合はどうすればいいですか？",
-    "faq1A": "<strong>滞在中に溜まったゴミ</strong>は袋にまとめて【建物前の専用ゴミ収集箱】にお出しください。（※日曜日の回収はございませんので、日曜日の排出はお控えください。なお、<strong>チェックアウト時のゴミは室内にまとめたままでOK</strong>です。）<br>※ゴミの分別ルールや詳細については、<a href=\"https://mastor-prog.github.io/house-guide/#garbage\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">ハウスマニュアル「5. Garbage / ゴミの分別」 ↗</a> をご参照ください。",
+    "faq1A": "<strong>滞在中に溜まったゴミ</strong>は袋にまとめて【建物前の専用ゴミ収集ボックス】にお出しください。（※日曜日の回収はございませんので、日曜日の排出はお控えください。なお、<strong>チェックアウト時のゴミは室内にまとめたままでOK</strong>です。）<br>※分別ルールや収集ボックスの写真は <a href=\"#garbage\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">ゴミの分別 &amp; 出し方ガイド ↑</a> をご確認ください。",
     "faqFoodWasteQ": "Q. 生ゴミを捨てる場所は別にありますか？",
-    "faqFoodWasteA": "生ゴミ専用のゴミ箱は設けておりませんので、<strong>「もえるゴミ（Burnable / General Waste）」</strong>のゴミ箱へお捨ていただけます。<br/>室内に放置するとにおいの原因になりますので、袋の口を固く縛ったうえで、定期的に【建物前の専用ゴミ収集箱】へお出しください。（※日曜日の回収はございませんので、日曜日の排出はお控えください。）",
+    "faqFoodWasteA": "生ゴミ専用のゴミ箱は設けておりませんので、<strong>「もえるゴミ（Burnable / General Waste）」</strong>のゴミ箱へお捨ていただけます。<br>室内に放置するとにおいの原因になりますので、袋の口を固く縛ったうえで、定期的に【建物前の専用ゴミ収集ボックス】へお出しください。（※日曜日の回収はございませんので、日曜日の排出はお控えください。）",
     "faq2Q": "Q. 鍵が開かない・キーボックスの使い方がわからない",
     "faq2A": "メッセージでお送りした暗証番号をダイヤル中央のラインに合わせ、手前にフタを開けて鍵を取り出してください。<br/>詳しい写真付き説明は「<a href=\"https://mastor-prog.github.io/checkin_guide/\" style=\"color:var(--accent-gold); text-decoration:underline;\" target=\"_blank\">チェックインガイド</a>」をご確認ください。",
     "faq3Q": "Q. 夜遅く（20:00以降）に到着する場合は？",
@@ -4357,11 +4586,9 @@
     "sosTitle": "🆘 緊急連絡先 &amp; 多言語ヘルプデスク",
     "sosPolice": "警察: 110番",
     "sosFire": "救急・消防: 119番",
-    "contactBtn": "24時間 サポートチャットボットを開く",
     "taxiModalTitle": "🚖 タクシー運転手に見せる画面",
     "taxiModalDesc": "運転手さんにこの画面をお見せください。",
     "taxiModalNote": "※前道が狭いため、近くで停車してもらうことをお勧めします。",
-    "btnCopyAddressModal": "日本語住所をコピー",
     "heroDesc": "快適な大阪滞在をお楽しみください。アクセス、鍵の解錠、チェックイン手続き、Wi-Fi情報、周辺マップをまとめた公式案内サイトです。",
     "coStepTv": "<strong>スマートテレビのログアウト:</strong> Netflix・YouTube・Prime Video等にご自身のアカウントでログインされた場合は、個人情報保護のため必ずログアウト。",
     "placeKonomiyaDesc": "南海「粉浜駅」すぐ（ショップ南海粉浜1階）の便利なスーパー。生鮮食品やお惣菜・お弁当が豊富に揃っています。（営業時間 9:00〜22:00 ／ 徒歩約5〜6分）",
@@ -4375,11 +4602,9 @@
     "heroMetaArcade": "🏮 粉浜商店街 徒歩2分",
     "heroMetaStation": "🚃 住吉大社駅 徒歩5分",
     "heroMetaTime": "🕒 IN 15:00〜 / OUT 〜10:00",
-    "navManual": "ハウスマニュアル ↗",
-    "quickManual": "ハウスマニュアル",
+    "quickManual": "家電・キッチン",
     "navRouteMap": "観光・路線マップ",
     "quickRouteMap": "路線マップ",
-    "btnRouteMap": "🗺️ 全線路線図 (Route Map)",
     "routeMapSectionTitle": "観光・路線マップ & お出かけ乗換ガイド",
     "routeMapSectionSub": "Sightseeing Route Map & Transit Guide",
     "routeMapCardTitle": "🗺️ 施設発・関西お出かけ路線マップ（高精細版）",
@@ -4391,20 +4616,13 @@
     "routeLineHankai": "<strong>② 阪堺電車（路面電車）「住吉鳥居前駅 (HN12)」徒歩5分 ／「東粉浜駅 (HN61)」徒歩7分</strong><br><span style=\"font-size:0.84rem;\">👉 <strong>通天閣・新世界（恵美須町駅）・天王寺駅前駅（直通 約18分）</strong>へ、大阪唯一のレトロな路面電車でのんびり観光移動できます。</span>",
     "routeLineMetro": "<strong>③ Osaka Metro 四つ橋線「玉出駅 (Y19)」徒歩11分</strong><br><span style=\"font-size:0.84rem;\">👉 <strong>梅田（西梅田まで直通22分）</strong>・心斎橋（四ツ橋）・USJ・海遊館・大阪城・京都方面へ、地下鉄ネットワークでスムーズにアクセスできます。</span>",
     "lblSpots": "🗺️ 主要観光スポットへの所要時間目安（12選）",
-    "btnHouseManual": "Web版ハウスマニュアルを見る ↗",
-    "catBefore": "🛫 ご到着前",
-    "catStay": "🏠 ご滞在中",
-    "catCheckout": "🚪 ご退室 &amp; ヘルプ",
-    "navManualCard": "ハウスマニュアル",
-    "manualTitle": "WEB版 ハウスマニュアル",
-    "manualTag": "家電・設備・分別",
-    "manualDesc": "エアコンや洗濯機などの家電の使い方、お部屋の設備の操作方法、ゴミの分別ルールなど、快適なご滞在に必要なすべての情報を網羅した公式オンラインガイドです。",
-    "btnOpenManual": "WEB版ハウスマニュアルを開く ↗",
-    "checkoutManualNote": "※チェックアウト手順や写真付き詳細ガイドは、ハウスマニュアルをご参照ください。",
-    "btnCheckoutManual": "📖 ハウスマニュアル「9. Check-out / チェックアウト」を見る ↗",
+    "navManualCard": "家電・キッチン操作",
+    "manualTitle": "写真付き 家電・キッチン操作ガイド",
+    "manualTag": "全9カテゴリ・タップで写真拡大",
+    "manualDesc": "エアコン・給湯器・洗濯乾燥機・食洗機・レンジ・炊飯器・除湿機・テレビ・キッチン収納の使い方を写真付きでまとめました。知りたい家電を直接タップできます。",
+    "btnOpenManual": "家電・キッチン操作ガイドをすべて見る ↗",
     "btnNavi": "🚶 現在地からの徒歩ナビ",
     "lblTrainSumiyoshi": "<strong>南海本線「住吉大社駅 (NK08)」西出口</strong>（徒歩5分 / なんば直通 約10分）※普通のみ停車<br><span style=\"font-size:0.82rem; color:var(--accent-gold-light);\">🛗 改札・地上階ともにエレベーター完備（スーツケースでも安心）</span>",
-    "lblTrainHankai": "<strong>阪堺電車（路面電車）🚋「住吉鳥居前 (HN12)」（徒歩5分）/「東粉浜 (HN61)」（徒歩7分）</strong>",
     "lblTrainTamade": "<strong>Osaka Metro 四つ橋線「玉出駅 (Y19)」5番出口</strong>（徒歩11分 / 西梅田・四ツ橋・なんば直通）<br><span style=\"font-size:0.82rem; color:var(--accent-gold-light);\">🛗 エレベーターは「3番出口（南改札）」に完備（5番出口は階段のみ）</span>",
     "luggageNoticeTitle": "🧳 お荷物のお預かり・コインロッカーについて:",
     "luggageNoticeDesc": "清掃のためチェックイン前後の室内お預かりは不可となります。住吉大社駅・なんば駅・関空のコインロッカーをご利用ください。",
@@ -4419,15 +4637,15 @@
     "amBathTitle": "シャンプー・ソープ類",
     "amBathDesc": "浴室内の専用ラックにシャンプー、コンディショナー、ボディソープを常備しております。",
     "amTowelTitle": "タオル類（バス / フェイス）",
-    "amTowelDesc": "洗濯機上のランドリーラック最上段に人数分ご用意しております。",
+    "amTowelDesc": "洗濯機上ランドリーラック最上段に1人1セットご用意しています。※連泊中の交換はございませんが、室内の洗濯乾燥機を自由にご利用いただけます。",
     "amPaperTitle": "トイレットペーパー予備",
     "amPaperDesc": "トイレ上部棚およびペーパーホルダー下のスリム棚にストックがございます。",
     "amLaundryTitle": "洗濯・乾燥・物干しスタンド",
-    "amLaundryDesc": "洗濯機上ラック中段に洗剤・バスケットがあります。<strong>洗濯機は乾燥機能付き</strong>で、<strong>浴室乾燥</strong>も利用可能です。部屋干し用の<strong>物干しスタンド・ピンチハンガー・除湿機・サーキュレーター</strong>は<strong>ウォークインクローゼット内</strong>にご用意しています。",
+    "amLaundryDesc": "洗濯機上ラック中段に洗剤・バスケットがあります。<strong>洗濯機は乾燥機能付き</strong>で、<strong>浴室乾燥</strong>も利用可能です。部屋干し用の<strong>物干しスタンド・ピンチハンガー・除湿機・サーキュレーター</strong>は<strong>ウォークインクローゼット内</strong>にご用意しています（<a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">洗濯乾燥機の使い方を見る ↗</a>）。",
     "amLaundryPhotoCaption": "ウォークインクローゼット内：黒の物干しスタンド・ピンチハンガー（左上）・除湿機・サーキュレーターをご自由にお使いいただけます。",
     "amLaundryPhotoToggle": "📷 保管場所の写真を見る（ウォークインクローゼット）",
     "amRemoteTitle": "各種リモコン（エアコン / TV）",
-    "amRemoteDesc": "ダイニングテーブルの上（ハウスガイド横）に並べて設置しております。",
+    "amRemoteDesc": "ダイニングテーブルの上に並べて設置しております。",
     "amPowerTitle": "電源・USB充電",
     "amPowerDesc": "ベッドサイドに電源コンセントがございます。",
     "amUmbrellaTitle": "雨傘（無料貸出）",
@@ -4435,15 +4653,12 @@
     "placeShrineTitle": "パワースポット「住吉大社」",
     "placeShrineTag": "国宝・神社・太鼓橋",
     "placeShrineDesc": "宿から徒歩5分の必訪スポット！全国住吉神社の総本社で、急勾配の「反橋（太鼓橋）」での写真撮影や「おもかる石」が大人気です。（開門 6:00［10〜3月は6:30］〜17:00 ／ 徒歩約5分）",
-    "btnSearchShrine": "「住吉大社」の地図を見る ↗",
     "placeCafeTitle": "レトロ純喫茶「サンローズ」",
     "placeCafeTag": "喫茶・モーニング・※全席喫煙可",
     "placeCafeDesc": "昭和50年から続く粉浜商店街の老舗純喫茶。朝8:00からサイフォン式珈琲と美味しいモーニングセットが楽しめます。（営業時間 8:00〜16:00 ※水曜は12:00まで ／ 木曜定休 ／ 徒歩約4分）<br><span style=\"color:#ff5252; font-weight:bold;\">⚠️全席喫煙可のため、タバコが苦手な方やお子様連れの方はご注意ください（禁煙カフェは住吉大社駅1F「ヴィ・ド・フランス」がおすすめ）。</span>",
-    "btnSearchCafe": "「喫茶サンローズ」の地図を見る ↗",
     "placeOnsenTitle": "天然温泉・サウナ「日之出温泉」",
     "placeOnsenTag": "銭湯・露天風呂・サウナ",
     "placeOnsenDesc": "粉浜商店街近くにある地元で親しまれるレトロ銭湯。露天風呂やサウナを備え、旅の疲れを大きなお風呂でゆったり癒せます。（営業時間 15:00〜22:00 ／ 月曜定休 ／ 徒歩約5分）",
-    "btnSearchOnsen": "「日之出温泉」の地図を見る ↗",
     "placeArcadeTitle": "屋根付き「粉浜商店街」",
     "placeArcadeTag": "商店街・雨の日安心・下町散策",
     "placeArcadeDesc": "粉浜駅〜住吉大社駅を結ぶ屋根付きアーケード商店街（1番街〜5番街）。雨の日でも濡れずに買い物や食べ歩き、お惣菜めぐりが楽しめます。（徒歩約2分 ※木曜定休の店舗多め）",
@@ -4457,31 +4672,24 @@
     "placeJunTitle": "手作りお惣菜「おかずのじゅん」",
     "placeJunTag": "3番街・お惣菜・部屋食に最適",
     "placeJunDesc": "米油100%の揚げ物や家庭的な手作りお惣菜が揃う地元で人気のおかず屋さん。お部屋の電子レンジで温めて部屋食にぴったり！（営業時間 10:30〜18:00頃 ／ 木曜定休 ／ 徒歩約2分）",
-    "btnSearchJun": "「おかずのじゅん」の地図を見る ↗",
     "placeUogenTitle": "海鮮定食・居酒屋「魚源水産」",
     "placeUogenTag": "3番街・鮮魚直営・夜23時まで",
     "placeUogenDesc": "鮮魚店直営の新鮮なお刺身定食やマグロ料理が楽しめる人気店。夜23時まで営業しており、宿近くでの夕食にも便利です。（営業時間 11:00〜14:00, 17:00〜23:00 ／ 木曜定休 ／ 徒歩約2分）",
-    "btnSearchUogen": "「魚源水産」の地図を見る ↗",
     "placeImoyoshiTitle": "お芋スイーツ「芋よし 住吉大社店」",
     "placeImoyoshiTag": "1番街・食べ歩き・甘味",
     "placeImoyoshiDesc": "なめらかなお芋ペーストの「芋んぶらん」や大学芋が人気の専門店。住吉大社参拝の行き帰りの食べ歩きにぴったりです。（営業時間 10:00〜18:00 ／ 木曜定休 ／ 徒歩約4分）",
-    "btnSearchImoyoshi": "「芋よし」の地図を見る ↗",
     "placeUchiyamaTitle": "コロッケ・お惣菜「すし工房 内山」",
     "placeUchiyamaTag": "5番街・揚げたてコロッケ・巻き寿司",
     "placeUchiyamaDesc": "商店街の定番・揚げたてサクサクのコロッケや巻き寿司、お惣菜が揃う人気店。食べ歩きやお部屋での軽食に◎（営業時間 9:30〜17:30頃 ／ 木曜定休※不定休あり ／ 徒歩約4分）",
-    "btnSearchUchiyama": "「内山」の地図を見る ↗",
     "placeIgawaTitle": "老舗豆腐店「井川とうふ店」",
     "placeIgawaTag": "2番街・朝7時〜・厚揚げ・豆腐",
     "placeIgawaDesc": "朝早くから開いている老舗の豆腐店。名物の厚揚げや手づくり豆腐は地元の人にも評判です。（営業時間 7:00〜19:00頃 ／ 木曜定休 ／ 徒歩約3分）",
-    "btnSearchIgawa": "「井川とうふ店」の地図を見る ↗",
     "placeTeradaTitle": "老舗茶舗「寺田園茶舗」",
     "placeTeradaTag": "1番街・日本茶・お土産",
     "placeTeradaDesc": "戦前から続く老舗のお茶屋さん。香り高い日本茶のお土産やテイクアウトの和ドリンクが人気です。（営業時間 10:00〜18:00 ※火曜短縮あり ／ 木曜定休 ／ 徒歩約4分）",
-    "btnSearchTerada": "「寺田園茶舗」の地図を見る ↗",
     "placeBafitTitle": "濃厚担担麺「BaFIT（バフィット）」",
     "placeBafitTag": "粉浜2丁目・木曜営業◎・人気麺",
     "placeBafitDesc": "クリーミーでスパイスの効いた人気担々麺専門店。<strong>木曜日も営業</strong>しているため木曜のランチ・夕食に頼れる一軒です。（営業時間 11:00-15:00, 17:00-20:30 ／ 火曜定休 ／ 徒歩約6分）",
-    "btnSearchBafit": "「BaFIT」の地図を見る ↗",
     "amToiletriesTitle": "歯ブラシ・綿棒・コットン",
     "amToiletriesDesc": "洗面台の鏡横ポケットに設置しております。（ハンドソープは洗面台）",
     "amSlippersTitle": "室内スリッパ",
@@ -4489,7 +4697,7 @@
     "amClosetTitle": "アイロン &amp; 消臭スプレー",
     "amClosetDesc": "クローゼット内にファブリーズ、アイロン、アイロン台、ハンガーがございます。",
     "amKitchenTitle": "キッチン備品 &amp; 調理家電",
-    "amKitchenDesc": "シンク下に食器・鍋、引き出しにカトラリー、家電ラックに電子レンジ・ケトル・炊飯器がございます。",
+    "amKitchenDesc": "シンク下に食器・鍋、引き出しにカトラリー、家電ラックにレンジ・ケトル・炊飯器・食洗機がございます。使用後の食器は軽くすすいで水切りラックへ置くだけでOKです（<a href=\"appliances.html#kitchenware\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">収納写真を見る ↗</a>）。",
     "viewerBackBtn": "← ガイドに戻る",
     "viewerCloseBtn": "✕ 閉じる",
     "fabQuickMenu": "☰ 目次メニュー",
@@ -4518,10 +4726,7 @@
     "lateDinnerDesc": "粉浜商店街のお惣菜・食べ歩き店舗は18:00〜19:30頃に閉まりますが、3番街の<strong>「魚源水産」は23:00まで（木曜休）</strong>、<strong>「BaFIT」は20:30まで（火曜休）</strong>営業しています。またスーパーは<strong>「コノミヤ 粉浜店」（22:00まで）</strong>と<strong>「近商ストア住吉店」（21:50まで）</strong>、コンビニ<strong>「ローソン」は24時間営業</strong>です（Uber Eats等のデリバリーも利用可能です）。",
     "cul4Title": "阪堺電車（路面電車）の乗り方",
     "cul4Desc": "<strong>後ろのドア</strong>から乗車し、降りる際に<strong>前の運賃箱</strong>でお支払いください（全区間均一運賃・ICカードまたは現金利用可）。",
-    "phaseLabel": "👇 いま必要な情報に絞り込む（タップで切替）",
-    "phaseAll": "すべて表示",
     "phaseArrival": "🛫 到着・入室",
-    "phaseStay": "🏠 滞在中・周辺",
     "phaseCheckout": "🚪 退室・FAQ",
     "btnShowAllAmenities": "▼ すべての備品・アメニティを見る（全12項目）",
     "btnHideAmenities": "▲ 備品リストを折りたたむ",
@@ -4531,9 +4736,8 @@
     "bnavCheckin": "入室・鍵",
     "bnavWifi": "Wi-Fi",
     "bnavMap": "周辺・路線",
-    "bnavManual": "マニュアル",
+    "bnavManual": "家電ガイド",
     "bnavMenu": "目次",
-    "navKohamaMap": "🏮 粉浜商店街マップ",
     "btnOpenPhraseCard": "🗣️ お店・商店街で使える「指差し日本語カード」を見る",
     "phraseModalTitle": "🗣️ お店・商店街で使える指差し日本語カード",
     "phraseModalDesc": "粉浜商店街や飲食店で店員さんにそのまま見せてお使いいただけます。",
@@ -4560,7 +4764,7 @@
     "ch1Title": "🛫 ご到着・チェックイン",
     "ch1Sub": "事前登録・駅からのアクセス・鍵の開け方",
     "ch2Title": "🏠 お部屋・設備・ハウスルール",
-    "ch2Sub": "Wi-Fi・家電マニュアル・備品の場所・ルール・日本マナー",
+    "ch2Sub": "Wi-Fi・家電操作・備品・ゴミ分別・ルール",
     "ch3Title": "🗺️ 周辺・粉浜商店街・観光ガイド",
     "ch3Sub": "お散歩マップ・グルメ・朝コース・路線図",
     "ch4Title": "🚪 ご退室・FAQ・緊急サポート",
@@ -4588,21 +4792,52 @@
     "navCheckin": "Check-in",
     "navWifi": "Wi-Fi & Amenities",
     "navRules": "House Rules",
+    "sosHostNote": "💬 <strong>Contacting the Host / Equipment Issues:</strong> For non-emergencies or room support, please message us via your booking platform (Airbnb / Booking.com, etc.).",
+    "ruleFireSafety": "<strong>Fire Safety &amp; Energy Saving:</strong> Always unplug hair irons and small appliances right after use. Please keep windows closed when running the AC and turn it OFF when going out.",
+    "petStep3": "3. Crush Bottle",
+    "petStep2": "2. Peel Label",
+    "petStep1": "1. Remove Cap",
+    "petTitle": "🧃 How to Recycle PET Bottles (Put caps &amp; labels in Plastic)",
+    "garbPetSub": "3 steps below",
+    "garbPet": "PET Bottles",
+    "garbCanSub": "Rinse lightly",
+    "garbCan": "Cans &amp; Glass",
+    "garbPlasSub": "Wrappers / Trays",
+    "garbPlas": "Plastic",
+    "garbBurnSub": "General / Food",
+    "garbBurn": "Burnable",
+    "garbageRuleOut": "<strong>🚪 At Check-out:</strong> Do NOT take trash outside — simply <strong>leave bagged trash inside the room</strong> (our cleaning staff will collect it).",
+    "garbageRuleStay": "<strong>🗓️ During Your Stay (Long Stays / Food Waste):</strong> Tie bags tightly and place them in the <strong>[Outdoor Garbage Box in front of the building]</strong>. (Mon–Sat collection / <span style=\"color:#ff8a80; font-weight:700;\">No disposal on Sundays</span>)",
+    "garbageSub": "Garbage Sorting &amp; Disposal Guide",
+    "garbageTitle": "Garbage Sorting &amp; Disposal Guide",
+    "appChipKw": "🍳 Kitchenware",
+    "appChipRc": "🍚 Rice Cooker",
+    "appChipMw": "🍱 Microwave",
+    "appChipDw": "✨ Dishwasher",
+    "appChipTv": "📺 Smart TV",
+    "appChipDeh": "💧 Dehumidifier",
+    "appChipWash": "👕 Washer",
+    "appChipHw": "🚿 Hot Water",
+    "appChipAc": "❄️ AC",
+    "manekeyPhotoCap": "Living room tablet (maneKEY): Select your language and follow the on-screen instructions.",
+    "manekeyPhotoToggle": "📷 View Check-in Tablet (maneKEY) Photo",
+    "entrancePhotoCap2": "2. Inside: Dial \"101\" → TALK → OPEN",
+    "entrancePhotoCap1": "1. Outside: Insert key &amp; turn right to unlock",
+    "entrancePhotoToggle": "📷 View Entrance Panel &amp; Intercom Photos",
+    "deliveryBoxWarn": "<strong>No Delivery Lockers (Residents Only):</strong> The parcel delivery lockers near the entrance are strictly for building residents. Please do not use them.",
+    "navOpenAppliancesShort": "📖 Appliances ↗",
+    "navGarbage": "Garbage Sorting",
     "navNearby": "Map & Nearby",
     "navCheckout": "Check-out",
     "navFaq": "FAQ & Support",
     "heroBadge": "Official Guest Portal Guide",
     "heroTitle": "Welcome to Vollmond Suminoe 101!",
-    "heroSub": "Your guest portal guide for a comfortable stay",
     "quickTaxi": "Taxi Screen",
     "quickWifi": "Wi-Fi Info",
     "quickCheckin": "Check-in",
     "quickHelp": "Emergency",
-    "cardAddressTitle": "Address & Map",
-    "cardAddressDesc": "Room 101, Vollmond Suminoe, 3-7-20 Kohama, Suminoe-ku, Osaka 559-0001",
     "btnCopyAddress": "Copy Japanese Address",
     "btnOpenMap": "Open in Google Maps",
-    "btnTaxiCard": "Show Taxi Screen to Driver",
     "smartCheckinTitle": "Pre-Registration (Smart Check-in)",
     "smartCheckinBadge": "Required by Day Before",
     "smartCheckinSub": "Saves significant time entering details on the tablet upon arrival",
@@ -4612,10 +4847,8 @@
     "lblAddress": "📍 Address",
     "btnPhotoGuide": "View Photo Directions Guide",
     "lblTrain": "🚃 Nearest Stations & Kansai Airport (KIX) Access",
-    "stationSumiyoshi": "<strong>Nankai Main Line \"Sumiyoshitaisha Station\"</strong> (5 mins walk / Direct to Namba ~10 mins)",
     "kixRouteTitle": "✈️ Arrival Route from Kansai Int'l Airport (KIX) (~45 mins):",
     "kixRouteDesc": "Take the Nankai <strong>Limited Express \"Rapi:t\"</strong> or <strong>Airport Express</strong> to <strong>Tengachaya Station (NK05)</strong>. Transfer to a <strong>Local train</strong> and get off at <strong>Sumiyoshitaisha Station (NK08)</strong> (5 min walk).",
-    "lblTransitGuide": "⏱ Estimated Travel Time to Key Spots (Official Route Map)",
     "transitSumiyoshi": "Sumiyoshi Taisha & Tram",
     "transitNamba": "Namba / Dotonbori / Kuromon",
     "transitTsutenkaku": "Tsutenkaku / Tennoji",
@@ -4630,13 +4863,10 @@
     "transitKyoto": "Kyoto (JR / Keihan)",
     "timeWalk5m": "5 min walk",
     "timeDirect10m": "Direct ~10 min",
-    "time10m": "approx. 10 mins",
     "time18m": "approx. 18 mins",
     "timeDirect22m": "Direct ~22 min",
-    "time25m": "approx. 22 mins",
     "time30m": "approx. 30 mins",
     "time35m": "approx. 35 mins",
-    "time40m": "approx. 40 mins",
     "time45m": "approx. 45 mins",
     "time50m": "approx. 50 mins",
     "time55m": "approx. 55 mins",
@@ -4652,7 +4882,7 @@
     "lblKeyCode": "🔑 Key Lockbox Passcode Notice",
     "lblKeyNotice": "For your security, the PIN code and detailed entry instructions will be sent via message at <strong>10:00 AM on the day before check-in</strong>. Please check your messages then.",
     "step2EntranceTitle": "2. Unlock Building Entrance (Auto-lock)",
-    "step2EntranceDesc": "Insert the room key into the keyhole on the entrance panel and turn right to unlock the automatic door.",
+    "step2EntranceDesc": "Insert the room key into the entrance panel keyhole and turn right to unlock the auto-lock. (*To unlock from inside the room, dial \"101\", answer \"TALK\", and press \"OPEN\" on the intercom.)",
     "step2Title": "3. Unlock Room Door & Enter",
     "step2Desc": "Use key to unlock Room 101. Please remove your shoes at the entryway.",
     "lockWarnTitle": "[Room 101 Front Door] is NOT Auto-Lock:",
@@ -4690,23 +4920,18 @@
     "placeSuperTitle": "Supermarket 'KINSHO (Sumiyoshi Store)'",
     "placeSuperTag": "Groceries & Daily Needs",
     "placeSuperDesc": "Nearest convenient supermarket 'KINSHO Sumiyoshi Store'. Offers fresh groceries, bento, and daily necessities. (Hours: 9:00 - 21:50 / ~5-6 mins walk)",
-    "btnSearchSuper": "Get Route",
     "placeStoreTitle": "Convenience Store 'Lawson (Kohama Nishi 3-chome)'",
     "placeStoreTag": "24h Open / ATM",
     "placeStoreDesc": "24h open store for drinks, snacks, and ATM cash withdrawal (~3-4 mins walk).",
-    "btnSearchStore": "Get Route",
     "placeDrugTitle": "Drugstore 'Daikoku Drug (Kohama Sta. Front)'",
     "placeDrugTag": "Pharmacy / 100-Yen Shop / Tax-Free",
     "placeDrugDesc": "Popular drugstore with a 100-yen shop attached, offering medicine, cosmetics, snacks, and daily items. (Hours: 9:05 - 19:50 / Near Kohama Sta., ~6-7 mins walk)",
-    "btnSearchDrug": "View Map for Daikoku Drug ↗",
     "placeFoodTitle": "Historic Western Restaurant 'Yaroku Honten'",
     "placeFoodTag": "Famous Egg Croquette",
-    "placeFoodDesc": "A personal favorite the host visits again and again! Founded in 1935, famous for its signature egg croquettes and omurice. (11:00-13:30, 17:00-19:30 *until sold out / <span style=\"color:#ff5252; font-weight:bold;\">Tue lunch only · Closed Wed</span> / ~6 min walk)",
-    "btnSearchFood": "Open 'Yaroku' on Maps ↗",
+    "placeFoodDesc": "A personal favorite the host visits again and again! Founded in 1935, famous for its signature egg croquettes and omurice. (11:00-13:30, 17:00-19:30 *until sold out / <span style=\"color:#ff5252; font-weight:bold;\">Tue lunch only · Closed Wed</span> / ~5 min walk)",
     "placeTakoTitle": "Takoyaki & Okonomiyaki 'Cabbage House'",
     "placeTakoTag": "Takoyaki · Tasty & Affordable Local Gem",
     "placeTakoDesc": "Delicious, affordable, and freshly grilled! A beloved local takoyaki shop right on 3rd St. in Kohama Arcade — an easy taste of authentic Osaka street food. (10:00–19:00 / Closed Thu / ~2 min walk)",
-    "btnSearchTako": "Open 'Cabbage House' on Maps ↗",
     "cultureTitle": "🇯🇵 Japan Travel Tips & Etiquette",
     "cultureSub": "Useful Local Tips",
     "cul1Title": "Removing Shoes & Indoor Slippers",
@@ -4719,10 +4944,8 @@
     "checkoutSub": "Check-out Checklist",
     "checkoutTimeTitle": "Check-out Time: By 10:00 AM",
     "checkoutTimeDesc": "Please leave on time so cleaning staff can prepare for next guests.",
-    "coTvWarnTitle": "⚠️ Remember to Log Out of TV Apps:",
-    "coTvWarnDesc": "If you signed into Netflix, YouTube, Prime Video, etc. with your own account, please be sure to log out before leaving for your privacy.",
     "checkoutListTitle": "📋 Check-out Checklist (6 Steps)",
-    "coStep1": "<strong>Check belongings:</strong> Don't forget chargers, clothes, and toiletries.",
+    "coStep1": "<strong>Belongings &amp; Room Check:</strong> Check passports, chargers, and belongings. Put used towels in the basket above the washer, and leave rinsed dishes on the drying rack (*no need to strip bed sheets).",
     "coStep2": "Power off: Turn off all lights, AC, heaters, and lock all windows.",
     "coStep3": "Tablet: Complete 'Check-out' on the living room tablet.",
     "coStep4": "<strong>Garbage (At Check-out):</strong> <strong>At check-out</strong>, please leave bagged garbage inside the room (our cleaning staff will collect it). Please separate burnable trash from cans/bottles if possible. (During your stay, accumulated trash can be placed in the outdoor collection box in front of the building.)",
@@ -4731,7 +4954,7 @@
     "faqSub": "Troubleshooting & Support",
     "btnChatbot": "Open 24h Support Chatbot",
     "faq1Q": "Q. How to dispose trash during long stay?",
-    "faq1A": "<strong>During your stay</strong>, please tie accumulated garbage in bags and place it in the [Dedicated Garbage Box in front of the building]. (No collection on Sundays — please avoid putting trash out on Sunday. <strong>At check-out, simply leave trash inside the room</strong>.)<br>*For sorting details, see <a href=\"https://mastor-prog.github.io/house-guide/#garbage\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">House Manual \"5. Garbage\" ↗</a>.",
+    "faq1A": "<strong>During your stay</strong>, please tie accumulated garbage in bags and place it in the [Dedicated Garbage Box in front of the building]. (No collection on Sundays — please avoid putting trash out on Sunday. <strong>At check-out, simply leave trash inside the room</strong>.)<br>*For sorting details &amp; collection box photo, see <a href=\"#garbage\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Garbage Sorting Guide ↑</a>.",
     "faqFoodWasteQ": "Q. Is there a separate bin for food waste?",
     "faqFoodWasteA": "There is no separate food waste bin. Please dispose of food scraps in the <strong>Burnable / General Waste (もえるゴミ)</strong> bin.<br>To prevent odors indoors, please tie the bag tightly and take it out regularly to the dedicated trash box in front of the building (except Sundays, as there is no Sunday collection).",
     "faq2Q": "Q. Key lockbox doesn't open",
@@ -4745,11 +4968,9 @@
     "sosTitle": "🆘 Emergency Contacts",
     "sosPolice": "Police: 110",
     "sosFire": "Ambulance/Fire: 119",
-    "contactBtn": "Open 24h Support Chatbot",
     "taxiModalTitle": "🚖 Screen for Taxi Driver",
     "taxiModalDesc": "Please show this screen to your taxi driver.",
     "taxiModalNote": "*The street in front is narrow, so we recommend having the taxi stop nearby.",
-    "btnCopyAddressModal": "Copy Japanese Address",
     "heroDesc": "Enjoy a comfortable stay in Osaka. Your official guide portal covering directions, check-in, Wi-Fi info, room amenities, and neighborhood map.",
     "coStepTv": "<strong>Sign Out of Smart TV:</strong> If you logged into Netflix, YouTube, Prime Video, etc., please be sure to log out to protect your personal account.",
     "placeKonomiyaDesc": "Convenient supermarket right at Nankai Kohama Station (Shop Nankai 1F) with fresh groceries, bento boxes, and deli food. (9:00–22:00 / ~5–6 min walk)",
@@ -4763,11 +4984,9 @@
     "heroMetaArcade": "🏮 Kohama Arcade 2-min walk",
     "heroMetaStation": "🚃 Sumiyoshitaisha Sta. 5-min walk",
     "heroMetaTime": "🕒 IN 15:00〜 / OUT 〜10:00",
-    "navManual": "House Manual ↗",
-    "quickManual": "House Manual",
+    "quickManual": "Appliances",
     "navRouteMap": "Route Map & Transit",
     "quickRouteMap": "Route Map",
-    "btnRouteMap": "🗺️ Official Route Map",
     "routeMapSectionTitle": "Sightseeing Route Map & Transit Guide",
     "routeMapSectionSub": "3 Nearest Lines & Travel Times to Major Spots",
     "routeMapCardTitle": "🗺️ Official Kansai Sightseeing Route Map (High-Res)",
@@ -4779,20 +4998,13 @@
     "routeLineHankai": "<strong>② Hankai Tramway (Streetcar): \"Sumiyoshitoriimae (HN12)\" (5 min walk) / \"Higashi-Kohama (HN61)\" (7 min walk)</strong><br><span style=\"font-size:0.84rem;\">👉 Direct to <strong>Tsutenkaku / Shinsekai & Tennoji (~18 min)</strong> on Osaka's iconic retro streetcar.</span>",
     "routeLineMetro": "<strong>③ Osaka Metro Yotsubashi Line: \"Tamade Station (Y19)\" (11 min walk)</strong><br><span style=\"font-size:0.84rem;\">👉 Direct to <strong>Umeda / Osaka Sta. (Nishi-Umeda ~22 min)</strong>, Shinsaibashi (Yotsubashi), and easy transfers to USJ, Kaiyukan, Osaka Castle & Kyoto.</span>",
     "lblSpots": "🗺️ Estimated Travel Time to Major Sightseeing Spots (12 Spots)",
-    "btnHouseManual": "View Web House Manual ↗",
-    "catBefore": "🛫 Before Arrival",
-    "catStay": "🏠 During Stay",
-    "catCheckout": "🚪 Check-out & Support",
-    "navManualCard": "House Manual",
-    "manualTitle": "Online House Manual",
-    "manualTag": "Appliances & Rules",
-    "manualDesc": "Official online guide covering appliance instructions (AC, washer), room facility usage, and trash sorting rules.",
-    "btnOpenManual": "Open House Manual ↗",
-    "checkoutManualNote": "* For detailed photo guides on check-out procedures, please check the House Manual.",
-    "btnCheckoutManual": "📖 View \"9. Check-out\" in House Manual ↗",
+    "navManualCard": "Appliances & Kitchen",
+    "manualTitle": "Photo Guide: Appliances &amp; Kitchen",
+    "manualTag": "9 Categories · Tap Photos to Zoom",
+    "manualDesc": "Photo-illustrated instructions for the AC, hot water panel, washer-dryer, dishwasher, microwave, rice cooker, dehumidifier, Smart TV, and kitchenware. Tap any item to jump straight there.",
+    "btnOpenManual": "Open Full Appliances &amp; Kitchen Guide ↗",
     "btnNavi": "🚶 Walking Navigation",
     "lblTrainSumiyoshi": "<strong>Nankai Main Line \"Sumiyoshitaisha Station (NK08)\" West Exit</strong> (5 min walk / ~10 min direct to Namba) *Local trains only<br><span style=\"font-size:0.82rem; color:var(--accent-gold-light);\">🛗 Elevator available (Luggage-friendly)</span>",
-    "lblTrainHankai": "<strong>Hankai Tramway (Streetcar) 🚋 \"Sumiyoshitoriimae (HN12)\" (5 min walk) / \"Higashi-Kohama (HN61)\" (7 min walk)</strong>",
     "lblTrainTamade": "<strong>Osaka Metro Yotsubashi Line \"Tamade Station (Y19)\" Exit 5</strong> (11 min walk / Direct to Nishi-Umeda, Yotsubashi & Namba)<br><span style=\"font-size:0.82rem; color:var(--accent-gold-light);\">🛗 Elevator at Exit 3 (South Gate); Exit 5 is stairs only</span>",
     "luggageNoticeTitle": "🧳 Luggage Storage & Lockers:",
     "luggageNoticeDesc": "Due to cleaning, in-room luggage storage before check-in or after check-out is unavailable. Please use coin lockers at Sumiyoshitaisha Sta., Namba Sta., or KIX.",
@@ -4807,15 +5019,15 @@
     "amBathTitle": "Shampoo & Body Soap",
     "amBathDesc": "Shampoo, conditioner, and body soap are provided inside the bathroom.",
     "amTowelTitle": "Bath & Face Towels",
-    "amTowelDesc": "Neatly placed on the top shelf of the laundry rack above the washing machine.",
+    "amTowelDesc": "1 towel set (bath &amp; face towel) per guest is on the top rack above the washer. *No towel replacement during stays; please use the in-room washer-dryer freely.",
     "amPaperTitle": "Extra Toilet Paper",
     "amPaperDesc": "Spare rolls are stored on the upper shelf and slim shelf below the holder in the toilet.",
     "amLaundryTitle": "Laundry, Dryer & Drying Stand",
-    "amLaundryDesc": "Detergent & laundry basket are on the middle shelf above the washer. Both the <strong>washer's built-in dryer</strong> and the <strong>bathroom dryer</strong> are available. For indoor air-drying, a <strong>folding drying stand, pinch hanger, dehumidifier, and circulator fan</strong> are inside the <strong>walk-in closet</strong>.",
+    "amLaundryDesc": "Detergent &amp; laundry basket are on the middle shelf above the washer. Both the <strong>washer's built-in dryer</strong> and the <strong>bathroom dryer</strong> are available. For indoor air-drying, a <strong>folding drying stand, pinch hanger, dehumidifier, and circulator fan</strong> are inside the <strong>walk-in closet</strong> (<a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">View washer-dryer guide ↗</a>).",
     "amLaundryPhotoCaption": "Inside the walk-in closet: feel free to use the black drying stand, pinch hanger (top left), dehumidifier, and circulator fan.",
     "amLaundryPhotoToggle": "📷 View Storage Photo (Walk-in Closet)",
     "amRemoteTitle": "Remotes (AC & TV)",
-    "amRemoteDesc": "Arranged neatly on the dining table next to the house guide.",
+    "amRemoteDesc": "Placed neatly on the dining table.",
     "amPowerTitle": "Power Outlets & Charging",
     "amPowerDesc": "Power sockets are conveniently located beside the bed.",
     "amUmbrellaTitle": "Umbrellas (Free to use)",
@@ -4823,15 +5035,12 @@
     "placeShrineTitle": "Sumiyoshi-taisha Grand Shrine",
     "placeShrineTag": "National Treasure / Historic Shrine",
     "placeShrineDesc": "A must-visit just 5 minutes on foot! Head shrine of all Sumiyoshi shrines, famous for the iconic arched Taiko-bashi Bridge and Omokaru-ishi wish stone. (Opens 6:00 [6:30 Oct–Mar]–17:00 / ~5 min walk)",
-    "btnSearchShrine": "View Sumiyoshi Shrine on Map ↗",
     "placeCafeTitle": "Retro Kissaten Cafe 'Sunrose'",
     "placeCafeTag": "Morning Toast & Syphon Coffee (*Smoking Allowed)",
     "placeCafeDesc": "Classic Showa-style coffee shop in Kohama Shopping Street. Enjoy siphon-brewed coffee and morning toast sets from 8:00 AM. (Hours: 8:00-16:00 *Wed until 12:00 / Closed Thursdays / ~4 min walk)<br><span style=\"color:#ff5252; font-weight:bold;\">⚠️Smoking is permitted at all seats. Not recommended for non-smokers or guests with children (for a non-smoking bakery cafe, we recommend 'VIE DE FRANCE' at Sumiyoshitaisha Station).</span>",
-    "btnSearchCafe": "View 'Sunrose' on Map ↗",
     "placeOnsenTitle": "Sento Public Bath 'Hinode Onsen'",
     "placeOnsenTag": "Japanese Bath / Sauna / Outdoor Bath",
     "placeOnsenDesc": "Beloved local retro sento bathhouse featuring open-air baths and sauna. Perfect for relaxing after a long day of sightseeing. (Hours: 15:00-22:00 / Closed Mondays / ~5 min walk)",
-    "btnSearchOnsen": "View Hinode Onsen on Map ↗",
     "placeArcadeTitle": "Covered 'Kohama Shopping Arcade'",
     "placeArcadeTag": "Shopping Street / Rain-friendly / Local Food",
     "placeArcadeDesc": "Traditional covered shopping arcade linking Kohama & Sumiyoshitaisha Stations (1st–5th Streets). Great for strolling, local deli & snacks even on rainy days. (~2 min walk / Many closed Thu)",
@@ -4845,31 +5054,24 @@
     "placeJunTitle": "Handmade Deli 'Okazu no Jun'",
     "placeJunTag": "3rd St. / Homestyle Deli / Room Dining",
     "placeJunDesc": "Beloved local side-dish shop featuring rice-oil fried items and handmade Japanese deli dishes. Warm them up in Room 101's microwave for an easy dinner! (Hours: ~10:30–18:00 / Closed Thu / ~2 min walk)",
-    "btnSearchJun": "View 'Okazu no Jun' on Map ↗",
     "placeUogenTitle": "Seafood & Izakaya 'Uogen Suisan'",
     "placeUogenTag": "3rd St. / Fresh Fish / Open Until 23:00",
     "placeUogenDesc": "Fishmonger-run restaurant serving fresh sashimi sets and tuna dishes. Open until 23:00—great for dinner near the apartment! (Hours: 11:00–14:00, 17:00–23:00 / Closed Thu / ~2 min walk)",
-    "btnSearchUogen": "View 'Uogen Suisan' on Map ↗",
     "placeImoyoshiTitle": "Sweet Potato Sweets 'Imoyoshi'",
     "placeImoyoshiTag": "1st St. / Street Snacks / Desserts",
     "placeImoyoshiDesc": "Specialty sweet potato shop famous for silky 'Imo-nt Blanc' and candied sweet potatoes—a hit on the way to Sumiyoshi Shrine! (Hours: 10:00–18:00 / Closed Thu / ~4 min walk)",
-    "btnSearchImoyoshi": "View 'Imoyoshi' on Map ↗",
     "placeUchiyamaTitle": "Croquettes & Sushi 'Uchiyama'",
     "placeUchiyamaTag": "5th St. / Hot Croquettes / Sushi Rolls",
     "placeUchiyamaDesc": "Classic arcade shop for freshly fried crispy croquettes, maki sushi, and deli favorites for snacking on the go or in-room. (Hours: ~9:30–17:30 / Closed Thu, irregular holidays / ~4 min walk)",
-    "btnSearchUchiyama": "View 'Uchiyama' on Map ↗",
     "placeIgawaTitle": "Traditional Tofu 'Igawa Tofu Shop'",
     "placeIgawaTag": "2nd St. / Opens 7:00 / Handmade Tofu",
     "placeIgawaDesc": "Early-morning traditional tofu maker beloved by locals for handmade tofu and thick fried tofu (atsuage). (Hours: ~7:00–19:00 / Closed Thu / ~3 min walk)",
-    "btnSearchIgawa": "View 'Igawa Tofu' on Map ↗",
     "placeTeradaTitle": "Historic Tea Shop 'Terada-en'",
     "placeTeradaTag": "1st St. / Japanese Tea / Souvenirs",
     "placeTeradaDesc": "Established before WWII, offering aromatic Japanese loose-leaf tea gifts and takeout green tea drinks. (Hours: 10:00–18:00 *shorter Tue / Closed Thu / ~4 min walk)",
-    "btnSearchTerada": "View 'Terada-en' on Map ↗",
     "placeBafitTitle": "Rich Tantanmen Noodles 'BaFIT'",
     "placeBafitTag": "Kohama 2-chome / Open Thu! / Ramen",
     "placeBafitDesc": "Popular creamy, spicy sesame tantanmen shop. <strong>Open on Thursdays</strong>, making it a dependable Thursday lunch/dinner choice! (Hours: 11:00–15:00, 17:00–20:30 / Closed Tue / ~6 min walk)",
-    "btnSearchBafit": "View 'BaFIT' on Map ↗",
     "amToiletriesTitle": "Toothbrushes, Cotton Swabs & Pads",
     "amToiletriesDesc": "Placed in the side pockets beside the bathroom vanity mirror. (Hand soap is on the sink)",
     "amSlippersTitle": "Room Slippers",
@@ -4877,7 +5079,7 @@
     "amClosetTitle": "Iron & Fabric Freshener",
     "amClosetDesc": "Febreze spray, iron, ironing board, and clothes hangers are inside the closet.",
     "amKitchenTitle": "Kitchenware & Appliances",
-    "amKitchenDesc": "Dishes and cookware under the sink, cutlery in the drawer, and microwave/kettle on the appliance rack.",
+    "amKitchenDesc": "Dishes &amp; pots under the sink, cutlery in the drawer, and microwave, kettle, rice cooker &amp; dishwasher on the rack. Simply rinse used dishes and leave them on the drying rack (<a href=\"appliances.html#kitchenware\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">View storage photos ↗</a>).",
     "viewerBackBtn": "← Back to Guide",
     "viewerCloseBtn": "✕ Close",
     "fabQuickMenu": "☰ Quick Menu",
@@ -4906,10 +5108,7 @@
     "lateDinnerDesc": "While street-food & deli stalls in Kohama Arcade close around 18:00–19:30, <strong>Uogen Suisan (3rd St.) is open until 23:00 (closed Thu)</strong> and <strong>BaFIT until 20:30 (closed Tue)</strong>. Supermarkets <strong>Konomiya Kohama (until 22:00)</strong> & <strong>KINSHO (until 21:50)</strong>, and <strong>Lawson (24h)</strong> are also nearby (Uber Eats available).",
     "cul4Title": "How to Ride the Retro Streetcar (Hankai Tram)",
     "cul4Desc": "Board from the <strong>REAR door</strong>, and pay the flat fare at the <strong>FRONT fare box</strong> near the driver when getting off (IC cards like ICOCA/Suica or cash accepted).",
-    "phaseLabel": "👇 Filter Guide by Your Stay Stage",
-    "phaseAll": "All Guide",
     "phaseArrival": "🛫 Arrival & Key",
-    "phaseStay": "🏠 Stay & Nearby",
     "phaseCheckout": "🚪 Check-out & FAQ",
     "btnShowAllAmenities": "▼ Show All 12 Room Amenities",
     "btnHideAmenities": "▲ Collapse Amenities List",
@@ -4919,9 +5118,8 @@
     "bnavCheckin": "Check-in",
     "bnavWifi": "Wi-Fi",
     "bnavMap": "Map & Train",
-    "bnavManual": "Manual",
+    "bnavManual": "Appliances",
     "bnavMenu": "Menu",
-    "navKohamaMap": "🏮 Kohama Arcade Map",
     "btnOpenPhraseCard": "🗣️ Point & Show Japanese Phrases for Shops",
     "phraseModalTitle": "🗣️ Point-and-Show Japanese Phrases",
     "phraseModalDesc": "Show these Japanese cards directly to staff at Kohama Shopping Street or local restaurants.",
@@ -4948,7 +5146,7 @@
     "ch1Title": "🛫 Arrival & Check-in",
     "ch1Sub": "Pre-registration · Directions · Key & Entry",
     "ch2Title": "🏠 Room, Wi-Fi & House Rules",
-    "ch2Sub": "Wi-Fi · House Manual · Amenities · Rules &amp; Etiquette",
+    "ch2Sub": "Wi-Fi · Appliances · Amenities · Garbage · Rules",
     "ch3Title": "🗺️ Kohama Arcade, Nearby &amp; Transit",
     "ch3Sub": "Walking Map · Morning Course · Spots · Route Map",
     "ch4Title": "🚪 Check-out, FAQ & Emergency",
@@ -4976,21 +5174,52 @@
     "navCheckin": "入住指南",
     "navWifi": "Wi-Fi与设备",
     "navRules": "房屋守则",
+    "sosHostNote": "💬 <strong>联系房东与设备咨询：</strong>非紧急咨询或室内设备问题，请通过预订平台（Airbnb / Booking.com 等）站内消息联系房东。",
+    "ruleFireSafety": "<strong>防火与节能提醒：</strong>卷发棒、直发器等小家电使用后请务必拔掉插头。开空调时请关闭窗户，外出时请关闭空调。",
+    "petStep3": "3. 压扁瓶身",
+    "petStep2": "2. 撕下标签",
+    "petStep1": "1. 拧下瓶盖",
+    "petTitle": "🧃 塑料饮料瓶（PET瓶）投放步骤（瓶盖和标签请归入「塑料容器」）",
+    "garbPetSub": "按下方3步",
+    "garbPet": "塑料饮料瓶",
+    "garbCanSub": "简单冲洗",
+    "garbCan": "瓶罐",
+    "garbPlasSub": "包装・托盘",
+    "garbPlas": "塑料容器",
+    "garbBurnSub": "一般・厨余",
+    "garbBurn": "可燃垃圾",
+    "garbageRuleOut": "<strong>🚪 退房时：</strong>无需拿到室外，<strong>整理装袋留在室内即可</strong>（清扫人员会统一回收）。",
+    "garbageRuleStay": "<strong>🗓️ 入住期间（连住・厨余生垃圾）：</strong>请扎紧袋口放至<strong>【大楼前的专用垃圾收集箱】</strong>。（周一至周六回收 ／ <span style=\"color:#ff8a80; font-weight:700;\">周日禁止投放</span>）",
+    "garbageSub": "Garbage Sorting &amp; Disposal Guide",
+    "garbageTitle": "垃圾分类与投放指南",
+    "appChipKw": "🍳 餐具收纳",
+    "appChipRc": "🍚 电饭煲",
+    "appChipMw": "🍱 微波烤箱",
+    "appChipDw": "✨ 洗碗机",
+    "appChipTv": "📺 智能电视",
+    "appChipDeh": "💧 除湿机",
+    "appChipWash": "👕 洗衣烘干机",
+    "appChipHw": "🚿 热水器",
+    "appChipAc": "❄️ 空调",
+    "manekeyPhotoCap": "客厅放置的平板（maneKEY）：请选择语言并按屏幕指引完成登记。",
+    "manekeyPhotoToggle": "📷 查看登记平板（maneKEY）实拍照片",
+    "entrancePhotoCap2": "② 室内：呼叫「101」→「通話」→「解錠」",
+    "entrancePhotoCap1": "① 室外：插入钥匙向右转动解锁",
+    "entrancePhotoToggle": "📷 查看大门门禁与室内对讲机照片",
+    "deliveryBoxWarn": "<strong>严禁使用快递柜（常住居民专用）：</strong>入口处的快递柜仅供大楼常住居民使用，请勿使用。",
+    "navOpenAppliancesShort": "📖 家电指南 ↗",
+    "navGarbage": "垃圾分类与投放",
     "navNearby": "周边与地图",
     "navCheckout": "退房流程",
     "navFaq": "常见问题",
     "heroBadge": "住客专属 Web指南",
     "heroTitle": "欢迎入住 Vollmond Suminoe 101（フォルモント住之江）！",
-    "heroSub": "为您提供舒适住宿体验的自助指南",
     "quickTaxi": "出租车画面",
     "quickWifi": "Wi-Fi信息",
     "quickCheckin": "入室指南",
     "quickHelp": "紧急求助",
-    "cardAddressTitle": "地址与交通概要",
-    "cardAddressDesc": "〒559-0001 大阪府大阪市住之江区粉滨3丁目7-20 フォルモント住之江 101室",
     "btnCopyAddress": "复制日文地址",
     "btnOpenMap": "打开 Google 地图",
-    "btnTaxiCard": "显示给出租车司机的地址画面",
     "smartCheckinTitle": "提前登记（智能入住）",
     "smartCheckinBadge": "必填・入住前一天截止",
     "smartCheckinSub": "可大幅缩短当天在房间平板电脑上的录入时间",
@@ -5000,10 +5229,8 @@
     "lblAddress": "📍 详细地址",
     "btnPhotoGuide": "查看带图路线指南",
     "lblTrain": "🚃 最近车站与关西机场（KIX）交通",
-    "stationSumiyoshi": "<strong>南海本线“住吉大社站”</strong>（步行5分钟 / 直达难波约10分钟）",
     "kixRouteTitle": "✈️ 关西国际机场（KIX）到达路线（约45分钟）:",
     "kixRouteDesc": "乘坐南海电铁<strong>特急“Rapi:t”</strong>或<strong>“机场急行”</strong>至<strong>“天下茶屋站 (NK05)”</strong>。在天下茶屋站换乘<strong>普通列车（各站停车）</strong>，在<strong>“住吉大社站 (NK08)”</strong>（步行5分钟）下车。",
-    "lblTransitGuide": "⏱ 前往主要景点所需时间（依官方路线图）",
     "transitSumiyoshi": "住吉大社·有轨电车",
     "transitNamba": "难波·道顿堀·黑门市场",
     "transitTsutenkaku": "通天阁·天王寺",
@@ -5018,13 +5245,10 @@
     "transitKyoto": "京都（JR·京阪线）",
     "timeWalk5m": "步行5分钟",
     "timeDirect10m": "直达 约10分钟",
-    "time10m": "约10分钟",
     "time18m": "约18分钟",
     "timeDirect22m": "直达 约22分钟",
-    "time25m": "约22分钟",
     "time30m": "约30分钟",
     "time35m": "约35分钟",
-    "time40m": "约40分钟",
     "time45m": "约45分钟",
     "time50m": "约50分钟",
     "time55m": "约55分钟",
@@ -5040,7 +5264,7 @@
     "lblKeyCode": "🔑 钥匙盒密码说明",
     "lblKeyNotice": "出于安全考虑，我们将在<strong>【入住前一天的上午10:00】</strong>通过消息发送密码及详细入室说明，请您放心并留意查收消息。",
     "step2EntranceTitle": "2. 开启大楼门禁（自动锁）",
-    "step2EntranceDesc": "将房间钥匙插入门禁面板上的钥匙孔并向右旋转，解开自动门进入大楼。",
+    "step2EntranceDesc": "将钥匙插入入口面板的钥匙孔并向右转动即可解锁自动门。（※若从室内开门，请呼叫「101」，在室内对讲机按「通話」→「解錠」）",
     "step2Title": "3. 开锁并进入房间",
     "step2Desc": "用钥匙打开101室房门。入户时请务必在玄关处脱鞋。",
     "lockWarnTitle": "【101室房门】非自动落锁：",
@@ -5078,23 +5302,18 @@
     "placeSuperTitle": "超市 'KINSHO (近商超市 住吉店)'",
     "placeSuperTag": "生鲜·食品·日用品",
     "placeSuperDesc": "最近的便利超市“KINSHO 住吉店”。提供新鲜食材、便当熟食及日常用品。（营业时间 9:00〜21:50 ／ 步行约5-6分钟）",
-    "btnSearchSuper": "查看路线",
     "placeStoreTitle": "便利店 'Lawson (粉滨西三丁目店)'",
     "placeStoreTag": "24小时营业·ATM",
     "placeStoreDesc": "方便夜间购物及ATM取现（24小时营业 ／ 步行约3-4分钟）。",
-    "btnSearchStore": "查看路线",
     "placeDrugTitle": "药妆店 '大国药妆 (粉滨站前店)'",
     "placeDrugTag": "药品 / 附设百元店 / 免税",
     "placeDrugDesc": "备受游客欢迎的药妆店，附设100日元百元店，提供药品、化妆品、零食及日用品。（营业时间 9:05〜19:50 ／ 位于粉滨站前・步行约6-7分钟）",
-    "btnSearchDrug": "查看大国药妆地图 ↗",
     "placeFoodTitle": "百年老字号西餐“弥六 (Yaroku) 本店”",
     "placeFoodTag": "招牌鸡蛋可乐饼",
-    "placeFoodDesc": "房东自己也多次回访的心头好！创业于1935年的老字号洋食店，招牌鸡蛋可乐饼与蛋包饭堪称一绝。（营业时间 11:00-13:30, 17:00-19:30 ※售完即止 ／ <span style=\"color:#ff5252; font-weight:bold;\">周二仅午餐・周三公休</span> ／ 步行约6分钟）",
-    "btnSearchFood": "在地图上查看“弥六” ↗",
+    "placeFoodDesc": "房东自己也多次回访的心头好！创业于1935年的老字号洋食店，招牌鸡蛋可乐饼与蛋包饭堪称一绝。（营业时间 11:00-13:30, 17:00-19:30 ※售完即止 ／ <span style=\"color:#ff5252; font-weight:bold;\">周二仅午餐・周三公休</span> ／ 步行约5分钟）",
     "placeTakoTitle": "章鱼烧·大阪烧“Cabbage House”",
     "placeTakoTag": "章鱼烧・物美价廉大阪名小吃",
     "placeTakoDesc": "便宜又好吃！位于粉滨商业街（3番街）的人气本地章鱼烧店，轻松品尝现烤热腾腾的正宗大阪章鱼烧。（营业时间 10:00〜19:00 ／ 周四公休 ／ 步行约2分钟）",
-    "btnSearchTako": "在地图上查看“Cabbage House” ↗",
     "cultureTitle": "🇯🇵 日本礼仪与旅行小贴士",
     "cultureSub": "实用文化指南",
     "cul1Title": "玄关脱鞋礼仪与室内拖鞋",
@@ -5107,10 +5326,8 @@
     "checkoutSub": "退房注意事项",
     "checkoutTimeTitle": "退房时间: 上午 10:00 前",
     "checkoutTimeDesc": "为便于保洁人员准备，请务必准时退房。",
-    "coTvWarnTitle": "⚠️ 请务必退出电视中的个人账号:",
-    "coTvWarnDesc": "如果您登录了Netflix、YouTube、Prime Video等个人流媒体账号，为保护个人隐私请务必在退房前退出登录。",
     "checkoutListTitle": "📋 退房检查清单（共6项）",
-    "coStep1": "<strong>确认随身物品:</strong> 检查手机充电器、衣物及洗漱用品。",
+    "coStep1": "<strong>随身物品与室内确认：</strong>确认护照、充电器等无遗漏。用过的毛巾请放入洗衣机上篮子，用过的餐具简单冲洗后放在沥水架上（※无需拆卸床单）。",
     "coStep2": "关闭电源: 请关闭所有照明、空调、暖气，并锁好所有窗户。",
     "coStep3": "平板操作: 请在客厅平板上点击“退房”完成按钮。",
     "coStep4": "<strong>退房时垃圾处理：</strong> <strong>退房时</strong>无需将垃圾拿到室外，整理装袋留在室内即可（清扫人员会统一回收）。请尽量将「可燃垃圾」与「瓶罐/塑料瓶」分类。（※入住期间积攒的垃圾可放至大楼前的专用垃圾箱）",
@@ -5119,7 +5336,7 @@
     "faqSub": "故障排查与客服支援",
     "btnChatbot": "打开24小时在线客服",
     "faq1Q": "Q. 连续入住期间垃圾满了怎么办？",
-    "faq1A": "<strong>入住期间积攒的垃圾</strong>请装袋扎紧后放至【大楼前的专用垃圾收集箱】。（※周日不回收，请勿在周日投放。<strong>退房时的垃圾整理留在室内即可</strong>。）<br>※垃圾分类详情请参阅 <a href=\"https://mastor-prog.github.io/house-guide/#garbage\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">房屋手册「5. Garbage / 垃圾分类」 ↗</a>。",
+    "faq1A": "<strong>入住期间积攒的垃圾</strong>请装袋扎紧后放至【大楼前的专用垃圾收集箱】。（※周日不回收，请勿在周日投放。<strong>退房时的垃圾整理留在室内即可</strong>。）<br>※垃圾分类方法与收集箱照片请参阅 <a href=\"#garbage\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">垃圾分类与投放指南 ↑</a>。",
     "faqFoodWasteQ": "Q. 有专门丢弃厨余垃圾（生垃圾）的地方吗？",
     "faqFoodWasteA": "室内没有单独的厨余垃圾桶，请直接投入<strong>“可燃垃圾（Burnable / General Waste）”</strong>垃圾桶即可。<br>为避免室内产生异味，请将垃圾袋口系紧，并定期丢弃至【楼前的专属垃圾箱】（※周日不回收，请勿在周日丢弃）。",
     "faq2Q": "Q. 钥匙盒无法打开怎么办？",
@@ -5133,11 +5350,9 @@
     "sosTitle": "🆘 紧急联系方式与多语言求助",
     "sosPolice": "报警电话: 110",
     "sosFire": "急救·火警: 119",
-    "contactBtn": "打开24小时在线客服",
     "taxiModalTitle": "🚖 给出租车司机看的地址画面",
     "taxiModalDesc": "乘坐出租车时，请直接向司机出示此画面。",
     "taxiModalNote": "※由于门前道路较窄，建议请司机在附近主路上停车下车。",
-    "btnCopyAddressModal": "复制日文地址",
     "heroDesc": "祝您在大阪度过一段舒适愉快的时光！这是涵盖交通路线、开锁入住、Wi-Fi连接、房间设施及周边地图的官方住宿指南。",
     "coStepTv": "<strong>退出智能电视账号：</strong> 若您登录了 Netflix、YouTube、Prime Video 等个人账号，为保护隐私请务必退出登录。",
     "placeKonomiyaDesc": "紧邻南海“粉滨站”（Shop Nankai 1楼）的便利超市，生鲜食材、熟食与便当种类丰富。（营业时间 9:00〜22:00 ／ 步行约5〜6分钟）",
@@ -5151,11 +5366,9 @@
     "heroMetaArcade": "🏮 粉滨商业街 步行2分钟",
     "heroMetaStation": "🚃 住吉大社站 步行5分钟",
     "heroMetaTime": "🕒 入住 15:00起 / 退房 10:00止",
-    "navManual": "房屋手册 ↗",
-    "quickManual": "房屋手册",
+    "quickManual": "家电指南",
     "navRouteMap": "观光与路线图",
     "quickRouteMap": "路线图",
-    "btnRouteMap": "🗺️ 电车与地铁全路线图",
     "routeMapSectionTitle": "观光路线图 & 出行换乘指南",
     "routeMapSectionSub": "3条可用电车路线与主要景点所需时间",
     "routeMapCardTitle": "🗺️ 从公寓出发·关西观光路线图（高清版）",
@@ -5167,20 +5380,13 @@
     "routeLineHankai": "<strong>② 阪堺电车（有轨电车）“住吉鸟居前站 (HN12)”步行5分钟 ／“东粉滨站 (HN61)”步行7分钟</strong><br><span style=\"font-size:0.84rem;\">👉 乘坐大阪唯一的复古有轨电车，悠闲直达<strong>通天阁·新世界与天王寺站前（直达约18分钟）</strong>。</span>",
     "routeLineMetro": "<strong>③ 大阪地铁 四桥线“玉出站 (Y19)”步行11分钟</strong><br><span style=\"font-size:0.84rem;\">👉 直达<strong>梅田（西梅田直达22分钟）</strong>、心斋桥（四桥站），并可便捷换乘前往USJ环球影城、海游馆、大阪城与京都。</span>",
     "lblSpots": "🗺️ 前往主要观光景点所需时间参考（12选）",
-    "btnHouseManual": "查看Web版房屋手册 ↗",
-    "catBefore": "🛫 行前及到达",
-    "catStay": "🏠 入住期间",
-    "catCheckout": "🚪 退房与帮助",
-    "navManualCard": "房屋使用手册",
-    "manualTitle": "在线房屋使用手册",
-    "manualTag": "家电·设备·垃圾分类",
-    "manualDesc": "涵盖空调、洗衣机等家电使用说明、房间设施操作以及垃圾分类规则的官方在线指南。",
-    "btnOpenManual": "打开房屋手册 ↗",
-    "checkoutManualNote": "※退房流程的图文详细说明，请参考房屋手册。",
-    "btnCheckoutManual": "📖 查看房屋手册“9. Check-out / 退房” ↗",
+    "navManualCard": "家电与厨房操作",
+    "manualTitle": "图文版 家电与厨房操作指南",
+    "manualTag": "共9大类・点击照片可放大",
+    "manualDesc": "为您图文整理了空调、热水器、洗衣烘干机、洗碗机、微波烤箱、电饭煲、除湿机、智能电视及厨房餐具的使用方法，点击即可直达对应项。",
+    "btnOpenManual": "查看全部家电与厨房操作指南 ↗",
     "btnNavi": "🚶 步行导航",
     "lblTrainSumiyoshi": "<strong>南海本线“住吉大社站 (NK08)”西出口</strong>（步行5分钟 / 直达难波约10分钟）※仅停靠普通列车<br><span style=\"font-size:0.82rem; color:var(--accent-gold-light);\">🛗 配有电梯（携带大件行李也很方便）</span>",
-    "lblTrainHankai": "<strong>阪堺电车（有轨电车）🚋“住吉鸟居前 (HN12)”（步行5分钟）/“东粉滨 (HN61)”（步行7分钟）</strong>",
     "lblTrainTamade": "<strong>大阪地铁 四桥线“玉出站 (Y19)”5号出口</strong>（步行11分钟 / 直达西梅田、四桥、难波）<br><span style=\"font-size:0.82rem; color:var(--accent-gold-light);\">🛗 电梯设于“3号出口（南检票口）”（5号出口仅有楼梯）</span>",
     "luggageNoticeTitle": "🧳 行李寄存与储物柜指南:",
     "luggageNoticeDesc": "因清洁作业，入住前及退房后无法在室内寄存行李。请使用住吉大社站、难波站或关西机场的投币储物柜。",
@@ -5195,15 +5401,15 @@
     "amBathTitle": "洗浴洗发用品",
     "amBathDesc": "浴室内部专放置物架上常备有洗发水、护发素和沐浴露。",
     "amTowelTitle": "浴巾与毛巾",
-    "amTowelDesc": "整齐摆放在洗衣机上方置物架的最上层，已备齐入住人数份量。",
+    "amTowelDesc": "洗衣机上方置物架顶层按入住人数备有每人1套毛巾（浴巾+面巾）。※连住期间不更换毛巾，欢迎自由使用室内洗烘一体机。",
     "amPaperTitle": "备用卫生纸",
     "amPaperDesc": "存放于卫生间上方置物架及纸巾架下方的窄柜内。",
     "amLaundryTitle": "洗衣・烘干与晾衣架",
-    "amLaundryDesc": "洗衣液和洗衣篮位于洗衣机上方置物架中层。<strong>洗衣机自带烘干功能</strong>，同时也可使用<strong>浴室烘干机</strong>。室内晾衣所需的<strong>折叠晾衣架、夹子衣架、除湿机与循环扇</strong>均存放在<strong>步入式衣帽间</strong>内，欢迎自由使用。",
+    "amLaundryDesc": "洗衣液和洗衣篮位于洗衣机上方置物架中层。<strong>洗衣机自带烘干功能</strong>，同时也可使用<strong>浴室烘干机</strong>。室内晾衣所需的<strong>折叠晾衣架、夹子衣架、除湿机与循环扇</strong>均存放在<strong>步入式衣帽间</strong>内，欢迎自由使用（<a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">查看洗衣烘干机用法 ↗</a>）。",
     "amLaundryPhotoCaption": "步入式衣帽间内：黑色折叠晾衣架、夹子衣架（左上）、除湿机及循环扇均可自由使用。",
     "amLaundryPhotoToggle": "📷 查看存放位置照片（步入式衣帽间）",
     "amRemoteTitle": "各类遥控器（空调 / 电视）",
-    "amRemoteDesc": "整齐放置在餐桌上（房屋指南手册旁）。",
+    "amRemoteDesc": "整齐摆放在餐桌上。",
     "amPowerTitle": "电源与充电",
     "amPowerDesc": "床头设有便利的电源插座。",
     "amUmbrellaTitle": "雨伞（免费借用）",
@@ -5211,15 +5417,12 @@
     "placeShrineTitle": "祈福胜地“住吉大社”",
     "placeShrineTag": "国宝级神社·太鼓桥·能量景点",
     "placeShrineDesc": "步行5分钟的必去名胜！日本全国住吉神社总本社，标志性的拱桥「反桥（太鼓桥）」与许愿「轻重石」深受游客喜爱。（开门 6:00［10〜3月为6:30］〜17:00 ／ 步行约5分钟）",
-    "btnSearchShrine": "查看“住吉大社”地图 ↗",
     "placeCafeTitle": "昭和复古咖啡厅“Sunrose”",
     "placeCafeTag": "纯吃茶·日式早餐·※全席可吸烟",
     "placeCafeDesc": "创业于昭和50年的粉滨商业街老牌纯咖啡馆。早晨8:00起供应虹吸咖啡与日式吐司早间套餐。（营业时间 8:00〜16:00 ※周三营业至12:00 / 周四公休 / 步行约4分钟）<br><span style=\"color:#ff5252; font-weight:bold;\">⚠️店内全席允许吸烟，对烟味敏感或携带儿童的住客请留意（如需无烟早餐咖啡馆，推荐住吉大社站1楼的“VIE DE FRANCE”烘焙咖啡）。</span>",
-    "btnSearchCafe": "查看“Sunrose”地图 ↗",
     "placeOnsenTitle": "天然温泉·桑拿“日之出温泉”",
     "placeOnsenTag": "钱汤·露天浴池·桑拿",
     "placeOnsenDesc": "深受当地人喜爱的老字号传统钱汤浴场，配有露天温泉与桑拿。在宽敞的大浴缸中泡汤，舒缓旅行与长途步行的疲劳。（营业时间 15:00〜22:00 / 周一公休 / 步行约5分钟）",
-    "btnSearchOnsen": "查看“日之出温泉”地图 ↗",
     "placeArcadeTitle": "全天候拱廊“粉滨商业街”",
     "placeArcadeTag": "下町商业街·雨天无忧·地道美食",
     "placeArcadeDesc": "连接粉滨站与住吉大社站的带顶棚商业街（1番街〜5番街）。即使下雨也无需撑伞，即可畅游品尝大阪熟食与小吃。（步行约2分钟 ※周四休业店铺较多）",
@@ -5233,31 +5436,24 @@
     "placeJunTitle": "手工熟食“Okazu no Jun（おかずのじゅん）”",
     "placeJunTag": "3番街·熟食炸物·适合带回房间吃",
     "placeJunDesc": "使用100%米油炸制的炸物和家常手工熟食。带回101室用微波炉加热即可享用地道大阪家常味！（营业时间 10:30〜18:00左右 / 周四休息 / 步行约2分钟）",
-    "btnSearchJun": "查看“おかずのじゅん”地图 ↗",
     "placeUogenTitle": "海鲜定食·居酒屋“鱼源水产”",
     "placeUogenTag": "3番街·鲜鱼店直营·营业至23点",
     "placeUogenDesc": "鲜鱼店直营的新鲜刺身定食与金枪鱼料理名店，营业至深夜23点，非常适合晚餐。（营业时间 11:00〜14:00, 17:00〜23:00 / 周四休息 / 步行约2分钟）",
-    "btnSearchUogen": "查看“鱼源水产”地图 ↗",
     "placeImoyoshiTitle": "红薯甜品“芋吉（芋よし）住吉大社店”",
     "placeImoyoshiTag": "1番街·边走边吃·人气甜品",
     "placeImoyoshiDesc": "红薯甜品专门店，招牌“红薯蒙布朗”和拔丝地瓜深受参拜住吉大社游客的喜爱。（营业时间 10:00〜18:00 / 周四休息 / 步行约4分钟）",
-    "btnSearchImoyoshi": "查看“芋よし”地图 ↗",
     "placeUchiyamaTitle": "可乐饼·寿司“内山（すし工房 内山）”",
     "placeUchiyamaTag": "5番街·现炸可乐饼·手卷寿司",
     "placeUchiyamaDesc": "商业街经典名店，香酥现炸可乐饼、手卷寿司和家常熟菜一应俱全。（营业时间 9:30〜17:30左右 / 周四休息※偶有不定休 / 步行约4分钟）",
-    "btnSearchUchiyama": "查看“内山”地图 ↗",
     "placeIgawaTitle": "老字号豆腐“井川豆腐店”",
     "placeIgawaTag": "2番街·早7点起·厚炸豆腐",
     "placeIgawaDesc": "清晨即营业的传统手工豆腐店，招牌厚炸豆腐和手工豆腐深受当地居民喜爱。（营业时间 7:00〜19:00左右 / 周四休息 / 步行约3分钟）",
-    "btnSearchIgawa": "查看“井川豆腐店”地图 ↗",
     "placeTeradaTitle": "百年茶铺“寺田园茶铺”",
     "placeTeradaTag": "1番街·日本茶·伴手礼",
     "placeTeradaDesc": "战前创业的老牌茶叶店，香气浓郁的日本茶伴手礼与外带茶饮颇受欢迎。（营业时间 10:00〜18:00 ※周二可能缩短 / 周四休息 / 步行约4分钟）",
-    "btnSearchTerada": "查看“寺田园茶铺”地图 ↗",
     "placeBafitTitle": "浓厚担担面“BaFIT”",
     "placeBafitTag": "粉滨2丁目·周四营业◎·人气拉面",
     "placeBafitDesc": "香浓微辣的人气担担面专门店。<strong>周四照常营业</strong>，是周四午餐或晚餐的可靠选择！（营业时间 11:00–15:00, 17:00–20:30 / 周二休息 / 步行约6分钟）",
-    "btnSearchBafit": "查看“BaFIT”地图 ↗",
     "amToiletriesTitle": "牙刷、棉签与化妆棉",
     "amToiletriesDesc": "放置在洗手台镜子两侧的收纳小格内。（洗手液位于洗手台面上）",
     "amSlippersTitle": "室内拖鞋",
@@ -5265,7 +5461,7 @@
     "amClosetTitle": "熨斗与衣物消臭喷雾",
     "amClosetDesc": "衣柜内备有除菌消臭喷雾（风倍清）、熨斗、烫衣板及衣架。",
     "amKitchenTitle": "厨房用具与家电",
-    "amKitchenDesc": "水槽下方备有碗碟锅具，抽屉内备有餐具，微波炉、电水壶及电饭煲位于家电架上。",
+    "amKitchenDesc": "水槽下备有餐具锅具，抽屉内有餐具刀叉，电器架备有微波炉、烧水壶、电饭煲及洗碗机。使用后的餐具简单冲洗后放在沥水架上即可（<a href=\"appliances.html#kitchenware\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">查看收纳照片 ↗</a>）。",
     "viewerBackBtn": "← 返回指南",
     "viewerCloseBtn": "✕ 关闭",
     "fabQuickMenu": "☰ 快捷目录",
@@ -5294,10 +5490,7 @@
     "lateDinnerDesc": "粉滨商业街的熟食和小吃店铺大多在18:00〜19:30左右关门，但3番街的<strong>“鱼源水产”营业至23:00（周四休）</strong>，<strong>“BaFIT”营业至20:30（周二休）</strong>。此外超市<strong>“Konomiya 粉滨店”（至22:00）</strong>与<strong>“KINSHO 住吉店”（至21:50）</strong>、<strong>“Lawson便利店”24小时营业</strong>（亦可使用Uber Eats外卖）。",
     "cul4Title": "复古有轨电车（阪堺电车）乘车方法",
     "cul4Desc": "请从<strong>后门上车</strong>，下车时在靠近司机的<strong>前门投币箱</strong>付费（全线统一票价，支持ICOCA/Suica等交通卡或现金）。",
-    "phaseLabel": "👇 按住宿阶段快速筛选指南",
-    "phaseAll": "全部显示",
     "phaseArrival": "🛫 到达·入住",
-    "phaseStay": "🏠 住宿·周边",
     "phaseCheckout": "🚪 退房·FAQ",
     "btnShowAllAmenities": "▼ 查看全部12项客房用品与设施",
     "btnHideAmenities": "▲ 收起客房用品列表",
@@ -5307,9 +5500,8 @@
     "bnavCheckin": "入住·钥匙",
     "bnavWifi": "Wi-Fi",
     "bnavMap": "周边·路线",
-    "bnavManual": "房屋手册",
+    "bnavManual": "家电指南",
     "bnavMenu": "目录",
-    "navKohamaMap": "🏮 粉滨商业街地图",
     "btnOpenPhraseCard": "🗣️ 商业街·餐厅实用“指读日语卡片”",
     "phraseModalTitle": "🗣️ 商业街·餐厅指读日语卡片",
     "phraseModalDesc": "在粉滨商业街或餐厅点餐时，可直接向店员出示以下日文卡片。",
@@ -5336,7 +5528,7 @@
     "ch1Title": "🛫 到达与自助入住",
     "ch1Sub": "事前登记 · 交通路线 · 开锁入住步骤",
     "ch2Title": "🏠 客房设施与住宿规则",
-    "ch2Sub": "Wi-Fi · 房屋手册 · 用品速查 · 房屋守则 · 日本礼仪",
+    "ch2Sub": "Wi-Fi · 家电操作 · 用品 · 垃圾分类 · 守则",
     "ch3Title": "🗺️ 周边·粉滨商业街·观光指南",
     "ch3Sub": "商业街地图 · 晨间散步 · 美食 · 路线图",
     "ch4Title": "🚪 退房流程·常见问题·紧急求助",
@@ -5364,21 +5556,52 @@
     "navCheckin": "체크인 방법",
     "navWifi": "Wi-Fi 및 비품",
     "navRules": "이용 수칙",
+    "sosHostNote": "💬 <strong>호스트 문의 &amp; 시설 트러블:</strong> 긴급 상황 외의 문의나 객실 설비 관련 연락은 예약 사이트(Airbnb / Booking.com 등) 메시지를 이용해 주세요.",
+    "ruleFireSafety": "<strong>화재 예방 &amp; 절전 안내:</strong> 고데기 등 전열기구는 사용 후 반드시 플러그를 뽑아주세요. 에어컨 가동 시 창문을 닫고 외출 시 전원을 꺼주세요.",
+    "petStep3": "3. 가볍게 찌그러뜨리기",
+    "petStep2": "2. 라벨 제거",
+    "petStep1": "1. 뚜껑 분리",
+    "petTitle": "🧃 페트병 배출 방법 (뚜껑과 라벨은 「플라스틱」으로 배출)",
+    "garbPetSub": "아래 3단계",
+    "garbPet": "페트병",
+    "garbCanSub": "가볍게 헹구기",
+    "garbCan": "캔·유리병",
+    "garbPlasSub": "포장재·용기",
+    "garbPlas": "플라스틱",
+    "garbBurnSub": "일반·음식물",
+    "garbBurn": "가연성 쓰레기",
+    "garbageRuleOut": "<strong>🚪 체크아웃 시:</strong> 밖에 내놓지 마시고 <strong>실내 쓰레기통·봉투에 모아두시면 됩니다</strong> (청소 직원이 수거합니다).",
+    "garbageRuleStay": "<strong>🗓️ 투숙 중 (연박·음식물 쓰레기):</strong> 봉투 입구를 단단히 묶어 <strong>【건물 앞 전용 쓰레기 수거함】</strong>에 버려주세요. (월~토 수거 / <span style=\"color:#ff8a80; font-weight:700;\">일요일 배출 금지</span>)",
+    "garbageSub": "Garbage Sorting &amp; Disposal Guide",
+    "garbageTitle": "쓰레기 분리배출 &amp; 버리는 곳",
+    "appChipKw": "🍳 식기·수납",
+    "appChipRc": "🍚 전기밥솥",
+    "appChipMw": "🍱 전자레인지",
+    "appChipDw": "✨ 식기세척기",
+    "appChipTv": "📺 스마트 TV",
+    "appChipDeh": "💧 제습기",
+    "appChipWash": "👕 세탁건조기",
+    "appChipHw": "🚿 보일러",
+    "appChipAc": "❄️ 에어컨",
+    "manekeyPhotoCap": "거실에 비치된 태블릿(maneKEY): 언어를 선택하고 화면 안내에 따라 등록해 주세요.",
+    "manekeyPhotoToggle": "📷 체크인 태블릿(maneKEY) 실물 사진 보기",
+    "entrancePhotoCap2": "② 실내: 「101」 호출 → 「通話」 → 「解錠」",
+    "entrancePhotoCap1": "① 외부: 열쇠를 꽂고 오른쪽으로 돌려 해제",
+    "entrancePhotoToggle": "📷 공동현관·실내 인터폰 사진 보기",
+    "deliveryBoxWarn": "<strong>무인 택배함 사용 금지 (거주자 전용):</strong> 현관 부근 택배함은 건물 거주자 전용이므로 사용을 삼가 주세요.",
+    "navOpenAppliancesShort": "📖 가전 가이드 ↗",
+    "navGarbage": "쓰레기 분리배출",
     "navNearby": "주변 지도",
     "navCheckout": "체크아웃",
     "navFaq": "자주 묻는 질문",
     "heroBadge": "게스트 전용 Web 가이드",
     "heroTitle": "포르몬트 스미노에 101에 오신 것을 환영합니다!",
-    "heroSub": "편안한 숙박을 위한 게스트 포털 가이드입니다",
     "quickTaxi": "택시 화면",
     "quickWifi": "Wi-Fi 정보",
     "quickCheckin": "입실 방법",
     "quickHelp": "긴급 연락처",
-    "cardAddressTitle": "주소 및 위치 개요",
-    "cardAddressDesc": "〒559-0001 오사카부 오사카시 스미노에구 고하마 3-7-20 포르몬트 스미노에 101호",
     "btnCopyAddress": "일본어 주소 복사하기",
     "btnOpenMap": "Google 지도에서 보기",
-    "btnTaxiCard": "택시 기사님용 주소 화면 보기",
     "smartCheckinTitle": "사전 등록 (스마트 체크인)",
     "smartCheckinBadge": "필수 · 입실 전날까지",
     "smartCheckinSub": "당일 객실 태블릿 입력 시간을 대폭 줄일 수 있습니다",
@@ -5388,10 +5611,8 @@
     "lblAddress": "📍 상세 주소",
     "btnPhotoGuide": "사진 포함 길안내 가이드 보기",
     "lblTrain": "🚃 인근 역 및 간사이 공항(KIX) 오시는 길",
-    "stationSumiyoshi": "<strong>난카이 본선 '스미요시타이샤역'</strong> (도보 5분 / 난바 직통 약 10분)",
     "kixRouteTitle": "✈️ 간사이 국제공항(KIX) 도착 경로 (약 45분):",
     "kixRouteDesc": "난카이 전철 <strong>특급 '라피트(Rapi:t)'</strong> 또는 <strong>'공항급행'</strong>을 타고 <strong>'텐가차야역 (NK05)'</strong>으로 이동하세요. 텐가차야역에서 <strong>보통열차(각역정차)</strong>로 환승한 후, <strong>'스미요시타이샤역 (NK08)'</strong>(도보 5분)에서 하차해 주세요.",
-    "lblTransitGuide": "⏱ 주요 관광지 소요 시간 (노선도 기준)",
     "transitSumiyoshi": "스미요시 타이샤·노면전차",
     "transitNamba": "난바·도톤보리·구로몬 시장",
     "transitTsutenkaku": "쓰텐카쿠·텐노지",
@@ -5406,13 +5627,10 @@
     "transitKyoto": "교토 (JR·게이한선)",
     "timeWalk5m": "도보 5분",
     "timeDirect10m": "직통 약 10분",
-    "time10m": "약 10분",
     "time18m": "약 18분",
     "timeDirect22m": "직통 약 22분",
-    "time25m": "약 22분",
     "time30m": "약 30분",
     "time35m": "약 35분",
-    "time40m": "약 40분",
     "time45m": "약 45분",
     "time50m": "약 50분",
     "time55m": "약 55분",
@@ -5428,7 +5646,7 @@
     "lblKeyCode": "🔑 키박스 비밀번호 안내",
     "lblKeyNotice": "보안을 위해 <strong>【체크인 전날 오전 10:00】</strong>에 메시지로 비밀번호와 상세 입실 방법을 보내드리니 안심하시고 메시지를 확인해 주세요.",
     "step2EntranceTitle": "2. 공동현관(오토락) 문 열기",
-    "step2EntranceDesc": "공동현관 패널의 열쇠 구멍에 방 열쇠를 넣고 오른쪽으로 돌려 문을 열고 들어가세요.",
+    "step2EntranceDesc": "공동현관 패널의 열쇠 구멍에 열쇠를 꽂고 오른쪽으로 돌려 오토락을 해제하세요. (※실내에서 열어줄 때는 「101」 호출 후 실내 인터폰에서 「通話(통화)」→「解錠(해제)」)",
     "step2Title": "3. 방문 열고 입실하기",
     "step2Desc": "열쇠를 사용해 101호 문을 열고 들어가세요. 현관에서 반드시 신발을 벗어주세요.",
     "lockWarnTitle": "【101호 현관문】은 자동 잠금이 아닙니다:",
@@ -5466,23 +5684,18 @@
     "placeSuperTitle": "슈퍼마켓 'KINSHO (킨쇼 스미요시점)'",
     "placeSuperTag": "식료품·생필품",
     "placeSuperDesc": "가장 가까운 편리한 슈퍼마켓 'KINSHO (킨쇼) 스미요시점'. 신선한 식료품과 도시락·조리 식품을 구매할 수 있습니다. (영업시간 9:00~21:50 / 도보 약 5~6분)",
-    "btnSearchSuper": "경로 보기",
     "placeStoreTitle": "편의점 '로손 (고하마니시 3초메점)'",
     "placeStoreTag": "24시간 영업·ATM",
     "placeStoreDesc": "심야 쇼핑 및 현금 인출이 가능한 편의점 (24시간 영업 / 도보 약 3~4분).",
-    "btnSearchStore": "경로 보기",
     "placeDrugTitle": "드럭스토어 '다이코쿠 드럭 (고하마역 앞점)'",
     "placeDrugTag": "의약품 / 100엔숍 병설 / 면세",
     "placeDrugDesc": "의약품, 화장품, 과자, 생필품과 함께 100엔숍도 병설된 인기 드럭스토어입니다. (영업시간 9:05~19:50 / 고하마역 앞·도보 약 6~7분)",
-    "btnSearchDrug": "다이코쿠 드럭 지도 보기 ↗",
     "placeFoodTitle": "전통 양식 맛집 '야로쿠 (Yaroku) 본점'",
     "placeFoodTag": "명물 타마고 고로케",
-    "placeFoodDesc": "호스트도 여러 번 방문한 단골 노포 양식당(1935년 창업)! 명물 계란 고로케와 오므라이스가 정말 맛있습니다. (영업시간 11:00-13:30, 17:00-19:30 ※재료 소진 시 마감 / <span style=\"color:#ff5252; font-weight:bold;\">화요일 점심만 영업 · 수요일 휴무</span> / 도보 약 6분)",
-    "btnSearchFood": "지도에서 '야로쿠' 보기 ↗",
+    "placeFoodDesc": "호스트도 여러 번 방문한 단골 노포 양식당(1935년 창업)! 명물 계란 고로케와 오므라이스가 정말 맛있습니다. (영업시간 11:00-13:30, 17:00-19:30 ※재료 소진 시 마감 / <span style=\"color:#ff5252; font-weight:bold;\">화요일 점심만 영업 · 수요일 휴무</span> / 도보 약 5분)",
     "placeTakoTitle": "타코야끼·오코노미야끼 '양배추 하우스'",
     "placeTakoTag": "타코야끼 · 저렴하고 맛있는 오사카 명물",
     "placeTakoDesc": "저렴하고 맛있기로 소문난 로컬 맛집! 고하마 상점가(3번가)에 있어 갓 구운 따끈한 오사카 본고장 타코야끼를 부담 없이 즐길 수 있습니다. (영업시간 10:00~19:00 / 목요일 휴무 / 도보 약 2분)",
-    "btnSearchTako": "지도에서 '양배추 하우스' 보기 ↗",
     "cultureTitle": "🇯🇵 일본 숙박 매너 & 여행 팁",
     "cultureSub": "유용한 현지 에티켓 가이드",
     "cul1Title": "현관 신발 정리 및 실내 슬리퍼",
@@ -5495,10 +5708,8 @@
     "checkoutSub": "퇴실 시 확인 사항",
     "checkoutTimeTitle": "체크아웃 시간: 오전 10:00 까지",
     "checkoutTimeDesc": "청소 스태프의 준비를 위해 체크아웃 시간을 엄수해 주시기 바랍니다.",
-    "coTvWarnTitle": "⚠️ 스마트 TV 앱 로그아웃을 잊지 마세요:",
-    "coTvWarnDesc": "넷플릭스, 유튜브, 프라임 비디오 등에 개인 계정으로 로그인하신 경우, 개인정보 보호를 위해 퇴실 전 반드시 로그아웃해 주세요.",
     "checkoutListTitle": "📋 퇴실 체크리스트 (총 6항목)",
-    "coStep1": "<strong>소지품 확인:</strong> 스마트폰 충전기, 의류, 세면도구를 확인해 주세요.",
+    "coStep1": "<strong>소지품 &amp; 객실 정리 확인:</strong> 여권·충전기 등 분실물 확인. 사용한 수건은 세탁기 위 바구니에, 식기는 가볍게 헹궈 건조대 위에 놓아주세요 (※침대 시트는 벗기지 않으셔도 됩니다).",
     "coStep2": "전원/에어컨 끄기: 모든 조명, 에어컨, 난방을 끄고 창문을 잠가주세요.",
     "coStep3": "태블릿 완료: 거실 태블릿에서 '체크아웃' 완료 버튼을 눌러주세요.",
     "coStep4": "<strong>퇴실 시 쓰레기 처리:</strong> <strong>체크아웃 시에는</strong> 밖으로 내놓지 마시고 실내 쓰레기통/봉투에 모아두시면 됩니다(청소 직원이 수거합니다). 가능하시면 「가연성 쓰레기」와 「캔/병/페트병」 분리배출에 협조해 주세요. (※투숙 중 쌓인 쓰레기는 건물 앞 전용 수거함에 버리실 수 있습니다)",
@@ -5507,7 +5718,7 @@
     "faqSub": "Troubleshooting & Support",
     "btnChatbot": "24시간 지원 챗봇 열기",
     "faq1Q": "Q. 연박 중 쓰레기가 쌓이면 어떻게 하나요?",
-    "faq1A": "<strong>투숙 중 쌓인 쓰레기</strong>는 봉투에 모아 【건물 앞 전용 쓰레기 수거함】에 버려 주세요. (※일요일은 수거가 없으므로 일요일 배출은 삼가 주세요. <strong>체크아웃 시 쓰레기는 실내에 모아두시면 됩니다</strong>.)<br>※자세한 분리배출 방법은 <a href=\"https://mastor-prog.github.io/house-guide/#garbage\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">하우스 매뉴얼 「5. Garbage / 쓰레기 분리배출」 ↗</a>을 참고해 주세요.",
+    "faq1A": "<strong>투숙 중 쌓인 쓰레기</strong>는 봉투에 모아 【건물 앞 전용 쓰레기 수거함】에 버려 주세요. (※일요일은 수거가 없으므로 일요일 배출은 삼가 주세요. <strong>체크아웃 시 쓰레기는 실내에 모아두시면 됩니다</strong>.)<br>※분리배출 방법과 수거함 사진은 <a href=\"#garbage\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">쓰레기 분리배출 가이드 ↑</a>를 확인해 주세요.",
     "faqFoodWasteQ": "Q. 음식물 쓰레기를 버리는 곳이 따로 있나요?",
     "faqFoodWasteA": "음식물 쓰레기 전용 통은 따로 마련되어 있지 않으므로, <strong>'타는 쓰레기(もえるゴミ / Burnable Waste)'</strong> 쓰레기통에 함께 버려주시면 됩니다.<br>실내에 오래 두면 냄새가 날 수 있으니 봉투 입구를 단단히 묶어 정기적으로 【건물 앞 전용 쓰레기 수거함】에 버려주시기 바랍니다. (※일요일은 수거가 없으므로 일요일 배출은 삼가 주세요.)",
     "faq2Q": "Q. 키박스가 열리지 않습니다",
@@ -5521,11 +5732,9 @@
     "sosTitle": "🆘 긴급 연락처 & 다국어 헬프데스크",
     "sosPolice": "경찰: 110",
     "sosFire": "구급·소방: 119",
-    "contactBtn": "24시간 지원 챗봇 열기",
     "taxiModalTitle": "🚖 택시 기사님에게 보여주는 화면",
     "taxiModalDesc": "택시 기사님에게 이 일본어 주소 화면을 보여주세요.",
     "taxiModalNote": "※앞쪽 도로가 좁으므로 근처 큰길에서 하차하시는 것을 추천합니다.",
-    "btnCopyAddressModal": "일본어 주소 복사하기",
     "heroDesc": "오사카에서 편안하고 즐거운 시간 보내세요! 오시는 길, 객실 입실 방법, Wi-Fi 정보, 객실 비품 및 주변 지도를 정리한 공식 게스트 포털입니다.",
     "coStepTv": "<strong>스마트 TV 로그아웃:</strong> Netflix·YouTube·Prime Video 등에 개인 계정으로 로그인하신 경우 개인정보 보호를 위해 반드시 로그아웃해 주세요.",
     "placeKonomiyaDesc": "난카이 「고하마역」 바로 앞(숍 난카이 1층)에 위치한 편리한 슈퍼마켓. 신선식품과 반찬·도시락이 풍부합니다. (영업시간 9:00~22:00 / 도보 약 5~6분)",
@@ -5539,11 +5748,9 @@
     "heroMetaArcade": "🏮 고하마 상점가 도보 2분",
     "heroMetaStation": "🚃 스미요시타이샤역 도보 5분",
     "heroMetaTime": "🕒 입실 15:00~ / 퇴실 ~10:00",
-    "navManual": "하우스 매뉴얼 ↗",
-    "quickManual": "하우스 매뉴얼",
+    "quickManual": "가전·주방",
     "navRouteMap": "관광·노선도",
     "quickRouteMap": "노선도",
-    "btnRouteMap": "🗺️ 전철 노선도 (Route Map)",
     "routeMapSectionTitle": "관광·노선도 & 외출 환승 가이드",
     "routeMapSectionSub": "숙소 인근 3개 노선 활용법 및 주요 관광지 소요 시간",
     "routeMapCardTitle": "🗺️ 숙소 출발·간사이 관광 노선도 (고화질판)",
@@ -5555,20 +5762,13 @@
     "routeLineHankai": "<strong>② 한카이 전차(노면전차) '스미요시토리이마에역 (HN12)' 도보 5분 ／ '히가시코하마역 (HN61)' 도보 7분</strong><br><span style=\"font-size:0.84rem;\">👉 오사카 유일의 레트로 노면전차를 타고 <strong>쓰텐카쿠·신세카이 및 텐노지역 앞(직통 약 18분)</strong>까지 여유롭게 이동할 수 있습니다.</span>",
     "routeLineMetro": "<strong>③ 오사카 메트로 요쓰바시선 '다마데역 (Y19)' 도보 11분</strong><br><span style=\"font-size:0.84rem;\">👉 <strong>우메다(니시우메다 직통 22분)</strong>, 신사이바시(요쓰바시), USJ, 가이유칸, 오사카성, 교토 방면으로 지하철 네트워크를 통해 편리하게 이동할 수 있습니다.</span>",
     "lblSpots": "🗺️ 주요 관광지 소요 시간 안내 (12선)",
-    "btnHouseManual": "웹 하우스 매뉴얼 보기 ↗",
-    "catBefore": "🛫 도착 전 안내",
-    "catStay": "🏠 체류 중 안내",
-    "catCheckout": "🚪 퇴실 및 지원",
-    "navManualCard": "하우스 매뉴얼",
-    "manualTitle": "웹 하우스 매뉴얼",
-    "manualTag": "가전·비품·분리수거",
-    "manualDesc": "에어컨, 세탁기 등 가전제품 사용법, 시설 이용 안내, 쓰레기 분리수거 수칙 등 쾌적한 체류를 위한 공식 온라인 가이드입니다.",
-    "btnOpenManual": "하우스 매뉴얼 열기 ↗",
-    "checkoutManualNote": "※사진이 포함된 자세한 체크아웃 절차는 하우스 매뉴얼을 참고해 주세요.",
-    "btnCheckoutManual": "📖 하우스 매뉴얼 \"9. Check-out / 체크아웃\" 보기 ↗",
+    "navManualCard": "가전·주방 사용법",
+    "manualTitle": "사진으로 보는 가전·주방 사용 가이드",
+    "manualTag": "총 9개 항목 · 사진 탭하여 확대",
+    "manualDesc": "에어컨·보일러·세탁건조기·식기세척기·전자레인지·밥솥·제습기·스마트 TV·주방 수납 사용법을 사진과 함께 정리했습니다. 원하는 항목을 바로 눌러보세요.",
+    "btnOpenManual": "가전·주방 사용 가이드 전체 보기 ↗",
     "btnNavi": "🚶 도보 길찾기 내비",
     "lblTrainSumiyoshi": "<strong>난카이 본선 '스미요시타이샤역 (NK08)' 서쪽 출구</strong> (도보 5분 / 난바 직통 약 10분) ※보통열차만 정차<br><span style=\"font-size:0.82rem; color:var(--accent-gold-light);\">🛗 엘리베이터 완비 (캐리어 이동 편리)</span>",
-    "lblTrainHankai": "<strong>한카이 전차 (노면전차) 🚋 '스미요시토리이마에 (HN12)' (도보 5분) / '히가시코하마 (HN61)' (도보 7분)</strong>",
     "lblTrainTamade": "<strong>오사카 메트로 요쓰바시선 '다마데역 (Y19)' 5번 출구</strong> (도보 11분 / 니시우메다·요쓰바시·난바 직통)<br><span style=\"font-size:0.82rem; color:var(--accent-gold-light);\">🛗 엘리베이터는 '3번 출구(남쪽 개찰구)'에 완비 (5번 출구는 계단만 있음)</span>",
     "luggageNoticeTitle": "🧳 짐 보관 및 코인로커 안내:",
     "luggageNoticeDesc": "청소로 인해 입실 전후 실내 짐 보관은 불가합니다. 스미요시타이샤역·난바역·간사이 공항의 코인로커를 이용해 주세요.",
@@ -5583,15 +5783,15 @@
     "amBathTitle": "샴푸·바디워시",
     "amBathDesc": "욕실 내 전용 거치대에 샴푸, 린스, 바디워시가 상시 비치되어 있습니다.",
     "amTowelTitle": "타월류 (바스 / 페이스)",
-    "amTowelDesc": "세탁기 위 랜드리 선반 최상단에 인원수에 맞게 준비되어 있습니다.",
+    "amTowelDesc": "세탁기 위 선반 맨 위 칸에 1인당 1세트(목욕·세면 수건)가 준비되어 있습니다. ※연박 중 교체는 없으나 실내 세탁건조기를 자유롭게 이용하실 수 있습니다.",
     "amPaperTitle": "여분 화장지",
     "amPaperDesc": "화장실 상단 선반 및 페이퍼 홀더 아래 슬림 선반에 보관되어 있습니다.",
     "amLaundryTitle": "세탁 · 건조 · 빨래 건조대",
-    "amLaundryDesc": "세탁 세제와 세탁 바구니는 세탁기 위 선반 중간 칸에 있습니다. <strong>세탁기 자체 건조 기능</strong>과 <strong>욕실 건조기</strong>를 모두 이용하실 수 있습니다. 실내 건조용 <strong>접이식 빨래 건조대 · 집게 행거 · 제습기 · 서큘레이터</strong>는 <strong>워크인 클로젯(드레스룸)</strong> 안에 준비되어 있습니다.",
+    "amLaundryDesc": "세탁 세제와 세탁 바구니는 세탁기 위 선반 중간 칸에 있습니다. <strong>세탁기 자체 건조 기능</strong>과 <strong>욕실 건조기</strong>를 모두 이용하실 수 있습니다. 실내 건조용 <strong>접이식 빨래 건조대 · 집게 행거 · 제습기 · 서큘레이터</strong>는 <strong>워크인 클로젯(드레스룸)</strong> 안에 준비되어 있습니다 (<a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">세탁건조기 사용법 보기 ↗</a>).",
     "amLaundryPhotoCaption": "워크인 클로젯 내부: 검은색 빨래 건조대 · 집게 행거(좌측 상단) · 제습기 · 서큘레이터를 자유롭게 이용하실 수 있습니다.",
     "amLaundryPhotoToggle": "📷 보관 위치 사진 보기 (워크인 클로젯)",
     "amRemoteTitle": "각종 리모컨 (에어컨 / TV)",
-    "amRemoteDesc": "식탁 테이블 위(하우스 가이드 옆)에 가지런히 놓여 있습니다.",
+    "amRemoteDesc": "다이닝 테이블 위에 가지런히 놓여 있습니다.",
     "amPowerTitle": "콘센트 및 충전",
     "amPowerDesc": "침대 옆에 편리하게 콘센트가 마련되어 있습니다.",
     "amUmbrellaTitle": "우산 (무료 대여)",
@@ -5599,15 +5799,12 @@
     "placeShrineTitle": "오사카 대표 신사 '스미요시타이샤'",
     "placeShrineTag": "국보·소리하시(태고교)·파워스팟",
     "placeShrineDesc": "숙소에서 도보 5분, 꼭 가봐야 할 명소! 일본 전역 스미요시 신사의 총본사로, 가파른 아치형 「타이코바시(북다리)」 사진 명소와 소원돌로 유명합니다. (개문 6:00[10~3월 6:30]~17:00 / 도보 약 5분)",
-    "btnSearchShrine": "'스미요시타이샤' 지도 보기 ↗",
     "placeCafeTitle": "레트로 다방 '산로즈 (Sunrose)'",
     "placeCafeTag": "쇼와 감성·모닝 세트·※전석 흡연 가능",
     "placeCafeDesc": "고하마 상점가에서 1975년부터 이어진 전통 다방. 아침 8시부터 사이폰 커피와 토스트 모닝 세트를 즐길 수 있습니다. (영업시간 8:00~16:00 ※수요일은 12:00까지 / 목요일 휴무 / 도보 약 4분)<br><span style=\"color:#ff5252; font-weight:bold;\">⚠️전석 흡연 가능 매장이므로 담배 연기에 민감하신 분이나 어린이 동반 게스트는 주의해 주세요 (금연 카페는 스미요시타이샤역 1층 'VIE DE FRANCE' 베이커리 카페를 추천합니다).</span>",
-    "btnSearchCafe": "'산로즈' 지도 보기 ↗",
     "placeOnsenTitle": "대중목욕탕·사우나 '히노데 온천'",
     "placeOnsenTag": "센토(목욕탕)·노천탕·사우나",
     "placeOnsenDesc": "고하마 상점가 인근의 정겨운 레트로 대중목욕탕. 노천탕과 사우나를 갖추고 있어 여행의 피로를 풀기에 좋습니다. (영업시간 15:00~22:00 / 월요일 휴무 / 도보 약 5분)",
-    "btnSearchOnsen": "'히노데 온천' 지도 보기 ↗",
     "placeArcadeTitle": "아케이드 상점가 '고하마 상점가'",
     "placeArcadeTag": "지붕 있는 상점가·비 오는 날 OK·로컬 먹거리",
     "placeArcadeDesc": "고하마역~스미요시타이샤역을 잇는 아케이드 상점가(1번가~5번가). 비 오는 날에도 우산 없이 편안하게 먹거리와 쇼핑을 즐길 수 있습니다. (도보 약 2분 ※목요일 휴무 매장 다수)",
@@ -5621,31 +5818,24 @@
     "placeJunTitle": "수제 반찬 '오카즈노 준 (おかずのじゅん)'",
     "placeJunTag": "3번가·수제 반찬·객실 식사 추천",
     "placeJunDesc": "100% 쌀기름 튀김과 정겨운 일본 가정식 수제 반찬이 가득한 현지 인기 반찬 가게. 객실 전자레인지로 데워 편안히 드실 수 있습니다! (영업시간 10:30~18:00경 / 목요일 휴무 / 도보 약 2분)",
-    "btnSearchJun": "'오카즈노 준' 지도 보기 ↗",
     "placeUogenTitle": "해산물 정식·이자카야 '우오겐 수산'",
     "placeUogenTag": "3번가·생선가게 직영·밤 23시까지",
     "placeUogenDesc": "생선가게 직영의 신선한 사시미 정식과 참치 요리를 맛볼 수 있는 인기 식당. 밤 23시까지 영업해 저녁 식사로 좋습니다. (영업시간 11:00~14:00, 17:00~23:00 / 목요일 휴무 / 도보 약 2분)",
-    "btnSearchUogen": "'우오겐 수산' 지도 보기 ↗",
     "placeImoyoshiTitle": "고구마 디저트 '이모요시 스미요시타이샤점'",
     "placeImoyoshiTag": "1번가·길거리 간식·디저트",
     "placeImoyoshiDesc": "부드러운 고구마 페이스트 '이모 몽블랑'과 맛탕이 인기인 전문점. 스미요시타이샤 참배 전후 간식으로 딱 좋습니다. (영업시간 10:00~18:00 / 목요일 휴무 / 도보 약 4분)",
-    "btnSearchImoyoshi": "'이모요시' 지도 보기 ↗",
     "placeUchiyamaTitle": "고로케·김밥 '스시 공방 우치야마'",
     "placeUchiyamaTag": "5번가·갓 튀긴 고로케·김밥",
     "placeUchiyamaDesc": "상점가 대표 메뉴인 바삭한 갓 튀긴 고로케와 김밥·반찬이 모인 인기점. 가벼운 간식이나 객실 식사로 좋습니다. (영업시간 9:30~17:30경 / 목요일 휴무※비정기 휴무 있음 / 도보 약 4분)",
-    "btnSearchUchiyama": "'우치야마' 지도 보기 ↗",
     "placeIgawaTitle": "전통 두부 '이가와 두부점'",
     "placeIgawaTag": "2번가·아침 7시~·튀김두부",
     "placeIgawaDesc": "이른 아침부터 문을 여는 전통 두부 가게. 두툼한 튀김두부(아쓰아게)와 수제 두부가 현지인에게 인기입니다. (영업시간 7:00~19:00경 / 목요일 휴무 / 도보 약 3분)",
-    "btnSearchIgawa": "'이가와 두부점' 지도 보기 ↗",
     "placeTeradaTitle": "전통 찻집 '테라다엔 차포'",
     "placeTeradaTag": "1번가·일본 차·기념품",
     "placeTeradaDesc": "전쟁 전부터 이어진 전통 찻집. 향긋한 일본 찻잎 기념품과 테이크아웃 음료가 인기입니다. (영업시간 10:00~18:00 ※화요일 단축 가능 / 목요일 휴무 / 도보 약 4분)",
-    "btnSearchTerada": "'테라다엔 차포' 지도 보기 ↗",
     "placeBafitTitle": "진한 탄탄멘 'BaFIT (바피트)'",
     "placeBafitTag": "고하마 2초메·목요일 영업◎·인기 라멘",
     "placeBafitDesc": "진하고 매콤한 감칠맛이 인기인 탄탄멘 전문점. <strong>목요일에도 정상 영업</strong>하므로 목요일 점심·저녁 식사로 든든합니다! (영업시간 11:00–15:00, 17:00–20:30 / 화요일 휴무 / 도보 약 6분)",
-    "btnSearchBafit": "'BaFIT' 지도 보기 ↗",
     "amToiletriesTitle": "칫솔·면봉·화장솜",
     "amToiletriesDesc": "세면대 거울 양옆 포켓에 비치되어 있습니다. (핸드워시는 세면대 위)",
     "amSlippersTitle": "실내용 슬리퍼",
@@ -5653,7 +5843,7 @@
     "amClosetTitle": "다리미 & 섬유탈취제",
     "amClosetDesc": "옷장 안에 페브리즈, 다리미, 다리미판, 옷걸이가 구비되어 있습니다.",
     "amKitchenTitle": "주방 비품 & 가전",
-    "amKitchenDesc": "싱크대 아래에 식기 및 냄비, 서랍에 수저류, 가전 랙에 전자레인지·전기주전자·밥솥이 있습니다.",
+    "amKitchenDesc": "싱크대 아래 식기·냄비, 서랍에 커트러리, 가전 선반에 전자레인지·포트·밥솥·식기세척기가 있습니다. 사용하신 식기는 가볍게 헹궈 건조대 위에 올려두시면 됩니다 (<a href=\"appliances.html#kitchenware\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">수납 사진 보기 ↗</a>).",
     "viewerBackBtn": "← 가이드로 돌아가기",
     "viewerCloseBtn": "✕ 닫기",
     "fabQuickMenu": "☰ 빠른 메뉴",
@@ -5682,10 +5872,7 @@
     "lateDinnerDesc": "고하마 상점가의 반찬·간식 점포들은 18:00~19:30경에 문을 닫지만, 3번가의 <strong>'우오겐 수산'은 23:00까지(목 휴무)</strong>, <strong>'BaFIT'은 20:30까지(화 휴무)</strong> 영업합니다. 또한 슈퍼마켓 <strong>'코노미야 고하마점'(22:00까지)</strong>과 <strong>'KINSHO 스미요시점'(21:50까지)</strong>, <strong>'로손 편의점'은 24시간 영업</strong>합니다 (Uber Eats 배달 가능).",
     "cul4Title": "레트로 노면전차 (한카이 전차) 타는 법",
     "cul4Desc": "<strong>뒷문으로 승차</strong>하시고, 내리실 때 기관사 옆 <strong>앞문 요금함</strong>에서 지불해 주세요 (전 구간 단일 요금·ICOCA/Suica 등 교통카드 및 현금 사용 가능).",
-    "phaseLabel": "👇 숙박 단계별 가이드 빠른 보기",
-    "phaseAll": "전체 보기",
     "phaseArrival": "🛫 도착·체크인",
-    "phaseStay": "🏠 체류·주변",
     "phaseCheckout": "🚪 퇴실·FAQ",
     "btnShowAllAmenities": "▼ 객실 비품 12종 모두 보기",
     "btnHideAmenities": "▲ 비품 목록 접기",
@@ -5695,9 +5882,8 @@
     "bnavCheckin": "체크인·열쇠",
     "bnavWifi": "Wi-Fi",
     "bnavMap": "주변·노선",
-    "bnavManual": "매뉴얼",
+    "bnavManual": "가전 가이드",
     "bnavMenu": "목차",
-    "navKohamaMap": "🏮 고하마 상점가 지도",
     "btnOpenPhraseCard": "🗣️ 상점가·식당용 '손가락 일본어 카드' 보기",
     "phraseModalTitle": "🗣️ 상점가·식당용 손가락 일본어 카드",
     "phraseModalDesc": "고하마 상점가나 식당에서 직원에게 화면을 그대로 보여주시면 편리합니다.",
@@ -5724,7 +5910,7 @@
     "ch1Title": "🛫 도착 및 셀프 체크인",
     "ch1Sub": "사전 등록 · 오시는 길 · 열쇠 및 입실 절차",
     "ch2Title": "🏠 객실·Wi-Fi·이용 수칙",
-    "ch2Sub": "Wi-Fi · 하우스 매뉴얼 · 비품 위치 · 이용 수칙 · 에티켓",
+    "ch2Sub": "Wi-Fi · 가전 사용법 · 비품 · 쓰레기 · 수칙",
     "ch3Title": "🗺️ 주변·고하마 상점가·관광 가이드",
     "ch3Sub": "상점가 지도 · 아침 산책 · 맛집 · 노선도",
     "ch4Title": "🚪 체크아웃·FAQ·긴급 지원",
@@ -6122,11 +6308,18 @@
       }
       if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:')) return;
 
-      // Open Route Map and all Guide / Manual / Map / Chatbot subpages in the fullscreen viewer with Close button
-      if (href.includes('route_map.html') || href.includes('kohama_map.html') || href.includes('mastor-prog.github.io')) {
+      // Open Appliances Manual, Route Map, Kohama Map and other subpages in the fullscreen viewer with Close button
+      if (href.includes('appliances.html') || href.includes('route_map.html') || href.includes('kohama_map.html') || href.includes('mastor-prog.github.io')) {
         e.preventDefault();
         const label = link.innerText || link.getAttribute('title') || 'Guide';
-        const modalUrl = href.includes('kohama_map.html') ? ('kohama_map.html?lang=' + encodeURIComponent(currentLang)) : href;
+        let modalUrl = href;
+        if (href.includes('kohama_map.html') || href.includes('appliances.html')) {
+          const parts = href.split('#');
+          const base = parts[0];
+          const hash = parts[1] ? ('#' + parts[1]) : '';
+          const sep = base.includes('?') ? '&' : '?';
+          modalUrl = base + sep + 'lang=' + encodeURIComponent(currentLang) + hash;
+        }
         openViewerModal(modalUrl, label);
         return;
       }
