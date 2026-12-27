@@ -6337,11 +6337,12 @@
         const label = link.innerText || link.getAttribute('title') || 'Guide';
         let modalUrl = href;
         if (href.includes('kohama_map.html') || href.includes('appliances.html') || href.includes('route_map.html')) {
+          const SUBPAGE_VERSION = '20261227b';
           const parts = href.split('#');
           const base = parts[0];
           const hash = parts[1] ? ('#' + parts[1]) : '';
           const sep = base.includes('?') ? '&' : '?';
-          modalUrl = base + sep + 'lang=' + encodeURIComponent(currentLang) + hash;
+          modalUrl = base + sep + 'lang=' + encodeURIComponent(currentLang) + '&v=' + SUBPAGE_VERSION + hash;
         }
         openViewerModal(modalUrl, label);
         return;
