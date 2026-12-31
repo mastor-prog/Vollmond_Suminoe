@@ -216,10 +216,10 @@
         height: calc(100dvh - max(6px, env(safe-area-inset-top)));
         max-height: calc(100dvh - max(6px, env(safe-area-inset-top)));
         z-index: 1500;
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-        overflow: hidden;
+        display: block;
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
         padding: 0;
         background: #141c27;
         border-top: 2px solid var(--accent-gold);
@@ -236,18 +236,16 @@
       }
 
       .sidebar .nav-card {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior: contain;
+        overflow: visible;
+        border-radius: 0;
         background: transparent;
         border: none;
-        padding: 6px 12px calc(36px + env(safe-area-inset-bottom));
+        padding: 6px 12px calc(32px + env(safe-area-inset-bottom));
       }
 
       .mobile-menu-header {
-        flex-shrink: 0;
+        position: sticky;
+        top: 0;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -2642,7 +2640,7 @@
     }
 
     .nav-map-chip {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
@@ -2653,6 +2651,7 @@
       color: var(--accent-gold-light);
       font-size: 0.74rem;
       font-weight: 700;
+      line-height: 1.25;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -2711,6 +2710,7 @@
       .nav-map-shortcuts {
         margin-top: 6px;
         padding-top: 6px;
+        padding-bottom: 10px;
       }
 
       .nav-map-shortcuts-lbl {
@@ -2724,9 +2724,10 @@
       }
 
       .nav-map-chip {
-        padding: 6px 3px;
+        padding: 7px 3px;
         font-size: 0.68rem;
         gap: 2px;
+        line-height: 1.25;
       }
     }
 
