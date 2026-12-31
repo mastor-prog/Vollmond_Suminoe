@@ -2381,6 +2381,12 @@
       color: #032116;
     }
 
+    .s-phase-btn[data-phase-btn="support"].active {
+      background: linear-gradient(135deg, #a78bfa, #7c3aed);
+      border-color: #a78bfa;
+      color: #fff;
+    }
+
     .now-viewing-bar {
       display: flex;
       align-items: center;
@@ -2509,6 +2515,11 @@
     }
     .ch-checkout .chapter-num { background: #34d399; color: #032116; }
 
+    .ch-support {
+      border-color: rgba(167, 139, 250, 0.48);
+    }
+    .ch-support .chapter-num { background: #a78bfa; color: #1a0b38; }
+
     /* Emergency Support 2x2 Unified Grid */
     .sos-grid {
       display: grid;
@@ -2560,6 +2571,7 @@
     .nav-ch-badge.b-ch2 { background: #d4af37; color: #000; }
     .nav-ch-badge.b-ch3 { background: #fb7185; color: #2b0610; }
     .nav-ch-badge.b-ch4 { background: #34d399; color: #032116; }
+    .nav-ch-badge.b-ch5 { background: #a78bfa; color: #1a0b38; }
 
     .nav-sublist {
       list-style: none;
@@ -2880,10 +2892,11 @@
     <div class="sticky-subbar" id="stickySubbar">
       <div class="sticky-phase-row" role="tablist">
         <button type="button" class="s-phase-btn active" data-phase-btn="all" onclick="setStayPhase('all')" data-i18n="phaseAllShort">すべて</button>
-        <button type="button" class="s-phase-btn" data-phase-btn="arrival" onclick="setStayPhase('arrival')" data-i18n="phaseArrivalShort">🛫 到着・入室</button>
+        <button type="button" class="s-phase-btn" data-phase-btn="arrival" onclick="setStayPhase('arrival')" data-i18n="phaseArrivalShort">🛫 到着</button>
         <button type="button" class="s-phase-btn" data-phase-btn="room" onclick="setStayPhase('room')" data-i18n="phaseRoomShort">🏠 お部屋</button>
-        <button type="button" class="s-phase-btn" data-phase-btn="explore" onclick="setStayPhase('explore')" data-i18n="phaseExploreShort">🗺️ 周辺・観光</button>
-        <button type="button" class="s-phase-btn" data-phase-btn="checkout" onclick="setStayPhase('checkout')" data-i18n="phaseCheckoutShort">🚪 退室・FAQ</button>
+        <button type="button" class="s-phase-btn" data-phase-btn="explore" onclick="setStayPhase('explore')" data-i18n="phaseExploreShort">🗺️ 周辺</button>
+        <button type="button" class="s-phase-btn" data-phase-btn="checkout" onclick="setStayPhase('checkout')" data-i18n="phaseCheckoutShort">🚪 退室</button>
+        <button type="button" class="s-phase-btn" data-phase-btn="support" onclick="setStayPhase('support')" data-i18n="phaseSupportShort">🆘 サポート</button>
       </div>
       <div class="now-viewing-bar" aria-live="polite">
         <span id="nowDot" class="now-dot"></span>
@@ -3083,11 +3096,22 @@
         <div class="nav-chapter-group">
           <div class="nav-ch-head">
             <span class="nav-ch-badge b-ch4">CH.4</span>
-            <span data-i18n="navCatCh4">退室・サポート</span>
+            <span data-i18n="navCatCh4">退室（チェックアウト）</span>
           </div>
           <ul class="nav-sublist">
             <li><a href="#checkout" class="nav-link"><svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg><span data-i18n="navCheckout">チェックアウト</span></a></li>
-            <li><a href="#faq" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg><span data-i18n="navFaq">FAQ &amp; 緊急ヘルプ</span></a></li>
+          </ul>
+        </div>
+
+        <!-- CH.5 -->
+        <div class="nav-chapter-group">
+          <div class="nav-ch-head">
+            <span class="nav-ch-badge b-ch5">CH.5</span>
+            <span data-i18n="navCatCh5">FAQ・緊急サポート</span>
+          </div>
+          <ul class="nav-sublist">
+            <li><a href="#faq" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg><span data-i18n="navFaq">FAQ（よくある質問）</span></a></li>
+            <li><a href="#emergency" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.83L19.53 19H4.47L12 5.83zM11 16h2v2h-2zm0-6h2v4h-2z"/></svg><span data-i18n="navEmergency">緊急連絡先・ヘルプ</span></a></li>
           </ul>
         </div>
 
@@ -4226,13 +4250,13 @@
         </div>
       </section>
 
-      <!-- Chapter 4: Check-out & Emergency Support -->
+      <!-- Chapter 4: Check-out -->
       <div class="chapter-banner ch-checkout" data-phase="checkout">
         <img class="chapter-bg-img" src="assets/ch4_checkout.jpg?v=2" alt="" width="1080" height="602" loading="eager" decoding="async">
         <div class="chapter-content">
           <span class="chapter-num">CHAPTER 4</span>
-          <div class="chapter-title" data-i18n="ch4Title">🚪 ご退室・FAQ・緊急サポート</div>
-          <span class="chapter-sub" data-i18n="ch4Sub">退出チェックリスト・よくある質問・緊急連絡先</span>
+          <div class="chapter-title" data-i18n="ch4Title">🚪 ご退室（チェックアウト）</div>
+          <span class="chapter-sub" data-i18n="ch4Sub">10:00まで・退出チェックリスト・鍵の返却</span>
         </div>
       </div>
 
@@ -4293,13 +4317,23 @@
         <div id="coDoneBanner" class="co-done-banner" data-i18n="coDoneBanner">🎉 すべての確認が完了しました！ご滞在ありがとうございました。お気をつけてお帰りください。</div>
       </section>
 
-      <!-- FAQ & Emergency Help -->
-      <section id="faq" class="card phase-card-checkout" data-phase="checkout" data-spy-cat="checkout" data-spy-title="faqTitle">
+      <!-- Chapter 5: FAQ & Emergency Support -->
+      <div class="chapter-banner ch-support" data-phase="support">
+        <img class="chapter-bg-img" src="assets/ch5_support.jpg?v=1" alt="" width="1080" height="602" loading="eager" decoding="async">
+        <div class="chapter-content">
+          <span class="chapter-num">CHAPTER 5</span>
+          <div class="chapter-title" data-i18n="ch5Title">🆘 FAQ・緊急サポート</div>
+          <span class="chapter-sub" data-i18n="ch5Sub">トラブル対処・よくある質問・緊急連絡先</span>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <section id="faq" class="card phase-card-support" data-phase="support" data-spy-cat="support" data-spy-title="faqTitle">
         <div class="card-header">
           <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg></div>
           <div>
-            <h2 class="card-title" data-i18n="faqTitle">FAQ (よくある質問) & サポート</h2>
-            <span style="font-size:0.8rem; color:var(--text-sub);" data-i18n="faqSub">Troubleshooting & Support</span>
+            <h2 class="card-title" data-i18n="faqTitle">FAQ（よくある質問）</h2>
+            <span style="font-size:0.8rem; color:var(--text-sub);" data-i18n="faqSub">トラブル対処・よくある質問</span>
           </div>
         </div>
 
@@ -4390,34 +4424,39 @@
             <div class="faq-body" data-i18n="faqFoodWasteA">生ゴミ専用のゴミ箱は設けておりませんので、<strong>「もえるゴミ（Burnable / General Waste）」</strong>のゴミ箱へお捨ていただけます。<br>室内に放置するとにおいの原因になりますので、袋の口を固く縛ったうえで、定期的に【建物前の専用ゴミ収集ボックス】へお出しください。（※日曜日の回収はございませんので、日曜日の排出はお控えください。）</div>
           </div>
         </div>
+      </section>
 
-        <!-- Emergency Support -->
-        <div id="emergency" style="margin-top:24px; padding-top:16px; border-top:1px solid var(--border-subtle);">
-          <h4 style="color:#fca5a5; margin-bottom:10px;" data-i18n="sosTitle">🆘 緊急連絡先 &amp; 多言語ヘルプデスク</h4>
-          <div class="sos-grid">
-            <div class="sos-card sos-urgent">
-              <div data-i18n="sosPolice"><strong>警察:</strong> 110番</div>
-              <div data-i18n="sosFire"><strong>救急・消防:</strong> 119番</div>
-            </div>
-            <div class="sos-card">
-              <strong style="color:#fff;" data-i18n="sosJntoTitle">JNTO 24時間多言語電話:</strong><br>
-              <a href="tel:05038162720" style="color:var(--accent-gold-light); font-weight:700;">050-3816-2720</a> <span style="color:var(--text-sub);" data-i18n="sosJntoNote">(英・中・韓対応)</span>
-            </div>
-            <div class="sos-card">
-              <strong style="color:#fff;" data-i18n="sosMedicalTitle">🩺 体調不良・夜間医療相談（24時間）:</strong><br>
-              <a href="tel:0665827119" style="color:var(--accent-gold-light); font-weight:700;">#7119 / 06-6582-7119</a><br>
-              <span style="font-size:0.77rem; color:var(--text-sub);" data-i18n="sosMedicalNote">救急安心センターおおさか（病院案内・受診相談）</span>
-            </div>
-            <div class="sos-card">
-              <strong style="color:#fff;" data-i18n="sosQuakeTitle">🛟 地震・災害時の避難目安:</strong><br>
-              <span style="font-size:0.78rem; color:var(--text-sub);" data-i18n="sosQuakeNote">揺れが収まるまで頭を保護し、屋外避難が必要な場合は近くの広い公園<strong>「住吉公園」</strong>（徒歩約5分）へ避難してください。</span>
-            </div>
-          </div>
-          <div style="margin-top:12px; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); font-size:0.82rem; color:var(--text-sub); line-height:1.55;" data-i18n="sosHostNote">
-            💬 <strong>ホストへのお問い合わせ・設備トラブル時：</strong>ご予約サイト（Airbnb / Booking.com 等）のメッセージ機能よりご連絡ください。
+      <!-- Emergency Support -->
+      <section id="emergency" class="card phase-card-support" data-phase="support" data-spy-cat="support" data-spy-title="sosTitle" style="border-color:rgba(239, 68, 68, 0.36);">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(239, 68, 68, 0.14); border-color:rgba(239, 68, 68, 0.35);"><svg viewBox="0 0 24 24" style="fill:#fca5a5;"><path d="M12 2L1 21h22L12 2zm0 3.83L19.53 19H4.47L12 5.83zM11 16h2v2h-2zm0-6h2v4h-2z"/></svg></div>
+          <div>
+            <h2 class="card-title" style="color:#fecaca;" data-i18n="sosTitle">🆘 緊急連絡先 &amp; 多言語ヘルプデスク</h2>
+            <span style="font-size:0.8rem; color:var(--text-sub);" data-i18n="sosSub">Emergency Contacts &amp; 24/7 Multilingual Help</span>
           </div>
         </div>
-
+        <div class="sos-grid">
+          <div class="sos-card sos-urgent">
+            <div data-i18n="sosPolice"><strong>警察:</strong> 110番</div>
+            <div data-i18n="sosFire"><strong>救急・消防:</strong> 119番</div>
+          </div>
+          <div class="sos-card">
+            <strong style="color:#fff;" data-i18n="sosJntoTitle">JNTO 24時間多言語電話:</strong><br>
+            <a href="tel:05038162720" style="color:var(--accent-gold-light); font-weight:700;">050-3816-2720</a> <span style="color:var(--text-sub);" data-i18n="sosJntoNote">(英・中・韓対応)</span>
+          </div>
+          <div class="sos-card">
+            <strong style="color:#fff;" data-i18n="sosMedicalTitle">🩺 体調不良・夜間医療相談（24時間）:</strong><br>
+            <a href="tel:0665827119" style="color:var(--accent-gold-light); font-weight:700;">#7119 / 06-6582-7119</a><br>
+            <span style="font-size:0.77rem; color:var(--text-sub);" data-i18n="sosMedicalNote">救急安心センターおおさか（病院案内・受診相談）</span>
+          </div>
+          <div class="sos-card">
+            <strong style="color:#fff;" data-i18n="sosQuakeTitle">🛟 地震・災害時の避難目安:</strong><br>
+            <span style="font-size:0.78rem; color:var(--text-sub);" data-i18n="sosQuakeNote">揺れが収まるまで頭を保護し、屋外避難が必要な場合は近くの広い公園<strong>「住吉公園」</strong>（徒歩約5分）へ避難してください。</span>
+          </div>
+        </div>
+        <div style="margin-top:12px; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); font-size:0.82rem; color:var(--text-sub); line-height:1.55;" data-i18n="sosHostNote">
+          💬 <strong>ホストへのお問い合わせ・設備トラブル時：</strong>ご予約サイト（Airbnb / Booking.com 等）のメッセージ機能よりご連絡ください。
+        </div>
       </section>
 
     </main>
@@ -4481,7 +4520,8 @@
     "navGarbage": "ゴミの分別・出し方",
     "navNearby": "周辺検索・マップ",
     "navCheckout": "チェックアウト",
-    "navFaq": "FAQ &amp; 緊急ヘルプ",
+    "navFaq": "FAQ（よくある質問）",
+    "navEmergency": "緊急連絡先・ヘルプ",
     "heroBadge": "ゲストポータル Webガイド",
     "heroTitle": "フォルモント住之江 101 へようこそ！",
     "quickTaxi": "タクシー画面",
@@ -4603,8 +4643,8 @@
     "coStep3": "<strong>タブレット操作:</strong> リビングのタブレットで「チェックアウト」操作を完了。",
     "coStep4": "<strong>ゴミの処理（退室時）:</strong> <strong>チェックアウト時は</strong>外のゴミ捨て場へ出さず、室内のゴミ箱・袋にまとめたままでOKです（清掃スタッフが回収します）。可能な範囲で「燃えるゴミ」と「缶・ビン・ペットボトル」の分別にご協力ください。（※滞在中に溜まったゴミは建物前の専用ゴミ収集ボックスへ出せます）",
     "coStep5": "<strong>施錠 &amp; 鍵の返却:</strong> 101号室の玄関ドアを施錠し、鍵は建物外のキーボックスへ戻してダイヤル番号を必ず崩してください。（※101号室の玄関ドアはオートロックではないため、必ず施錠をご確認ください）",
-    "faqTitle": "FAQ (よくある質問) &amp; サポート",
-    "faqSub": "Troubleshooting &amp; Support",
+    "faqTitle": "FAQ（よくある質問）",
+    "faqSub": "トラブル対処・よくある質問",
     "faq1Q": "Q. 滞在中のゴミが溜まった場合はどうすればいいですか？",
     "faq1A": "<strong>滞在中に溜まったゴミ</strong>は袋にまとめて【建物前の専用ゴミ収集ボックス】にお出しください。（※日曜日の回収はございませんので、日曜日の排出はお控えください。なお、<strong>チェックアウト時のゴミは室内にまとめたままでOK</strong>です。）<br>※分別ルールや収集ボックスの写真は <a href=\"#garbage\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">ゴミの分別 &amp; 出し方ガイド ↑</a> をご確認ください。",
     "faqFoodWasteQ": "Q. 生ゴミを捨てる場所は別にありますか？",
@@ -4624,6 +4664,7 @@
     "faqLaundryA": "以下の3つの方法で洗濯・乾燥をご利用いただけます。<br>① <strong>洗濯機の乾燥機能</strong>：洗濯から乾燥までそのまま行えます。<br>② <strong>浴室乾燥機</strong>：バスルーム内で衣類乾燥が可能です。<br>③ <strong>物干しスタンド（部屋干し）</strong>：<strong>ウォークインクローゼット内</strong>に物干しスタンド・ピンチハンガー・除湿機・サーキュレーターをご用意しています（ご自由にお使いください）。",
     "faqLaundryQ": "Q. 洗濯物はどこで干せますか？乾燥機はありますか？",
     "sosTitle": "🆘 緊急連絡先 &amp; 多言語ヘルプデスク",
+    "sosSub": "Emergency Contacts &amp; 24/7 Multilingual Help",
     "sosPolice": "警察: 110番",
     "sosFire": "救急・消防: 119番",
     "taxiModalTitle": "🚖 タクシー運転手に見せる画面",
@@ -4796,10 +4837,11 @@
     "sosQuakeTitle": "🛟 地震・災害時の避難目安:",
     "sosQuakeNote": "揺れが収まるまで頭を保護し、屋外避難が必要な場合は近くの広い公園<strong>「住吉公園」</strong>（徒歩約5分）へ避難してください。",
     "phaseAllShort": "すべて",
-    "phaseArrivalShort": "🛫 到着・入室",
+    "phaseArrivalShort": "🛫 到着",
     "phaseRoomShort": "🏠 お部屋",
-    "phaseExploreShort": "🗺️ 周辺・観光",
-    "phaseCheckoutShort": "🚪 退室・FAQ",
+    "phaseExploreShort": "🗺️ 周辺",
+    "phaseCheckoutShort": "🚪 退室",
+    "phaseSupportShort": "🆘 サポート",
     "nowCatTop": "トップ",
     "ch1Title": "🛫 ご到着・チェックイン",
     "ch1Sub": "事前登録・駅からのアクセス・鍵の開け方",
@@ -4807,13 +4849,16 @@
     "ch2Sub": "Wi-Fi・家電操作・備品・ゴミ分別・ルール",
     "ch3Title": "🗺️ 周辺・粉浜商店街・観光ガイド",
     "ch3Sub": "お散歩マップ・グルメ・朝コース・路線図",
-    "ch4Title": "🚪 ご退室・FAQ・緊急サポート",
-    "ch4Sub": "退出チェックリスト・よくある質問・緊急連絡先",
+    "ch4Title": "🚪 ご退室（チェックアウト）",
+    "ch4Sub": "10:00まで・退出チェックリスト・鍵の返却",
+    "ch5Title": "🆘 FAQ・緊急サポート",
+    "ch5Sub": "トラブル対処・よくある質問・緊急連絡先",
     "kohamaCardSub": "Kohama Shopping Street &amp; Area Maps",
     "navCatCh1": "到着・チェックイン",
     "navCatCh2": "お部屋・ルール",
     "navCatCh3": "周辺・商店街・観光",
-    "navCatCh4": "退室・サポート",
+    "navCatCh4": "退室（チェックアウト）",
+    "navCatCh5": "FAQ・緊急サポート",
     "navKohamaGuide": "粉浜商店街ガイド",
     "navMorningCourse": "朝のお散歩コース",
     "navCulture": "日本滞在マナー",
@@ -4870,7 +4915,8 @@
     "navGarbage": "Garbage Sorting",
     "navNearby": "Map & Nearby",
     "navCheckout": "Check-out",
-    "navFaq": "FAQ & Support",
+    "navFaq": "FAQ",
+    "navEmergency": "Emergency Help",
     "heroBadge": "Official Guest Portal Guide",
     "heroTitle": "Welcome to Vollmond Suminoe 101!",
     "quickTaxi": "Taxi Screen",
@@ -4992,8 +5038,8 @@
     "coStep3": "Tablet: Complete 'Check-out' on the living room tablet.",
     "coStep4": "<strong>Garbage (At Check-out):</strong> <strong>At check-out</strong>, please leave bagged garbage inside the room (our cleaning staff will collect it). Please separate burnable trash from cans/bottles if possible. (During your stay, accumulated trash can be placed in the outdoor collection box in front of the building.)",
     "coStep5": "<strong>Lock door &amp; return key:</strong> Lock the Room 101 front door with the key, return it to the outdoor lockbox, and scramble the combination dials. (*The Room 101 front door is NOT auto-locking, so please double-check that it is locked.)",
-    "faqTitle": "FAQ & Support",
-    "faqSub": "Troubleshooting & Support",
+    "faqTitle": "FAQ (Troubleshooting)",
+    "faqSub": "Frequently Asked Questions",
     "faq1Q": "Q. How to dispose trash during long stay?",
     "faq1A": "<strong>During your stay</strong>, please tie accumulated garbage in bags and place it in the [Dedicated Garbage Box in front of the building]. (No collection on Sundays — please avoid putting trash out on Sunday. <strong>At check-out, simply leave trash inside the room</strong>.)<br>*For sorting details &amp; collection box photo, see <a href=\"#garbage\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Garbage Sorting Guide ↑</a>.",
     "faqFoodWasteQ": "Q. Is there a separate bin for food waste?",
@@ -5012,7 +5058,8 @@
     "faqParkingA": "We do not have dedicated parking on-site, but <strong>there are many paid coin parking lots nearby</strong>. The street directly in front of the building is very narrow and stopping/parking is strictly prohibited, so please be sure to use a nearby coin parking lot if you arrive by car.<br>👉 <a href=\"https://www.google.com/maps/search/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6128,135.4925,17z\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Search nearby coin parking on Google Maps ↗</a>",
     "faqLaundryA": "You have 3 convenient options for drying laundry:<br>1. <strong>Washer-Dryer Function:</strong> Wash and dry right in the washing machine.<br>2. <strong>Bathroom Dryer:</strong> Use the built-in clothes drying mode in the bathroom.<br>3. <strong>Indoor Drying Stand:</strong> A folding drying stand, pinch hanger, dehumidifier, and circulator fan are stored in the <strong>walk-in closet</strong> for your free use.",
     "faqLaundryQ": "Q. Where can I dry my laundry? Is there a dryer?",
-    "sosTitle": "🆘 Emergency Contacts",
+    "sosTitle": "🆘 Emergency Contacts &amp; Help",
+    "sosSub": "Police · Ambulance · 24/7 Multilingual Support",
     "sosPolice": "Police: 110",
     "sosFire": "Ambulance/Fire: 119",
     "taxiModalTitle": "🚖 Screen for Taxi Driver",
@@ -5189,6 +5236,7 @@
     "phaseRoomShort": "🏠 Room",
     "phaseExploreShort": "🗺️ Nearby",
     "phaseCheckoutShort": "🚪 Check-out",
+    "phaseSupportShort": "🆘 Support",
     "nowCatTop": "Top",
     "ch1Title": "🛫 Arrival & Check-in",
     "ch1Sub": "Pre-registration · Directions · Key & Entry",
@@ -5196,13 +5244,16 @@
     "ch2Sub": "Wi-Fi · Appliances · Amenities · Garbage · Rules",
     "ch3Title": "🗺️ Kohama Arcade, Nearby &amp; Transit",
     "ch3Sub": "Walking Map · Morning Course · Spots · Route Map",
-    "ch4Title": "🚪 Check-out, FAQ & Emergency",
-    "ch4Sub": "Checklist · Troubleshooting · Emergency Contacts",
+    "ch4Title": "🚪 Check-out Guide",
+    "ch4Sub": "By 10:00 AM · Checklist · Key Return",
+    "ch5Title": "🆘 FAQ &amp; Emergency Support",
+    "ch5Sub": "Troubleshooting · Common Questions · Emergency Contacts",
     "kohamaCardSub": "Kohama Shopping Street &amp; Area Maps",
     "navCatCh1": "Arrival &amp; Check-in",
     "navCatCh2": "Room &amp; Rules",
     "navCatCh3": "Nearby &amp; Sightseeing",
-    "navCatCh4": "Check-out &amp; Help",
+    "navCatCh4": "Check-out",
+    "navCatCh5": "FAQ &amp; Support",
     "navKohamaGuide": "Kohama Arcade",
     "navMorningCourse": "Morning Walk",
     "navCulture": "Japan Etiquette",
@@ -5259,7 +5310,8 @@
     "navGarbage": "垃圾分類與丟棄",
     "navNearby": "周邊與地圖",
     "navCheckout": "退房流程",
-    "navFaq": "常見問題",
+    "navFaq": "常見問題（FAQ）",
+    "navEmergency": "緊急聯絡・求助",
     "heroBadge": "房客專屬 Web 指南",
     "heroTitle": "歡迎入住 Vollmond Suminoe 101（フォルモント住之江）！",
     "quickTaxi": "計程車畫面",
@@ -5381,8 +5433,8 @@
     "coStep3": "平板操作：請於客廳平板點擊「退房（Check-out）」完成按鈕。",
     "coStep4": "<strong>退房時垃圾處理：</strong><strong>退房時</strong>不需將垃圾拿到室外，整理裝袋留在室內垃圾桶即可（清潔人員將統一回收）。請協助將「可燃垃圾」與「瓶罐 / 寶特瓶」分類。（※入住期間累積的垃圾可放至大樓前專用垃圾箱）",
     "coStep5": "<strong>鎖門並歸還鑰匙：</strong>以鑰匙鎖好 101 室房門，將鑰匙放回建築物外的鑰匙盒中，並務必撥亂密碼轉盤。（※101 室房門並非自動上鎖，請務必確認已上鎖）。",
-    "faqTitle": "常見問題與支援",
-    "faqSub": "問題排查與緊急聯絡",
+    "faqTitle": "常見問題（FAQ）",
+    "faqSub": "故障排除與常見問答",
     "faq1Q": "Q. 連續入住期間垃圾滿了怎麼辦？",
     "faq1A": "<strong>入住期間累積的垃圾</strong>請綁緊袋口放至【大樓前的專用垃圾收集箱】。（※週日不回收，請勿於週日丟棄。<strong>退房時的垃圾整理留在室內即可</strong>。）<br>※垃圾分類方式與收集箱照片請參閱 <a href=\"#garbage\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">垃圾分類與丟棄指南 ↑</a>。",
     "faqFoodWasteQ": "Q. 有專門丟棄廚餘（生垃圾）的地方嗎？",
@@ -5402,6 +5454,7 @@
     "faqLaundryA": "您可使用以下 3 種方式烘乾或晾曬衣物：<br>① <strong>洗脫烘衣機內建烘乾功能</strong>：洗衣至烘衣可一次完成。<br>② <strong>浴室乾燥機</strong>：可在浴室內開啟衣物乾燥模式。<br>③ <strong>折疊晾衣架（室內晾衣）</strong>：<strong>更衣室（Walk-in Closet）</strong>內備有晾衣架、夾子衣架、除濕機與循環扇，歡迎自由使用。",
     "faqLaundryQ": "Q. 洗好的衣服要在哪裡晾？有烘衣機嗎？",
     "sosTitle": "🆘 緊急聯絡方式與多語言求助",
+    "sosSub": "報警・救護車・24 小時多語言協助",
     "sosPolice": "報警電話：110",
     "sosFire": "救護車・火警：119",
     "taxiModalTitle": "🚖 給計程車司機看的地址畫面",
@@ -5574,10 +5627,11 @@
     "sosQuakeTitle": "🛟 地震與災害避難參考:",
     "sosQuakeNote": "搖晃停止前請保護好頭部；如需戶外避難，請前往附近的開闊公園<strong>「住吉公園」</strong>（步行約 5 分鐘）。",
     "phaseAllShort": "全部",
-    "phaseArrivalShort": "🛫 抵達・入住",
-    "phaseRoomShort": "🏠 房間・守則",
-    "phaseExploreShort": "🗺️ 周邊・觀光",
-    "phaseCheckoutShort": "🚪 退房・FAQ",
+    "phaseArrivalShort": "🛫 抵達",
+    "phaseRoomShort": "🏠 房間",
+    "phaseExploreShort": "🗺️ 周邊",
+    "phaseCheckoutShort": "🚪 退房",
+    "phaseSupportShort": "🆘 支援",
     "nowCatTop": "首頁",
     "ch1Title": "🛫 抵達與自助入住",
     "ch1Sub": "事前登記 · 交通路線 · 開鎖入住步驟",
@@ -5585,13 +5639,16 @@
     "ch2Sub": "Wi-Fi · 家電操作 · 用品 · 垃圾分類 · 守則",
     "ch3Title": "🗺️ 周邊・粉濱商店街・觀光指南",
     "ch3Sub": "商店街地圖 · 晨間散步 · 美食 · 路線圖",
-    "ch4Title": "🚪 退房流程・常見問題・緊急求助",
-    "ch4Sub": "退房清單 · 問題排查 · 緊急聯絡方式",
+    "ch4Title": "🚪 退房流程（Check-out）",
+    "ch4Sub": "10:00 前退房 · 退房檢查清單 · 鑰匙歸還",
+    "ch5Title": "🆘 常見問題・緊急支援",
+    "ch5Sub": "故障排除 · 常見問答 · 緊急聯絡方式",
     "kohamaCardSub": "粉濱商店街漫步地圖 &amp; 周邊推薦",
     "navCatCh1": "抵達與入住",
     "navCatCh2": "房間與守則",
     "navCatCh3": "周邊・商店街・觀光",
-    "navCatCh4": "退房與協助",
+    "navCatCh4": "退房流程",
+    "navCatCh5": "常見問題與支援",
     "navKohamaGuide": "粉濱商店街指南",
     "navMorningCourse": "晨間散步路線",
     "navCulture": "日本禮儀小貼士",
@@ -5648,7 +5705,8 @@
     "navGarbage": "垃圾分类与投放",
     "navNearby": "周边与地图",
     "navCheckout": "退房流程",
-    "navFaq": "常见问题",
+    "navFaq": "常见问题（FAQ）",
+    "navEmergency": "紧急联系・求助",
     "heroBadge": "住客专属 Web指南",
     "heroTitle": "欢迎入住 Vollmond Suminoe 101（フォルモント住之江）！",
     "quickTaxi": "出租车画面",
@@ -5770,8 +5828,8 @@
     "coStep3": "平板操作: 请在客厅平板上点击“退房”完成按钮。",
     "coStep4": "<strong>退房时垃圾处理：</strong> <strong>退房时</strong>无需将垃圾拿到室外，整理装袋留在室内即可（清扫人员会统一回收）。请尽量将「可燃垃圾」与「瓶罐/塑料瓶」分类。（※入住期间积攒的垃圾可放至大楼前的专用垃圾箱）",
     "coStep5": "<strong>锁门并归还钥匙:</strong> 用钥匙锁好101室房门，将钥匙放回楼外的密码盒中，并务必打乱密码表盘。（※101室房门并非自动落锁，请务必确认已上锁）。",
-    "faqTitle": "常见问题与救助",
-    "faqSub": "故障排查与客服支援",
+    "faqTitle": "常见问题（FAQ）",
+    "faqSub": "故障排查与常见问答",
     "faq1Q": "Q. 连续入住期间垃圾满了怎么办？",
     "faq1A": "<strong>入住期间积攒的垃圾</strong>请装袋扎紧后放至【大楼前的专用垃圾收集箱】。（※周日不回收，请勿在周日投放。<strong>退房时的垃圾整理留在室内即可</strong>。）<br>※垃圾分类方法与收集箱照片请参阅 <a href=\"#garbage\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">垃圾分类与投放指南 ↑</a>。",
     "faqFoodWasteQ": "Q. 有专门丢弃厨余垃圾（生垃圾）的地方吗？",
@@ -5791,6 +5849,7 @@
     "faqLaundryA": "您可以通过以下3种方式烘干或晾晒衣物：<br>① <strong>洗衣机自带烘干功能</strong>：洗衣至烘干可一步完成。<br>② <strong>浴室烘干机</strong>：可在浴室内开启衣物烘干模式。<br>③ <strong>折叠晾衣架（室内晾晒）</strong>：<strong>步入式衣帽间</strong>内备有晾衣架、夹子衣架、除湿机和循环扇，欢迎自由使用。",
     "faqLaundryQ": "Q. 洗好的衣服在哪里晾晒？有烘干机吗？",
     "sosTitle": "🆘 紧急联系方式与多语言求助",
+    "sosSub": "报警・急救・24小时多语言协助",
     "sosPolice": "报警电话: 110",
     "sosFire": "急救·火警: 119",
     "taxiModalTitle": "🚖 给出租车司机看的地址画面",
@@ -5963,10 +6022,11 @@
     "sosQuakeTitle": "🛟 地震与灾害避难参考:",
     "sosQuakeNote": "摇晃停止前请保护好头部；如需户外避难，请前往附近的开阔公园<strong>“住吉公园”</strong>（步行约5分钟）。",
     "phaseAllShort": "全部",
-    "phaseArrivalShort": "🛫 到达·入住",
-    "phaseRoomShort": "🏠 房间·规则",
-    "phaseExploreShort": "🗺️ 周边·观光",
-    "phaseCheckoutShort": "🚪 退房·FAQ",
+    "phaseArrivalShort": "🛫 到达",
+    "phaseRoomShort": "🏠 房间",
+    "phaseExploreShort": "🗺️ 周边",
+    "phaseCheckoutShort": "🚪 退房",
+    "phaseSupportShort": "🆘 帮助",
     "nowCatTop": "首页",
     "ch1Title": "🛫 到达与自助入住",
     "ch1Sub": "事前登记 · 交通路线 · 开锁入住步骤",
@@ -5974,13 +6034,16 @@
     "ch2Sub": "Wi-Fi · 家电操作 · 用品 · 垃圾分类 · 守则",
     "ch3Title": "🗺️ 周边·粉滨商业街·观光指南",
     "ch3Sub": "商业街地图 · 晨间散步 · 美食 · 路线图",
-    "ch4Title": "🚪 退房流程·常见问题·紧急求助",
-    "ch4Sub": "退房清单 · 故障排查 · 紧急联系方式",
+    "ch4Title": "🚪 退房流程（Check-out）",
+    "ch4Sub": "10:00前退房 · 退房清单 · 钥匙归还",
+    "ch5Title": "🆘 常见问题与紧急支援",
+    "ch5Sub": "故障排查 · 常见问答 · 紧急联系方式",
     "kohamaCardSub": "粉滨商业街漫步地图 &amp; 周边推荐",
     "navCatCh1": "到达与入住",
     "navCatCh2": "房间与规则",
     "navCatCh3": "周边·商业街·观光",
-    "navCatCh4": "退房与帮助",
+    "navCatCh4": "退房流程",
+    "navCatCh5": "常见问题与帮助",
     "navKohamaGuide": "粉滨商业街指南",
     "navMorningCourse": "晨间散步路线",
     "navCulture": "日本礼仪贴士",
@@ -6037,7 +6100,8 @@
     "navGarbage": "쓰레기 분리배출",
     "navNearby": "주변 지도",
     "navCheckout": "체크아웃",
-    "navFaq": "자주 묻는 질문",
+    "navFaq": "자주 묻는 질문 (FAQ)",
+    "navEmergency": "긴급 연락처·헬프",
     "heroBadge": "게스트 전용 Web 가이드",
     "heroTitle": "포르몬트 스미노에 101에 오신 것을 환영합니다!",
     "quickTaxi": "택시 화면",
@@ -6159,8 +6223,8 @@
     "coStep3": "태블릿 완료: 거실 태블릿에서 '체크아웃' 완료 버튼을 눌러주세요.",
     "coStep4": "<strong>퇴실 시 쓰레기 처리:</strong> <strong>체크아웃 시에는</strong> 밖으로 내놓지 마시고 실내 쓰레기통/봉투에 모아두시면 됩니다(청소 직원이 수거합니다). 가능하시면 「가연성 쓰레기」와 「캔/병/페트병」 분리배출에 협조해 주세요. (※투숙 중 쌓인 쓰레기는 건물 앞 전용 수거함에 버리실 수 있습니다)",
     "coStep5": "<strong>문 잠금 &amp; 열쇠 반납:</strong> 101호 현관문을 열쇠로 잠그고, 열쇠를 건물 밖 키박스에 넣은 뒤 다이얼을 돌려 번호를 흩뜨려 주세요. (※101호 현관문은 자동 잠금이 아니므로 반드시 잠금 상태를 확인해 주세요).",
-    "faqTitle": "FAQ & 고객 지원",
-    "faqSub": "Troubleshooting & Support",
+    "faqTitle": "자주 묻는 질문 (FAQ)",
+    "faqSub": "문제 해결 및 자주 묻는 질문",
     "faq1Q": "Q. 연박 중 쓰레기가 쌓이면 어떻게 하나요?",
     "faq1A": "<strong>투숙 중 쌓인 쓰레기</strong>는 봉투에 모아 【건물 앞 전용 쓰레기 수거함】에 버려 주세요. (※일요일은 수거가 없으므로 일요일 배출은 삼가 주세요. <strong>체크아웃 시 쓰레기는 실내에 모아두시면 됩니다</strong>.)<br>※분리배출 방법과 수거함 사진은 <a href=\"#garbage\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">쓰레기 분리배출 가이드 ↑</a>를 확인해 주세요.",
     "faqFoodWasteQ": "Q. 음식물 쓰레기를 버리는 곳이 따로 있나요?",
@@ -6179,7 +6243,8 @@
     "faqParkingA": "전용 주차장은 없지만 <strong>주변에 유료 코인 주차장이 다수 있습니다</strong>. 건물 앞 도로는 매우 좁고 주정차가 엄격히 금지되어 있으므로, 차량으로 오시는 경우 반드시 인근 유료 코인 주차장을 이용해 주세요.<br>👉 <a href=\"https://www.google.com/maps/search/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6128,135.4925,17z\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Google 지도에서 인근 코인 주차장 찾기 ↗</a>",
     "faqLaundryA": "아래 3가지 방법으로 세탁물을 건조하실 수 있습니다.<br>① <strong>세탁기 건조 기능</strong>: 세탁부터 건조까지 한 번에 가능합니다.<br>② <strong>욕실 건조기</strong>: 욕실 내에서 의류 건조 기능을 사용하실 수 있습니다.<br>③ <strong>빨래 건조대 (실내 건조)</strong>: <strong>워크인 클로젯</strong> 안에 빨래 건조대 · 집게 행거 · 제습기 · 서큘레이터가 준비되어 있으니 자유롭게 이용해 주세요.",
     "faqLaundryQ": "Q. 빨래는 어디에 널 수 있나요? 건조기가 있나요?",
-    "sosTitle": "🆘 긴급 연락처 & 다국어 헬프데스크",
+    "sosTitle": "🆘 긴급 연락처 &amp; 다국어 헬프데스크",
+    "sosSub": "경찰·구급·24시간 다국어 지원",
     "sosPolice": "경찰: 110",
     "sosFire": "구급·소방: 119",
     "taxiModalTitle": "🚖 택시 기사님에게 보여주는 화면",
@@ -6352,10 +6417,11 @@
     "sosQuakeTitle": "🛟 지진·재난 시 대피 안내:",
     "sosQuakeNote": "흔들림이 멈출 때까지 머리를 보호하시고, 야외 대피가 필요할 경우 인근 넓은 공원인 <strong>'스미요시 공원'</strong>(도보 약 5분)으로 이동해 주세요.",
     "phaseAllShort": "전체",
-    "phaseArrivalShort": "🛫 도착·입실",
-    "phaseRoomShort": "🏠 객실·수칙",
-    "phaseExploreShort": "🗺️ 주변·관광",
-    "phaseCheckoutShort": "🚪 퇴실·FAQ",
+    "phaseArrivalShort": "🛫 도착",
+    "phaseRoomShort": "🏠 객실",
+    "phaseExploreShort": "🗺️ 주변",
+    "phaseCheckoutShort": "🚪 퇴실",
+    "phaseSupportShort": "🆘 지원",
     "nowCatTop": "홈",
     "ch1Title": "🛫 도착 및 셀프 체크인",
     "ch1Sub": "사전 등록 · 오시는 길 · 열쇠 및 입실 절차",
@@ -6363,13 +6429,16 @@
     "ch2Sub": "Wi-Fi · 가전 사용법 · 비품 · 쓰레기 · 수칙",
     "ch3Title": "🗺️ 주변·고하마 상점가·관광 가이드",
     "ch3Sub": "상점가 지도 · 아침 산책 · 맛집 · 노선도",
-    "ch4Title": "🚪 체크아웃·FAQ·긴급 지원",
-    "ch4Sub": "퇴실 체크리스트 · 자주 묻는 질문 · 긴급 연락처",
+    "ch4Title": "🚪 체크아웃 (퇴실 안내)",
+    "ch4Sub": "10:00까지 · 퇴실 체크리스트 · 열쇠 반납",
+    "ch5Title": "🆘 FAQ &amp; 긴급 지원",
+    "ch5Sub": "문제 해결 · 자주 묻는 질문 · 긴급 연락처",
     "kohamaCardSub": "고하마 상점가 산책 지도 &amp; 주변 안내",
     "navCatCh1": "도착·체크인",
     "navCatCh2": "객실·이용 수칙",
     "navCatCh3": "주변·상점가·관광",
-    "navCatCh4": "퇴실·지원",
+    "navCatCh4": "체크아웃",
+    "navCatCh5": "FAQ·긴급 지원",
     "navKohamaGuide": "고하마 상점가",
     "navMorningCourse": "아침 산책 코스",
     "navCulture": "일본 에티켓",
@@ -6549,13 +6618,24 @@
       arrival:  { color: '#38bdf8', bg: 'rgba(56,189,248,0.18)', key: 'phaseArrivalShort', nav: '#checkin' },
       room:     { color: '#d4af37', bg: 'rgba(212,175,55,0.20)', key: 'phaseRoomShort', nav: '#wifi' },
       explore:  { color: '#fb7185', bg: 'rgba(251,113,133,0.20)', key: 'phaseExploreShort', nav: '#kohama-guide' },
-      checkout: { color: '#34d399', bg: 'rgba(52,211,153,0.18)', key: 'phaseCheckoutShort', nav: '' }
+      checkout: { color: '#34d399', bg: 'rgba(52,211,153,0.18)', key: 'phaseCheckoutShort', nav: '' },
+      support:  { color: '#a78bfa', bg: 'rgba(167,139,250,0.20)', key: 'phaseSupportShort', nav: '' }
     };
 
     function setStayPhase(phase, skipScroll) {
+      let activeBtn = null;
       document.querySelectorAll('[data-phase-btn]').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-phase-btn') === phase);
+        const isActive = btn.getAttribute('data-phase-btn') === phase;
+        btn.classList.toggle('active', isActive);
+        if (isActive) activeBtn = btn;
       });
+      if (activeBtn) {
+        const row = document.querySelector('.sticky-phase-row');
+        if (row && row.scrollWidth > row.clientWidth) {
+          const targetLeft = activeBtn.offsetLeft - (row.clientWidth - activeBtn.offsetWidth) / 2;
+          row.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+      }
 
       document.querySelectorAll('[data-phase]').forEach(sec => {
         const phases = (sec.getAttribute('data-phase') || '').split(/\s+/);
