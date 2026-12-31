@@ -251,7 +251,8 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 9px 14px 8px 14px;
+        gap: 8px;
+        padding: 9px 12px 8px 14px;
         border-bottom: 1px solid var(--border-subtle);
         background: #141c27;
         z-index: 2;
@@ -260,7 +261,32 @@
       .mobile-menu-title {
         font-weight: 700;
         color: var(--accent-gold-light);
-        font-size: 0.92rem;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+
+      .mobile-menu-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .mobile-menu-home {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        background: rgba(212, 175, 55, 0.16);
+        border: 1px solid rgba(212, 175, 55, 0.48);
+        color: var(--accent-gold-light);
+        border-radius: 20px;
+        padding: 4px 10px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        white-space: nowrap;
       }
 
       .mobile-menu-close {
@@ -268,10 +294,11 @@
         border: 1px solid var(--border-subtle);
         color: #fff;
         border-radius: 20px;
-        padding: 4px 12px;
-        font-size: 0.8rem;
+        padding: 4px 11px;
+        font-size: 0.78rem;
         font-weight: 700;
         cursor: pointer;
+        white-space: nowrap;
       }
     }
 
@@ -2638,14 +2665,19 @@
     }
 
     @media (max-width: 899px) {
-      .sidebar .nav-menu .nav-link {
-        padding: 6px 10px;
-        font-size: 0.79rem;
+      .sidebar .nav-menu {
+        display: none;
       }
 
       .nav-chapter-group {
-        margin-top: 5px;
+        margin-top: 6px;
         padding-top: 5px;
+      }
+
+      .nav-chapter-group:first-of-type {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
       }
 
       .nav-ch-head {
@@ -2657,6 +2689,10 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 4px;
+      }
+
+      .nav-sublist.single-col {
+        grid-template-columns: 1fr;
       }
 
       .nav-sublist .nav-link {
@@ -3102,8 +3138,11 @@
     <!-- Sidebar Navigation for PC & Slide-up Quick Menu for Mobile -->
     <aside id="sidebarMenu" class="sidebar">
       <div class="mobile-menu-header">
-        <span class="mobile-menu-title" data-i18n="mobileMenuTitle">📑 ガイド目次 (Quick Menu)</span>
-        <button type="button" class="mobile-menu-close" onclick="toggleMobileMenu(false)" data-i18n="viewerCloseBtn">✕ 閉じる</button>
+        <span class="mobile-menu-title" data-i18n="mobileMenuTitle">📑 ガイド目次</span>
+        <div class="mobile-menu-actions">
+          <a href="#welcome" class="mobile-menu-home" onclick="setStayPhase('all', true); toggleMobileMenu(false);" data-i18n="mobileMenuHome">🏠 トップ</a>
+          <button type="button" class="mobile-menu-close" onclick="toggleMobileMenu(false)" data-i18n="viewerCloseBtn">✕ 閉じる</button>
+        </div>
       </div>
       <div class="nav-card">
         <ul class="nav-menu">
@@ -3159,7 +3198,7 @@
             <span class="nav-ch-badge b-ch4">CH.4</span>
             <span data-i18n="navCatCh4">退室（チェックアウト）</span>
           </div>
-          <ul class="nav-sublist">
+          <ul class="nav-sublist single-col">
             <li><a href="#checkout" class="nav-link"><svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg><span data-i18n="navCheckout">チェックアウト</span></a></li>
           </ul>
         </div>
@@ -4854,7 +4893,8 @@
     "viewerBackBtn": "← ガイドに戻る",
     "viewerCloseBtn": "✕ 閉じる",
     "fabQuickMenu": "☰ 目次メニュー",
-    "mobileMenuTitle": "📑 ガイド目次 (Quick Menu)",
+    "mobileMenuTitle": "📑 ガイド目次",
+    "mobileMenuHome": "🏠 トップ",
     "btnStationCard": "🚃 駅員に見せる画面",
     "stationModalTitle": "🚃 駅の係員に見せる画面",
     "stationModalDesc": "乗り場や電車に迷った際は、駅の係員にこの画面をお見せください。",
@@ -4945,7 +4985,7 @@
     "rulesIntro": "Please follow these simple house rules so both our guests and local neighbors can enjoy a pleasant, peaceful stay.",
     "checkinTimeDesc": "24-hour self check-in is available any time after 3:00 PM. (Early check-in and luggage storage before 3:00 PM are unavailable due to cleaning.)",
     "checkinTimeTitle": "Check-in Time: From 3:00 PM (15:00)",
-    "navSmartCheckin": "Pre-Registration (Before Arrival)",
+    "navSmartCheckin": "Pre-Registration",
     "navCheckin": "Check-in",
     "navWifi": "Wi-Fi & Amenities",
     "navRules": "House Rules",
@@ -5252,6 +5292,7 @@
     "viewerCloseBtn": "✕ Close",
     "fabQuickMenu": "☰ Quick Menu",
     "mobileMenuTitle": "📑 Guide Menu",
+    "mobileMenuHome": "🏠 Top",
     "btnStationCard": "🚃 Show to Station Staff",
     "stationModalTitle": "🚃 Screen for Train Station Staff",
     "stationModalDesc": "If you are unsure which platform or train to take, please show this screen to station staff.",
@@ -5648,7 +5689,8 @@
     "viewerBackBtn": "← 返回指南",
     "viewerCloseBtn": "✕ 關閉",
     "fabQuickMenu": "☰ 快速目錄",
-    "mobileMenuTitle": "📑 指南目錄 (Quick Menu)",
+    "mobileMenuTitle": "📑 指南目錄",
+    "mobileMenuHome": "🏠 首頁",
     "btnStationCard": "🚃 給站務員看",
     "stationModalTitle": "🚃 給車站站務員看的乘車詢問畫面",
     "stationModalDesc": "若不確定月台或列車，請直接將此畫面出示給站務員。",
@@ -6045,7 +6087,8 @@
     "viewerBackBtn": "← 返回指南",
     "viewerCloseBtn": "✕ 关闭",
     "fabQuickMenu": "☰ 快捷目录",
-    "mobileMenuTitle": "📑 指南目录 (Quick Menu)",
+    "mobileMenuTitle": "📑 指南目录",
+    "mobileMenuHome": "🏠 首页",
     "btnStationCard": "🚃 给车站职员看",
     "stationModalTitle": "🚃 给车站工作人员看的乘车询问画面",
     "stationModalDesc": "如果不确定站台或列车，请向车站工作人员出示此画面。",
@@ -6442,7 +6485,8 @@
     "viewerBackBtn": "← 가이드로 돌아가기",
     "viewerCloseBtn": "✕ 닫기",
     "fabQuickMenu": "☰ 빠른 메뉴",
-    "mobileMenuTitle": "📑 가이드 목차 (Quick Menu)",
+    "mobileMenuTitle": "📑 가이드 목차",
+    "mobileMenuHome": "🏠 홈",
     "btnStationCard": "🚃 역무원에게 보여주기",
     "stationModalTitle": "🚃 역무원에게 보여주는 승차 안내 화면",
     "stationModalDesc": "승강장이나 열차가 헷갈릴 때 역무원에게 이 화면을 보여주세요.",
