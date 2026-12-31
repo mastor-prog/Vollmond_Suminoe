@@ -3423,9 +3423,17 @@
             <button class="copy-btn" style="background: var(--accent-gold); color: #000; font-weight: 700;" onclick="copyText('KohamaStay101')" data-i18n="btnCopy">コピー</button>
           </div>
 
+          <div class="wifi-row" style="border-color: rgba(212, 175, 55, 0.45); background: rgba(212, 175, 55, 0.05);">
+            <div>
+              <div class="wifi-info-label" style="color: var(--accent-gold-light); font-weight: 700;" data-i18n="lblSsidMain">⭐ 基本 SSID（おすすめ・自動最適接続）</div>
+              <div class="wifi-info-val" style="color:#fff;">Guest_Room101</div>
+            </div>
+            <button class="copy-btn" onclick="copyText('Guest_Room101')" data-i18n="btnCopy">コピー</button>
+          </div>
+
           <div class="wifi-row">
             <div>
-              <div class="wifi-info-label" data-i18n="lblSsid5G">SSID (5GHz - 高速)</div>
+              <div class="wifi-info-label" data-i18n="lblSsid5G">補助 SSID（5GHz - 手動・高速）</div>
               <div class="wifi-info-val">Guest_Room101_5G</div>
             </div>
             <button class="copy-btn" onclick="copyText('Guest_Room101_5G')" data-i18n="btnCopy">コピー</button>
@@ -3433,12 +3441,12 @@
 
           <div class="wifi-row">
             <div>
-              <div class="wifi-info-label" data-i18n="lblSsid24G">SSID (2.4GHz)</div>
+              <div class="wifi-info-label" data-i18n="lblSsid24G">補助 SSID（2.4GHz - 手動・安定）</div>
               <div class="wifi-info-val">Guest_Room101_2_4G</div>
             </div>
             <button class="copy-btn" onclick="copyText('Guest_Room101_2_4G')" data-i18n="btnCopy">コピー</button>
           </div>
-          <p style="font-size:0.78rem; color:var(--text-sub); margin:2px 2px 0;" data-i18n="wifiTip">💡 接続が不安定な場合や部屋の奥で届きにくい場合は「2.4GHz」にお切り替えください。</p>
+          <p style="font-size:0.78rem; color:var(--text-sub); margin:2px 2px 0;" data-i18n="wifiTip">💡 基本は「Guest_Room101」で最適な帯域に自動接続されます。部屋の奥で不安定な場合のみ「2.4GHz」へ手動でお切り替えください。</p>
 
           <!-- Collapsible QR Code Area for Secondary Devices -->
           <details class="wifi-qr-details">
@@ -3446,12 +3454,12 @@
               <span data-i18n="wifiQrToggle">📷 別端末で読み取る場合はこちら（QRコードを表示）</span>
             </summary>
             <div class="wifi-qr-body">
-              <div style="background:#fff; padding:6px; border-radius:8px; line-height:0; flex-shrink:0;">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&amp;data=WIFI%3AS%3AGuest_Room101_5G%3BT%3AWPA%3BP%3AKohamaStay101%3B%3B&amp;margin=2" alt="Wi-Fi QR Code" width="100" height="100" style="display:block; border-radius:4px;">
+              <div style="background:#fff; padding:4px; border-radius:8px; line-height:0; flex-shrink:0;">
+                <img src="assets/wifi_qr.png" alt="Wi-Fi QR Code (Guest_Room101)" width="110" height="110" loading="eager" decoding="async" style="display:block; border-radius:4px;">
               </div>
               <div>
                 <div style="font-weight:700; color:var(--accent-gold-light); font-size:0.92rem; margin-bottom:4px;" data-i18n="wifiQrTitle">📷 QRコードでかんたん接続</div>
-                <p style="font-size:0.82rem; color:var(--text-sub); line-height:1.5; margin:0;" data-i18n="wifiQrDesc">スマホの標準カメラでQRコードをかざすだけで、パスワード入力なしで高速5GHz Wi-Fiに自動接続できます。</p>
+                <p style="font-size:0.82rem; color:var(--text-sub); line-height:1.5; margin:0;" data-i18n="wifiQrDesc">スマホの標準カメラでQRコードをかざすだけで、パスワード入力なしで基本Wi-Fi（Guest_Room101）に自動接続できます。</p>
               </div>
             </div>
           </details>
@@ -4360,7 +4368,7 @@
               <span data-i18n="faqWifiQ">Q. Wi-Fi が繋がらない・途中で不安定になります</span>
               <span class="faq-toggle">▼</span>
             </div>
-            <div class="faq-body" data-i18n="faqWifiA">5GHz（<code>Guest_Room101_5G</code>）は高速ですが、お部屋の奥など場所によっては電波が弱くなる場合があります。その際は壁や障害物に強い <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> に切り替えて接続をお試しください（パスワードは共通です）。改善しない場合は端末の Wi-Fi を一度 OFF → ON にして再接続してください。<br>👉 <a href="#wifi" onclick="event.stopPropagation()" style="color:var(--accent-gold); text-decoration:underline; font-weight:600;">Wi-Fi 接続情報を見る ↑</a></div>
+            <div class="faq-body" data-i18n="faqWifiA">基本は自動最適接続の <strong><code>Guest_Room101</code></strong> をご利用ください。お部屋の奥などで不安定になる場合は、壁や障害物に強い <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> または高速な <strong>5GHz（<code>Guest_Room101_5G</code>）</strong> への手動切替をお試しください（パスワードは共通です）。改善しない場合は端末の Wi-Fi を一度 OFF → ON にして再接続してください。<br>👉 <a href="#wifi" onclick="event.stopPropagation()" style="color:var(--accent-gold); text-decoration:underline; font-weight:600;">Wi-Fi 接続情報を見る ↑</a></div>
           </div>
 
           <div class="faq-item" onclick="toggleFaq(this)">
@@ -4588,10 +4596,11 @@
     "wifiTitle": "Wi-Fi 接続情報",
     "wifiSub": "Free High-Speed Wi-Fi",
     "wifiQrTitle": "📷 QRコードでかんたん接続",
-    "wifiQrDesc": "スマホの標準カメラでQRコードをかざすだけで、パスワード入力なしで高速5GHz Wi-Fiに自動接続できます。",
-    "lblSsid5G": "SSID (5GHz - 高速)",
+    "wifiQrDesc": "スマホの標準カメラでQRコードをかざすだけで、パスワード入力なしで基本Wi-Fi（Guest_Room101）に自動接続できます。",
+    "lblSsidMain": "⭐ 基本 SSID（おすすめ・自動最適接続）",
+    "lblSsid5G": "補助 SSID（5GHz - 手動・高速）",
     "btnCopy": "コピー",
-    "lblSsid24G": "SSID (2.4GHz)",
+    "lblSsid24G": "補助 SSID（2.4GHz - 手動・安定）",
     "lblWifiPassword": "Wi-Fi パスワード",
     "rulesTitle": "ハウスルール",
     "rulesSub": "Important House Rules",
@@ -4656,7 +4665,7 @@
     "faqHotWaterQ": "Q. お湯が出ません。どうすればよいですか？",
     "faqHotWaterA": "キッチンまたは浴室にある給湯器リモコンの<strong>「運転（電源）」ボタンが ON になっているか</strong>ご確認ください。電源が切れている状態ではお湯が出ません。解決しない場合は予約サイトのメッセージよりご連絡ください。<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">給湯器の写真付き操作ガイドを見る ↗</a>",
     "faqWifiQ": "Q. Wi-Fi が繋がらない・途中で不安定になります",
-    "faqWifiA": "5GHz（<code>Guest_Room101_5G</code>）は高速ですが、お部屋の奥など場所によっては電波が弱くなる場合があります。その際は壁や障害物に強い <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> に切り替えて接続をお試しください（パスワードは共通です）。改善しない場合は端末の Wi-Fi を一度 OFF → ON にして再接続してください。<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Wi-Fi 接続情報を見る ↑</a>",
+    "faqWifiA": "基本は自動最適接続の <strong><code>Guest_Room101</code></strong> をご利用ください。お部屋の奥などで不安定になる場合は、壁や障害物に強い <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> または高速な <strong>5GHz（<code>Guest_Room101_5G</code>）</strong> への手動切替をお試しください（パスワードは共通です）。改善しない場合は端末の Wi-Fi を一度 OFF → ON にして再接続してください。<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Wi-Fi 接続情報を見る ↑</a>",
     "faqDryerQ": "Q. 洗濯乾燥機で衣類がなかなか乾きません（乾燥が弱い）",
     "faqDryerA": "以下の 2 点をご確認ください。<br>① <strong>衣類の量（最大 4.5kg）</strong>：洗濯は 8kg まで可能ですが、乾燥は<strong>ドラムの半分以下</strong>が目安です。詰め込みすぎると乾きにくくなります。<br>② <strong>乾燥フィルターのホコリ清掃</strong>：連泊で複数回ご使用になるとフィルターにホコリが溜まり、乾燥力が低下します。フィルターのホコリを取り除いてから再度お試しください。<br>※厚手の衣類やお急ぎの場合は、<strong>浴室乾燥機</strong>またはウォークインクローゼット内の<strong>物干しスタンド・除湿機・サーキュレーター</strong>も併用いただけます。<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">洗濯乾燥機の写真付き操作ガイドを見る ↗</a>",
     "faq3Q": "Q. 夜遅く（20:00以降）に到着する場合は？",
@@ -4681,7 +4690,7 @@
     "btnMiniMap": "📍 地図を開く ↗",
     "morningCourseSubEn": "Recommended Morning Walk Course",
     "toastCopied": "コピーしました！",
-    "wifiTip": "💡 接続が不安定な場合や部屋の奥で届きにくい場合は「2.4GHz」にお切り替えください。",
+    "wifiTip": "💡 基本は「Guest_Room101」で最適な帯域に自動接続されます。部屋の奥で不安定な場合のみ「2.4GHz」へ手動でお切り替えください。",
     "heroMetaArcade": "🏮 粉浜商店街 徒歩2分",
     "heroMetaStation": "🚃 住吉大社駅 徒歩5分",
     "heroMetaTime": "🕒 IN 15:00〜 / OUT 〜10:00",
@@ -4984,10 +4993,11 @@
     "wifiTitle": "Wi-Fi & Appliances Guide",
     "wifiSub": "Free High-Speed Wi-Fi & Amenities",
     "wifiQrTitle": "📷 Scan QR to Connect Instantly",
-    "wifiQrDesc": "Scan the QR code with your phone camera to connect directly to 5GHz Wi-Fi without typing the password.",
-    "lblSsid5G": "SSID (5GHz - Fast)",
+    "wifiQrDesc": "Scan the QR code with your phone camera to connect automatically to our main Wi-Fi (Guest_Room101) without typing the password.",
+    "lblSsidMain": "⭐ Main SSID (Recommended · Auto-Band)",
+    "lblSsid5G": "Optional SSID (5GHz - Manual Fast)",
     "btnCopy": "Copy",
-    "lblSsid24G": "SSID (2.4GHz)",
+    "lblSsid24G": "Optional SSID (2.4GHz - Manual Stable)",
     "lblWifiPassword": "Wi-Fi Password",
     "rulesTitle": "House Rules",
     "rulesSub": "Important Rules for Your Stay",
@@ -5052,7 +5062,7 @@
     "faqHotWaterQ": "Q. There is no hot water. What should I do?",
     "faqHotWaterA": "Please check whether the <strong>「運転 (Power)」 button is turned ON</strong> on the hot water control panel in the kitchen or bathroom — hot water will not run if the panel is turned off. If the issue persists, please message us via your booking platform.<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Open Hot Water Photo Guide ↗</a>",
     "faqWifiQ": "Q. Wi-Fi won't connect or feels unstable",
-    "faqWifiA": "5GHz (<code>Guest_Room101_5G</code>) is fastest, but the signal can weaken in far corners of the room. Please try switching to <strong>2.4GHz (<code>Guest_Room101_2_4G</code>)</strong>, which reaches better through walls (same password). If needed, toggle your device's Wi-Fi OFF and back ON to reconnect.<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">View Wi-Fi Details ↑</a>",
+    "faqWifiA": "First, please connect to our main auto-band network <strong><code>Guest_Room101</code></strong>. If the signal feels weak in far corners of the room, try manually switching to <strong>2.4GHz (<code>Guest_Room101_2_4G</code>)</strong> for better wall penetration or <strong>5GHz (<code>Guest_Room101_5G</code>)</strong> (same password). If needed, toggle your device's Wi-Fi OFF and back ON to reconnect.<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">View Wi-Fi Details ↑</a>",
     "faqDryerQ": "Q. The washer-dryer isn't drying clothes well",
     "faqDryerA": "Please check these 2 points:<br>1. <strong>Load size (max 4.5kg):</strong> Washing holds up to 8kg, but drying works best at <strong>under half the drum</strong>. Overloading prevents proper drying.<br>2. <strong>Clean the lint filter:</strong> During multi-night stays, lint builds up in the drying filter and weakens airflow. Please remove the lint and try again.<br>*For heavy fabrics or faster drying, you can also use the <strong>bathroom dryer</strong> or the <strong>drying stand, dehumidifier &amp; circulator fan</strong> in the walk-in closet.<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Open Washer-Dryer Photo Guide ↗</a>",
     "faq3Q": "Q. Late arrival after 20:00?",
@@ -5077,7 +5087,7 @@
     "btnMiniMap": "📍 Open Map ↗",
     "morningCourseSubEn": "Recommended Morning Walk Course",
     "toastCopied": "Copied!",
-    "wifiTip": "💡 If the connection feels weak or unstable, please switch to the \"2.4GHz\" network.",
+    "wifiTip": "💡 \"Guest_Room101\" automatically selects the best band. If unstable in far corners, try switching manually to \"2.4GHz\".",
     "heroMetaArcade": "🏮 Kohama Arcade 2-min walk",
     "heroMetaStation": "🚃 Sumiyoshitaisha Sta. 5-min walk",
     "heroMetaTime": "🕒 IN 15:00〜 / OUT 〜10:00",
@@ -5380,10 +5390,11 @@
     "wifiTitle": "Wi-Fi 連線與設備指南",
     "wifiSub": "免費高速 Wi-Fi 與家電操作",
     "wifiQrTitle": "📷 掃描 QR Code 一鍵連線 Wi-Fi",
-    "wifiQrDesc": "使用手機相機掃描 QR Code，免手動輸入密碼即可自動連線高速 5GHz Wi-Fi。",
-    "lblSsid5G": "SSID (5GHz - 高速)",
+    "wifiQrDesc": "使用手機相機掃描 QR Code，免手動輸入密碼即可自動連線主要 Wi-Fi（Guest_Room101）。",
+    "lblSsidMain": "⭐ 主要 SSID（推薦・自動最佳連線）",
+    "lblSsid5G": "備用 SSID（5GHz - 手動・高速）",
     "btnCopy": "複製",
-    "lblSsid24G": "SSID (2.4GHz)",
+    "lblSsid24G": "備用 SSID（2.4GHz - 手動・穩定）",
     "lblWifiPassword": "Wi-Fi 密碼",
     "rulesTitle": "住宿守則",
     "rulesSub": "為了您的舒適住宿，請務必遵守",
@@ -5448,7 +5459,7 @@
     "faqHotWaterQ": "Q. 沒有熱水怎麼辦？",
     "faqHotWaterA": "請先確認廚房或浴室的熱水器控制面板上，<strong>「運転（電源）」按鈕是否已開啟（ON）</strong>。電源關閉時將不會供應熱水。若仍無法解決，請透過訂房平台站內訊息聯絡我們。<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看熱水器圖文操作指南 ↗</a>",
     "faqWifiQ": "Q. Wi-Fi 連不上或訊號不穩定怎麼辦？",
-    "faqWifiA": "5GHz（<code>Guest_Room101_5G</code>）速度較快，但在房間較深處訊號可能減弱。建議切換至穿透力較強的 <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> 網路（密碼相同）。若仍未改善，請將裝置的 Wi-Fi 關閉後重新開啟再連線。<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看 Wi-Fi 連線資訊 ↑</a>",
+    "faqWifiA": "建議優先連線自動最佳化的主要網路 <strong><code>Guest_Room101</code></strong>。若於房間深處訊號較弱，請嘗試手動切換至穿透力強的 <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> 或高速的 <strong>5GHz（<code>Guest_Room101_5G</code>）</strong>（密碼相同）。若仍未改善，請將裝置的 Wi-Fi 關閉後重新開啟再連線。<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看 Wi-Fi 連線資訊 ↑</a>",
     "faqDryerQ": "Q. 洗脫烘衣機烘不乾（烘乾效果較弱）怎麼辦？",
     "faqDryerA": "請確認以下 2 點：<br>① <strong>衣物量（上限 4.5kg）</strong>：洗衣最多 8kg，但烘衣建議控制在<strong>滾筒一半以下</strong>，塞太滿會難以烘乾。<br>② <strong>清理烘乾濾網棉絮</strong>：連續入住多次使用後，濾網累積棉絮會降低烘乾效率，請先清除濾網棉絮後再試。<br>※厚重衣物或急著穿時，也可搭配使用<strong>浴室乾燥機</strong>，或更衣室（Walk-in Closet）內的<strong>折疊晾衣架、除濕機與循環扇</strong>。<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看洗脫烘衣機圖文操作指南 ↗</a>",
     "faq3Q": "Q. 20:00 以後較晚抵達可以入住嗎？",
@@ -5473,7 +5484,7 @@
     "btnMiniMap": "📍 查看地圖 ↗",
     "morningCourseSubEn": "推薦晨間散步路線",
     "toastCopied": "已複製！",
-    "wifiTip": "💡 若連線不穩定或房間角落訊號較弱，請切換至「2.4GHz」網路。",
+    "wifiTip": "💡 建議先連「Guest_Room101」（自動選擇最佳頻段）；若房間角落訊號較弱，再手動切換至「2.4GHz」。",
     "heroMetaArcade": "🏮 粉濱商店街 步行 2 分鐘",
     "heroMetaStation": "🚃 住吉大社站 步行 5 分鐘",
     "heroMetaTime": "🕒 入住 15:00 起 / 退房 10:00 止",
@@ -5776,10 +5787,11 @@
     "wifiTitle": "Wi-Fi 连接与设备指南",
     "wifiSub": "免费高速Wi-Fi与家电使用",
     "wifiQrTitle": "📷 扫码一键连接Wi-Fi",
-    "wifiQrDesc": "使用手机相机扫描二维码，无需手动输入密码即可自动连接高速5GHz Wi-Fi。",
-    "lblSsid5G": "SSID (5GHz - 高速)",
+    "wifiQrDesc": "使用手机相机扫描二维码，无需手动输入密码即可自动连接主 Wi-Fi（Guest_Room101）。",
+    "lblSsidMain": "⭐ 主 SSID（推荐・自动优选频段）",
+    "lblSsid5G": "备用 SSID（5GHz - 手动・高速）",
     "btnCopy": "复制",
-    "lblSsid24G": "SSID (2.4GHz)",
+    "lblSsid24G": "备用 SSID（2.4GHz - 手动・稳定）",
     "lblWifiPassword": "Wi-Fi 密码",
     "rulesTitle": "房屋守则",
     "rulesSub": "为了您的舒适住宿，请务必遵守",
@@ -5844,7 +5856,7 @@
     "faqHotWaterQ": "Q. 没有热水怎么办？",
     "faqHotWaterA": "请先确认厨房或浴室的热水器控制面板上，<strong>「運転（电源）」按钮是否处于开启（ON）状态</strong>。电源关闭时无法出水加热。如仍未解决，请通过预订平台站内消息联系房东。<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看热水器图文操作指南 ↗</a>",
     "faqWifiQ": "Q. Wi-Fi 连不上或信号不稳定怎么办？",
-    "faqWifiA": "5GHz（<code>Guest_Room101_5G</code>）网速较快，但在房间较深处信号可能会变弱。建议切换至穿墙能力更强的 <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> 网络（密码相同）。如仍无改善，请将设备的 Wi-Fi 关闭后再重新打开连接。<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看 Wi-Fi 连接信息 ↑</a>",
+    "faqWifiA": "建议优先连接自动优选频段的主网络 <strong><code>Guest_Room101</code></strong>。如在房间深处信号偏弱，可尝试手动切换至穿墙能力更强的 <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> 或高速的 <strong>5GHz（<code>Guest_Room101_5G</code>）</strong>（密码相同）。如仍无改善，请将设备的 Wi-Fi 关闭后再重新打开连接。<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看 Wi-Fi 连接信息 ↑</a>",
     "faqDryerQ": "Q. 洗衣烘干机烘不干（烘干效果弱）怎么办？",
     "faqDryerA": "请确认以下2点：<br>① <strong>衣物量（上限4.5kg）</strong>：洗涤最多8kg，但烘干请控制在<strong>滚筒一半以下</strong>，塞得太满会难以烘干。<br>② <strong>清理烘干滤网绒毛</strong>：连住期间多次使用后，滤网堆积灰尘绒毛会导致烘干变弱，请清理滤网后再试。<br>※厚重衣物或急需穿着时，还可配合使用<strong>浴室烘干机</strong>，或步入式衣帽间内的<strong>折叠晾衣架、除湿机与循环扇</strong>。<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看洗衣烘干机图文操作指南 ↗</a>",
     "faq3Q": "Q. 20:00以后晚到怎么办？",
@@ -5869,7 +5881,7 @@
     "btnMiniMap": "📍 查看地图 ↗",
     "morningCourseSubEn": "推荐晨间散步路线",
     "toastCopied": "已复制！",
-    "wifiTip": "💡 如连接不稳定或房间角落信号较弱，请切换至“2.4GHz”网络。",
+    "wifiTip": "💡 建议优先连接“Guest_Room101”（自动优选频段）；如房间角落信号不稳定，再手动切换至“2.4GHz”。",
     "heroMetaArcade": "🏮 粉滨商业街 步行2分钟",
     "heroMetaStation": "🚃 住吉大社站 步行5分钟",
     "heroMetaTime": "🕒 入住 15:00起 / 退房 10:00止",
@@ -6172,10 +6184,11 @@
     "wifiTitle": "Wi-Fi 정보 및 비품 안내",
     "wifiSub": "무료 고속 Wi-Fi 및 가전 사용법",
     "wifiQrTitle": "📷 QR 코드로 간편 연결",
-    "wifiQrDesc": "스마트폰 카메라로 QR 코드를 스캔하면 비밀번호 입력 없이 고속 5GHz Wi-Fi에 바로 연결됩니다.",
-    "lblSsid5G": "SSID (5GHz - 고속)",
+    "wifiQrDesc": "스마트폰 카메라로 QR 코드를 스캔하면 비밀번호 입력 없이 기본 Wi-Fi(Guest_Room101)에 자동 연결됩니다.",
+    "lblSsidMain": "⭐ 기본 SSID (추천 · 자동 최적 연결)",
+    "lblSsid5G": "보조 SSID (5GHz - 수동 · 고속)",
     "btnCopy": "복사",
-    "lblSsid24G": "SSID (2.4GHz)",
+    "lblSsid24G": "보조 SSID (2.4GHz - 수동 · 안정)",
     "lblWifiPassword": "Wi-Fi 비밀번호",
     "rulesTitle": "하우스 룰",
     "rulesSub": "쾌적한 숙박을 위해 반드시 지켜주세요",
@@ -6240,7 +6253,7 @@
     "faqHotWaterQ": "Q. 따뜻한 물(온수)이 나오지 않아요",
     "faqHotWaterA": "주방 또는 욕실에 있는 보일러 리모컨의 <strong>「運転(전원)」 버튼이 켜져(ON) 있는지</strong> 확인해 주세요. 전원이 꺼져 있으면 온수가 나오지 않습니다. 해결되지 않으면 예약 사이트 메시지로 연락해 주세요.<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">보일러 사진 사용 가이드 보기 ↗</a>",
     "faqWifiQ": "Q. Wi-Fi 연결이 안 되거나 자꾸 끊겨요",
-    "faqWifiA": "5GHz(<code>Guest_Room101_5G</code>)는 속도가 빠르지만 방 안쪽에서는 신호가 약해질 수 있습니다. 벽이나 장애물에 강한 <strong>2.4GHz(<code>Guest_Room101_2_4G</code>)</strong>로 전환해 연결해 보세요(비밀번호 동일). 개선되지 않으면 기기의 Wi-Fi를 껐다가 다시 켜서 재연결해 주세요.<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Wi-Fi 연결 정보 보기 ↑</a>",
+    "faqWifiA": "기본적으로 자동 최적 연결되는 <strong><code>Guest_Room101</code></strong>을 이용해 주세요. 방 안쪽 등에서 신호가 약할 경우 벽 투과력이 좋은 <strong>2.4GHz(<code>Guest_Room101_2_4G</code>)</strong> 또는 고속 <strong>5GHz(<code>Guest_Room101_5G</code>)</strong>로 수동 전환해 보세요(비밀번호 동일). 개선되지 않으면 기기의 Wi-Fi를 껐다가 다시 켜서 재연결해 주세요.<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Wi-Fi 연결 정보 보기 ↑</a>",
     "faqDryerQ": "Q. 세탁건조기 건조가 약하거나 잘 마르지 않아요",
     "faqDryerA": "아래 2가지를 확인해 주세요.<br>① <strong>세탁물 양 (최대 4.5kg)</strong>: 세탁은 8kg까지 가능하지만 건조는 <strong>드럼의 절반 이하</strong>가 적정합니다. 너무 많이 넣으면 잘 마르지 않습니다.<br>② <strong>건조 필터 먼지 청소</strong>: 연박 중 여러 번 사용하면 필터에 먼지가 쌓여 건조력이 떨어집니다. 필터 먼지를 제거한 뒤 다시 시도해 주세요.<br>※두꺼운 옷이나 급한 경우에는 <strong>욕실 건조기</strong> 또는 워크인 클로젯 안의 <strong>빨래 건조대·제습기·서큘레이터</strong>를 함께 이용해 주세요.<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">세탁건조기 사진 사용 가이드 보기 ↗</a>",
     "faq3Q": "Q. 20:00 이후 늦은 도착 시?",
@@ -6265,7 +6278,7 @@
     "btnMiniMap": "📍 지도 보기 ↗",
     "morningCourseSubEn": "추천 아침 산책 코스",
     "toastCopied": "복사되었습니다!",
-    "wifiTip": "💡 연결이 불안정하거나 방 안쪽에서 신호가 약할 경우 \"2.4GHz\"로 전환해 보세요.",
+    "wifiTip": "💡 기본은 \"Guest_Room101\"로 최적 대역에 자동 연결됩니다. 방 안쪽에서 불안정할 경우 \"2.4GHz\"로 수동 전환해 보세요.",
     "heroMetaArcade": "🏮 고하마 상점가 도보 2분",
     "heroMetaStation": "🚃 스미요시타이샤역 도보 5분",
     "heroMetaTime": "🕒 입실 15:00~ / 퇴실 ~10:00",
