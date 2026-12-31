@@ -1019,11 +1019,11 @@
         <div class="top-title" data-i18n="topTitle">関西路線図 ＆ 乗換ナビ</div>
       </div>
       <div class="lang-selector" role="group" aria-label="Language Selector">
-        <button type="button" class="lang-btn active" data-lang="ja" onclick="setLang('ja')">JP</button>
-        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-        <button type="button" class="lang-btn" data-lang="zh-tw" onclick="setLang('zh-tw')">繁</button>
-        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">簡</button>
-        <button type="button" class="lang-btn" data-lang="ko" onclick="setLang('ko')">KR</button>
+        <button type="button" class="lang-btn active" data-lang="ja" onclick="setLang('ja', true)">JP</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en', true)">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh-tw" onclick="setLang('zh-tw', true)">繁</button>
+        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh', true)">簡</button>
+        <button type="button" class="lang-btn" data-lang="ko" onclick="setLang('ko', true)">KR</button>
       </div>
     </div>
     <nav class="jump-bar" aria-label="Section Navigation">
@@ -2930,8 +2930,8 @@
 
     function normalizeLang(raw) {
       if (!raw) return '';
-      const v = String(raw).toLowerCase().replace('_', '-');
-      if (v === 'zh-tw' || v === 'zh-hk' || v === 'zh-mo' || v === 'zh-hant' || v === 'tw') return 'zh-tw';
+      const v = String(raw).toLowerCase().replace(/_/g, '-').trim();
+      if (v === 'tw' || v.startsWith('zh-hant') || v.includes('-hant') || /^zh-(tw|hk|mo)\b/.test(v)) return 'zh-tw';
       if (v.startsWith('zh')) return 'zh';
       if (v.startsWith('en')) return 'en';
       if (v.startsWith('ko')) return 'ko';
@@ -2939,36 +2939,60 @@
       return '';
     }
 
+    function detectBrowserLang() {
+      const list = [];
+      if (Array.isArray(navigator.languages) && navigator.languages.length) {
+        list.push(...navigator.languages);
+      }
+      if (navigator.language) list.push(navigator.language);
+      if (navigator.userLanguage) list.push(navigator.userLanguage);
+      for (const item of list) {
+        const mapped = normalizeLang(item);
+        if (mapped) return mapped;
+      }
+      return list.length ? 'en' : 'ja';
+    }
+
     function initLang() {
       const params = new URLSearchParams(window.location.search);
       const qLang = normalizeLang(params.get('lang'));
-      let saved = '';
-      try { saved = normalizeLang(localStorage.getItem('vollmond_lang') || ''); } catch (e) {}
+      const browserLang = detectBrowserLang();
+      let manualLang = '';
+      try {
+        localStorage.removeItem('vollmond_lang');
+        const lastOsLang = localStorage.getItem('vollmond_os_lang') || '';
+        if (lastOsLang && lastOsLang !== browserLang) {
+          localStorage.removeItem('vollmond_lang_manual');
+        }
+        localStorage.setItem('vollmond_os_lang', browserLang);
+        manualLang = normalizeLang(localStorage.getItem('vollmond_lang_manual'));
+      } catch (e) {}
       let parentLang = '';
       try {
         if (window.parent && window.parent !== window && window.parent.currentLang) {
           parentLang = normalizeLang(window.parent.currentLang);
         }
       } catch (e) {}
-      const navLang = normalizeLang(navigator.language || navigator.userLanguage || 'ja');
       if (qLang && i18nRoute[qLang]) {
-        setLang(qLang);
-      } else if (saved && i18nRoute[saved]) {
-        setLang(saved);
+        setLang(qLang, false);
       } else if (parentLang && i18nRoute[parentLang]) {
-        setLang(parentLang);
-      } else if (navLang && i18nRoute[navLang]) {
-        setLang(navLang);
+        setLang(parentLang, false);
+      } else if (manualLang && i18nRoute[manualLang]) {
+        setLang(manualLang, false);
+      } else if (browserLang && i18nRoute[browserLang]) {
+        setLang(browserLang, false);
       } else {
-        setLang('ja');
+        setLang('ja', false);
       }
     }
 
-    function setLang(lang) {
+    function setLang(lang, isManual) {
       if (!i18nRoute[lang]) lang = 'ja';
       currentLang = lang;
       document.documentElement.lang = lang;
-      try { localStorage.setItem('vollmond_lang', lang); } catch (e) {}
+      if (isManual) {
+        try { localStorage.setItem('vollmond_lang_manual', lang); } catch (e) {}
+      }
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);

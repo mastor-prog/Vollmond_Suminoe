@@ -1093,11 +1093,11 @@
         </div>
       </div>
       <div class="lang-selector" role="group" aria-label="Language Selector">
-        <button type="button" class="lang-btn active" data-lang="ja" onclick="setLanguage('ja')">JP</button>
-        <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
-        <button type="button" class="lang-btn" data-lang="zh-tw" onclick="setLanguage('zh-tw')">繁</button>
-        <button type="button" class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">簡</button>
-        <button type="button" class="lang-btn" data-lang="ko" onclick="setLanguage('ko')">KR</button>
+        <button type="button" class="lang-btn active" data-lang="ja" onclick="setLanguage('ja', true)">JP</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en', true)">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh-tw" onclick="setLanguage('zh-tw', true)">繁</button>
+        <button type="button" class="lang-btn" data-lang="zh" onclick="setLanguage('zh', true)">簡</button>
+        <button type="button" class="lang-btn" data-lang="ko" onclick="setLanguage('ko', true)">KR</button>
       </div>
     </div>
     <nav class="zone-jump-bar" aria-label="Section Navigation">
@@ -2883,8 +2883,8 @@
 
     function normalizeLang(raw) {
       if (!raw) return '';
-      const v = String(raw).toLowerCase().replace('_', '-');
-      if (v === 'zh-tw' || v === 'zh-hk' || v === 'zh-mo' || v === 'zh-hant' || v === 'tw') return 'zh-tw';
+      const v = String(raw).toLowerCase().replace(/_/g, '-').trim();
+      if (v === 'tw' || v.startsWith('zh-hant') || v.includes('-hant') || /^zh-(tw|hk|mo)\b/.test(v)) return 'zh-tw';
       if (v.startsWith('zh')) return 'zh';
       if (v.startsWith('en')) return 'en';
       if (v.startsWith('ko')) return 'ko';
@@ -2892,29 +2892,52 @@
       return '';
     }
 
+    function detectBrowserLang() {
+      const list = [];
+      if (Array.isArray(navigator.languages) && navigator.languages.length) {
+        list.push(...navigator.languages);
+      }
+      if (navigator.language) list.push(navigator.language);
+      if (navigator.userLanguage) list.push(navigator.userLanguage);
+      for (const item of list) {
+        const mapped = normalizeLang(item);
+        if (mapped) return mapped;
+      }
+      return list.length ? 'en' : 'ja';
+    }
+
     function detectInitialLang() {
       const params = new URLSearchParams(window.location.search);
       const urlLang = normalizeLang(params.get('lang'));
-      if (urlLang && i18nMap[urlLang]) return urlLang;
+      const browserLang = detectBrowserLang();
+      let manualLang = '';
       try {
-        const saved = normalizeLang(localStorage.getItem('vollmond_lang'));
-        if (saved && i18nMap[saved]) return saved;
+        localStorage.removeItem('vollmond_lang');
+        const lastOsLang = localStorage.getItem('vollmond_os_lang') || '';
+        if (lastOsLang && lastOsLang !== browserLang) {
+          localStorage.removeItem('vollmond_lang_manual');
+        }
+        localStorage.setItem('vollmond_os_lang', browserLang);
+        manualLang = normalizeLang(localStorage.getItem('vollmond_lang_manual'));
       } catch (e) {}
+      if (urlLang && i18nMap[urlLang]) return urlLang;
       try {
         if (window.parent && window.parent !== window && window.parent.currentLang) {
           const pLang = normalizeLang(window.parent.currentLang);
           if (pLang && i18nMap[pLang]) return pLang;
         }
       } catch (e) {}
-      const navLang = normalizeLang(navigator.language || navigator.userLanguage || 'ja');
-      if (navLang && i18nMap[navLang]) return navLang;
+      if (manualLang && i18nMap[manualLang]) return manualLang;
+      if (browserLang && i18nMap[browserLang]) return browserLang;
       return 'ja';
     }
 
-    function setLanguage(lang) {
+    function setLanguage(lang, isManual) {
       currentLang = i18nMap[lang] ? lang : 'ja';
       document.documentElement.lang = currentLang;
-      try { localStorage.setItem('vollmond_lang', currentLang); } catch (e) {}
+      if (isManual) {
+        try { localStorage.setItem('vollmond_lang_manual', currentLang); } catch (e) {}
+      }
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
@@ -3141,7 +3164,7 @@
     }, { passive: true });
 
     document.addEventListener('DOMContentLoaded', () => {
-      setLanguage(detectInitialLang());
+      setLanguage(detectInitialLang(), false);
       updateZoneSpy();
     });
   </script>
