@@ -15,7 +15,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-main: #0f141c;
@@ -52,7 +52,7 @@
       -webkit-text-size-adjust: 100%;
     }
     body {
-      font-family: 'Poppins', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Poppins', 'Noto Sans JP', 'Noto Sans TC', 'Noto Sans SC', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-main);
       color: var(--text-main);
       line-height: 1.6;
@@ -61,6 +61,18 @@
       max-width: 100%;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="zh-tw"] body {
+      font-family: 'Poppins', 'Noto Sans TC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[lang="zh"] body {
+      font-family: 'Poppins', 'Noto Sans SC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[lang="ko"] body {
+      font-family: 'Poppins', 'Noto Sans KR', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     a {
@@ -1826,13 +1838,15 @@
       }
 
       .lang-selector {
-        padding: 3px;
+        padding: 2px;
+        gap: 1px;
         flex-shrink: 0;
       }
 
       .lang-btn {
-        font-size: 0.7rem;
-        padding: 4px 7px;
+        font-size: 0.68rem;
+        padding: 4px 6px;
+        white-space: nowrap;
       }
 
       .main-wrapper {
@@ -2854,10 +2868,11 @@
           <span class="brand-sub">Vollmond Suminoe 101</span>
         </div>
       </div>
-      <div class="lang-selector">
+      <div class="lang-selector" role="group" aria-label="Language Selector">
         <button class="lang-btn active" data-lang="ja" onclick="setLanguage('ja')">JP</button>
         <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
-        <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">CN</button>
+        <button class="lang-btn" data-lang="zh-tw" onclick="setLanguage('zh-tw')">繁</button>
+        <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">簡</button>
         <button class="lang-btn" data-lang="ko" onclick="setLanguage('ko')">KR</button>
       </div>
     </div>
@@ -5159,6 +5174,389 @@
     "navOpenKohamaShort": "🏮 Arcade Map ↗",
     "navOpenRouteShort": "🚃 Route Map ↗"
   },
+  "zh-tw": {
+    "navHome": "首頁・概要",
+    "navAccess": "交通路線",
+    "nearbyDesc": "優先為您推薦房東親訪私藏的「彌六」「住吉大社」「章魚燒」，也可一站式查找超市、便利商店與收費停車場（商店街漫步請點擊上方專用地圖）。",
+    "rulesIntro": "為了讓您與周邊鄰居都能擁有舒適安心的體驗，敬請配合遵守以下重要約定。",
+    "checkinTimeDesc": "支援 24 小時自助入住，15:00 後隨時可入室（※因清潔作業，15:00 前暫無法提前入住或寄放行李）。",
+    "checkinTimeTitle": "入住時間：15:00（下午 3:00）起",
+    "navSmartCheckin": "事前登記（入住前）",
+    "navCheckin": "入住指南",
+    "navWifi": "Wi-Fi 與設備",
+    "navRules": "住宿守則",
+    "sosHostNote": "💬 <strong>聯絡房東與設備諮詢：</strong>非緊急諮詢或室內設備問題，請透過訂房平台（Airbnb / Booking.com 等）站內訊息聯絡房東。",
+    "ruleFireSafety": "<strong>防火與節能提醒：</strong>電棒捲、離子夾與烹調電器使用後請務必拔除插頭。使用空調時請關好窗戶，外出時請協助關閉電源。",
+    "petStep3": "3. 輕輕壓扁瓶身",
+    "petStep2": "2. 撕下標籤",
+    "petStep1": "1. 轉開瓶蓋",
+    "petTitle": "🧃 寶特瓶（PET 瓶）丟棄步驟（瓶蓋與標籤請歸入「塑膠・容器」）",
+    "garbPetSub": "依下方 3 步驟",
+    "garbPet": "寶特瓶",
+    "garbCanSub": "簡單沖洗",
+    "garbCan": "瓶罐",
+    "garbPlasSub": "包裝・托盤",
+    "garbPlas": "塑膠・容器",
+    "garbBurnSub": "一般・廚餘",
+    "garbBurn": "可燃垃圾",
+    "garbageRuleOut": "<strong>🚪 退房時：</strong>不需拿到室外，<strong>整理裝袋留在室內垃圾桶即可</strong>（清潔人員將統一回收）。",
+    "garbageRuleStay": "<strong>🗓️ 入住期間（長住・廚餘生垃圾）：</strong>請綁緊袋口放至<strong>【大樓前的專用垃圾收集箱】</strong>。（週一至週六回收 ／ <span style=\"color:#ff8a80; font-weight:700;\">週日禁止丟棄</span>）",
+    "garbageSub": "Garbage Sorting &amp; Disposal Guide",
+    "garbageTitle": "垃圾分類與丟棄指南",
+    "appChipKw": "🍳 餐具收納",
+    "appChipRc": "🍚 電子鍋",
+    "appChipMw": "🍱 微波烤箱",
+    "appChipDw": "✨ 洗碗機",
+    "appChipTv": "📺 智慧電視",
+    "appChipFt": "🛏️ 烘被・烘鞋",
+    "appChipDeh": "💧 除濕機",
+    "appChipWash": "👕 洗脫烘衣機",
+    "appChipHw": "🚿 熱水器",
+    "appChipAc": "❄️ 冷氣空調",
+    "manekeyPhotoCap": "客廳放置的平板（maneKEY）：請選擇語言並依螢幕指引完成登記。",
+    "manekeyPhotoToggle": "📷 查看登記平板（maneKEY）實拍照片",
+    "entrancePhotoCap2": "② 室內：呼叫「101」→「通話」→「解錠」",
+    "entrancePhotoCap1": "① 室外：插入鑰匙向右轉動解鎖",
+    "entrancePhotoToggle": "📷 查看大門門禁與室內對講機照片",
+    "deliveryBoxWarn": "<strong>嚴禁使用宅配箱（常住住戶專用）：</strong>大廳入口處的宅配箱僅供大樓常住住戶使用，請勿使用。",
+    "navOpenAppliancesShort": "📖 家電指南 ↗",
+    "navGarbage": "垃圾分類與丟棄",
+    "navNearby": "周邊與地圖",
+    "navCheckout": "退房流程",
+    "navFaq": "常見問題",
+    "heroBadge": "房客專屬 Web 指南",
+    "heroTitle": "歡迎入住 Vollmond Suminoe 101（フォルモント住之江）！",
+    "quickTaxi": "計程車畫面",
+    "quickWifi": "Wi-Fi 資訊",
+    "quickCheckin": "入室指南",
+    "quickHelp": "緊急求助",
+    "btnCopyAddress": "複製日文地址",
+    "btnOpenMap": "開啟 Google 地圖",
+    "smartCheckinTitle": "事前登記（智慧入住）",
+    "smartCheckinBadge": "必填・入住前一天截止",
+    "smartCheckinSub": "可大幅縮短當天在房間平板電腦上的輸入時間",
+    "smartCheckinDesc": "依據日本法令規定，所有入住旅客皆須透過房間平板電腦完成線上入住登記。請務必透過訊息中的指引連結 / QR Code，<strong>於抵達前一天完成事前登記（智慧入住）</strong>（若未提前登記，當天辦理手續將耗時較長）。<br><span style=\"color:var(--accent-gold-light); font-size:0.84rem;\">※若您已完成事前登記，則無須重複操作。</span>",
+    "accessTitle": "交通與抵達指南",
+    "accessSub": "從最近車站與關西機場（KIX）前往路線",
+    "lblAddress": "📍 詳細地址",
+    "btnPhotoGuide": "查看圖文路線指南",
+    "lblTrain": "🚃 最近車站與關西機場（KIX）交通",
+    "kixRouteTitle": "✈️ 關西國際機場（KIX）前往路線（約 45 分鐘）:",
+    "kixRouteDesc": "搭乘南海電鐵<strong>特急「Rapi:t」</strong>或<strong>「機場急行」</strong>至<strong>「天下茶屋站 (NK05)」</strong>。於天下茶屋站轉乘<strong>普通列車（各站停車）</strong>，在<strong>「住吉大社站 (NK08)」</strong>（步行 5 分鐘）下車。",
+    "transitSumiyoshi": "住吉大社・路面電車",
+    "transitNamba": "難波・道頓堀・黑門市場",
+    "transitTsutenkaku": "通天閣・天王寺",
+    "transitUmeda": "梅田・大阪站（四橋線）",
+    "transitKaiyukan": "海遊館（大阪港站 C11）",
+    "transitCastle": "大阪城公園",
+    "transitUsj": "日本環球影城 (USJ)",
+    "transitKix": "關西國際機場 (KIX)",
+    "transitKobe": "神戶（阪神・JR 線）",
+    "transitNara": "奈良公園（近鐵・JR 線）",
+    "transitItm": "大阪伊丹機場 (ITM)",
+    "transitKyoto": "京都（JR・京阪線）",
+    "timeWalk5m": "步行 5 分鐘",
+    "timeDirect10m": "直達 約 10 分鐘",
+    "time18m": "約 18 分鐘",
+    "timeDirect22m": "直達 約 22 分鐘",
+    "time30m": "約 30 分鐘",
+    "time35m": "約 35 分鐘",
+    "time40m": "約 40 分鐘",
+    "time45m": "約 45 分鐘",
+    "time50m": "約 50 分鐘",
+    "time55m": "約 55 分鐘",
+    "time60m": "約 60 分鐘",
+    "carWarnTitle": "自駕旅客請注意（重要）:",
+    "carWarnDesc": "本設施無專用停車場，且門前道路非常狹窄嚴禁停車或臨停。請務必使用周邊收費停車場。",
+    "checkinTitle": "入住與領取鑰匙步驟",
+    "checkinSub": "自助入住流程",
+    "checkinGuideDesc": "包含從取出鑰匙、開門入室到平板電腦辦理入住手續的圖文線上指引。",
+    "btnCheckinGuide": "📷 圖文入住與開門指引 ↗",
+    "step1Title": "1. 抵達並從鑰匙盒取出鑰匙",
+    "step1Desc": "於建築物外的鑰匙盒（密碼盒）對準密碼，取出房間鑰匙。",
+    "lblKeyCode": "🔑 鑰匙盒密碼說明",
+    "lblKeyNotice": "基於安全考量，我們將於<strong>【入住前一天的上午 10:00】</strong>透過訊息發送密碼與詳細入室說明，請安心並留意查收訊息。",
+    "step2EntranceTitle": "2. 開啟大樓大門門禁（自動鎖）",
+    "step2EntranceDesc": "將鑰匙插入入口面板的鑰匙孔並向右轉動即可解鎖自動門。（※若由室內開門，請呼叫「101」，於室內對講機按「通話」→「解錠」）",
+    "step2Title": "3. 開鎖進入房間",
+    "step2Desc": "使用鑰匙打開 101 室房門。進入室內請務必於玄關脫鞋。",
+    "lockWarnTitle": "【101 室房門】非自動上鎖：",
+    "lockWarnDesc": "大樓正門為自動門鎖，但 101 室房門須手動以鑰匙上鎖。外出及退房時請務必確認手動鎖門。",
+    "step3Title": "4. 【必填】使用客廳平板完成入住登記",
+    "step3Desc": "進入房間後，請先使用客廳專用平板（maneKEY）辦理入住與身分驗證。",
+    "step3Tip": "※已完成事前登記的旅客，只需掃描 QR Code 即可快速完成手續。",
+    "wifiTitle": "Wi-Fi 連線與設備指南",
+    "wifiSub": "免費高速 Wi-Fi 與家電操作",
+    "wifiQrTitle": "📷 掃描 QR Code 一鍵連線 Wi-Fi",
+    "wifiQrDesc": "使用手機相機掃描 QR Code，免手動輸入密碼即可自動連線高速 5GHz Wi-Fi。",
+    "lblSsid5G": "SSID (5GHz - 高速)",
+    "btnCopy": "複製",
+    "lblSsid24G": "SSID (2.4GHz)",
+    "lblWifiPassword": "Wi-Fi 密碼",
+    "rulesTitle": "住宿守則",
+    "rulesSub": "為了您的舒適住宿，請務必遵守",
+    "rulePenaltyTitle": "違約金規定（30,000 日圓）:",
+    "rulePenaltyDesc": "為顧及周邊鄰居安寧，若發生違反規定或噪音客訴，將收取 30,000 日圓違約金並要求立即退房。",
+    "rule1Title": "全面禁菸",
+    "rule1Desc": "室內、陽台、建築物內及公共區域全面禁菸（含電子菸）。",
+    "rule2Title": "20:00 後請保持安靜",
+    "rule2Desc": "夜間為靜音時段。嚴禁派對。請關好窗戶，並降低電視及交談音量。",
+    "rule3Title": "室內禁止穿鞋",
+    "rule3Desc": "依日本生活習慣，入室請務必於玄關脫鞋，換穿室內拖鞋。",
+    "rule4Title": "嚴禁未登記人員入室",
+    "rule4Desc": "嚴禁預訂人數以外的訪客擅自入室或留宿。",
+    "nearbyTitle": "周邊檢索與停車場地圖",
+    "nearbySub": "周邊超市、便利商店與美食推薦",
+    "btnGoogleMyMap": "開啟推薦地圖 (Google My Maps)",
+    "placeParkTitle": "周邊收費停車場",
+    "placeParkTag": "無專用車位・禁止路邊停車",
+    "placeParkDesc": "開車前來時，請多加利用周邊的收費停車場。",
+    "btnSearchPark": "搜尋附近停車場",
+    "placeSuperTitle": "超市「KINSHO（近商超市 住吉店）」",
+    "placeSuperTag": "生鮮・食品・日用品",
+    "placeSuperDesc": "最近的便利超市「KINSHO 住吉店」。販售新鮮食材、便當熟食及日常用品。（營業時間 9:00〜21:50 ／ 步行約 5–6 分鐘）",
+    "placeStoreTitle": "便利商店「Lawson（粉濱西三丁目店）」",
+    "placeStoreTag": "24 小時營業・ATM",
+    "placeStoreDesc": "方便深夜採買與 ATM 提領現金（24 小時營業 ／ 步行約 3–4 分鐘）。",
+    "placeDrugTitle": "藥妝店「大國藥妝（粉濱站前店）」",
+    "placeDrugTag": "藥妝 / 附設百圓商店 / 免稅",
+    "placeDrugDesc": "深受旅客喜愛的藥妝店，附設百圓商店，販售醫藥品、美妝、零食與日用品。（營業時間 9:05〜19:50 ／ 粉濱商店街 5 番街南・步行約 3 分鐘）",
+    "placeFoodTitle": "百年老字號洋食「彌六 (Yaroku) 本店」",
+    "placeFoodTag": "招牌雞蛋可樂餅",
+    "placeFoodDesc": "房東自己也多次回訪的口袋名店！創業於 1935 年的老字號洋食店，招牌雞蛋可樂餅與蛋包飯堪稱一絕。（營業時間 11:00–13:30, 17:00–19:30 ※售完為止 ／ <span style=\"color:#ff5252; font-weight:bold;\">週二僅午餐・週三公休</span> ／ 步行約 5 分鐘）",
+    "placeTakoTitle": "章魚燒・大阪燒「Cabbage House」",
+    "placeTakoTag": "章魚燒・平價道地大阪小吃",
+    "placeTakoDesc": "平價又美味！位於粉濱商店街（3 番街）的在地人氣章魚燒店，輕鬆品嚐現烤熱騰騰的正宗大阪章魚燒。（營業時間 10:00〜19:00 ／ 週四公休 ／ 步行約 2 分鐘）",
+    "cultureTitle": "🇯🇵 日本禮儀與旅遊小貼士",
+    "cultureSub": "實用文化指南",
+    "cul1Title": "玄關脫鞋禮儀與室內拖鞋",
+    "cul1Desc": "請於玄關台階處脫鞋，並將鞋頭朝向大門擺放整齊。鞋櫃內已依入住人數備妥室內拖鞋。",
+    "cul2Title": "無須小費",
+    "cul2Desc": "日本的餐廳與計程車皆無給小費的習慣，依標價付款即可。",
+    "cul3Title": "大阪電扶梯禮儀",
+    "cul3Desc": "在大阪搭乘電扶梯時，習慣靠右側站立，留出左側供趕時間的旅客通行。",
+    "checkoutTitle": "退房流程",
+    "checkoutSub": "退房注意事項",
+    "checkoutTimeTitle": "退房時間：上午 10:00 前",
+    "checkoutTimeDesc": "為利清潔人員進行下一組準備，請務必準時退房。",
+    "checkoutListTitle": "📋 退房檢查清單（共 6 項）",
+    "coStep1": "<strong>隨身物品與室內確認：</strong>確認護照、充電器等無遺漏。用過的毛巾請放入洗衣機上籃子，用過的餐具簡單沖洗後放於瀝水架上（※不需拆床單）。",
+    "coStep2": "關閉電源：請關閉所有照明、冷暖氣空調，並確實鎖好所有窗戶。",
+    "coStep3": "平板操作：請於客廳平板點擊「退房（Check-out）」完成按鈕。",
+    "coStep4": "<strong>退房時垃圾處理：</strong><strong>退房時</strong>不需將垃圾拿到室外，整理裝袋留在室內垃圾桶即可（清潔人員將統一回收）。請協助將「可燃垃圾」與「瓶罐 / 寶特瓶」分類。（※入住期間累積的垃圾可放至大樓前專用垃圾箱）",
+    "coStep5": "<strong>鎖門並歸還鑰匙：</strong>以鑰匙鎖好 101 室房門，將鑰匙放回建築物外的鑰匙盒中，並務必撥亂密碼轉盤。（※101 室房門並非自動上鎖，請務必確認已上鎖）。",
+    "faqTitle": "常見問題與支援",
+    "faqSub": "問題排查與緊急聯絡",
+    "faq1Q": "Q. 連續入住期間垃圾滿了怎麼辦？",
+    "faq1A": "<strong>入住期間累積的垃圾</strong>請綁緊袋口放至【大樓前的專用垃圾收集箱】。（※週日不回收，請勿於週日丟棄。<strong>退房時的垃圾整理留在室內即可</strong>。）<br>※垃圾分類方式與收集箱照片請參閱 <a href=\"#garbage\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">垃圾分類與丟棄指南 ↑</a>。",
+    "faqFoodWasteQ": "Q. 有專門丟棄廚餘（生垃圾）的地方嗎？",
+    "faqFoodWasteA": "室內沒有獨立廚餘桶，請直接投入<strong>「可燃垃圾（Burnable / General Waste）」</strong>垃圾桶即可。<br>為避免室內產生異味，請將垃圾袋口綁緊，並定期丟棄至【大樓前的專用垃圾箱】（※週日不回收，請勿於週日丟棄）。",
+    "faq2Q": "Q. 鑰匙盒打不開怎麼辦？",
+    "faq2A": "請將入住訊息中收到的密碼對準鑰匙盒正中央的基準線，再向前拉開蓋子取出鑰匙。<br>詳細圖文說明請查看「<a href=\"https://mastor-prog.github.io/checkin_guide/\" target=\"_blank\" style=\"color:var(--accent-gold); text-decoration:underline;\">入住指引（附照片）</a>」。",
+    "faq3Q": "Q. 20:00 以後較晚抵達可以入住嗎？",
+    "faq3A": "支援 24 小時自助入住，深夜抵達也沒有問題。由於位於住宅區，為避免打擾鄰居，請勿在戶外（大樓周邊及馬路）交談，並請輕拿輕放行李。",
+    "faqParkingQ": "Q. 有專用停車場嗎？",
+    "faqParkingA": "本設施沒有專用停車場，但<strong>周邊有許多收費停車場</strong>。大樓正前方的道路非常狹窄且嚴禁停車或臨停，開車前來的旅客請務必使用附近的收費停車場。<br>👉 <a href=\"https://www.google.com/maps/search/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6128,135.4925,17z\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">在 Google 地圖搜尋附近停車場 ↗</a>",
+    "faqLaundryA": "您可使用以下 3 種方式烘乾或晾曬衣物：<br>① <strong>洗脫烘衣機內建烘乾功能</strong>：洗衣至烘衣可一次完成。<br>② <strong>浴室乾燥機</strong>：可在浴室內開啟衣物乾燥模式。<br>③ <strong>折疊晾衣架（室內晾衣）</strong>：<strong>更衣室（Walk-in Closet）</strong>內備有晾衣架、夾子衣架、除濕機與循環扇，歡迎自由使用。",
+    "faqLaundryQ": "Q. 洗好的衣服要在哪裡晾？有烘衣機嗎？",
+    "sosTitle": "🆘 緊急聯絡方式與多語言求助",
+    "sosPolice": "報警電話：110",
+    "sosFire": "救護車・火警：119",
+    "taxiModalTitle": "🚖 給計程車司機看的地址畫面",
+    "taxiModalDesc": "搭乘計程車時，請直接將此畫面出示給司機看。",
+    "taxiModalNote": "※由於門前道路較窄，建議請司機於附近大馬路停車下車。",
+    "heroDesc": "祝您在大阪度過一段舒適愉快的旅程！這是涵蓋交通路線、開鎖入住、Wi-Fi 連線、房間設備及周邊地圖的官方住宿指南。",
+    "coStepTv": "<strong>登出智慧電視帳號：</strong>若您登入了 Netflix、YouTube、Prime Video 等個人帳號，為保護隱私請務必登出。",
+    "placeKonomiyaDesc": "緊鄰南海「粉濱站」（Shop Nankai 1 樓）的便利超市，生鮮食材、熟食與便當種類豐富。（營業時間 9:00〜22:00 ／ 步行約 5〜6 分鐘）",
+    "placeKonomiyaTag": "生鮮日用・營業至 22 點・粉濱站旁",
+    "placeKonomiyaTitle": "超市「Konomiya（コノミヤ）粉濱店」",
+    "btnMapOpen": "在 Google 地圖查看 ↗",
+    "btnMiniMap": "📍 查看地圖 ↗",
+    "morningCourseSubEn": "推薦晨間散步路線",
+    "toastCopied": "已複製！",
+    "wifiTip": "💡 若連線不穩定或房間角落訊號較弱，請切換至「2.4GHz」網路。",
+    "heroMetaArcade": "🏮 粉濱商店街 步行 2 分鐘",
+    "heroMetaStation": "🚃 住吉大社站 步行 5 分鐘",
+    "heroMetaTime": "🕒 入住 15:00 起 / 退房 10:00 止",
+    "quickManual": "家電指南",
+    "navRouteMap": "觀光與路線圖",
+    "quickRouteMap": "路線圖",
+    "routeMapSectionTitle": "觀光路線圖 & 出行轉乘指南",
+    "routeMapSectionSub": "3 條可用電車路線與主要景點所需時間",
+    "routeMapCardTitle": "🗺️ 從民宿出發・關西觀光路線圖（高畫質版）",
+    "routeMapCardDesc": "彙整本設施周邊可利用的 3 條電車 / 地鐵路線（南海本線、阪堺電車、地鐵四橋線），以及前往大阪與關西 12 大主要景點及機場的路線與所需時間。",
+    "btnOpenRouteMapPage": "開啟專屬大圖頁面 ↗",
+    "routeMapTapBadge": "點擊放大查看高畫質路線圖",
+    "lblThreeLinesGuide": "🚃 依目的地挑選：3 條電車路線搭車指南",
+    "routeLineNankai": "<strong>① 南海本線「住吉大社站 (NK08)」步行 5 分鐘</strong><br><span style=\"font-size:0.84rem;\">👉 前往<strong>難波（直達 10 分鐘）</strong>、<strong>關西國際機場</strong>、<strong>奈良／神戶方向（難波轉乘）</strong>最快速便利。※僅停靠普通列車</span>",
+    "routeLineHankai": "<strong>② 阪堺電車（路面電車）「住吉鳥居前站 (HN12)」步行 5 分鐘 ／「東粉濱站 (HN61)」步行 7 分鐘</strong><br><span style=\"font-size:0.84rem;\">👉 搭乘大阪唯一的復古路面電車，悠閒直達<strong>通天閣・新世界與天王寺站前（直達約 18 分鐘）</strong>。</span>",
+    "routeLineMetro": "<strong>③ 大阪地鐵 四橋線「玉出站 (Y19)」步行 11 分鐘</strong><br><span style=\"font-size:0.84rem;\">👉 直達<strong>梅田（西梅田直達 22 分鐘）</strong>、心齋橋（四橋站），並可便捷轉乘前往 USJ 環球影城、海遊館、大阪城與京都。</span>",
+    "lblSpots": "🗺️ 前往主要觀光景點所需時間參考（12 選）",
+    "navManualCard": "家電與廚房操作",
+    "manualTitle": "圖文版 家電與廚房操作指南",
+    "manualTag": "共 10 大類・點擊照片可放大",
+    "manualDesc": "為您圖文整理了冷氣空調、熱水器、洗脫烘衣機、除濕機、烘被烘鞋機、智慧電視、洗碗機、微波烤箱、電子鍋及廚房餐具的使用方式，點擊即可直達對應項目。",
+    "btnOpenManual": "查看全部家電與廚房操作指南 ↗",
+    "btnNavi": "🚶 步行導航",
+    "lblTrainSumiyoshi": "<strong>南海本線「住吉大社站 (NK08)」西出口</strong>（步行 5 分鐘 / 直達難波約 10 分鐘）※僅停靠普通列車<br><span style=\"font-size:0.82rem; color:var(--accent-gold-light);\">🛗 配備電梯（攜帶大型行李也很方便）</span>",
+    "lblTrainTamade": "<strong>大阪地鐵 四橋線「玉出站 (Y19)」5 號出口</strong>（步行 11 分鐘 / 直達西梅田、四橋、難波）<br><span style=\"font-size:0.82rem; color:var(--accent-gold-light);\">🛗 電梯設於「3 號出口（南剪票口）」（5 號出口僅有樓梯）</span>",
+    "luggageNoticeTitle": "🧳 行李寄放與置物櫃指南:",
+    "luggageNoticeDesc": "因清潔作業，入住前及退房後無法於室內寄放行李。請使用住吉大社站、難波站或關西機場的投幣式置物櫃。",
+    "faqLuggageQ": "Q. 可以在入住前或退房後把行李寄放在房間嗎？",
+    "faqLuggageA": "非常抱歉，因客房清潔準備作業，房間內無法寄放行李。請多加利用住吉大社站、難波站或關西機場的投幣式置物櫃及行李寄放服務。",
+    "navAmenities": "客房設備與用品",
+    "amenitiesTitle": "客房用品與設備速查表",
+    "amenitiesSub": "Where to Find Room Amenities",
+    "amenitiesDesc": "找不到東西時請查看這裡。以下為 101 室主要日常用品與設備的放置位置。",
+    "amDryerTitle": "吹風機",
+    "amDryerDesc": "掛在洗衣機上方置物架右側掛鉤的黑色專用收納袋內。",
+    "amBathTitle": "洗沐用品",
+    "amBathDesc": "浴室內專用置物架上常備洗髮精、潤髮乳與沐浴乳。",
+    "amTowelTitle": "浴巾與毛巾",
+    "amTowelDesc": "洗衣機上方置物架頂層依入住人數備妥每人 1 組毛巾（浴巾＋洗臉毛巾）。※連住期間不更換毛巾，歡迎自由使用室內洗脫烘衣機。",
+    "amPaperTitle": "備用衛生紙",
+    "amPaperDesc": "存放於洗手間上方置物架以及衛生紙架下方的窄櫃內。",
+    "amLaundryTitle": "洗衣・烘衣與晾衣架",
+    "amLaundryDesc": "洗衣精與洗衣籃位於洗衣機上方置物架中層。<strong>洗衣機內建烘乾功能</strong>，同時也可使用<strong>浴室乾燥機</strong>。室內晾衣所需的<strong>折疊晾衣架、夾子衣架、除濕機與循環扇</strong>均存放於<strong>更衣室（Walk-in Closet）</strong>內，歡迎自由使用（<a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">查看洗脫烘衣機用法 ↗</a>）。",
+    "amLaundryPhotoCaption": "更衣室內：黑色折疊晾衣架、夾子衣架（左上）、除濕機與循環扇皆可自由使用。",
+    "amLaundryPhotoToggle": "📷 查看存放位置照片（更衣室）",
+    "amRemoteTitle": "各式遙控器（冷氣 / 電視）",
+    "amRemoteDesc": "整齊擺放於餐桌上。",
+    "amPowerTitle": "電源與充電",
+    "amPowerDesc": "床頭皆設有便利的電源插座。",
+    "amUmbrellaTitle": "雨傘（免費借用）",
+    "amUmbrellaDesc": "玄關處備有雨傘供您雨天外出時免費借用。",
+    "placeShrineTitle": "祈福勝地「住吉大社」",
+    "placeShrineTag": "國寶級神社・太鼓橋・能量景點",
+    "placeShrineDesc": "步行 5 分鐘的必訪名勝！全日本住吉神社總本社，標誌性的拱橋「反橋（太鼓橋）」與許願「輕重石」深受旅客喜愛。（開門 6:00［10〜3 月為 6:30］〜17:00 ／ 步行約 5 分鐘）",
+    "placeCafeTitle": "昭和復古咖啡館「Sunrose」",
+    "placeCafeTag": "純喫茶・日式早餐・※全席可吸菸",
+    "placeCafeDesc": "創業於昭和 50 年的粉濱商店街老牌純喫茶。早上 8:00 起供應虹吸式咖啡與日式吐司早餐套餐。（營業時間 8:00〜16:00 ※週三至 12:00 / 週四公休 / 步行約 4 分鐘）<br><span style=\"color:#ff5252; font-weight:bold;\">⚠️店內全席允許吸菸，對菸味敏感或攜帶孩童的旅客請留意（如需禁菸早餐咖啡館，推薦住吉大社站 1 樓的「VIE DE FRANCE」烘焙咖啡）。</span>",
+    "placeOnsenTitle": "天然溫泉・三溫暖「日之出溫泉」",
+    "placeOnsenTag": "錢湯・露天風呂・三溫暖",
+    "placeOnsenDesc": "深受當地人喜愛的復古錢湯浴場，設有露天溫泉與三溫暖。在寬敞的大浴池裡泡澡，徹底舒緩旅途與長途步行的疲憊。（營業時間 15:00〜22:00 / 週一公休 / 步行約 5 分鐘）",
+    "placeArcadeTitle": "全天候拱廊「粉濱商店街」",
+    "placeArcadeTag": "下町商店街・雨天無憂・道地美食",
+    "placeArcadeDesc": "連接粉濱站與住吉大社站的有頂棚商店街（1 番街〜5 番街）。即使下雨也能免撐傘暢遊品嚐大阪熟食與小吃。（步行約 2 分鐘 ※週四公休店家較多）",
+    "btnOpenArcadeMap": "漫步地圖 ↗",
+    "btnSearchArcade": "Google 地圖 ↗",
+    "kohamaFeatureTitle": "步行 2 分鐘！「粉濱商店街」漫步美食地圖",
+    "kohamaFeatureDesc": "從民宿向東步行約 2 分鐘即達全天候有頂棚的「粉濱商店街（3 番街）」。我們製作了專屬地圖，幫您輕鬆找到適合帶回房間吃的熟食、邊走邊吃小吃以及週四照常營業的店家。",
+    "btnOpenKohamaMap": "開啟商店街地圖 ↗",
+    "kohamaMapTapBadge": "點擊開啟粉濱商店街散步地圖",
+    "kohamaFeatureTips": "💡 <strong>在地小貼士：</strong>老字號小店多於<strong>週四公休</strong>（週四推薦 BaFIT、彌六、Konomiya、近商超市等）。傳統小店多僅收<strong>日圓現金</strong>，建議散步前備好現金或零錢（雨天可免費借用玄關雨傘）。",
+    "placeJunTitle": "手作熟食「Okazu no Jun（おかずのじゅん）」",
+    "placeJunTag": "3 番街・熟食炸物・適合帶回房間吃",
+    "placeJunDesc": "使用 100% 米油酥炸的炸物與家常手作熟食。帶回 101 室用微波爐加熱即可享用道地大阪家常味！（營業時間 10:30〜18:00 左右 / 週四公休 / 步行約 2 分鐘）",
+    "placeUogenTitle": "海鮮定食・居酒屋「魚源水產」",
+    "placeUogenTag": "3 番街・鮮魚店直營・營業至 23 點",
+    "placeUogenDesc": "鮮魚店直營的新鮮生魚片定食與鮪魚料理名店，營業至深夜 23 點，非常適合晚餐。（營業時間 11:00〜14:00, 17:00〜23:00 / 週四公休 / 步行約 2 分鐘）",
+    "placeImoyoshiTitle": "地瓜甜點「芋吉（芋よし）住吉大社店」",
+    "placeImoyoshiTag": "1 番街・邊走邊吃・人氣甜點",
+    "placeImoyoshiDesc": "地瓜甜點專門店，招牌「地瓜蒙布朗」與拔絲地瓜深受參拜住吉大社的旅客喜愛。（營業時間 10:00〜18:00 / 週四公休 / 步行約 4 分鐘）",
+    "placeUchiyamaTitle": "可樂餅・壽司「內山（すし工房 內山）」",
+    "placeUchiyamaTag": "5 番街・現炸可樂餅・壽司捲",
+    "placeUchiyamaDesc": "商店街經典名店，香酥現炸可樂餅、壽司捲與家常熟菜一應俱全。（營業時間 9:30〜17:30 左右 / 週四公休※偶有不定休 / 步行約 4 分鐘）",
+    "placeIgawaTitle": "老字號豆腐「井川豆腐店」",
+    "placeIgawaTag": "2 番街・早 7 點起・厚炸豆腐",
+    "placeIgawaDesc": "清晨即營業的傳統手工豆腐店，招牌厚炸豆腐與手工豆腐深受在地居民喜愛。（營業時間 7:00〜19:00 左右 / 週四公休 / 步行約 3 分鐘）",
+    "placeTeradaTitle": "百年茶舖「寺田園茶舖」",
+    "placeTeradaTag": "1 番街・日本茶・伴手禮",
+    "placeTeradaDesc": "戰前創業的老牌茶葉店，香氣濃郁的日本茶伴手禮與外帶茶飲頗受好評。（營業時間 10:00〜18:00 ※週二可能縮短 / 週四公休 / 步行約 4 分鐘）",
+    "placeBafitTitle": "濃厚擔擔麵「BaFIT」",
+    "placeBafitTag": "粉濱 2 丁目・週四營業◎・人氣拉麵",
+    "placeBafitDesc": "香濃微辣的人氣擔擔麵專門店。<strong>週四照常營業</strong>，是週四午餐或晚餐的絕佳選擇！（營業時間 11:00–15:00, 17:00–20:30 / 週二公休 / 步行約 6 分鐘）",
+    "amToiletriesTitle": "牙刷、棉花棒與化妝棉",
+    "amToiletriesDesc": "放置於洗手台鏡子兩側的收納格內。（洗手乳位於洗手台面上）",
+    "amSlippersTitle": "室內拖鞋",
+    "amSlippersDesc": "整齊擺放於玄關鞋櫃內。",
+    "amClosetTitle": "熨斗與衣物消臭噴霧",
+    "amClosetDesc": "更衣室（Walk-in Closet）內備有除菌消臭噴霧（Febreze）、熨斗、燙衣板、衣架及烘被烘鞋機。",
+    "amKitchenTitle": "廚房用具與家電",
+    "amKitchenDesc": "水槽下備有餐具鍋具，抽屜內有刀叉餐具，電器架備有微波爐、快煮壺、電子鍋及洗碗機。使用後的餐具簡單沖洗後放於瀝水架上即可（<a href=\"appliances.html#kitchenware\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">查看收納照片 ↗</a>）。",
+    "viewerBackBtn": "← 返回指南",
+    "viewerCloseBtn": "✕ 關閉",
+    "fabQuickMenu": "☰ 快速目錄",
+    "mobileMenuTitle": "📑 指南目錄 (Quick Menu)",
+    "btnStationCard": "🚃 給站務員看",
+    "stationModalTitle": "🚃 給車站站務員看的乘車詢問畫面",
+    "stationModalDesc": "若不確定月台或列車，請直接將此畫面出示給站務員。",
+    "stationModalNote": "※急行、機場急行及特急 Rapi:t 皆不停靠住吉大社站，請務必搭乘「普通（各站停車）」列車。",
+    "localTrainWarnTitle": "⚠️ 搭車注意：南海本線僅「普通（LOCAL）」列車停靠住吉大社站！",
+    "localTrainWarnDesc": "急行、機場急行、特急 Rapi:t 及 Southern 都會直接通過「住吉大社站」。從難波站或天下茶屋站出發時，請務必轉乘<strong>「普通（各站停車）」</strong>列車。",
+    "morningCourseTitle": "房東推薦！清晨「住吉大社 ＆ 晨間早餐」散步路線",
+    "morningCourseSub": "正因步行僅需 5 分鐘，才能獨享的清爽大阪下町晨間漫步。",
+    "morningStep1Time": "STEP 1｜6:30〜7:30 AM（步行 5 分鐘）",
+    "morningStep1Title": "⛩️ 參拜清晨寧靜的「住吉大社」",
+    "morningStep1Desc": "早上 6:00 開門（10〜3 月為 6:30 開門）。清晨人潮稀少，您可以在清新的空氣中獨享著名的紅色「反橋（太鼓橋）」拍照留念，靜心參拜國寶本殿。",
+    "morningStep2Time": "STEP 2｜7:00 AM 起（回程順路步行 4〜5 分鐘）",
+    "morningStep2Title": "☕ 參拜回程精選 2 家早餐店",
+    "morningStep2Desc": "<div class=\"morning-shop-list\"><div class=\"morning-shop-item\"><div class=\"morning-shop-head\"><span class=\"morning-shop-name\">🥐 烘焙咖啡館「VIE DE FRANCE」</span><span class=\"morning-shop-badge\">🚭 全面禁菸・適合家庭</span></div><div class=\"morning-shop-detail\">📍 住吉大社站高架下（7:00 營業・無休 ／ 可內用及外帶）<br>輕鬆享用現烤麵包與香濃咖啡。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E3%83%B4%E3%82%A3%E3%83%BB%E3%83%89%E3%83%BB%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9+%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"morning-map-link\">📍 查看地圖 ↗</a></div></div><div class=\"morning-shop-item shop-retro\"><div class=\"morning-shop-head\"><span class=\"morning-shop-name\">☕ 老牌純喫茶「Sunrose」</span><span class=\"morning-shop-badge badge-retro\">昭和復古風（1975 年創業）</span></div><div class=\"morning-shop-detail\">📍 粉濱商店街（8:00 營業・週三至 12:00・週四公休）<br>品嚐傳統虹吸咖啡早餐。<span style=\"color:#ff8a80;\">⚠️全席可吸菸，非吸菸者及攜帶孩童旅客請留意</span><br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=%E5%96%AB%E8%8C%B6%E3%82%B5%E3%83%B3%E3%83%AD%E3%83%BC%E3%82%BA+%E7%B2%89%E6%B5%9C\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"morning-map-link\">📍 查看地圖 ↗</a></div></div></div>",
+    "filterAll": "全部顯示",
+    "badgeHostPick": "⭐ 房東推薦",
+    "filterHost": "⭐ 房東推薦",
+    "filterFood": "🍽️ 美食・咖啡",
+    "filterShop": "🛒 購物・停車場",
+    "filterSight": "⛩️ 景點・溫泉錢湯",
+    "lateDinnerTitle": "20:00 以後晚到及夜間覓食貼士:",
+    "lateDinnerDesc": "粉濱商店街的熟食與小吃店家多於 18:00〜19:30 左右打烊，但 3 番街的<strong>「魚源水產」營業至 23:00（週四休）</strong>，<strong>「BaFIT」營業至 20:30（週二休）</strong>。此外超市<strong>「Konomiya 粉濱店」（至 22:00）</strong>與<strong>「KINSHO 住吉店」（至 21:50）</strong>、<strong>「Lawson 便利商店」24 小時營業</strong>（亦可使用 Uber Eats 外送）。",
+    "cul4Title": "復古路面電車（阪堺電車）搭車方式",
+    "cul4Desc": "請從<strong>後門上車</strong>，下車時於司機旁的<strong>前門收費箱</strong>付款（全線統一票價，支援 ICOCA / Suica 等交通 IC 卡或現金）。",
+    "phaseArrival": "🛫 抵達・入住",
+    "phaseCheckout": "🚪 退房・FAQ",
+    "btnShowAllAmenities": "▼ 查看全部 12 項客房用品與設備",
+    "btnHideAmenities": "▲ 收起客房用品清單",
+    "btnShowAllPlaces": "▼ 查看全部 18 處周邊推薦地點",
+    "btnHidePlaces": "▲ 收起周邊推薦清單",
+    "wifiQrToggle": "📷 顯示 Wi-Fi QR Code（供其他裝置掃碼連線）",
+    "bnavCheckin": "入住・鑰匙",
+    "bnavWifi": "Wi-Fi",
+    "bnavMap": "周邊・路線",
+    "bnavManual": "家電指南",
+    "bnavMenu": "目錄",
+    "btnOpenPhraseCard": "🗣️ 商店街・餐廳實用「手指日語溝通卡」",
+    "phraseModalTitle": "🗣️ 商店街・餐廳手指日語溝通卡",
+    "phraseModalDesc": "在粉濱商店街或餐廳點餐時，可直接向店員出示以下日文卡片。",
+    "phrase1Trans": "請問可以外帶嗎？",
+    "phrase2Trans": "可以使用信用卡或交通 IC 卡嗎？",
+    "phrase3Trans": "請給我一份這個。",
+    "phrase4Trans": "請問有什麼推薦的嗎？",
+    "phrase5Trans": "我對部分食物過敏（不能吃）。",
+    "phrase6Trans": "麻煩幫我結帳。",
+    "btnResetChecklist": "重設",
+    "coDoneBanner": "🎉 已完成所有退房確認！感謝您的入住，祝您旅途愉快！",
+    "sosJntoTitle": "JNTO 24 小時多語言旅遊熱線:",
+    "sosJntoNote": "（支援中文・英文・韓文）",
+    "sosMedicalTitle": "🩺 身體不適・夜間就醫諮詢（24 小時）:",
+    "sosMedicalNote": "大阪急救安心中心（醫院指引與就診諮詢）",
+    "sosQuakeTitle": "🛟 地震與災害避難參考:",
+    "sosQuakeNote": "搖晃停止前請保護好頭部；如需戶外避難，請前往附近的開闊公園<strong>「住吉公園」</strong>（步行約 5 分鐘）。",
+    "phaseAllShort": "全部",
+    "phaseArrivalShort": "🛫 抵達・入住",
+    "phaseRoomShort": "🏠 房間・守則",
+    "phaseExploreShort": "🗺️ 周邊・觀光",
+    "phaseCheckoutShort": "🚪 退房・FAQ",
+    "nowCatTop": "首頁",
+    "ch1Title": "🛫 抵達與自助入住",
+    "ch1Sub": "事前登記 · 交通路線 · 開鎖入住步驟",
+    "ch2Title": "🏠 客房設備與住宿守則",
+    "ch2Sub": "Wi-Fi · 家電操作 · 用品 · 垃圾分類 · 守則",
+    "ch3Title": "🗺️ 周邊・粉濱商店街・觀光指南",
+    "ch3Sub": "商店街地圖 · 晨間散步 · 美食 · 路線圖",
+    "ch4Title": "🚪 退房流程・常見問題・緊急求助",
+    "ch4Sub": "退房清單 · 問題排查 · 緊急聯絡方式",
+    "kohamaCardSub": "粉濱商店街漫步地圖 &amp; 周邊推薦",
+    "navCatCh1": "抵達與入住",
+    "navCatCh2": "房間與守則",
+    "navCatCh3": "周邊・商店街・觀光",
+    "navCatCh4": "退房與協助",
+    "navKohamaGuide": "粉濱商店街指南",
+    "navMorningCourse": "晨間散步路線",
+    "navCulture": "日本禮儀小貼士",
+    "navMapShortcutLabel": "🗺️ 快速開啟專屬地圖",
+    "navOpenKohamaShort": "🏮 商店街地圖 ↗",
+    "navOpenRouteShort": "🚃 關西路線圖 ↗"
+  },
   "zh": {
     "navHome": "首页·概要",
     "navAccess": "交通路线",
@@ -5929,22 +6327,29 @@
 
     let currentLang = 'ja';
 
+    function normalizeLang(raw) {
+      if (!raw) return '';
+      const v = String(raw).toLowerCase().replace('_', '-');
+      if (v === 'zh-tw' || v === 'zh-hk' || v === 'zh-mo' || v === 'zh-hant' || v === 'tw') return 'zh-tw';
+      if (v.startsWith('zh')) return 'zh';
+      if (v.startsWith('en')) return 'en';
+      if (v.startsWith('ko')) return 'ko';
+      if (v.startsWith('ja')) return 'ja';
+      return '';
+    }
+
     function initLanguage() {
-      let savedLang = null;
-      try { savedLang = localStorage.getItem('vollmond_lang'); } catch (e) {}
-      if (savedLang && i18nData[savedLang]) {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = normalizeLang(params.get('lang'));
+      let savedLang = '';
+      try { savedLang = normalizeLang(localStorage.getItem('vollmond_lang')); } catch (e) {}
+      if (qLang && i18nData[qLang]) {
+        currentLang = qLang;
+      } else if (savedLang && i18nData[savedLang]) {
         currentLang = savedLang;
       } else {
-        const userLang = (navigator.language || navigator.userLanguage || 'ja').toLowerCase();
-        if (userLang.startsWith('en')) {
-          currentLang = 'en';
-        } else if (userLang.startsWith('zh')) {
-          currentLang = 'zh';
-        } else if (userLang.startsWith('ko')) {
-          currentLang = 'ko';
-        } else {
-          currentLang = 'ja';
-        }
+        const userLang = normalizeLang(navigator.language || navigator.userLanguage || 'ja');
+        currentLang = (userLang && i18nData[userLang]) ? userLang : 'ja';
       }
       setLanguage(currentLang);
       initCheckoutChecks();
@@ -5975,6 +6380,7 @@
         const routePreviewImages = {
           ja: 'assets/route_map_preview.jpg?v=2',
           en: 'assets/route_map_preview_en.jpg?v=2',
+          'zh-tw': 'assets/route_map_preview_tw.jpg?v=2',
           zh: 'assets/route_map_preview_zh.jpg?v=2',
           ko: 'assets/route_map_preview_ko.jpg?v=2'
         };
@@ -6326,7 +6732,7 @@
         const label = link.innerText || link.getAttribute('title') || 'Guide';
         let modalUrl = href;
         if (href.includes('kohama_map.html') || href.includes('appliances.html') || href.includes('route_map.html')) {
-          const SUBPAGE_VERSION = '20261231';
+          const SUBPAGE_VERSION = '20261231_5lang';
           const parts = href.split('#');
           const base = parts[0];
           const hash = parts[1] ? ('#' + parts[1]) : '';

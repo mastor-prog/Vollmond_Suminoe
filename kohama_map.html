@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>粉浜商店街 お散歩マップ | Kohama Arcade Walking Map - Vollmond Suminoe 101</title>
-  <meta name="description" content="フォルモント住之江 101 から徒歩2分。粉浜商店街（1〜5番街）・南海本線・阪堺電車・住吉大社の全体位置関係がわかる4言語対応インタラクティブお散歩＆グルメマップ。">
+  <meta name="description" content="フォルモント住之江 101 から徒歩2分。粉浜商店街（1〜5番街）・南海本線・阪堺電車・住吉大社の全体位置関係がわかる5言語対応インタラクティブお散歩＆グルメマップ。">
   <meta name="theme-color" content="#0f141c">
   <meta property="og:title" content="粉浜商店街 お散歩＆グルメマップ | Vollmond Suminoe 101">
-  <meta property="og:description" content="フォルモント住之江 101 から徒歩2分。屋根付きアーケード「粉浜商店街」と周辺16スポットの全体マップ＆木曜営業フィルター（日・英・中・韓対応）。">
+  <meta property="og:description" content="フォルモント住之江 101 から徒歩2分。屋根付きアーケード「粉浜商店街」と周辺16スポットの全体マップ＆木曜営業フィルター（日・英・繁・簡・韓の5言語対応）。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/kohama_arcade.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f141c' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='34' font-weight='800' fill='%23d4af37'%3EV%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-main: #0f141c;
@@ -52,7 +52,7 @@
     }
 
     body {
-      font-family: 'Poppins', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Poppins', 'Noto Sans JP', 'Noto Sans TC', 'Noto Sans SC', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       background: radial-gradient(circle at top center, #1b2432 0%, #0f141c 58%);
       color: var(--text-main);
       line-height: 1.58;
@@ -60,6 +60,18 @@
       overflow-x: clip;
       padding-bottom: 52px;
       -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="zh-tw"] body {
+      font-family: 'Poppins', 'Noto Sans TC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[lang="zh"] body {
+      font-family: 'Poppins', 'Noto Sans SC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[lang="ko"] body {
+      font-family: 'Poppins', 'Noto Sans KR', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     a {
@@ -1057,8 +1069,9 @@
       .topbar-left { gap: 6px; }
       .back-btn { padding: 5px 8px; font-size: 0.7rem; }
       .brand-badge { width: 26px; height: 26px; font-size: 0.82rem; }
-      .brand-name { font-size: 0.82rem; }
-      .lang-btn { padding: 4px 7px; font-size: 0.7rem; }
+      .brand-name { font-size: 0.8rem; }
+      .lang-selector { padding: 2px; gap: 1px; }
+      .lang-btn { padding: 4px 6px; font-size: 0.68rem; white-space: nowrap; }
       .container { padding: 14px 10px 0; gap: 15px; }
       .sec-card, .tips-card { padding: 14px 12px; }
       .zone-line { display: none; }
@@ -1082,7 +1095,8 @@
       <div class="lang-selector" role="group" aria-label="Language Selector">
         <button type="button" class="lang-btn active" data-lang="ja" onclick="setLanguage('ja')">JP</button>
         <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
-        <button type="button" class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">CN</button>
+        <button type="button" class="lang-btn" data-lang="zh-tw" onclick="setLanguage('zh-tw')">繁</button>
+        <button type="button" class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">簡</button>
         <button type="button" class="lang-btn" data-lang="ko" onclick="setLanguage('ko')">KR</button>
       </div>
     </div>
@@ -2199,6 +2213,138 @@
         phrase6Trans: "Check / bill, please.",
         btnClose: "✕ Close"
       },
+      "zh-tw": {
+        btnBackGuide: "← 返回指南",
+        btnBackGuideFooter: "← 返回住宿指南",
+        topBrand: "粉濱商店街 漫步美食地圖",
+        jOverview: "🗺️ 全景位置圖",
+        jArcade: "🏮 商店街 (1〜5番街)",
+        jWest: "🏠 西側・民宿周邊",
+        jEast: "⛩️ 東側・車站・大社",
+        jTips: "💡 實用小貼士",
+        heroPill: "☔ 全天候有遮雨棚 · 步行約 2 分鐘即達",
+        heroTitle: "粉濱商店街 散步＆美食地圖",
+        heroSub: "從 Vollmond Suminoe 101 向東步行僅約 2 分鐘。連接南海本線「粉濱站」與「住吉大社站」的昭和復古拱廊商店街，集結了大阪道地小吃、熟食小菜與老字號美味。",
+        statWalkVal: "步行約 2 分鐘",
+        statWalkLbl: "出門即達 3 番街",
+        statRoofVal: "全天候拱廊",
+        statRoofLbl: "雨天散步免撐傘",
+        statThuVal: "週四公休店家較多",
+        statThuLbl: "善用下方「週四營業」篩選",
+        filterTitle: "🔍 依目的或星期篩選（上方全景地圖與下方清單同步連動）",
+        fAll: "全部顯示 (16)",
+        fHost: "⭐ 房東推薦 (3)",
+        fThuOpen: "✅ 週四也營業",
+        fDeli: "🍱 熟食・帶回房間吃",
+        fSnack: "🍡 邊走邊吃・甜點",
+        fDining: "🍽️ 正餐・咖啡館",
+        fDaily: "🛒 超市・藥妝・錢湯",
+        mapHeading: "粉濱商店街與周邊 全景位置示意圖",
+        mapSub: "西：民宿與生活區 ｜ 中央：拱廊商店街（北 5 番街 ↕ 南 1 番街） ｜ 東：南海線・阪堺電車・住吉大社",
+        btnZoomIn: "🔍 放大檢視",
+        btnZoomOut: "↩ 恢復全圖",
+        legThuOpen: "週四營業",
+        legThuClosed: "週四公休",
+        legHost: "⭐ 房東推薦",
+        legNankai: "南海本線",
+        legHankai: "阪堺電車",
+        svgHintTap: "👆 點擊地圖上的標記點，下方即刻顯示營業時間、介紹與 Google 地圖連結",
+        svgHintZoom: "🔍 手機版若字體較小，可點擊右上角「放大檢視」並左右滑動瀏覽",
+        btnOpenGmap: "📍 Google 地圖 ↗",
+        listTitle: "全部 16 處推薦店家詳情（依區域）",
+        listSub: "與上方篩選按鈕同步；點擊「🗺️ 位置」可在上方全景圖中高亮顯示該店位置",
+        zArcadeHead: "🏮 中央｜粉濱商店街（北 → 南）",
+        zWestHead: "🏠 西側｜民宿與生活區",
+        zEastHead: "⛩️ 東側｜車站與住吉大社",
+        btnFocusMap: "🗺️ 位置",
+        w2m: "步行 2 分",
+        w3m: "步行 3 分",
+        w4m: "步行 4 分",
+        w5m: "步行 5 分",
+        w6m: "步行 6 分",
+        thuOpen: "週四營業",
+        thuOpenNote: "週四營業（週二公休）",
+        thuOpenMon: "週四營業（週一公休）",
+        thuOpenWed: "週四營業（週三休・週二僅午餐）",
+        thuAlways: "每日營業（全年無休・禁菸）",
+        thuAlwaysShrine: "每日開放",
+        thuClosed: "週四公休",
+        badgeHostPick: "⭐ 房東推薦",
+        thuClosedIrreg: "週四公休（※偶有不定期公休）",
+        btnMap: "地圖 ↗",
+        tagWest: "粉濱西 3 丁目（宿西南）",
+        tagNorthWest: "粉濱西 3 丁目（宿西北）",
+        tagEkimae: "5 番街南・粉濱 2 丁目",
+        tagKohama2: "北・粉濱 2 丁目",
+        tag5: "5 番街",
+        tag3: "★ 3 番街（距民宿最近）",
+        tag2: "2 番街",
+        tag1: "1 番街",
+        tagKonomiya: "粉濱站旁・東粉濱 3 丁目",
+        tagEast: "東粉濱 3 丁目",
+        tagSta: "住吉大社站 1F",
+        tagShrine: "向東即達",
+        sLawsonName: "Lawson 粉濱西三丁目店",
+        sLawsonHrs: "24 小時營業・ATM",
+        sLawsonDesc: "方便深夜採買以及使用 ATM 提領日圓現金。",
+        sKinshoName: "KINSHO 超市（近商住吉店）",
+        sKinshoDesc: "生鮮食材、便當與熟食豐富。商店街 20 點後陸續打烊時非常方便。",
+        sKonomiyaName: "超市「Konomiya（コノミヤ）粉濱店」",
+        sKonomiyaDesc: "緊鄰南海「粉濱站」（Shop Nankai 1 樓）。生鮮食材、熟食與便當選擇豐富，營業至 22:00。",
+        sDaikokuName: "大國藥妝 粉濱站前店",
+        sDaikokuDesc: "醫藥品、化妝品、零食齊全，並附設百圓商店非常方便。",
+        sBafitName: "濃厚擔擔麵 BaFIT",
+        sBafitDesc: "香濃微辣的人氣擔擔麵專門店。週四晚餐也很推薦來這裡！",
+        sHinodeName: "天然溫泉・三溫暖「日之出溫泉」",
+        sHinodeDesc: "深受當地人喜愛的復古錢湯，設有露天風呂與三溫暖，適合舒緩旅途疲勞。",
+        sSunroseName: "復古純喫茶「Sunrose」",
+        sSunroseHrs: "8:00–16:00（週三至 12:00）",
+        sSunroseDesc: "創業於 1975 年，虹吸式咖啡與早餐吐司套餐相當受歡迎。",
+        sSunroseWarn: "⚠️全席可吸菸，對菸味敏感或攜帶孩童的旅客請留意",
+        sUchiyamaName: "可樂餅・壽司工房 內山",
+        sUchiyamaDesc: "商店街經典名店，現炸可樂餅、壽司捲與熟菜非常適合邊走邊吃或帶回房間享用。",
+        sUogenName: "魚源水產",
+        sUogenDesc: "鮮魚店直營的新鮮海鮮定食與鮪魚料理。營業至 23 點，非常適合晚餐。",
+        sJunName: "手作熟食「Okazu no Jun」",
+        sJunDesc: "使用 100% 米油酥炸的炸物與家常手作熟食。帶回 101 室用微波爐加熱即可享受道地大阪家常味！",
+        sCabbageName: "章魚燒「Cabbage House」",
+        sCabbageDesc: "出民宿即達！平價又美味的現烤熱騰騰大阪章魚燒與大阪燒，外帶非常方便。",
+        sIgawaName: "井川豆腐店",
+        sIgawaDesc: "清晨即開始營業的老字號手工豆腐店，厚炸豆腐非常知名。",
+        sTeradaName: "寺田園茶舖",
+        sTeradaHrs: "10:00–18:00（週二可能縮短）",
+        sTeradaDesc: "戰前創業的老牌茶葉店，適合選購日本茶伴手禮與抹茶飲品。",
+        sImoyoshiName: "芋吉（芋よし）住吉大社店",
+        sImoyoshiDesc: "地瓜甜點專門店。「地瓜蒙布朗」與拔絲地瓜是參拜住吉大社時的超人氣小吃！",
+        sYarokuName: "老字號洋食「彌六 (Yaroku) 本店」",
+        sYarokuDesc: "房東多次回訪的私藏愛店！創業於 1935 年，以招牌「雞蛋可樂餅」聞名的人氣洋食老店。",
+        sVieName: "VIE DE FRANCE 烘焙咖啡",
+        sVieDesc: "位於住吉大社站高架下。全面禁菸，早上 7 點起供應現烤麵包與咖啡。",
+        sShrineName: "住吉大社",
+        sShrineHrs: "6:00（10–3 月 6:30）–17:00",
+        sShrineDesc: "穿過 1 番街向東即達！非常適合將太鼓橋參拜與商店街散步安排在一起。",
+        tipsTitle: "💡 暢遊粉濱商店街的實用小貼士",
+        tip1Head: "🗓️ 許多老字號店家週四公休",
+        tip1Body: "章魚燒、熟食店、地瓜甜點與老咖啡館等多於<strong>週四公休</strong>。若週四造訪，請點擊上方<strong>「✅ 週四也營業」</strong>按鈕篩選（BaFIT、彌六、Konomiya、近商超市皆正常營業）。",
+        tip2Head: "💴 建議隨身準備日圓現金",
+        tip2Body: "傳統個人小店多僅收<strong>現金</strong>。出發散步前可先在<strong>Lawson 便利商店（步行 3 分鐘）ATM</strong> 領現或備妥零錢。",
+        tip3Head: "🌙 多數店家 18〜19 點左右開始打烊",
+        tip3Body: "小吃與熟食店傍晚較早關門。20 點後的晚餐推薦前往<strong>魚源水產（至 23:00）、BaFIT（至 20:30）、Konomiya 超市（至 22:00）或近商超市（至 21:50）</strong>。",
+        tip4Head: "☔ 下雨天也能舒適逛街",
+        tip4Body: "玄關處備有<strong>免費借用雨傘</strong>，走進有遮雨棚的商店街後就能收起雨傘，輕鬆逛街吃美食。",
+        btnGoogleMyMap: "📍 在 Google My Maps 查看全景地圖 ↗",
+        btnOpenPhraseCard: "🗣️ 開啟「手指日語溝通卡」（可直接出示給店員）",
+        btnOpenPhraseShort: "🗣️ 手指日語溝通卡",
+        phraseModalTitle: "🗣️ 商店街・餐廳手指日語溝通卡",
+        phraseModalDesc: "在店內點餐或結帳時，可直接出示畫面給店員看。",
+        phrase1Trans: "請問可以外帶嗎？",
+        phrase2Trans: "可以使用信用卡或交通 IC 卡嗎？",
+        phrase3Trans: "請給我一份這個。",
+        phrase4Trans: "請問有什麼推薦的嗎？",
+        phrase5Trans: "我對部分食物過敏（不能吃）。",
+        phrase6Trans: "麻煩幫我結帳。",
+        btnClose: "✕ 關閉"
+      },
       zh: {
         btnBackGuide: "← 返回指南",
         btnBackGuideFooter: "← 返回住宿指南",
@@ -2541,6 +2687,43 @@
         pin_shrine_badge: "⭐ Host Pick", pin_shrine_main: "Sumiyoshi", pin_shrine_jp: "住吉大社 · 5m",
         pin_shrine_sub1: "Just East of 1st St.", pin_shrine_sub2: "Open Daily 6:00+"
       },
+      "zh-tw": {
+        svgColWest: "西側｜民宿與生活區",
+        svgColArcade: "☔ 粉濱商店街拱廊（北 ↕ 南）",
+        svgColEast: "東側｜南海線・阪堺電車・住吉大社",
+        svgZoneNorth: "北・粉濱 2 丁目",
+        svgZone5: "5 番街・粉濱 2 丁目",
+        svgZone3: "★ 3 番街（步行 2 分鐘即達！）",
+        svgZone2: "2 番街",
+        svgZone1: "1 番街（住吉大社側）",
+        svgSouthHint: "⬇️ 向南通往住吉大社站與住吉大社",
+        svgStaKohamaMain: "南海 粉濱站", svgStaKohamaSub: "粉浜駅 · 商店街北端",
+        svgStaSumiMain: "南海 住吉大社站", svgStaSumiSub: "住吉大社駅 · 步行5分 · 🛗電梯",
+        svgStaHigashiMain: "東粉濱", svgStaHigashiSub: "東粉浜 · 步行7分",
+        svgStaToriiMain: "住吉鳥居前", svgStaToriiSub: "住吉鳥居前 · 直達天王寺",
+        svgHomeBadge: "🏠 您的住處 / STAY",
+        svgHomeTitle: "Vollmond Suminoe 101",
+        svgHomeSub: "フォルモント住之江 101",
+        svgHomeWalk: "👉 向東步行 2 分達 3 番街",
+        pin_lawson_main: "🏪 Lawson 便利商店", pin_lawson_sub: "ローソン · 西南 24h・ATM",
+        pin_kinsho_main: "🛒 KINSHO 近商超市", pin_kinsho_sub: "近商ストア · 西北 至21:50",
+        pin_daikoku_main: "💊 大國藥妝店", pin_daikoku_sub: "ダイコク · 藥妝與百圓店",
+        pin_bafit_main: "🍜 擔擔麵 BaFIT", pin_bafit_sub: "週四營業 · 至20:30",
+        pin_hinode_main: "♨️ 日之出溫泉", pin_hinode_sub: "日之出温泉 · 週四營業",
+        pin_sunrose_main: "☕ 純喫茶 Sunrose", pin_sunrose_sub: "週四休 · 全席可吸菸",
+        pin_uchiyama_main: "🥔 可樂餅 內山", pin_uchiyama_sub: "内山 · 可樂餅與壽司",
+        pin_uogen_main: "🐟 魚源水產", pin_uogen_sub: "魚源水産 · 海鮮至23:00",
+        pin_jun_main: "🍱 熟食 Okazu no Jun", pin_jun_sub: "おかずのじゅん · 步行2分",
+        pin_cabbage_main: "🐙 Cabbage House ⭐", pin_cabbage_sub: "步行2分 · 房東推薦章魚燒",
+        pin_igawa_main: "🧈 井川豆腐店", pin_igawa_sub: "井川とうふ · 早7點起",
+        pin_terada_main: "🍵 寺田園茶舖", pin_terada_sub: "寺田園 · 老牌日本茶",
+        pin_imoyoshi_main: "🍠 芋吉 地瓜甜點", pin_imoyoshi_sub: "芋よし · 參拜必吃甜點",
+        pin_konomiya_main: "🛒 Konomiya 超市", pin_konomiya_sub: "コノミヤ · 9–22點 · 站旁",
+        pin_yaroku_main: "🍽️ 洋食彌六 本店 ⭐", pin_yaroku_sub: "洋食やろく · 週四營業",
+        pin_vie_main: "🥐 VIE DE FRANCE", pin_vie_sub: "早7點起 · 每日營業",
+        pin_shrine_badge: "⭐ 房東推薦", pin_shrine_main: "住吉大社", pin_shrine_jp: "住吉大社 · 5分",
+        pin_shrine_sub1: "穿過1番街即達", pin_shrine_sub2: "每日開放 6:00起"
+      },
       zh: {
         svgColWest: "西侧｜民宿与生活区",
         svgColArcade: "☔ 粉滨商业街拱廊（北 ↕ 南）",
@@ -2624,6 +2807,7 @@
         custom: {
           ja: { name: "フォルモント住之江 101（ご宿泊先）", walk: "📍 出発地点", hours: "住之江区粉浜3-7-20", desc: "東へ徒歩2分で粉浜商店街「3番街」へ出られます。雨の日は玄関の無料貸出傘をご利用ください。" },
           en: { name: "Vollmond Suminoe 101 (Your Stay)", walk: "📍 Starting Point", hours: "3-7-20 Kohama, Suminoe-ku", desc: "Walk 2 min east straight into 3rd Street of Kohama Arcade. Free umbrellas are ready at the entrance on rainy days." },
+          "zh-tw": { name: "Vollmond Suminoe 101（您入住的民宿）", walk: "📍 出發地", hours: "住之江區粉濱 3-7-20", desc: "向東步行 2 分鐘即達粉濱商店街「3 番街」。下雨天可免費借用玄關處的雨傘。" },
           zh: { name: "Vollmond Suminoe 101（您入住的民宿）", walk: "📍 出发地", hours: "住之江区粉滨3-7-20", desc: "向东步行2分钟即达粉滨商业街“3番街”。下雨天可免费借用玄关处的雨伞。" },
           ko: { name: "Vollmond Suminoe 101 (숙소 위치)", walk: "📍 출발지", hours: "스미노에구 고하마 3-7-20", desc: "동쪽으로 도보 2분이면 고하마 상점가 '3번가'에 닿습니다. 비 오는 날은 현관 무료 우산을 이용하세요." }
         },
@@ -2634,6 +2818,7 @@
         custom: {
           ja: { name: "南海本線「粉浜駅 (NK07)」", walk: "徒歩 6分", hours: "普通列車のみ停車", desc: "粉浜商店街の北端に位置する駅。改札を出てすぐ東隣にスーパー「コノミヤ 粉浜店」（〜22:00）があります。" },
           en: { name: "Nankai Kohama Station (NK07)", walk: "6 min walk", hours: "Local Trains Only", desc: "Located at the north end of Kohama Arcade. Supermarket Konomiya (open until 22:00) is right outside the gate." },
+          "zh-tw": { name: "南海本線「粉濱站 (NK07)」", walk: "步行 6 分", hours: "僅停靠普通列車", desc: "位於粉濱商店街北端，出站即達超市「Konomiya 粉濱店」（營業至 22:00）。" },
           zh: { name: "南海本线“粉滨站 (NK07)”", walk: "步行 6分", hours: "仅停靠普通列车", desc: "位于粉滨商业街北端，出站即达超市“Konomiya 粉滨店”（营业至22:00）。" },
           ko: { name: "난카이 본선 「고하마역 (NK07)」", walk: "도보 6분", hours: "보통 열차만 정차", desc: "고하마 상점가 북쪽 끝에 있으며 개찰구 바로 옆에 슈퍼마켓 '코노미야 고하마점'(~22:00)이 있습니다." }
         },
@@ -2644,6 +2829,7 @@
         custom: {
           ja: { name: "南海本線「住吉大社駅 (NK08)」", walk: "徒歩 5分", hours: "普通列車のみ・🛗EV有", desc: "当施設の最寄りメイン駅！難波へ直通10分、天下茶屋乗換で関空へ約45分。1F高架下に「ヴィ・ド・フランス」があります。" },
           en: { name: "Nankai Sumiyoshitaisha Sta. (NK08)", walk: "5 min walk", hours: "Local Only · 🛗 Elevator", desc: "Your main nearest station! Direct 10 min to Namba, ~45 min to KIX via Tengachaya. VIE DE FRANCE bakery is on 1F." },
+          "zh-tw": { name: "南海本線「住吉大社站 (NK08)」", walk: "步行 5 分", hours: "僅停普通・🛗有電梯", desc: "距離民宿最近的主車站！直達難波 10 分鐘，天下茶屋轉乘約 45 分鐘抵關空。高架 1 樓有烘焙咖啡店。" },
           zh: { name: "南海本线“住吉大社站 (NK08)”", walk: "步行 5分", hours: "仅停普通 · 🛗有电梯", desc: "距离民宿最近的主车站！直达难波10分钟，天下茶屋换乘约45分钟到关空。高架1楼有烘焙咖啡店。" },
           ko: { name: "난카이 본선 「스미요시타이샤역 (NK08)」", walk: "도보 5분", hours: "보통만 정차 · 🛗엘리베이터", desc: "숙소에서 가장 가까운 메인 역! 난바 직통 10분, 덴가차야 환승 간사이공항 약 45분. 1층에 베이커리 카페가 있습니다." }
         },
@@ -2654,6 +2840,7 @@
         custom: {
           ja: { name: "阪堺電車「東粉浜駅 (HN61)」", walk: "徒歩 7分", hours: "路面電車", desc: "通天閣・新世界（恵美須町 HN51）方面へ直通のレトロな路面電車駅です。" },
           en: { name: "Hankai Tram Higashi-Kohama (HN61)", walk: "7 min walk", hours: "Retro Streetcar", desc: "Direct streetcar stop toward Tsutenkaku & Shinsekai (Ebisucho HN51)." },
+          "zh-tw": { name: "阪堺電車「東粉濱站 (HN61)」", walk: "步行 7 分", hours: "復古路面電車", desc: "可搭復古路面電車直達通天閣・新世界（惠美須町 HN51）。" },
           zh: { name: "阪堺电车“东粉滨站 (HN61)”", walk: "步行 7分", hours: "复古有轨电车", desc: "可乘复古路面电车直达通天阁·新世界（惠美须町 HN51）。" },
           ko: { name: "한카이 전차 「히가시고하마역 (HN61)」", walk: "도보 7분", hours: "레트로 노면전차", desc: "쓰텐카쿠·신세카이(에비스초 HN51) 방면으로 직통하는 노면전차 역입니다." }
         },
@@ -2664,6 +2851,7 @@
         custom: {
           ja: { name: "阪堺電車「住吉鳥居前駅 (HN12)」", walk: "徒歩 5分", hours: "路面電車・天王寺直通", desc: "住吉大社の大鳥居の目の前！天王寺駅前 (HN01) へ直通約18分で行けます。" },
           en: { name: "Hankai Tram Sumiyoshitoriimae (HN12)", walk: "5 min walk", hours: "Direct to Tennoji", desc: "Right in front of Sumiyoshi Taisha's main torii gate! Direct ~18 min to Tennoji-ekimae (HN01)." },
+          "zh-tw": { name: "阪堺電車「住吉鳥居前站 (HN12)」", walk: "步行 5 分", hours: "直達天王寺", desc: "就在住吉大社大鳥居正前方！搭電車直達天王寺站前 (HN01) 約 18 分鐘。" },
           zh: { name: "阪堺电车“住吉鸟居前站 (HN12)”", walk: "步行 5分", hours: "直达天王寺", desc: "就在住吉大社大鸟居正前方！乘电车直达天王寺站前 (HN01) 约18分钟。" },
           ko: { name: "한카이 전차 「스미요시토리이마에역 (HN12)」", walk: "도보 5분", hours: "텐노지 직통", desc: "스미요시타이샤 대도리이 바로 앞! 텐노지역 앞(HN01)까지 직통 약 18분입니다." }
         },
@@ -2693,23 +2881,33 @@
     let selectedSpotId = 'cabbage';
     let isZoomed = false;
 
+    function normalizeLang(raw) {
+      if (!raw) return '';
+      const v = String(raw).toLowerCase().replace('_', '-');
+      if (v === 'zh-tw' || v === 'zh-hk' || v === 'zh-mo' || v === 'zh-hant' || v === 'tw') return 'zh-tw';
+      if (v.startsWith('zh')) return 'zh';
+      if (v.startsWith('en')) return 'en';
+      if (v.startsWith('ko')) return 'ko';
+      if (v.startsWith('ja')) return 'ja';
+      return '';
+    }
+
     function detectInitialLang() {
       const params = new URLSearchParams(window.location.search);
-      const urlLang = params.get('lang');
+      const urlLang = normalizeLang(params.get('lang'));
       if (urlLang && i18nMap[urlLang]) return urlLang;
       try {
-        const saved = localStorage.getItem('vollmond_lang');
+        const saved = normalizeLang(localStorage.getItem('vollmond_lang'));
         if (saved && i18nMap[saved]) return saved;
       } catch (e) {}
       try {
-        if (window.parent && window.parent !== window && window.parent.currentLang && i18nMap[window.parent.currentLang]) {
-          return window.parent.currentLang;
+        if (window.parent && window.parent !== window && window.parent.currentLang) {
+          const pLang = normalizeLang(window.parent.currentLang);
+          if (pLang && i18nMap[pLang]) return pLang;
         }
       } catch (e) {}
-      const navLang = (navigator.language || navigator.userLanguage || 'ja').toLowerCase();
-      if (navLang.startsWith('en')) return 'en';
-      if (navLang.startsWith('zh')) return 'zh';
-      if (navLang.startsWith('ko')) return 'ko';
+      const navLang = normalizeLang(navigator.language || navigator.userLanguage || 'ja');
+      if (navLang && i18nMap[navLang]) return navLang;
       return 'ja';
     }
 

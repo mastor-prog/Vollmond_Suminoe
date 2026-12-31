@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>関西路線図 ＆ 乗換ガイド | フォルモント住之江 101 (Vollmond Suminoe 101)</title>
-  <meta name="description" content="フォルモント住之江 101 からの最寄り3路線（南海本線・阪堺電車・Osaka Metro四つ橋線）、4言語切替対応の関西路線図、関空・主要観光スポット12選への乗換ガイド。">
+  <meta name="description" content="フォルモント住之江 101 からの最寄り3路線（南海本線・阪堺電車・Osaka Metro四つ橋線）、5言語切替対応の関西路線図、関空・主要観光スポット10選への乗換ガイド。">
   <meta name="theme-color" content="#0f141c">
   <meta property="og:title" content="関西路線図 ＆ 乗換ガイド | フォルモント住之江 101">
-  <meta property="og:description" content="難波10分・通天閣18分・梅田22分・関空45分。日・英・中・韓の4言語に対応したインタラクティブ関西路線図＆乗換ナビ。">
+  <meta property="og:description" content="難波10分・通天閣18分・梅田22分・関空45分。日・英・繁・簡・韓の5言語に対応したインタラクティブ関西路線図＆乗換ナビ。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/route_map_preview.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f141c' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='34' font-weight='800' fill='%23d4af37'%3EV%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-main: #0f141c;
@@ -54,13 +54,25 @@
     }
 
     body {
-      font-family: 'Poppins', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Poppins', 'Noto Sans JP', 'Noto Sans TC', 'Noto Sans SC', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       background: radial-gradient(circle at top center, #1a2433 0%, #0f141c 56%);
       color: var(--text-main);
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="zh-tw"] body {
+      font-family: 'Poppins', 'Noto Sans TC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[lang="zh"] body {
+      font-family: 'Poppins', 'Noto Sans SC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[lang="ko"] body {
+      font-family: 'Poppins', 'Noto Sans KR', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     a {
@@ -985,8 +997,9 @@
       .top-left { gap: 6px; }
       .back-btn { padding: 5px 8px; font-size: 0.7rem; }
       .brand-mark { width: 26px; height: 26px; font-size: 0.82rem; }
-      .top-title { font-size: 0.82rem; }
-      .lang-btn { padding: 4px 7px; font-size: 0.7rem; }
+      .top-title { font-size: 0.8rem; }
+      .lang-selector { padding: 2px; gap: 1px; }
+      .lang-btn { padding: 4px 6px; font-size: 0.68rem; white-space: nowrap; }
       .wrap { padding: 14px 10px 44px; gap: 16px; }
       .sec-card { padding: 15px 12px; }
       .intro-card { padding: 15px 14px; }
@@ -1008,7 +1021,8 @@
       <div class="lang-selector" role="group" aria-label="Language Selector">
         <button type="button" class="lang-btn active" data-lang="ja" onclick="setLang('ja')">JP</button>
         <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">CN</button>
+        <button type="button" class="lang-btn" data-lang="zh-tw" onclick="setLang('zh-tw')">繁</button>
+        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">簡</button>
         <button type="button" class="lang-btn" data-lang="ko" onclick="setLang('ko')">KR</button>
       </div>
     </div>
@@ -2075,6 +2089,137 @@
         sp10Desc: "JR Special Rapid takes only ~29 min from Osaka to Kyoto Station, making Kyoto an effortless day trip from your stay.",
         footerNote: "*Estimated times from nearest stations including standard transfers (may vary slightly by time of day)."
       },
+      "zh-tw": {
+        pageTitle: "關西電車路線圖與轉乘指南 | Vollmond Suminoe 101",
+        btnBack: "← 返回住宿指南",
+        topTitle: "關西路線圖與轉乘導航",
+        jumpLines: "🚃 最近 3 條路線",
+        jumpNetwork: "🗺️ 關西路線圖",
+        jumpAirports: "✈️ 機場交通",
+        jumpSpots: "📸 10 大景點指南",
+        heroBadge: "Vollmond Suminoe 101 官方交通指南",
+        heroTitle: "🚃 關西路線圖與主要景點轉乘導航",
+        heroDesc: "周邊 3 條電車與地鐵路線直達難波 10 分鐘、梅田 22 分鐘、關西機場 45 分鐘。點擊下方路線圖中的任意車站即可查看轉乘提示（並附日文站名方便現場核對）。",
+        chipNamba: "⚡ 難波 直達 10 分鐘",
+        chipTsuten: "🚋 通天閣・天王寺 直達 18 分鐘",
+        chipUmeda: "🏙️ 梅田 直達 22 分鐘",
+        chipKix: "✈️ 關西機場 (KIX) 約 45 分鐘",
+        secLinesTitle: "最近 3 條路線搭車指南",
+        secLinesSub: "依目的地挑選最方便的車站，步行僅需 5〜11 分鐘",
+        l1Badge: "① 南海本線 NK",
+        l1Walk: "步行 5 分鐘",
+        l1Station: "住吉大社站 (NK08)",
+        l1JpHint: "住吉大社駅 · 最近主車站",
+        l1Local: "⚠️ 僅停靠普通列車",
+        l1Ev: "🛗 配備電梯",
+        l1Desc: "前往<strong>難波（直達 10 分鐘）</strong>、<strong>關西國際機場（天下茶屋轉乘 約 45 分鐘）</strong>、<strong>USJ、奈良、神戶</strong>最快速便利。",
+        l2Badge: "② 阪堺電車 HN",
+        l2Walk: "步行 5〜7 分鐘",
+        l2Station: "住吉鳥居前 (HN12) / 東粉濱 (HN61)",
+        l2JpHint: "住吉鳥居前 / 東粉浜 · 復古路面電車",
+        l2Direct: "🚋 直達天王寺・新世界",
+        l2Desc: "直達<strong>通天閣・新世界（惠美須町 HN51）</strong>與<strong>天王寺站前 (HN01)</strong> 約 18 分鐘。前往天王寺建議從<strong>住吉鳥居前 (HN12)</strong> 上車直達。",
+        l3Badge: "③ 四橋線 Y",
+        l3Walk: "步行 11 分鐘",
+        l3Station: "玉出站 (Y19)",
+        l3JpHint: "玉出駅 · 大阪地鐵路網",
+        l3Exit5: "5 號出口最近",
+        l3Exit3: "🛗 3 號出口有電梯",
+        l3Desc: "一線直達<strong>梅田（西梅田 Y11，22 分鐘）</strong>與心齋橋（四橋站）。於本町 (Y13) 轉乘中央線可輕鬆前往<strong>海遊館與大阪城</strong>。",
+        btnOpenStationMap: "📍 在 Google 地圖查看車站",
+        kixBannerTitle: "✈️ 【重要】關西國際機場 (KIX) 往返轉乘提示",
+        kixBannerGo: "<strong>民宿 → 關空：</strong>從住吉大社站 (NK08) 搭乘<strong>普通列車</strong> 2 站至<strong>天下茶屋站 (NK05)</strong>，站內轉乘<strong>機場急行</strong>直達關西機場（全程約 45 分鐘）。",
+        kixBannerBack: "<strong>關空 → 民宿：</strong>搭乘機場急行至<strong>天下茶屋站 (NK05)</strong>，轉乘南下方向的<strong>普通列車</strong>，2 站後於住吉大社站 (NK08) 下車即可。",
+        secMapTitle: "互動式關西電車路線圖",
+        secMapSub: "點擊路線按鈕可強調顯示，點擊任意站點可查看繁體中文轉乘說明與日文站名",
+        btnZoomIn: "🔍 放大檢視",
+        btnZoomOut: "↩ 恢復全圖",
+        lfAll: "全部路線",
+        lfNankai: "NK 南海本線",
+        lfHankai: "HN 阪堺電車",
+        lfYotsubashi: "Y 四橋線",
+        lfMidosuji: "M 御堂筋線",
+        lfChuo: "C 中央線",
+        lfJr: "JR・私鐵",
+        svgHintTap: "👆 點擊路線圖上的車站或景點，下方將顯示詳細轉乘提示",
+        svgHintZoom: "🔍 手機版若字體較小，可點擊右上角「放大檢視」並左右滑動瀏覽",
+        secAirTitle: "機場交通（關西機場 KIX / 伊丹機場 ITM）",
+        secAirSub: "攜帶大型行李也能輕鬆移動的順暢轉乘路線",
+        apKixName: "關西國際機場 (KIX)",
+        apKixJp: "関西国際空港 · 南海機場線",
+        apKixRoute: "<strong>住吉大社站 (NK08)</strong> →［南海普通 2 站］→ <strong>天下茶屋 (NK05)</strong> →［機場急行 約 35 分鐘］→ <strong>關西機場</strong>",
+        apKixNote: "※住吉大社站設有電梯且僅停普通列車。如需搭乘特急「Rapi:t」，請於天下茶屋站另購特急券。",
+        apItmName: "大阪伊丹機場 (ITM)",
+        apItmJp: "大阪国際空港 (伊丹) · 機場利木津巴士（經難波/梅田）",
+        apItmRoute: "<strong>住吉大社站 (NK08)</strong> →［南海直達 10 分鐘］→ <strong>難波</strong> →［機場利木津巴士 約 30 分鐘］→ <strong>伊丹機場</strong><br><span style=\"color:var(--text-muted); font-size:0.78rem;\">（或從玉出站經西梅田於大阪站前搭乘機場巴士）</span>",
+        apItmNote: "※行李較多時，從難波（OCAT / 難波站前）或大阪站前搭乘機場利木津巴士直達最省力舒適。",
+        btnGoogleRoute: "📍 開啟 Google 地圖導航",
+        secSpotsTitle: "圖解 10 大熱門景點與轉乘指南",
+        secSpotsSub: "可依出發路線篩選，一鍵開啟 Google 地圖即時轉乘路線",
+        sfAll: "全部 (10)",
+        sfDirect: "⚡ 步行・直達 (4)",
+        sfNk: "🟠 南海本線 (4)",
+        sfHn: "🟢 阪堺電車 (1)",
+        sfY: "🔵 四橋線 (4)",
+        bWalk: "⛩️ 步行即達",
+        bDirect: "⚡ 免轉乘直達",
+        bTram: "🚋 路面電車直達",
+        bMetroDirect: "🔵 地鐵直達",
+        bTransfer1: "🔄 轉乘 1 次",
+        bTransfer12: "🔄 轉乘 1〜2 次",
+        timeWalk5m: "步行 5 分鐘",
+        timeDirect10m: "直達 10 分鐘",
+        timeDirect18m: "直達 18 分鐘",
+        timeDirect22m: "直達 22 分鐘",
+        time30m: "約 30 分鐘",
+        time35m: "約 35 分鐘",
+        time40m: "約 40 分鐘",
+        time45m: "約 45 分鐘",
+        time50m: "約 50 分鐘",
+        time55m: "約 55 分鐘",
+        time60m: "約 60 分鐘",
+        sp1Title: "住吉大社",
+        sp1Jp: "住吉大社 · ⭐ 房東推薦",
+        sp1Route: "🚶 從民宿穿過粉濱商店街與車站即可抵達（步行 5 分鐘）",
+        sp1Desc: "擁有超過 1800 年歷史的大阪著名能量神社，標誌性的紅色反橋與復古電車街景非常適合晨間散步。",
+        sp2Title: "難波・道頓堀・黑門市場",
+        sp2Jp: "難波・道頓堀 (NK01)",
+        sp2Route: "🟠 南海本線：住吉大社站 (NK08) →［普通 5 站直達］→ 難波站 (NK01)",
+        sp2Desc: "10 分鐘直達固力果跑跑人看板、黑門市場美食街與心齋橋商圈，也是轉乘前往奈良與神戶的樞紐。",
+        sp3Title: "通天閣・新世界・天王寺",
+        sp3Jp: "通天閣・天王寺 (HN51 / HN01)",
+        sp3Route: "🟢 阪堺電車：住吉鳥居前 (HN12) →［直達］→ 天王寺站前 (HN01) ／ 東粉濱 (HN61) → 惠美須町 (HN51)",
+        sp3Desc: "搭乘大阪獨有的復古路面電車，悠閒直達通天閣炸串街與阿倍野 HARUKAS 展望台（天王寺）。",
+        sp4Title: "梅田・大阪站（新大阪方向）",
+        sp4Jp: "梅田・大阪駅 (Y11 / M16)",
+        sp4Route: "🔵 四橋線：玉出站 (Y19) →［直達 8 站］→ 西梅田站 (Y11・直通大阪站)",
+        sp4Desc: "直達梅田藍天大廈、Grand Front 與大型百貨商圈；前往新幹線（新大阪站）轉乘御堂筋線僅需 3 站。",
+        sp5Title: "海遊館・天保山",
+        sp5Jp: "海遊館 · 大阪港 (C11)",
+        sp5Route: "🔵 四橋線：玉出 (Y19) → 於本町 (Y13) 轉乘中央線 → 大阪港站 (C11)",
+        sp5Desc: "世界最大級別水族館（鯨鯊必看）與天保山大摩天輪，親子同遊與雨天行程的絕佳首選。",
+        sp6Title: "大阪城公園",
+        sp6Jp: "大阪城公園 (C18 / C19)",
+        sp6Route: "🔵 四橋線：玉出 (Y19) → 於本町 (Y13) 轉乘中央線 → 谷町四丁目 (C18) / 森之宮 (C19)",
+        sp6Desc: "大阪地標天守閣與廣闊公園，春季賞櫻、秋季賞楓以及前往大阪城展演廳看演唱會都非常便捷。",
+        sp7Title: "日本環球影城 (USJ)",
+        sp7Jp: "ユニバーサルシティ (JR)",
+        sp7Route: "🟠 南海本線：住吉大社 (NK08) → 於新今宮 (NK03) 轉乘 JR 環狀線 → 西九條 → 環球城站",
+        sp7Desc: "新今宮站的南海與 JR 轉乘距離極近，非常適合清晨提早入園的省時路線。",
+        sp8Title: "神戶・三宮・神戶港",
+        sp8Jp: "神戸・三宮 (阪神 / JR)",
+        sp8Route: "🟠 南海本線：住吉大社 (NK08) → 於難波轉乘阪神難波線快速急行 → 神戶三宮",
+        sp8Desc: "輕鬆一日遊覽神戶港夜景、北野異人館、南京町中華街並品嚐正宗神戶牛。",
+        sp9Title: "奈良公園・東大寺",
+        sp9Jp: "奈良公園・東大寺 (近鐵)",
+        sp9Route: "🟠 南海本線：住吉大社 (NK08) → 於難波轉乘近鐵奈良線快速急行 → 近鐵奈良",
+        sp9Desc: "近鐵奈良站出站即達奈良公園與世界遺產東大寺，與可愛小鹿近距離互動最方便。",
+        sp10Title: "京都（伏見稻荷・祇園・金閣寺）",
+        sp10Jp: "京都 (JR / 京阪)",
+        sp10Route: "🔵 四橋線：玉出 (Y19) → 從大阪站搭 JR 新快速至京都站（伏見稻荷/祇園也可從淀屋橋搭京阪電車）",
+        sp10Desc: "JR 新快速從大阪站至京都站僅約 29 分鐘，以大阪為據點輕鬆安排古都京都一日遊。",
+        footerNote: "※所列時間為從最近車站出發的標準乘車與轉乘參考時間（可能依時段略有浮動）。"
+      },
       zh: {
         pageTitle: "关西电车路线图与换乘指南 | Vollmond Suminoe 101",
         btnBack: "← 返回入住指南",
@@ -2409,6 +2554,40 @@
         st_sumiyoshi_main: "Sumiyoshitaisha (5m)", st_sumiyoshi_sub: "住吉大社 · Local Only · 🛗EV",
         st_toriimae_main: "Sumiyoshitoriimae (5m)", st_toriimae_sub: "住吉鳥居前 · Direct to Tennoji"
       },
+      "zh-tw": {
+        svgHouseBadge: "📍 您入住的民宿",
+        svgHouseTitle: "Vollmond Suminoe 101",
+        svgHouseSub: "フォルモント住之江 101",
+        svgHouseHint: "步行 5〜11 分鐘達 3 條路線",
+        svgDestItmMain: "🛫 伊丹機場 (ITM)", svgDestItmSub: "約55分 · 伊丹空港",
+        svgDestKobeMain: "⚓ 神戶・三宮", svgDestKobeSub: "約50分 · 神戸 (阪神/JR)",
+        svgDestUsjMain: "🎢 環球影城 (USJ)", svgDestUsjSub: "約40分 · 西九條轉乘",
+        svgDestKaiMain: "🦈 海遊館 (C11)", svgDestKaiSub: "約30分 · 海遊館 (本町轉乘)",
+        svgDestKyotoMain: "⛩️ 京都方向", svgDestKyotoSub: "約60分 · 京都 (JR/京阪)",
+        svgDestCastleMain: "🏯 大阪城公園", svgDestCastleSub: "約35分 · 大阪城 (中央線)",
+        svgDestNaraMain: "🦌 奈良公園", svgDestNaraSub: "約55分 · 奈良 (近鐵/JR)",
+        svgDestKixMain: "✈️ 關西國際機場 (KIX) · 約45分", svgDestKixSub: "於天下茶屋 (NK05) 轉乘機場急行",
+        st_shinosaka_main: "新大阪 (新幹線)", st_shinosaka_sub: "新大阪 · 新幹線轉乘",
+        st_umeda_main: "梅田・大阪站", st_umeda_sub: "梅田・大阪 · 直達22分",
+        st_nishiumeda_main: "西梅田", st_nishiumeda_sub: "西梅田 · 玉出直達22分",
+        st_yodoyabashi_main: "淀屋橋 (京阪)", st_yodoyabashi_sub: "淀屋橋 · 往京都轉乘",
+        st_nishikujo_main: "西九條", st_nishikujo_sub: "西九条 · 往USJ轉乘",
+        st_bentencho_main: "弁天町", st_bentencho_sub: "弁天町 · 中央線/JR",
+        st_hommachi_main: "本町 (中央線轉乘)", st_hommachi_sub: "本町 · 往海遊館/大阪城",
+        st_yotsubashi_main: "四橋", st_yotsubashi_sub: "四ツ橋 · 近心齋橋",
+        st_shinsaibashi_main: "心齋橋", st_shinsaibashi_sub: "心斎橋 · 購物商圈",
+        st_namba_main: "難波", st_namba_sub: "難波 · ⚡ 直達10分",
+        st_daikokucho_main: "大國町", st_daikokucho_sub: "大国町 · 轉御堂筋線",
+        st_ebisucho_main: "惠美須町 (通天閣)", st_ebisucho_sub: "恵美須町 · 電車18分",
+        st_shinimamiya_main: "新今宮", st_shinimamiya_sub: "新今宮 · 轉JR/USJ",
+        st_dobutsuen_main: "動物園前", st_dobutsuen_sub: "動物園前",
+        st_tennoji_main: "天王寺 / 天王寺站前", st_tennoji_sub: "天王寺 · 住吉鳥居前直達",
+        st_tengachaya_main: "天下茶屋", st_tengachaya_sub: "天下茶屋 · ★ 急行⇔普通轉乘",
+        st_tamade_main: "玉出站 (步行11分)", st_tamade_sub: "玉出 · 5號口近 / 3號口🛗電梯",
+        st_higashikohama_main: "東粉濱 (步行7分)", st_higashikohama_sub: "東粉浜 · 阪堺電車",
+        st_sumiyoshi_main: "住吉大社站 (步行5分)", st_sumiyoshi_sub: "住吉大社 · 僅停普通 · 🛗電梯",
+        st_toriimae_main: "住吉鳥居前 (步行5分)", st_toriimae_sub: "住吉鳥居前 · 直達天王寺"
+      },
       zh: {
         svgHouseBadge: "📍 您入住的民宿",
         svgHouseTitle: "Vollmond Suminoe 101",
@@ -2486,6 +2665,7 @@
         jp: "住吉大社駅",
         ja: { name: "住吉大社駅（最寄りメイン駅）", time: "🚶 徒歩 5分", desc: "当施設から最も近い南海本線の駅。難波へ直通10分、天下茶屋乗換で関空へ約45分。※普通列車のみ停車・エレベーター完備。" },
         en: { name: "Sumiyoshitaisha Station (Main Nearest)", time: "🚶 5 min walk", desc: "Your closest Nankai Main Line station: direct 10 min to Namba, ~45 min to KIX via Tengachaya. *Local trains only; elevators available." },
+        "zh-tw": { name: "住吉大社站（最近主車站）", time: "🚶 步行 5 分鐘", desc: "距離民宿最近的南海本線車站：直達難波 10 分鐘，經天下茶屋轉乘約 45 分鐘抵關西機場。※僅停靠普通列車，配備電梯。" },
         zh: { name: "住吉大社站（最近主车站）", time: "🚶 步行 5分钟", desc: "距离民宿最近的南海本线车站：直达难波10分钟，经天下茶屋换乘约45分钟达关西机场。※仅停靠普通列车，配有电梯。" },
         ko: { name: "스미요시타이샤역 (가장 가까운 메인 역)", time: "🚶 도보 5분", desc: "숙소에서 가장 가까운 난카이 본선 역입니다. 난바 직통 10분, 덴가차야 환승으로 간사이공항 약 45분. ※보통 열차만 정차·엘리베이터 완비." }
       },
@@ -2494,6 +2674,7 @@
         jp: "住吉鳥居前駅",
         ja: { name: "住吉鳥居前駅（阪堺電車）", time: "🚶 徒歩 5分", desc: "住吉大社の目の前にある路面電車の駅。天王寺駅前 (HN01) へ直通約18分で行けます。" },
         en: { name: "Sumiyoshitoriimae (Hankai Tram)", time: "🚶 5 min walk", desc: "Retro streetcar stop right in front of Sumiyoshi Taisha Shrine. Direct ~18 min ride to Tennoji-ekimae (HN01)." },
+        "zh-tw": { name: "住吉鳥居前站（阪堺電車）", time: "🚶 步行 5 分鐘", desc: "位於住吉大社正前方的復古路面電車站，可乘車直達天王寺站前 (HN01)，約 18 分鐘。" },
         zh: { name: "住吉鸟居前站（阪堺电车）", time: "🚶 步行 5分钟", desc: "位于住吉大社正前方的复古路面电车站，可乘车直达天王寺站前 (HN01)，约18分钟。" },
         ko: { name: "스미요시토리이마에역 (한카이 전차)", time: "🚶 도보 5분", desc: "스미요시 타이샤 바로 앞 노면전차 정류장입니다. 텐노지역 앞(HN01)까지 환승 없이 직통 약 18분 소요됩니다." }
       },
@@ -2502,6 +2683,7 @@
         jp: "東粉浜駅",
         ja: { name: "東粉浜駅（阪堺電車）", time: "🚶 徒歩 7分", desc: "粉浜商店街の東側にある路面電車の駅。通天閣・新世界（恵美須町 HN51）方面へ直通できます。" },
         en: { name: "Higashi-Kohama (Hankai Tram)", time: "🚶 7 min walk", desc: "Streetcar stop on the east side of Kohama Arcade. Direct tram to Ebisucho (HN51) for Tsutenkaku & Shinsekai." },
+        "zh-tw": { name: "東粉濱站（阪堺電車）", time: "🚶 步行 7 分鐘", desc: "位於粉濱商店街東側的路面電車站，可直達通天閣・新世界（惠美須町 HN51）。" },
         zh: { name: "东粉滨站（阪堺电车）", time: "🚶 步行 7分钟", desc: "位于粉滨商店街东侧的路面电车站，可直达通天阁·新世界（惠美须町 HN51）。" },
         ko: { name: "히가시코하마역 (한카이 전차)", time: "🚶 도보 7분", desc: "코하마 상점가 동쪽의 노면전차 역입니다. 쓰텐카쿠·신세카이(에비스초 HN51) 방면으로 직통 이동합니다." }
       },
@@ -2510,6 +2692,7 @@
         jp: "玉出駅",
         ja: { name: "玉出駅（Osaka Metro 四つ橋線）", time: "🚶 徒歩 11分", desc: "梅田（西梅田 Y11）へ直通22分！5番出口が最寄り、エレベーター利用時は3番出口をご利用ください。" },
         en: { name: "Tamade Station (Yotsubashi Subway)", time: "🚶 11 min walk", desc: "Direct 22 min to Nishi-Umeda (Y11) & Osaka Station! Exit 5 is closest; use Exit 3 for the elevator." },
+        "zh-tw": { name: "玉出站（大阪地鐵 四橋線）", time: "🚶 步行 11 分鐘", desc: "直達西梅田 (Y11) 僅 22 分鐘！5 號出口最近，攜帶大型行李請使用配備電梯的 3 號出口。" },
         zh: { name: "玉出站（大阪地铁 四桥线）", time: "🚶 步行 11分钟", desc: "直达西梅田 (Y11) 仅22分钟！5号出口最近，携带大行李请使用配备电梯的3号出口。" },
         ko: { name: "다마데역 (오사카 메트로 요쓰바시선)", time: "🚶 도보 11분", desc: "니시우메다(Y11) 직통 22분! 5번 출구가 가장 가깝고, 엘리베이터 이용 시 3번 출구를 이용해 주세요." }
       },
@@ -2518,6 +2701,7 @@
         jp: "フォルモント住之江 101",
         ja: { name: "フォルモント住之江 101（当施設）", time: "📍 出発地点", desc: "南海本線（徒歩5分）・阪堺電車（徒歩5〜7分）・四つ橋線（徒歩11分）の3路線が使える好立地です。" },
         en: { name: "Vollmond Suminoe 101 (Your Stay)", time: "📍 Starting Point", desc: "Ideally located within walking distance of 3 lines: Nankai (5m), Hankai Tram (5–7m), and Yotsubashi Subway (11m)." },
+        "zh-tw": { name: "Vollmond Suminoe 101（您入住的民宿）", time: "📍 出發地", desc: "步行即可利用南海本線（5 分）、阪堺電車（5〜7 分）、地鐵四橋線（11 分）三條交通幹線。" },
         zh: { name: "Vollmond Suminoe 101（您入住的民宿）", time: "📍 出发地", desc: "步行即可利用南海本线（5分）、阪堺电车（5〜7分）、地铁四桥线（11分）三条交通干线。" },
         ko: { name: "Vollmond Suminoe 101 (숙소 위치)", time: "📍 출발지", desc: "난카이 본선(도보 5분), 한카이 전차(5~7분), 요쓰바시선(11분) 3개 노선을 모두 이용 가능한 최적의 위치입니다." }
       },
@@ -2526,6 +2710,7 @@
         jp: "天下茶屋駅",
         ja: { name: "天下茶屋駅（空港急行 乗換ハブ）", time: "🚃 住吉大社から 2駅", desc: "関空 (KIX) 往復時の最重要乗換駅！住吉大社から普通列車で2駅、ホーム移動で空港急行・特急ラピートに乗換えます。" },
         en: { name: "Tengachaya (KIX Express Transfer Hub)", time: "🚃 2 stops from NK08", desc: "Key transfer hub for Kansai Airport (KIX): ride Local 2 stops from Sumiyoshitaisha (NK08), then switch to Airport Express or Rapi:t." },
+        "zh-tw": { name: "天下茶屋站（機場急行核心轉乘站）", time: "🚃 距住吉大社 2 站", desc: "往返關西機場的關鍵轉乘站！從住吉大社搭普通列車 2 站即達，站內轉乘機場急行或 Rapi:t 特急。" },
         zh: { name: "天下茶屋站（机场急行核心换乘站）", time: "🚃 距住吉大社 2站", desc: "往返关西机场的关键换乘站！从住吉大社乘普通列车2站即达，站内换乘机场急行或Rapi:t特急。" },
         ko: { name: "덴가차야역 (공항급행 핵심 환승역)", time: "🚃 스미요시타이샤에서 2정거장", desc: "간사이공항(KIX) 왕복 시 필수 환승역! 스미요시타이샤에서 보통 열차로 2정거장 이동 후 공항급행·라피트로 갈아타세요." }
       },
@@ -2534,6 +2719,7 @@
         jp: "なんば駅 (難波)",
         ja: { name: "なんば・難波（道頓堀・黒門市場）", time: "⚡ 直通 10分", desc: "住吉大社 (NK08) から南海普通で直通10分。道頓堀・黒門市場のほか、奈良（近鉄）・神戸（阪神）への乗換拠点です。" },
         en: { name: "Namba (Dotonbori & Kuromon Market)", time: "⚡ Direct 10 min", desc: "Direct 10 min from Sumiyoshitaisha (NK08) on Nankai Line. Gateway to Dotonbori, Kuromon Market, and Kintetsu/Hanshin trains to Nara & Kobe." },
+        "zh-tw": { name: "難波（道頓堀・黑門市場）", time: "⚡ 直達 10 分鐘", desc: "從住吉大社 (NK08) 搭南海本線直達 10 分鐘。步行即達道頓堀與黑門市場，也是轉乘近鐵往奈良、阪神往神戶的樞紐。" },
         zh: { name: "难波（道顿堀·黑门市场）", time: "⚡ 直达 10分钟", desc: "从住吉大社 (NK08) 乘南海本线直达10分钟。步行即达道顿堀与黑门市场，也是换乘近铁往奈良、阪神往神户的枢纽。" },
         ko: { name: "난바 (도톤보리·구로몬 시장)", time: "⚡ 직통 10분", desc: "스미요시타이샤(NK08)에서 난카이선 직통 10분! 도톤보리·구로몬 시장은 물론 나라(긴테쓰)·고베(한신) 환승 거점입니다." }
       },
@@ -2542,6 +2728,7 @@
         jp: "新今宮駅",
         ja: { name: "新今宮駅（USJ・JR環状線乗換）", time: "🚃 南海 直通 6分", desc: "南海からJR大阪環状線へ最短で乗換えられる駅。USJへ向かう際はここから西九条方面へ乗換えるとスムーズです。" },
         en: { name: "Shin-Imamiya (JR Transfer for USJ)", time: "🚃 Direct 6 min", desc: "Quickest transfer between Nankai and JR Osaka Loop Line—best route to reach Nishikujo & Universal Studios Japan (USJ)." },
+        "zh-tw": { name: "新今宮站（JR 轉乘往 USJ）", time: "🚃 南海直達 6 分鐘", desc: "南海與 JR 大阪環狀線的最短轉乘點，前往日本環球影城 (USJ) 由此轉乘 JR 至西九條最快捷。" },
         zh: { name: "新今宫站（JR换乘往USJ）", time: "🚃 南海直达 6分钟", desc: "南海与JR大阪环状线的最短换乘点，前往环球影城 (USJ) 由此换乘JR至西九条最快捷。" },
         ko: { name: "신이마미야역 (USJ행 JR 환승)", time: "🚃 난카이 직통 6분", desc: "난카이선에서 JR 오사카 순환선으로 가장 빠르게 갈아타는 역입니다. USJ 이동 시 추천 환승 경로입니다." }
       },
@@ -2550,6 +2737,7 @@
         jp: "動物園前駅",
         ja: { name: "動物園前駅（新世界・天王寺動物園）", time: "🚃 約 12分", desc: "新今宮駅のすぐ隣。ジャンジャン横丁・通天閣・新世界エリアの南口アクセスに便利です。" },
         en: { name: "Dobutsuen-mae (Shinsekai South)", time: "🚃 ~12 min", desc: "Right next to Shin-Imamiya Station; convenient southern entrance to Shinsekai, Tsutenkaku & Tennoji Zoo." },
+        "zh-tw": { name: "動物園前站（新世界南口）", time: "🚃 約 12 分鐘", desc: "緊鄰新今宮站，步行即可進入新世界美食街、通天閣與天王寺動物園。" },
         zh: { name: "动物园前站（新世界南口）", time: "🚃 约 12分钟", desc: "紧邻新今宫站，步行即可进入新世界美食街、通天阁与天王寺动物园。" },
         ko: { name: "도부쓰엔마에역 (신세카이 남쪽)", time: "🚃 약 12분", desc: "신이마미야역 바로 옆에 위치하며 신세카이, 쓰텐카쿠, 텐노지 동물원 방문에 편리합니다." }
       },
@@ -2558,6 +2746,7 @@
         jp: "恵美須町駅",
         ja: { name: "恵美須町駅（通天閣・新世界）", time: "🚋 阪堺 直通 18分", desc: "東粉浜 (HN61) または住吉鳥居前から阪堺電車で直通。通天閣のすぐ目の前に到着します！" },
         en: { name: "Ebisucho (Tsutenkaku Tower)", time: "🚋 Direct Tram 18 min", desc: "Direct Hankai Tramway ride right to the foot of Tsutenkaku Tower and Shinsekai." },
+        "zh-tw": { name: "惠美須町站（通天閣）", time: "🚋 電車直達 18 分鐘", desc: "從東粉濱 (HN61) 搭阪堺電車直達，下車即見通天閣與復古新世界街區。" },
         zh: { name: "惠美须町站（通天阁）", time: "🚋 电车直达 18分钟", desc: "从东粉滨 (HN61) 乘阪堺电车直达，下车即见通天阁与复古新世界街区。" },
         ko: { name: "에비스초역 (쓰텐카쿠)", time: "🚋 전차 직통 18분", desc: "히가시코하마(HN61)에서 한카이 전차로 직통 이동! 쓰텐카쿠 바로 앞에 도착합니다." }
       },
@@ -2566,6 +2755,7 @@
         jp: "天王寺 / 天王寺駅前",
         ja: { name: "天王寺・天王寺駅前（あべのハルカス）", time: "🚋 住吉鳥居前から直通 18分", desc: "住吉鳥居前 (HN12) から阪堺電車で直通！あべのハルカス・キューズモール・JR大和路線（奈良方面）も利用できます。" },
         en: { name: "Tennoji / Tennoji-ekimae (Abeno Harukas)", time: "🚋 Direct 18 min from HN12", desc: "Direct tram from Sumiyoshitoriimae (HN12) to Abeno Harukas skyscraper, malls, and JR lines to Nara." },
+        "zh-tw": { name: "天王寺 / 天王寺站前（阿倍野展望台）", time: "🚋 住吉鳥居前直達 18 分鐘", desc: "從住吉鳥居前 (HN12) 搭電車直達阿倍野 HARUKAS 展望台、Q's Mall 購物中心及 JR 奈良方向。" },
         zh: { name: "天王寺 / 天王寺站前（阿倍野展望台）", time: "🚋 住吉鸟居前直达 18分钟", desc: "从住吉鸟居前 (HN12) 乘电车直达阿倍野展望台、Q's Mall购物中心及JR奈良方向。" },
         ko: { name: "텐노지 / 텐노지역 앞 (아베노 하루카스)", time: "🚋 HN12 직통 18분", desc: "스미요시토리이마에(HN12)에서 전차 직통! 아베노 하루카스 전망대·쇼핑몰 및 JR 나라 방면으로 이동 가능합니다." }
       },
@@ -2574,6 +2764,7 @@
         jp: "大国町駅",
         ja: { name: "大国町駅（四つ橋線⇔御堂筋線 対面乗換）", time: "🔵 玉出から 3駅", desc: "同じホームの反対側で御堂筋線（心斎橋・梅田・新大阪・天王寺方面）に楽々乗換えできる便利な駅です。" },
         en: { name: "Daikokucho (Cross-Platform Transfer)", time: "🔵 3 stops from Tamade", desc: "Walk straight across the same platform to transfer between Yotsubashi Line and Midosuji Line (Shinsaibashi / Shin-Osaka)." },
+        "zh-tw": { name: "大國町站（同月台輕鬆轉乘御堂筋線）", time: "🔵 距玉出 3 站", desc: "四橋線與御堂筋線同月台對面轉乘，免上下樓梯即可輕鬆轉乘前往心齋橋或新大阪。" },
         zh: { name: "大国町站（同站台轻松换乘御堂筋线）", time: "🔵 距玉出 3站", desc: "四桥线与御堂筋线同站台对面换乘，无需上下楼梯即可换乘前往心斋桥或新大阪。" },
         ko: { name: "다이코쿠초역 (미도스지선 평면 환승)", time: "🔵 다마데에서 3정거장", desc: "같은 승강장 반대편에서 바로 미도스지선(신사이바시·신오사카 방면)으로 편리하게 갈아탈 수 있습니다." }
       },
@@ -2582,6 +2773,7 @@
         jp: "四ツ橋駅",
         ja: { name: "四ツ橋駅（アメ村・堀江・心斎橋直結）", time: "🔵 玉出から直通 14分", desc: "おしゃれな堀江・アメリカ村の目の前。地下通路で心斎橋駅 (M19) ともつながっています。" },
         en: { name: "Yotsubashi (Amerikamura & Shinsaibashi)", time: "🔵 Direct 14 min", desc: "Right by trendy Horie cafes & Amerikamura, connected underground to Shinsaibashi Station (M19)." },
+        "zh-tw": { name: "四橋站（美國村・堀江・連通心齋橋）", time: "🔵 玉出直達 14 分鐘", desc: "緊鄰潮流街區美國村與堀江咖啡街，地下通道直通心齋橋站 (M19)。" },
         zh: { name: "四桥站（美国村·堀江·连通心斋桥）", time: "🔵 玉出直达 14分钟", desc: "紧邻潮流街区美国村与堀江咖啡街，地下通道直通心斋桥站 (M19)。" },
         ko: { name: "요쓰바시역 (아메리카무라·신사이바시 연결)", time: "🔵 다마데 직통 14분", desc: "트렌디한 호리에·아메리카무라 바로 앞이며 지하 통로로 신사이바시역(M19)과 연결됩니다." }
       },
@@ -2590,6 +2782,7 @@
         jp: "心斎橋駅",
         ja: { name: "心斎橋駅（心斎橋筋商店街・大丸）", time: "🚃 約 16分", desc: "玉出から四つ橋線で四ツ橋駅下車（徒歩連絡）または大国町で御堂筋線乗換でアクセスできます。" },
         en: { name: "Shinsaibashi (Shopping Arcade)", time: "🚃 ~16 min", desc: "Take Yotsubashi Line to Yotsubashi (short walk underground) or transfer at Daikokucho to Midosuji Line." },
+        "zh-tw": { name: "心齋橋站（心齋橋筋商店街）", time: "🚃 約 16 分鐘", desc: "搭四橋線至四橋站地下步行直達，或於大國町同月台轉乘御堂筋線 1 站即達。" },
         zh: { name: "心斋桥站（心斋桥筋商店街）", time: "🚃 约 16分钟", desc: "乘四桥线至四桥站地下步行直达，或在大国町同站台换乘御堂筋线1站即达。" },
         ko: { name: "신사이바시역 (쇼핑 아케이드)", time: "🚃 약 16분", desc: "요쓰바시선 요쓰바시역 하차(지하 연결) 또는 다이코쿠초역에서 미도스지선으로 환승해 도착합니다." }
       },
@@ -2598,6 +2791,7 @@
         jp: "本町駅",
         ja: { name: "本町駅（中央線乗換：海遊館・大阪城）", time: "🔵 玉出から直通 16分", desc: "四つ橋線から中央線へ乗換える拠点！西向きで海遊館（大阪港 C11）、東向きで大阪城公園（谷町四丁目/森ノ宮）へ。" },
         en: { name: "Hommachi (Chuo Line Transfer Hub)", time: "🔵 Direct 16 min", desc: "Transfer to Green Chuo Line here: go west to Kaiyukan Aquarium (C11) or east to Osaka Castle Park (C18/C19)." },
+        "zh-tw": { name: "本町站（轉乘中央線往海遊館/大阪城）", time: "🔵 玉出直達 16 分鐘", desc: "四橋線轉乘中央線的樞紐：向西前往海遊館（大阪港 C11），向東前往大阪城公園。" },
         zh: { name: "本町站（换乘中央线往海游馆/大阪城）", time: "🔵 玉出直达 16分钟", desc: "四桥线换乘中央线的枢纽：向西前往海游馆（大阪港 C11），向东前往大阪城公园。" },
         ko: { name: "혼마치역 (주오선 환승: 가이유칸·오사카성)", time: "🔵 다마데 직통 16분", desc: "초록색 주오선 환승 거점! 서쪽으로 가이유칸(오사카코 C11), 동쪽으로 오사카성 공원(C18/C19)으로 이동합니다." }
       },
@@ -2606,6 +2800,7 @@
         jp: "弁天町駅",
         ja: { name: "弁天町駅（中央線・JR環状線）", time: "🚃 約 25分", desc: "本町から中央線西向きで3駅。空庭温泉やJR大阪環状線への乗換駅です。" },
         en: { name: "Bentencho (Chuo Line / JR Loop)", time: "🚃 ~25 min", desc: "3 stops west of Hommachi on Chuo Line. Home to Solaniwa Onsen and JR Loop Line connection." },
+        "zh-tw": { name: "弁天町站（中央線/JR 環狀線）", time: "🚃 約 25 分鐘", desc: "從本町搭中央線向西 3 站，可前往空庭溫泉或轉乘 JR 大阪環狀線。" },
         zh: { name: "弁天町站（中央线/JR环状线）", time: "🚃 约 25分钟", desc: "从本町乘中央线向西3站，可前往空庭温泉或换乘JR大阪环状线。" },
         ko: { name: "벤텐초역 (주오선·JR 순환선)", time: "🚃 약 25분", desc: "혼마치에서 주오선 서쪽 3정거장. 소라니와 온천 및 JR 오사카 순환선 환승역입니다." }
       },
@@ -2614,6 +2809,7 @@
         jp: "西九条駅",
         ja: { name: "西九条駅（USJゆめ咲線 乗換駅）", time: "🚃 約 25分", desc: "USJ（ユニバーサルシティ駅）へ行くJRゆめ咲線の分岐駅。新今宮からJR環状線で直通アクセスできます。" },
         en: { name: "Nishikujo (USJ Yumesaki Line Junction)", time: "🚃 ~25 min", desc: "Transfer junction for JR Yumesaki Line to Universal City (USJ). Easily reached from Shin-Imamiya via JR Loop Line." },
+        "zh-tw": { name: "西九條站（USJ 夢咲線轉乘）", time: "🚃 約 25 分鐘", desc: "轉乘 JR 夢咲線前往日本環球影城 (USJ) 的中轉站，從新今宮搭 JR 環狀線即可直達。" },
         zh: { name: "西九条站（USJ梦咲线换乘）", time: "🚃 约 25分钟", desc: "换乘JR梦咲线前往环球影城 (USJ) 的中转站，从新今宫乘JR环状线即可直达。" },
         ko: { name: "니시쿠조역 (USJ 유메사키선 환승)", time: "🚃 약 25분", desc: "USJ(유니버설시티역)로 가는 JR 유메사키선 환승역입니다. 신이마미야에서 JR 순환선으로 이동하세요." }
       },
@@ -2622,6 +2818,7 @@
         jp: "淀屋橋駅",
         ja: { name: "淀屋橋駅（京阪電車・京都祇園/伏見稲荷）", time: "🚃 約 20分", desc: "伏見稲荷・祇園四条・清水寺方面へ直通する京阪電車の始発駅。座って京都へ行きたい方におすすめです。" },
         en: { name: "Yodoyabashi (Keihan Line to Kyoto)", time: "🚃 ~20 min", desc: "Starting terminal for Keihan Railway directly serving Fushimi Inari, Gion-Shijo & Kiyomizu-dera in Kyoto." },
+        "zh-tw": { name: "淀屋橋站（京阪電車往京都祇園/伏見稻荷）", time: "🚃 約 20 分鐘", desc: "直達伏見稻荷、祇園四條的京阪電車起站，非常適合想舒適入座前往京都的旅客。" },
         zh: { name: "淀屋桥站（京阪电车往京都祇园/伏见稻荷）", time: "🚃 约 20分钟", desc: "直达伏见稻荷、祇园四条的京阪电车始发站，方便舒适坐车前往京都。" },
         ko: { name: "요도야바시역 (게이한 전철 교토 방면)", time: "🚃 약 20분", desc: "후시미 이나리·기온시조 방면으로 직통하는 게이한 전철 시발역으로 앉아서 편하게 교토로 갈 수 있습니다." }
       },
@@ -2630,6 +2827,7 @@
         jp: "西梅田駅",
         ja: { name: "西梅田駅（大阪駅・梅田エリア直結）", time: "⚡ 玉出から直通 22分", desc: "四つ橋線の終点・玉出から乗換なし22分！地下街でJR大阪駅・阪急・阪神梅田駅へ直結しています。" },
         en: { name: "Nishi-Umeda (Direct to Osaka Sta.)", time: "⚡ Direct 22 min", desc: "Final stop on Yotsubashi Line—22 min direct from Tamade (Y19), linked underground to JR Osaka & Umeda hubs." },
+        "zh-tw": { name: "西梅田站（直通大阪站/梅田商圈）", time: "⚡ 玉出直達 22 分鐘", desc: "四橋線終點站，從玉出站免轉乘直達 22 分鐘，地下街直連 JR 大阪站與梅田各大百貨。" },
         zh: { name: "西梅田站（直通大阪站/梅田商圈）", time: "⚡ 玉出直达 22分钟", desc: "四桥线终点站，从玉出站无需换乘直达22分钟，地下街直连JR大阪站与梅田各大百货。" },
         ko: { name: "니시우메다역 (오사카역·우메다 직결)", time: "⚡ 다마데 직통 22분", desc: "요쓰바시선 종점으로 다마데역에서 환승 없이 22분 직통! 지하 통로로 JR 오사카역과 바로 연결됩니다." }
       },
@@ -2638,6 +2836,7 @@
         jp: "梅田・大阪駅",
         ja: { name: "梅田・JR大阪駅（京都・神戸・伊丹拠点）", time: "⚡ 西梅田まで直通 22分", desc: "西梅田 (Y11) から徒歩すぐ。JR新快速で京都へ29分、また伊丹空港リムジンバスもここから発着します。" },
         en: { name: "Umeda / JR Osaka Station", time: "⚡ 22 min via Nishi-Umeda", desc: "Steps from Nishi-Umeda (Y11). Take JR Special Rapid to Kyoto (29 min) or Airport Bus to Itami (ITM)." },
+        "zh-tw": { name: "梅田・JR 大阪站（京都/伊丹樞紐）", time: "⚡ 經西梅田直達 22 分鐘", desc: "距西梅田 (Y11) 步行即達。搭 JR 新快速約 29 分鐘抵京都站，也可在此搭乘伊丹機場利木津巴士。" },
         zh: { name: "梅田·JR大阪站（京都/伊丹枢纽）", time: "⚡ 经西梅田直达 22分钟", desc: "距西梅田 (Y11) 步行即达。乘JR新快速约29分钟到京都站，也可在此搭乘伊丹机场大巴。" },
         ko: { name: "우메다·JR 오사카역", time: "⚡ 니시우메다 직통 22분", desc: "니시우메다(Y11)에서 도보 바로 연결. JR 신쾌속으로 교토까지 29분, 이타미공항 리무진 버스도 운행합니다." }
       },
@@ -2646,6 +2845,7 @@
         jp: "新大阪駅",
         ja: { name: "新大阪駅（東海道・山陽新幹線）", time: "🚃 約 32分", desc: "東京・名古屋・広島・博多方面の新幹線発着駅。玉出→大国町（対面乗換）→御堂筋線で新大阪へ1本で行けます。" },
         en: { name: "Shin-Osaka (Shinkansen Bullet Train)", time: "🚃 ~32 min", desc: "Shinkansen hub to Tokyo, Nagoya, Hiroshima & Fukuoka. Take Yotsubashi from Tamade → cross-platform transfer at Daikokucho to Midosuji Line." },
+        "zh-tw": { name: "新大阪站（新幹線樞紐）", time: "🚃 約 32 分鐘", desc: "前往東京、名古屋、廣島、博多的新幹線車站。從玉出搭四橋線於大國町同月台轉乘御堂筋線即可直達。" },
         zh: { name: "新大阪站（新干线枢纽）", time: "🚃 约 32分钟", desc: "前往东京、名古屋、广岛、福冈的新干线车站。从玉出乘四桥线在大国町同站台换乘御堂筋线即可直达。" },
         ko: { name: "신오사카역 (신칸센 환승역)", time: "🚃 약 32분", desc: "도쿄·나고야·히로시마 방면 신칸센 출발역. 다마데→다이코쿠초(평면 환승)→미도스지선으로 간편하게 이동합니다." }
       },
@@ -2654,6 +2854,7 @@
         jp: "関西国際空港",
         ja: { name: "関西国際空港 (KIX)", time: "✈️ 約 45分", desc: "住吉大社駅 (NK08) から普通列車で2駅の天下茶屋 (NK05) へ→空港急行に乗換えて直行！" },
         en: { name: "Kansai Int'l Airport (KIX)", time: "✈️ ~45 min", desc: "Local train 2 stops from Sumiyoshitaisha (NK08) to Tengachaya (NK05), then Airport Express direct to KIX." },
+        "zh-tw": { name: "關西國際機場 (KIX)", time: "✈️ 約 45 分鐘", desc: "從住吉大社 (NK08) 搭普通列車 2 站到天下茶屋 (NK05)，轉乘機場急行直達關西機場。" },
         zh: { name: "关西国际机场 (KIX)", time: "✈️ 约 45分钟", desc: "从住吉大社 (NK08) 乘普通列车2站到天下茶屋 (NK05)，换乘机场急行直达关西机场。" },
         ko: { name: "간사이 국제공항 (KIX)", time: "✈️ 약 45분", desc: "스미요시타이샤(NK08)에서 보통 열차로 2정거장(덴가차야 NK05) 이동 후 공항급행 환승!" }
       },
@@ -2662,6 +2863,7 @@
         jp: "大阪国際空港 (伊丹)",
         ja: { name: "大阪国際空港 / 伊丹空港 (ITM)", time: "🛫 約 55分", desc: "住吉大社から難波へ直通10分→難波（OCAT/駅前）からリムジンバス約30分が荷物が多くても快適です。" },
         en: { name: "Osaka Itami Airport (ITM)", time: "🛫 ~55 min", desc: "Direct 10 min to Namba via Nankai, then ~30 min airport limousine bus straight to the terminal." },
+        "zh-tw": { name: "大阪伊丹機場 (ITM)", time: "🛫 約 55 分鐘", desc: "搭南海 10 分鐘直達難波後，轉乘機場利木津巴士約 30 分鐘直達航廈，攜帶大行李非常輕鬆。" },
         zh: { name: "大阪伊丹机场 (ITM)", time: "🛫 约 55分钟", desc: "乘南海10分钟直达难波后，转乘机场大巴约30分钟直达航站楼，携带大行李非常轻松。" },
         ko: { name: "오사카 이타미 공항 (ITM)", time: "🛫 약 55분", desc: "난카이선으로 난바까지 직통 10분 이동 후 공항 리무진 버스(약 30분)를 타면 가장 편합니다." }
       },
@@ -2670,6 +2872,7 @@
         jp: "ユニバーサルシティ",
         ja: { name: "USJ（ユニバーサル・スタジオ・ジャパン）", time: "🎢 約 40分", desc: "住吉大社 (NK08) → 新今宮でJR環状線乗換 → 西九条でJRゆめ咲線 → ユニバーサルシティ駅。" },
         en: { name: "Universal Studios Japan (USJ)", time: "🎢 ~40 min", desc: "Sumiyoshitaisha (NK08) → transfer to JR Loop Line at Shin-Imamiya → Nishikujo → Universal City." },
+        "zh-tw": { name: "日本環球影城 (USJ)", time: "🎢 約 40 分鐘", desc: "住吉大社 (NK08) → 新今宮轉乘 JR 環狀線 → 西九條轉乘 JR 夢咲線 → 環球城站。" },
         zh: { name: "日本环球影城 (USJ)", time: "🎢 约 40分钟", desc: "住吉大社 (NK08) → 新今宫换乘JR环状线 → 西九条换乘JR梦咲线 → 环球城站。" },
         ko: { name: "유니버설 스튜디오 재팬 (USJ)", time: "🎢 약 40분", desc: "스미요시타이샤(NK08) → 신이마미야에서 JR 환승 → 니시쿠조 → 유니버설시티역." }
       },
@@ -2678,6 +2881,7 @@
         jp: "海遊館・大阪港",
         ja: { name: "海遊館（大阪港駅 C11）", time: "🦈 約 30分", desc: "玉出 (Y19) から四つ橋線 → 本町 (Y13) で中央線に乗換 → 大阪港駅 (C11) 下車徒歩5分。" },
         en: { name: "Osaka Aquarium Kaiyukan (C11)", time: "🦈 ~30 min", desc: "Tamade (Y19) on Yotsubashi Line → transfer to Chuo Line at Hommachi (Y13) → Osakako (C11), 5 min walk." },
+        "zh-tw": { name: "海遊館（大阪港站 C11）", time: "🦈 約 30 分鐘", desc: "從玉出 (Y19) 搭四橋線 → 於本町 (Y13) 轉乘中央線 → 大阪港站 (C11) 步行 5 分鐘。" },
         zh: { name: "海游馆（大阪港站 C11）", time: "🦈 约 30分钟", desc: "从玉出 (Y19) 乘四桥线 → 在本町 (Y13) 换乘中央线 → 大阪港站 (C11) 步行5分钟。" },
         ko: { name: "가이유칸 수족관 (오사카코 C11)", time: "🦈 약 30분", desc: "다마데(Y19) 요쓰바시선 → 혼마치(Y13)에서 주오선 환승 → 오사카코역(C11) 도보 5분." }
       },
@@ -2686,6 +2890,7 @@
         jp: "大阪城公園",
         ja: { name: "大阪城公園", time: "🏯 約 35分", desc: "玉出 (Y19) → 本町 (Y13) で中央線東向きに乗換 → 谷町四丁目 (C18) または森ノ宮 (C19) 下車。" },
         en: { name: "Osaka Castle Park", time: "🏯 ~35 min", desc: "Tamade (Y19) → transfer to eastbound Chuo Line at Hommachi (Y13) → Tanimachi 4-chome (C18) or Morinomiya (C19)." },
+        "zh-tw": { name: "大阪城公園", time: "🏯 約 35 分鐘", desc: "玉出 (Y19) → 於本町 (Y13) 轉乘中央線向東 → 谷町四丁目 (C18) 或森之宮 (C19) 下車。" },
         zh: { name: "大阪城公园", time: "🏯 约 35分钟", desc: "玉出 (Y19) → 在本町 (Y13) 换乘中央线向东 → 谷町四丁目 (C18) 或森之宫 (C19) 下车。" },
         ko: { name: "오사카성 공원", time: "🏯 약 35분", desc: "다마데(Y19) → 혼마치(Y13)에서 주오선 동쪽 방면 환승 → 다니마치욘초메(C18) 또는 모리노미야(C19)." }
       },
@@ -2694,6 +2899,7 @@
         jp: "神戸・三宮",
         ja: { name: "神戸・三宮・ハーバーランド", time: "⚓ 約 50分", desc: "住吉大社 (NK08) → 難波で阪神なんば線快速急行に乗換えて神戸三宮へ直通！" },
         en: { name: "Kobe, Sannomiya & Harborland", time: "⚓ ~50 min", desc: "Sumiyoshitaisha (NK08) → transfer at Namba to Hanshin Namba Line Rapid Express directly to Kobe-Sannomiya." },
+        "zh-tw": { name: "神戶・三宮・神戶港", time: "⚓ 約 50 分鐘", desc: "住吉大社 (NK08) → 於難波轉乘阪神難波線快速急行直達神戶三宮。" },
         zh: { name: "神户·三宫·神户港", time: "⚓ 约 50分钟", desc: "住吉大社 (NK08) → 在难波换乘阪神难波线快速急行直达神户三宫。" },
         ko: { name: "고베·산노미야·하버랜드", time: "⚓ 약 50분", desc: "스미요시타이샤(NK08) → 난바에서 한신 난바선 쾌속급행 환승으로 고베 산노미야 직통!" }
       },
@@ -2702,6 +2908,7 @@
         jp: "奈良公園・東大寺",
         ja: { name: "奈良公園・東大寺", time: "🦌 約 55分", desc: "住吉大社 (NK08) → 難波で近鉄奈良線快速急行に乗換 → 近鉄奈良駅（奈良公園目の前）。" },
         en: { name: "Nara Park & Todai-ji", time: "🦌 ~55 min", desc: "Sumiyoshitaisha (NK08) → transfer at Namba to Kintetsu Nara Line Rapid Express → Kintetsu-Nara (right at the park)." },
+        "zh-tw": { name: "奈良公園・東大寺", time: "🦌 約 55 分鐘", desc: "住吉大社 (NK08) → 於難波轉乘近鐵奈良線快速急行 → 近鐵奈良站（出站即奈良公園）。" },
         zh: { name: "奈良公园·东大寺", time: "🦌 约 55分钟", desc: "住吉大社 (NK08) → 在难波换乘近铁奈良线快速急行 → 近铁奈良站（出站即奈良公园）。" },
         ko: { name: "나라 공원·도다이지", time: "🦌 약 55분", desc: "스미요시타이샤(NK08) → 난바에서 긴테쓰 나라선 쾌속급행 환승 → 긴테쓰 나라역(공원 바로 앞)." }
       },
@@ -2710,6 +2917,7 @@
         jp: "京都エリア",
         ja: { name: "京都（伏見稲荷・祇園・金閣寺）", time: "⛩️ 約 60分", desc: "玉出 (Y19) → 西梅田／大阪駅からJR新快速で京都駅へ約29分。祇園・伏見稲荷なら淀屋橋から京阪電車も便利です。" },
         en: { name: "Kyoto (Fushimi Inari, Gion, Kinkaku-ji)", time: "⛩️ ~60 min", desc: "Tamade (Y19) → Nishi-Umeda / JR Osaka Sta. → JR Special Rapid to Kyoto (29m), or Keihan Line from Yodoyabashi for Gion/Fushimi Inari." },
+        "zh-tw": { name: "京都（伏見稻荷・祇園・金閣寺）", time: "⛩️ 約 60 分鐘", desc: "玉出 (Y19) → 西梅田/大阪站搭 JR 新快速約 29 分鐘抵京都站；前往伏見稻荷/祇園也可從淀屋橋搭京阪電車。" },
         zh: { name: "京都（伏见稻荷·祇园·金阁寺）", time: "⛩️ 约 60分钟", desc: "玉出 (Y19) → 西梅田/大阪站乘JR新快速约29分钟抵京都站；去伏见稻荷/祇园也可从淀屋桥乘京阪电车。" },
         ko: { name: "교토 (후시미 이나리·기온·금각사)", time: "⛩️ 약 60분", desc: "다마데(Y19) → 니시우메다/오사카역에서 JR 신쾌속으로 교토역 약 29분. 기온·후시미 이나리는 요도야바시 게이한선도 편리합니다." }
       }
@@ -2720,15 +2928,37 @@
     let activeLineFilter = 'all';
     let isZoomed = false;
 
+    function normalizeLang(raw) {
+      if (!raw) return '';
+      const v = String(raw).toLowerCase().replace('_', '-');
+      if (v === 'zh-tw' || v === 'zh-hk' || v === 'zh-mo' || v === 'zh-hant' || v === 'tw') return 'zh-tw';
+      if (v.startsWith('zh')) return 'zh';
+      if (v.startsWith('en')) return 'en';
+      if (v.startsWith('ko')) return 'ko';
+      if (v.startsWith('ja')) return 'ja';
+      return '';
+    }
+
     function initLang() {
       const params = new URLSearchParams(window.location.search);
-      const qLang = params.get('lang');
+      const qLang = normalizeLang(params.get('lang'));
       let saved = '';
-      try { saved = localStorage.getItem('vollmond_lang') || ''; } catch (e) {}
+      try { saved = normalizeLang(localStorage.getItem('vollmond_lang') || ''); } catch (e) {}
+      let parentLang = '';
+      try {
+        if (window.parent && window.parent !== window && window.parent.currentLang) {
+          parentLang = normalizeLang(window.parent.currentLang);
+        }
+      } catch (e) {}
+      const navLang = normalizeLang(navigator.language || navigator.userLanguage || 'ja');
       if (qLang && i18nRoute[qLang]) {
         setLang(qLang);
       } else if (saved && i18nRoute[saved]) {
         setLang(saved);
+      } else if (parentLang && i18nRoute[parentLang]) {
+        setLang(parentLang);
+      } else if (navLang && i18nRoute[navLang]) {
+        setLang(navLang);
       } else {
         setLang('ja');
       }

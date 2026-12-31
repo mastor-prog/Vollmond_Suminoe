@@ -7,13 +7,13 @@
   <meta name="description" content="フォルモント住之江 101 のエアコン・給湯器・洗濯乾燥機・食洗機・オーブンレンジ・炊飯器・除湿機・スマートテレビ・キッチン収納の写真付き操作マニュアル。">
   <meta name="theme-color" content="#0f141c">
   <meta property="og:title" content="家電・キッチン操作ガイド | フォルモント住之江 101">
-  <meta property="og:description" content="写真付きでわかりやすいお部屋の家電・キッチン設備の公式操作マニュアル（日・英・中・韓対応）。">
+  <meta property="og:description" content="写真付きでわかりやすいお部屋の家電・キッチン設備の公式操作マニュアル（日・英・繁・簡・韓の5言語対応）。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/ch2_room.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f141c' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='34' font-weight='800' fill='%23d4af37'%3EV%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-main: #0f141c;
@@ -50,13 +50,25 @@
     }
 
     body {
-      font-family: 'Poppins', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Poppins', 'Noto Sans JP', 'Noto Sans TC', 'Noto Sans SC', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg-main);
       color: var(--text-main);
       line-height: 1.62;
       min-height: 100vh;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="zh-tw"] body {
+      font-family: 'Poppins', 'Noto Sans TC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[lang="zh"] body {
+      font-family: 'Poppins', 'Noto Sans SC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[lang="ko"] body {
+      font-family: 'Poppins', 'Noto Sans KR', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     /* Sticky Header */
@@ -564,8 +576,12 @@
 
     @media (max-width: 640px) {
       html { scroll-padding-top: 106px; }
-      .top-bar-inner { padding: 8px 10px; }
-      .top-title { font-size: 0.84rem; }
+      .top-bar-inner { padding: 8px 10px; gap: 6px; }
+      .top-left { gap: 6px; }
+      .brand-mark { width: 26px; height: 26px; font-size: 0.82rem; }
+      .top-title { font-size: 0.8rem; }
+      .lang-selector { padding: 2px; gap: 1px; }
+      .lang-btn { padding: 4px 6px; font-size: 0.68rem; white-space: nowrap; }
       .jump-bar { padding: 5px 10px 7px; }
       .wrap { padding: 14px 10px 40px; gap: 14px; }
       .app-card { padding: 15px 13px; }
@@ -585,10 +601,11 @@
         <div class="brand-mark">V</div>
         <div class="top-title" data-i18n="topTitle">家電・キッチン操作ガイド</div>
       </div>
-      <div class="lang-selector">
+      <div class="lang-selector" role="group" aria-label="Language Selector">
         <button type="button" class="lang-btn active" data-lang="ja" onclick="setLang('ja')">JP</button>
         <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">CN</button>
+        <button type="button" class="lang-btn" data-lang="zh-tw" onclick="setLang('zh-tw')">繁</button>
+        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">簡</button>
         <button type="button" class="lang-btn" data-lang="ko" onclick="setLang('ko')">KR</button>
       </div>
     </div>
@@ -1258,6 +1275,105 @@
         kwCapLeft: "Under Stove (Pots &amp; Pans)",
         kwCapRight: "Under Sink (Right)"
       },
+      "zh-tw": {
+        btnBack: "← 返回指南",
+        btnBackFooter: "← 返回住宿指南",
+        topTitle: "家電與廚房操作指南",
+        jAc: "❄️ 冷氣・空調",
+        jHotwater: "🚿 熱水器",
+        jWasher: "👕 洗脫烘衣機",
+        jDehumidifier: "💧 除濕機",
+        jFuton: "🛏️ 烘被・烘鞋機",
+        jTv: "📺 智慧電視",
+        jDishwasher: "✨ 洗碗機",
+        jMicrowave: "🍱 微波烤箱",
+        jRicecooker: "🍚 電子鍋",
+        jKitchen: "🍳 餐具收納",
+        introBadge: "Vollmond Suminoe 101 官方手冊",
+        introTitle: "📖 圖文版 家電與廚房操作指南",
+        introDesc: "點擊上方圖示可快速跳轉至對應家電。點擊任意照片即可放大檢視。",
+        tapZoom: "🔍 放大",
+        btnClose: "✕ 關閉",
+        acTitle: "冷氣・暖氣（空調）",
+        acStep1: "冷氣請按 <span class=\"jp-key cool\">冷房（藍）</span>，暖氣請按 <span class=\"jp-key heat\">暖房（紅/橘）</span>。",
+        acStep2: "按 <span class=\"jp-key\">温度 / 室温 ∧ ∨</span> 調整溫度。",
+        acStep3: "關閉請按 <span class=\"jp-key\">停止</span>。（※使用空調時請關好窗戶，外出時請協助關閉電源）",
+        hwTitle: "熱水器（熱水與泡澡）",
+        hwModel: "廚房 / 浴室面板",
+        hwStep1: "按 <span class=\"jp-key\">運転（電源）</span> 開啟，使用 <span class=\"jp-key\">給湯 ∧ ∨</span> 調整水溫。",
+        hwStep2: "自動放洗澡水請先蓋好浴缸塞再按 <span class=\"jp-key gold\">自動</span>；重新加熱請按 <span class=\"jp-key\">おいだき</span>。",
+        hwCapKitchen: "廚房控制面板",
+        hwCapBath: "浴室控制面板",
+        hwWarn: "<strong>⚠️ 嚴禁空燒：</strong>浴缸內沒有水時，切勿按下「おいだき（再加熱）」。",
+        fireWarn: "<strong>🔥 防火安全：</strong>使用完電棒捲、離子夾等電器後，請務必立即拔除插頭。",
+        washTitle: "洗脫烘衣機 &amp; 衣物晾曬",
+        washCapWarn: "<strong>⚠️ 烘乾容量注意：</strong>洗衣最多 8kg，但<strong>烘衣上限為 4.5kg（請勿超過滾筒一半）</strong>。放太滿會導致烘不乾或衣物起皺。",
+        washCapBody: "洗衣機外觀",
+        washCapPanel: "操作面板",
+        washStep1: "放入衣物，<strong>保持機蓋打開</strong>並按下 <span class=\"jp-key\">入</span>（電源開）。",
+        washStep2: "選擇模式：<span class=\"jp-key gold\">洗乾</span>（洗＋烘） 或 <span class=\"jp-key\">洗濯</span>（僅洗衣）。",
+        washStep3: "按下 <span class=\"jp-key gold\">スタート</span>（開始）。",
+        washStep4: "面板顯示洗劑用量後加入洗衣精/柔軟精，並<strong>務必蓋緊內蓋與外蓋</strong>。",
+        washPodWarn: "<strong>⚠️ 洗衣球注意：</strong>洗衣球請<strong>直接投入洗衣槽內</strong>，切勿放入洗劑盒。洗劑請勿超過上限線（MAX），以免漏水。",
+        washCapDet: "洗衣精投入口（向外拉開）",
+        washCapSoft: "柔軟精投入口（勿超 MAX 線）",
+        washNoDryTitle: "🚫 不可烘乾的衣物",
+        washNoDryDesc: "羊毛、絲綢、皮革、蕾絲等不耐熱衣物容易縮水變形，請勿烘乾，改用室內晾衣或浴室乾燥功能。",
+        washStandTitle: "🧺 室內晾衣與浴室乾燥",
+        washStandDesc: "除浴室乾燥外，<strong>更衣室（Walk-in Closet）</strong>內還備有折疊晾衣架、夾子衣架、除濕機與循環扇，歡迎自由使用。",
+        washCapStand: "更衣室（晾衣用品一覽）",
+        dehTitle: "除濕機（室內乾衣・除濕）",
+        dehLocation: "<strong>📍 存放位置：</strong>放置在<strong>更衣室（Walk-in Closet）</strong>內（與折疊晾衣架、循環扇放在一起），歡迎自由使用。",
+        dehCapBody: "主機外觀",
+        dehCapPanel: "操作面板",
+        dehStep1: "先<strong>用手打開頂部導風板</strong>，再按 <span class=\"jp-key\">電源</span> 鍵開機。",
+        dehStep2: "烘乾衣物時按 <span class=\"jp-key\">モード（四格圖示）</span>，直到亮起「衣類乾燥」指示燈。",
+        dehStep3: "若「満水」燈號亮起並停止運轉，請拉出底部水箱倒水。",
+        ftTitle: "烘被・烘鞋機",
+        ftLocation: "<strong>📍 存放位置：</strong>放置在<strong>更衣室（Walk-in Closet）</strong>內（專用烘被墊收納於機身內）。非常適合冬夜暖被或雨天烘乾運動鞋，歡迎自由使用。",
+        ftCapDial: "機身與旋轉刻度盤",
+        ftStep1: "<strong>烘被準備：</strong>從機身取出專用烘被墊平鋪於床墊上，將軟管確實接上進風口後蓋上棉被。",
+        ftStep2: "<strong>旋轉啟動：</strong>插上電源後旋轉刻度盤：睡前暖被請轉至 <span class=\"jp-key heat\">冬・あたため（暖被）</span>，徹底除濕烘乾請轉至 <span class=\"jp-key heat\">冬・綿・羊毛・羽毛（60）</span>（※夏季可使用帶冷風收尾的藍色 <span class=\"jp-key cool\">夏・60〜120</span> 側）。",
+        ftStep3: "<strong>自動停止與收納：</strong>結束後旋鈕會自動轉回 <span class=\"jp-key\">切（關）</span> 並停止。請待烘被墊冷卻後再折疊放回機身內。",
+        ftShoeTitle: "👟 雨天烘乾運動鞋・球鞋",
+        ftShoeDesc: "不需使用烘被墊！拉出軟管前端一體式烘鞋噴嘴伸入鞋內，將旋鈕轉至 <span class=\"jp-key heat\">冬・120 くつ・小物</span>（※皮鞋或不耐熱材質請僅使用 <span class=\"jp-key cool\">送風（冷風）</span> 模式）。",
+        ftWarnTitle: "⚠️ 安全提醒",
+        ftWarnDesc: "運轉中切勿讓棉被或牆面遮擋進風口與出風口。使用完畢後請確認旋鈕已回到 <span class=\"jp-key\">切</span> 並拔除電源插頭。",
+        tvTitle: "智慧電視",
+        tvStep1: "按遙控器 <span class=\"jp-key\">電源</span> 開機，可按快捷串流鍵或 <span class=\"jp-key\">🏠 首頁</span> 選擇影音 App。",
+        tvStep2: "支援手機螢幕鏡像投影（Apple AirPlay / Cast 投放功能）。",
+        tvWarn: "<strong>⚠️ 退房前請務必登出帳號：</strong>若您登入了 Netflix、YouTube、Prime Video 等個人帳號，為保護隱私，退房前請務必登出。",
+        dwTitle: "桌上型洗碗機（水箱式）",
+        dwSoapWarn: "<strong>🚫 僅限使用洗碗機專用洗劑！</strong>切勿使用一般手洗洗碗精，否則會產生大量泡沫溢出並損壞機器。",
+        dwCapBody: "洗碗機本體",
+        dwCapDet: "門內側洗劑凹槽",
+        dwStep1: "<strong>確認排水管：</strong>請確認排水軟管末端已放入廚房水槽內。",
+        dwStep2: "<strong>放入專用洗劑：</strong>將約 6g（或 1 顆）洗碗機專用洗劑直接放入門內側凹槽。",
+        dwStep3: "<strong>倒入 5L 清水：</strong>用附贈量杯從頂部注水口倒入 5L 清水，水滿時會發出嗶嗶提示音。",
+        dwStep4: "<strong>開始洗滌：</strong>依序按下 <span class=\"jp-key\">電源</span> ▶ <span class=\"jp-key\">コース（模式）</span> ▶ <span class=\"jp-key gold\">スタート（開始）</span>。",
+        dwCapCup: "附贈注水量杯",
+        dwCapPort: "頂部注水口",
+        dwCapBtn: "操作按鍵",
+        dwFireWarn: "<strong>⚠️ 遠離火源：</strong>請勿讓洗碗機靠近瓦斯爐火焰。",
+        mwTitle: "微波烤箱",
+        mwMetalWarn: "<strong>🚫 嚴禁放入金屬或鋁箔紙：</strong>微波加熱模式下放入金屬器皿或鋁箔紙會產生火花甚至引發火災！",
+        mwWarmTitle: "♨️ 微波加熱",
+        mwWarmDesc: "將食物置於中央，直接按 <span class=\"jp-key gold\">スタート / あたため</span> 即可自動加熱。手動設定請按 <span class=\"jp-key\">レンジ / 出力切替</span>，旋轉旋鈕調整瓦數與時間後按開始。",
+        mwOvenTitle: "🍞 烤箱 / 烤吐司",
+        mwOvenDesc: "按 <span class=\"jp-key\">オートメニュー</span>，旋轉旋鈕選擇菜單後按開始（※中途聽到提示音請翻面）。烤箱運轉時機身非常燙，請勿觸碰。",
+        rcTitle: "電子鍋（3 合容量）",
+        rcStep1: "洗米並加水至對應刻度線，放好內鍋並確實蓋緊鍋蓋。",
+        rcStep2: "按 <span class=\"jp-key\">選択</span> 鍵選擇烹煮模式（如「白米」）。",
+        rcStep3: "按 <span class=\"jp-key gold\">炊飯</span> 開始煮飯（取消請按 <span class=\"jp-key\">保温 / 取消</span>）。使用後請清洗內鍋與內蓋。",
+        kwTitle: "廚具餐具收納 &amp; 清理說明",
+        kwModel: "廚房指南",
+        kwLeaveNote: "<strong>🍽️ 使用後的清理：</strong>用過的廚具與餐具只需<strong>簡單沖洗後如圖示放於瀝水架上即可</strong>，後續歸位收納將由房東於清掃時統一處理。",
+        kwCapLeave: "沖洗後置於瀝水架上即可",
+        kwCapTop: "頂層抽屜（刀叉餐具）",
+        kwCapMid: "水槽下方（碗盤・調理盆）",
+        kwCapLeft: "瓦斯爐下方（鍋具・平底鍋）",
+        kwCapRight: "水槽下方（右側）"
+      },
       zh: {
         btnBack: "← 返回指南",
         btnBackFooter: "← 返回住宿指南",
@@ -1460,15 +1576,37 @@
 
     let currentLang = 'ja';
 
+    function normalizeLang(raw) {
+      if (!raw) return '';
+      const v = String(raw).toLowerCase().replace('_', '-');
+      if (v === 'zh-tw' || v === 'zh-hk' || v === 'zh-mo' || v === 'zh-hant' || v === 'tw') return 'zh-tw';
+      if (v.startsWith('zh')) return 'zh';
+      if (v.startsWith('en')) return 'en';
+      if (v.startsWith('ko')) return 'ko';
+      if (v.startsWith('ja')) return 'ja';
+      return '';
+    }
+
     function initLang() {
       const params = new URLSearchParams(window.location.search);
-      const qLang = params.get('lang');
+      const qLang = normalizeLang(params.get('lang'));
       let saved = '';
-      try { saved = localStorage.getItem('vollmond_lang') || ''; } catch (e) {}
+      try { saved = normalizeLang(localStorage.getItem('vollmond_lang') || ''); } catch (e) {}
+      let parentLang = '';
+      try {
+        if (window.parent && window.parent !== window && window.parent.currentLang) {
+          parentLang = normalizeLang(window.parent.currentLang);
+        }
+      } catch (e) {}
+      const navLang = normalizeLang(navigator.language || navigator.userLanguage || 'ja');
       if (qLang && i18nApp[qLang]) {
         setLang(qLang);
       } else if (saved && i18nApp[saved]) {
         setLang(saved);
+      } else if (parentLang && i18nApp[parentLang]) {
+        setLang(parentLang);
+      } else if (navLang && i18nApp[navLang]) {
+        setLang(navLang);
       } else {
         setLang('ja');
       }
