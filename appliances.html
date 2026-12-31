@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>家電・キッチン操作ガイド | フォルモント住之江 101 (Vollmond Suminoe 101)</title>
-  <meta name="description" content="フォルモント住之江 101 のエアコン・給湯器・洗濯乾燥機・食洗機・オーブンレンジ・炊飯器・除湿機・スマートテレビ・キッチン収納の写真付き操作マニュアル。">
+  <meta name="description" content="フォルモント住之江 101 のエアコン・給湯器・温水洗浄便座（ウォシュレット）・洗濯乾燥機・食洗機・オーブンレンジ・炊飯器・除湿機・布団乾燥機・スマートテレビ・キッチン収納の写真・図解付き操作マニュアル。">
   <meta name="theme-color" content="#0f141c">
   <meta property="og:title" content="家電・キッチン操作ガイド | フォルモント住之江 101">
   <meta property="og:description" content="写真付きでわかりやすいお部屋の家電・キッチン設備の公式操作マニュアル（日・英・繁・簡・韓の5言語対応）。">
@@ -398,6 +398,22 @@
     .jp-key.cool { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.55); color: #bae6fd; }
     .jp-key.heat { background: rgba(249, 115, 22, 0.22); border-color: rgba(249, 115, 22, 0.55); color: #fed7aa; }
     .jp-key.gold { background: rgba(212, 175, 55, 0.26); border-color: rgba(212, 175, 55, 0.65); color: #fef08a; }
+    .jp-key.stop { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.55); color: #fca5a5; }
+
+    .diagram-box {
+      background: #0d131d;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
 
     /* Photo Grids (Tap to Zoom) */
     .photo-grid {
@@ -612,6 +628,7 @@
     <nav class="jump-bar" aria-label="Appliance Quick Jump">
       <a href="#ac" class="jump-pill active" data-jump="ac" data-i18n="jAc">❄️ エアコン</a>
       <a href="#hotwater" class="jump-pill" data-jump="hotwater" data-i18n="jHotwater">🚿 給湯器</a>
+      <a href="#toilet" class="jump-pill" data-jump="toilet" data-i18n="jToilet">🚽 トイレ</a>
       <a href="#washer" class="jump-pill" data-jump="washer" data-i18n="jWasher">👕 洗濯乾燥機</a>
       <a href="#dehumidifier" class="jump-pill" data-jump="dehumidifier" data-i18n="jDehumidifier">💧 除湿機</a>
       <a href="#futondryer" class="jump-pill" data-jump="futondryer" data-i18n="jFuton">🛏️ 布団・靴乾燥</a>
@@ -701,6 +718,124 @@
       </div>
       <div class="alert danger" style="margin-bottom:8px;" data-i18n="hwWarn"><strong>⚠️ 空焚き厳禁：</strong>浴槽にお湯が入っていない状態で「おいだき」を押さないでください。</div>
       <div class="alert warn" style="margin-bottom:0;" data-i18n="fireWarn"><strong>🔥 火災防止のお願い：</strong>ヘアアイロンや調理家電は使用後、必ずコンセントを抜いてください。</div>
+    </section>
+
+    <!-- 2.5 Washlet / Bidet Toilet -->
+    <section id="toilet" class="app-card" data-app-sec="toilet">
+      <div class="app-head">
+        <div class="app-head-left">
+          <div class="app-ico">🚽</div>
+          <div>
+            <h2 class="app-title" data-i18n="wlTitle">温水洗浄便座（ウォシュレット）</h2>
+          </div>
+        </div>
+        <span class="app-model">TOTO WASHLET</span>
+      </div>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 720 350" role="img" aria-label="TOTO Washlet Side Control Panel and Tank Flush Lever Guide">
+          <!-- Left Header -->
+          <text x="24" y="31" fill="#f5e7b2" font-size="14" font-weight="800" data-i18n="wlSvgPanelTitle">座って右手側の操作パネル（TOTO）</text>
+          <!-- Right Header -->
+          <text x="462" y="31" fill="#7dd3fc" font-size="14" font-weight="800" data-i18n="wlSvgFlushTitle">水を流すレバー（タンク横）</text>
+
+          <!-- Left Panel Container -->
+          <rect x="16" y="44" width="428" height="240" rx="14" fill="#131b27" stroke="rgba(212,175,55,0.38)" stroke-width="1.2"/>
+          <!-- Realistic White TOTO Sleeve Panel -->
+          <rect x="30" y="60" width="400" height="134" rx="16" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+
+          <!-- Button 1: 止 (STOP) -->
+          <rect x="44" y="84" width="68" height="68" rx="10" fill="#ffffff" stroke="#ef4444" stroke-width="2.2"/>
+          <rect x="70" y="99" width="16" height="16" rx="2" fill="#ef4444"/>
+          <text x="78" y="139" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="900">止</text>
+          <line x1="78" y1="194" x2="78" y2="212" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="3,2"/>
+          <text x="78" y="229" text-anchor="middle" fill="#fca5a5" font-size="12.5" font-weight="800" data-i18n="wlKeyStop">止める</text>
+
+          <!-- Button 2: おしり (Rear Wash) -->
+          <rect x="122" y="84" width="68" height="68" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2.2"/>
+          <path d="M148 114 Q156 96 164 114" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="156" cy="100" r="2.5" fill="#0284c7"/>
+          <text x="156" y="139" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="900">おしり</text>
+          <line x1="156" y1="194" x2="156" y2="212" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="3,2"/>
+          <text x="156" y="229" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="800" data-i18n="wlKeyRear">おしり洗浄</text>
+
+          <!-- Button 3: ビデ (Bidet) -->
+          <rect x="200" y="84" width="68" height="68" rx="10" fill="#ffffff" stroke="#ec4899" stroke-width="2.2"/>
+          <path d="M226 114 Q234 97 242 114" fill="none" stroke="#ec4899" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="234" cy="100" r="2.5" fill="#ec4899"/>
+          <text x="234" y="139" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900">ビデ</text>
+          <line x1="234" y1="194" x2="234" y2="212" stroke="#f472b6" stroke-width="1.4" stroke-dasharray="3,2"/>
+          <text x="234" y="229" text-anchor="middle" fill="#f9a8d4" font-size="12.5" font-weight="800" data-i18n="wlKeyBidet">ビデ(女性)</text>
+
+          <!-- Pressure & Position Controls -->
+          <text x="282" y="82" fill="#334155" font-size="10.5" font-weight="800">水勢</text>
+          <rect x="282" y="88" width="24" height="22" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+          <text x="294" y="103" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">−</text>
+          <rect x="312" y="104" width="6" height="6" rx="1" fill="#0284c7"/>
+          <rect x="321" y="101" width="6" height="9" rx="1" fill="#0284c7"/>
+          <rect x="330" y="97" width="6" height="13" rx="1" fill="#0284c7"/>
+          <rect x="339" y="93" width="6" height="17" rx="1" fill="#94a3b8"/>
+          <rect x="348" y="89" width="6" height="21" rx="1" fill="#cbd5e1"/>
+          <rect x="360" y="88" width="24" height="22" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+          <text x="372" y="103" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">＋</text>
+
+          <text x="282" y="132" fill="#334155" font-size="10.5" font-weight="800">位置 / ムーブ</text>
+          <rect x="282" y="138" width="26" height="22" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+          <text x="295" y="153" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">前</text>
+          <rect x="312" y="138" width="26" height="22" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+          <text x="325" y="153" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">後</text>
+          <rect x="344" y="138" width="44" height="22" rx="5" fill="#dbeafe" stroke="#60a5fa"/>
+          <text x="366" y="153" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="800">ムーブ</text>
+
+          <text x="412" y="128" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700" transform="rotate(-90 412 128)">温度設定</text>
+
+          <line x1="348" y1="194" x2="348" y2="212" stroke="#d4af37" stroke-width="1.4" stroke-dasharray="3,2"/>
+          <text x="352" y="229" text-anchor="middle" fill="#fde047" font-size="11.5" font-weight="800" data-i18n="wlKeyPressPos">水圧・位置・ムーブ</text>
+
+          <!-- Seat Sensor Pill -->
+          <rect x="30" y="246" width="400" height="26" rx="13" fill="rgba(212,175,55,0.13)" stroke="rgba(212,175,55,0.35)"/>
+          <text x="230" y="263" text-anchor="middle" fill="#f5e7b2" font-size="11.5" font-weight="700" data-i18n="wlSvgSensor">※着座センサー付き（座っていないと水は出ません）</text>
+
+          <!-- Right Flush Lever Container -->
+          <rect x="458" y="44" width="246" height="240" rx="14" fill="#131b27" stroke="rgba(56,189,248,0.42)" stroke-width="1.2"/>
+          <!-- Toilet Water Tank Illustration -->
+          <rect x="480" y="64" width="104" height="132" rx="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="476" y="60" width="112" height="14" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+          <!-- Chrome Lever -->
+          <rect x="584" y="106" width="18" height="24" rx="4" fill="#64748b"/>
+          <rect x="598" y="112" width="54" height="12" rx="6" fill="#f8fafc" stroke="#38bdf8" stroke-width="2.2"/>
+          <!-- Up / Down Arrows -->
+          <path d="M664 106 L664 84 M658 90 L664 83 L670 90" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="680" y="99" fill="#7dd3fc" font-size="14" font-weight="900">大</text>
+          <path d="M664 130 L664 152 M658 146 L664 153 L670 146" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="680" y="149" fill="#cbd5e1" font-size="13" font-weight="800">小</text>
+
+          <text x="581" y="226" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="800" data-i18n="wlSvgLeverMain">タンク横レバーで流す</text>
+          <rect x="472" y="246" width="218" height="26" rx="13" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.35)"/>
+          <text x="581" y="263" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="700" data-i18n="wlSvgLeverSub">※パネルに「流す」ボタンなし</text>
+
+          <!-- Bottom Paper Rule Strip -->
+          <rect x="16" y="298" width="688" height="38" rx="10" fill="rgba(16,185,129,0.13)" stroke="rgba(52,211,153,0.45)" stroke-width="1.2"/>
+          <text x="360" y="321" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="800" data-i18n="wlSvgPaperRule">✅ トイレットペーパーは便器へ流せます ／ 🚫 ティッシュ・ウェットシート等は右横のゴミ箱へ</text>
+        </svg>
+      </div>
+
+      <div class="steps">
+        <div class="step-row">
+          <span class="step-num">1</span>
+          <div class="step-body" data-i18n="wlStep1"><strong>水を流す（Flush）：</strong>操作パネルではなく、<strong>タンク横のレバー</strong>を回して流します（大＝しっかり流す / 小＝少量）。</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">2</span>
+          <div class="step-body" data-i18n="wlStep2"><strong>洗浄する：</strong>便座に座った状態で右手側パネルの <span class="jp-key cool">おしり</span> または <span class="jp-key">ビデ</span> を押します。止めるときは <span class="jp-key stop">止</span> を押してください。（※着座センサー付きのため、座っていないと水は出ません）</div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">3</span>
+          <div class="step-body" data-i18n="wlStep3"><strong>水圧・ノズル調整：</strong><span class="jp-key">水勢 − / ＋</span> で水圧の強さ、<span class="jp-key">位置 前 / 後</span> でノズル位置、<span class="jp-key">ムーブ</span> で前後移動洗浄を調整できます。</div>
+        </div>
+      </div>
+
+      <div class="alert danger" style="margin-bottom:0;" data-i18n="wlPaperWarn"><strong>⚠️ 詰まり防止のお願い：</strong><strong>トイレットペーパーはそのまま便器に流してOK</strong>です（ゴミ箱に捨てる必要はありません）。ただし、ティッシュペーパー・ウェットシート・おしりふき・生理用品等は詰まりの原因となるため、絶対に流さず右横の専用ゴミ箱へお捨て下さい。</div>
     </section>
 
     <!-- 3. Washer & Dryer -->
@@ -1083,6 +1218,7 @@
         topTitle: "家電・キッチン操作ガイド",
         jAc: "❄️ エアコン",
         jHotwater: "🚿 給湯器",
+        jToilet: "🚽 トイレ",
         jWasher: "👕 洗濯乾燥機",
         jDehumidifier: "💧 除湿機",
         jFuton: "🛏️ 布団・靴乾燥",
@@ -1108,6 +1244,21 @@
         hwCapBath: "浴室パネル",
         hwWarn: "<strong>⚠️ 空焚き厳禁：</strong>浴槽にお湯が入っていない状態で「おいだき」を押さないでください。",
         fireWarn: "<strong>🔥 火災防止のお願い：</strong>ヘアアイロンや調理家電は使用後、必ずコンセントを抜いてください。",
+        wlTitle: "温水洗浄便座（ウォシュレット）",
+        wlSvgPanelTitle: "座って右手側の操作パネル（TOTO）",
+        wlSvgFlushTitle: "水を流すレバー（タンク横）",
+        wlKeyStop: "止める",
+        wlKeyRear: "おしり洗浄",
+        wlKeyBidet: "ビデ(女性)",
+        wlKeyPressPos: "水圧・位置・ムーブ",
+        wlSvgSensor: "※着座センサー付き（座っていないと水は出ません）",
+        wlSvgLeverMain: "タンク横レバーで流す",
+        wlSvgLeverSub: "※パネルに「流す」ボタンなし",
+        wlSvgPaperRule: "✅ トイレットペーパーは便器へ流せます ／ 🚫 ティッシュ・ウェットシート等は右横のゴミ箱へ",
+        wlStep1: "<strong>水を流す（Flush）：</strong>操作パネルではなく、<strong>タンク横のレバー</strong>を回して流します（大＝しっかり流す / 小＝少量）。",
+        wlStep2: "<strong>洗浄する：</strong>便座に座った状態で右手側パネルの <span class=\"jp-key cool\">おしり</span> または <span class=\"jp-key\">ビデ</span> を押します。止めるときは <span class=\"jp-key stop\">止</span> を押してください。（※着座センサー付きのため、座っていないと水は出ません）",
+        wlStep3: "<strong>水圧・ノズル調整：</strong><span class=\"jp-key\">水勢 − / ＋</span> で水圧の強さ、<span class=\"jp-key\">位置 前 / 後</span> でノズル位置、<span class=\"jp-key\">ムーブ</span> で前後移動洗浄を調整できます。",
+        wlPaperWarn: "<strong>⚠️ 詰まり防止のお願い：</strong><strong>トイレットペーパーはそのまま便器に流してOK</strong>です（ゴミ箱に捨てる必要はありません）。ただし、ティッシュペーパー・ウェットシート・おしりふき・生理用品等は詰まりの原因となるため、絶対に流さず右横の専用ゴミ箱へお捨て下さい。",
         washTitle: "洗濯乾燥機 &amp; 洗濯物の干し方",
         washCapWarn: "<strong>⚠️ 乾燥容量の注意：</strong>洗濯は8kgまでですが、<strong>乾燥は4.5kg（半分以下）</strong>までです。詰め込みすぎると乾かずシワや故障の原因になります。",
         washCapBody: "洗濯機本体",
@@ -1182,6 +1333,7 @@
         topTitle: "Appliances & Kitchen Manual",
         jAc: "❄️ AC",
         jHotwater: "🚿 Hot Water",
+        jToilet: "🚽 Toilet",
         jWasher: "👕 Washer",
         jDehumidifier: "💧 Dehumidifier",
         jFuton: "🛏️ Futon &amp; Shoe Dryer",
@@ -1207,6 +1359,21 @@
         hwCapBath: "Bathroom Panel",
         hwWarn: "<strong>⚠️ Never Heat Empty Tub:</strong> Do NOT press おいだき (Reheat) when there is no water in the bathtub.",
         fireWarn: "<strong>🔥 Fire Safety:</strong> Always unplug hair irons and small appliances immediately after use.",
+        wlTitle: "Bidet Toilet (TOTO Washlet)",
+        wlSvgPanelTitle: "Right-Side Control Panel (TOTO)",
+        wlSvgFlushTitle: "Flush Lever (Tank Side)",
+        wlKeyStop: "STOP",
+        wlKeyRear: "Rear",
+        wlKeyBidet: "Bidet",
+        wlKeyPressPos: "Power · Pos",
+        wlSvgSensor: "*Seat sensor: only sprays while you are seated",
+        wlSvgLeverMain: "Turn Lever (Large / Small)",
+        wlSvgLeverSub: "*No flush button on panel",
+        wlSvgPaperRule: "✅ Flush toilet paper directly  /  🚫 Tissues, wipes & sanitary pads go in the trash bin (NEVER flush)",
+        wlStep1: "<strong>How to Flush:</strong> There is no flush button on the side panel — turn the <strong>silver lever on the side of the water tank</strong> (大 = Large flush / 小 = Small flush).",
+        wlStep2: "<strong>Washlet Spray:</strong> While seated, press <span class=\"jp-key cool\">おしり (Rear)</span> or <span class=\"jp-key\">ビデ (Bidet)</span> on the right-side panel. Press <span class=\"jp-key stop\">止 (STOP)</span> to stop. (*Built-in seat sensor prevents spraying unless seated.)",
+        wlStep3: "<strong>Pressure &amp; Nozzle:</strong> Adjust spray strength with <span class=\"jp-key\">水勢 − / ＋</span>, nozzle position with <span class=\"jp-key\">位置 前 / 後</span>, or press <span class=\"jp-key\">ムーブ</span> for oscillating wash.",
+        wlPaperWarn: "<strong>⚠️ Prevent Clogging:</strong> <strong>Toilet paper CAN be flushed directly</strong> down the toilet (no need to put it in the bin). However, NEVER flush facial tissues, wet wipes, baby wipes, or sanitary pads — please place them in the small bin beside the toilet.",
         washTitle: "Washer & Dryer / Laundry Drying",
         washCapWarn: "<strong>⚠️ Drying Capacity Limit:</strong> Washing holds up to 8kg, but <strong>drying is limited to 4.5kg (under half full)</strong>. Overloading prevents drying and causes wrinkles.",
         washCapBody: "Washer Body",
@@ -1281,6 +1448,7 @@
         topTitle: "家電與廚房操作指南",
         jAc: "❄️ 冷氣・空調",
         jHotwater: "🚿 熱水器",
+        jToilet: "🚽 免治馬桶",
         jWasher: "👕 洗脫烘衣機",
         jDehumidifier: "💧 除濕機",
         jFuton: "🛏️ 烘被・烘鞋機",
@@ -1306,6 +1474,21 @@
         hwCapBath: "浴室控制面板",
         hwWarn: "<strong>⚠️ 嚴禁空燒：</strong>浴缸內沒有水時，切勿按下「おいだき（再加熱）」。",
         fireWarn: "<strong>🔥 防火安全：</strong>使用完電棒捲、離子夾等電器後，請務必立即拔除插頭。",
+        wlTitle: "免治馬桶（TOTO 溫水洗淨便座）",
+        wlSvgPanelTitle: "入座右手側操作面板（TOTO）",
+        wlSvgFlushTitle: "沖水拉桿（水箱側邊）",
+        wlKeyStop: "停止",
+        wlKeyRear: "臀部洗淨",
+        wlKeyBidet: "女性洗淨",
+        wlKeyPressPos: "水壓・位置・移動",
+        wlSvgSensor: "※附著座感應（未入座時不會出水）",
+        wlSvgLeverMain: "轉動水箱旁拉桿沖水",
+        wlSvgLeverSub: "※面板上沒有沖水鍵",
+        wlSvgPaperRule: "✅ 衛生紙可直接沖入馬桶 ／ 🚫 面紙、濕紙巾與衛生棉請丟右側垃圾桶（切勿沖入）",
+        wlStep1: "<strong>如何沖水（Flush）：</strong>操作面板上沒有沖水鍵，請轉動<strong>水箱側邊的金屬拉桿</strong>（大＝大水量 / 小＝小水量）。",
+        wlStep2: "<strong>洗淨功能：</strong>入座後按下右手側面板的 <span class=\"jp-key cool\">おしり（臀部）</span> 或 <span class=\"jp-key\">ビデ（女性）</span>，停止請按 <span class=\"jp-key stop\">止（停止）</span>。（※附著座感應功能，未坐下時不會噴水）",
+        wlStep3: "<strong>水壓與噴嘴調整：</strong>按 <span class=\"jp-key\">水勢 − / ＋</span> 調整水壓強弱，<span class=\"jp-key\">位置 前 / 後</span> 調整噴嘴位置，<span class=\"jp-key\">ムーブ</span> 開啟前後移動洗淨。",
+        wlPaperWarn: "<strong>⚠️ 防止馬桶阻塞：</strong><strong>廁所捲筒衛生紙可直接沖入馬桶</strong>（不需丟進垃圾桶）。但面紙、濕紙巾、嬰兒濕巾、衛生棉等物品極易造成阻塞，請絕對不要沖入馬桶，務必丟進右側專用垃圾桶。",
         washTitle: "洗脫烘衣機 &amp; 衣物晾曬",
         washCapWarn: "<strong>⚠️ 烘乾容量注意：</strong>洗衣最多 8kg，但<strong>烘衣上限為 4.5kg（請勿超過滾筒一半）</strong>。放太滿會導致烘不乾或衣物起皺。",
         washCapBody: "洗衣機外觀",
@@ -1380,6 +1563,7 @@
         topTitle: "家电与厨房操作指南",
         jAc: "❄️ 空调",
         jHotwater: "🚿 热水器",
+        jToilet: "🚽 智能马桶",
         jWasher: "👕 洗衣烘干机",
         jDehumidifier: "💧 除湿机",
         jFuton: "🛏️ 烘被·烘鞋机",
@@ -1405,6 +1589,21 @@
         hwCapBath: "浴室控制面板",
         hwWarn: "<strong>⚠️ 严禁空烧：</strong>浴缸内无水时切勿按下「おいだき（再加热）」。",
         fireWarn: "<strong>🔥 防火安全：</strong>使用完卷发棒、直发器等电器后请务必及时拔掉插头。",
+        wlTitle: "智能马桶盖（TOTO 卫洗丽）",
+        wlSvgPanelTitle: "入座右侧操作面板（TOTO）",
+        wlSvgFlushTitle: "冲水拉杆（水箱侧面）",
+        wlKeyStop: "停止",
+        wlKeyRear: "臀部清洗",
+        wlKeyBidet: "女性清洗",
+        wlKeyPressPos: "水压・位置・移动",
+        wlSvgSensor: "※带入座感应（未入座时不会出水）",
+        wlSvgLeverMain: "转动水箱旁拉杆冲水",
+        wlSvgLeverSub: "※面板上没有冲水键",
+        wlSvgPaperRule: "✅ 厕纸可直接冲入马桶 ／ 🚫 面巾纸、湿巾与卫生巾请投入右侧垃圾桶（切勿冲入）",
+        wlStep1: "<strong>如何冲水（Flush）：</strong>操作面板上没有冲水键，请转动<strong>水箱侧面的金属拉杆</strong>（大＝大水量 / 小＝小水量）。",
+        wlStep2: "<strong>冲洗功能：</strong>入座后按下右侧面板的 <span class=\"jp-key cool\">おしり（臀部）</span> 或 <span class=\"jp-key\">ビデ（女性）</span>，停止请按 <span class=\"jp-key stop\">止（停止）</span>。（※带入座感应，未坐下时不会喷水）",
+        wlStep3: "<strong>水压与喷嘴调节：</strong>按 <span class=\"jp-key\">水勢 − / ＋</span> 调节水压，<span class=\"jp-key\">位置 前 / 後</span> 调节喷嘴位置，<span class=\"jp-key\">ムーブ</span> 开启往复移动清洗。",
+        wlPaperWarn: "<strong>⚠️ 防止马桶堵塞：</strong><strong>卫生间卷纸可直接冲入马桶</strong>（无需扔进垃圾桶）。但面巾纸、湿巾、卫生巾等物品会导致严重堵塞，切勿冲入马桶，请投入右侧专用垃圾桶。",
         washTitle: "洗烘一体机 &amp; 衣物晾晒",
         washCapWarn: "<strong>⚠️ 烘干容量注意：</strong>洗涤最多8kg，但<strong>烘干上限为4.5kg（不到一半）</strong>。装得太满会导致无法烘干或起皱。",
         washCapBody: "洗衣机外观",
@@ -1479,6 +1678,7 @@
         topTitle: "가전·주방 사용 가이드",
         jAc: "❄️ 에어컨",
         jHotwater: "🚿 보일러",
+        jToilet: "🚽 비데",
         jWasher: "👕 세탁건조기",
         jDehumidifier: "💧 제습기",
         jFuton: "🛏️ 이불·신발 건조기",
@@ -1504,6 +1704,21 @@
         hwCapBath: "욕실 패널",
         hwWarn: "<strong>⚠️ 빈 욕조 가열 금지:</strong> 욕조에 물이 없는 상태에서 「おいだき(재가열)」를 누르지 마세요.",
         fireWarn: "<strong>🔥 화재 예방:</strong> 고데기 등 전열기구는 사용 후 반드시 콘센트를 뽑아주세요.",
+        wlTitle: "비데 변기 (TOTO 워시렛)",
+        wlSvgPanelTitle: "착석 시 우측 조작 패널 (TOTO)",
+        wlSvgFlushTitle: "물 내림 레버 (물탱크 옆)",
+        wlKeyStop: "정지",
+        wlKeyRear: "비데(뒤쪽)",
+        wlKeyBidet: "여성 비데",
+        wlKeyPressPos: "수압·위치·무브",
+        wlSvgSensor: "※착좌 센서 내장 (앉아 있어야 물이 나옵니다)",
+        wlSvgLeverMain: "물탱크 옆 레버로 물 내림",
+        wlSvgLeverSub: "※패널에 물 내림 버튼 없음",
+        wlSvgPaperRule: "✅ 화장지는 변기에 바로 흘려보내세요 / 🚫 티슈·물티슈·생리대는 옆 휴지통에 버려주세요",
+        wlStep1: "<strong>물 내리는 방법 (Flush):</strong> 조작 패널에는 물 내림 버튼이 없으며, <strong>물탱크 옆 금속 레버</strong>를 돌려 물을 내립니다(大=대변 / 小=소변).",
+        wlStep2: "<strong>비데 사용:</strong> 변좌에 앉은 상태에서 우측 패널의 <span class=\"jp-key cool\">おしり(비데)</span> 또는 <span class=\"jp-key\">ビデ(여성용)</span>를 누릅니다. 멈출 때는 <span class=\"jp-key stop\">止(정지)</span>를 눌러주세요. (※착좌 센서가 있어 앉지 않으면 작동하지 않습니다)",
+        wlStep3: "<strong>수압·노즐 조절:</strong> <span class=\"jp-key\">水勢 − / ＋</span>로 수압, <span class=\"jp-key\">位置 前 / 後</span>로 노즐 위치, <span class=\"jp-key\">ムーブ</span>로 앞뒤 무브 세정을 조절할 수 있습니다.",
+        wlPaperWarn: "<strong>⚠️ 변기 막힘 주의:</strong> <strong>화장실 두루마리 휴지는 변기에 바로 버리고 물을 내리셔도 됩니다</strong>(휴지통에 버리지 않아도 됩니다). 단, 일반 티슈·물티슈·생리대 등은 막힘의 원인이 되므로 절대 변기에 넣지 마시고 옆 휴지통에 버려주세요.",
         washTitle: "세탁 건조기 &amp; 빨래 건조 안내",
         washCapWarn: "<strong>⚠️ 건조 용량 주의:</strong> 세탁은 8kg까지 가능하지만 <strong>건조는 4.5kg(절반 이하)</strong>까지만 가능합니다. 과다 투입 시 마르지 않거나 주름이 생깁니다.",
         washCapBody: "세탁기 본체",
@@ -1623,7 +1838,13 @@
       const dict = i18nApp[lang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.innerHTML = dict[key];
+        if (dict[key]) {
+          if (el.namespaceURI === 'http://www.w3.org/2000/svg') {
+            el.textContent = dict[key];
+          } else {
+            el.innerHTML = dict[key];
+          }
+        }
       });
     }
 
