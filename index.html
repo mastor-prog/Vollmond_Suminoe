@@ -218,7 +218,6 @@
         z-index: 1500;
         display: block;
         overflow-y: auto;
-        overflow-x: hidden;
         overscroll-behavior: contain;
         padding: 0;
         background: #141c27;
@@ -231,7 +230,7 @@
       }
 
       .sidebar.mobile-open {
-        transform: translateY(0);
+        transform: none;
         visibility: visible;
       }
 
@@ -240,7 +239,13 @@
         border-radius: 0;
         background: transparent;
         border: none;
-        padding: 6px 12px calc(32px + env(safe-area-inset-bottom));
+        padding: 6px 12px 12px 12px;
+      }
+
+      .sidebar .nav-card::after {
+        content: '';
+        display: block;
+        height: calc(28px + env(safe-area-inset-bottom));
       }
 
       .mobile-menu-header {
@@ -2654,8 +2659,7 @@
       line-height: 1.25;
       text-align: center;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      overflow: visible;
     }
 
     .nav-map-chip:hover {
@@ -2719,13 +2723,15 @@
       }
 
       .nav-map-btn-row {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        display: flex;
         gap: 5px;
       }
 
       .nav-map-chip {
+        flex: 1 1 0;
+        min-width: 0;
         padding: 7px 3px;
-        font-size: 0.68rem;
+        font-size: 0.67rem;
         gap: 2px;
         line-height: 1.25;
       }
