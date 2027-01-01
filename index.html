@@ -2461,6 +2461,386 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       min-width: 0;
+      flex: 1;
+    }
+
+    .now-search-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      margin-left: auto;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--accent-gold-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .now-search-btn:hover,
+    .now-search-btn:active {
+      background: var(--accent-gold);
+      color: #000;
+    }
+
+    /* Hero Search Trigger Bar */
+    .hero-search-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      margin: 12px 0 6px;
+      border-radius: 12px;
+      background: rgba(11, 16, 23, 0.72);
+      border: 1.5px solid rgba(212, 175, 55, 0.42);
+      color: var(--text-sub);
+      font-size: 0.86rem;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-search-trigger:hover {
+      border-color: var(--accent-gold);
+      background: rgba(15, 22, 32, 0.92);
+      color: #fff;
+    }
+
+    .hero-search-trigger .hs-ico {
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .hero-search-trigger .hs-text {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hero-search-trigger .hs-badge {
+      flex-shrink: 0;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--accent-gold-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* Site-Wide Search Modal (Spotlight Style) */
+    .search-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2400;
+      background: rgba(5, 8, 13, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: max(12px, env(safe-area-inset-top, 12px)) 12px 16px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .search-modal.active {
+      display: flex;
+    }
+
+    .search-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: calc(100dvh - 28px);
+      background: #131a25;
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .search-head {
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0f141c;
+      flex-shrink: 0;
+    }
+
+    .search-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .search-head-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--accent-gold-light);
+    }
+
+    .search-close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .search-close-btn:hover {
+      background: rgba(239, 68, 68, 0.3);
+      border-color: #ef4444;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #18202c;
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border-radius: 11px;
+      padding: 6px 10px;
+    }
+
+    .search-input-wrap:focus-within {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.22);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 16px;
+      font-family: inherit;
+      line-height: 1.4;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-clear-btn {
+      display: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .search-clear-btn.show {
+      display: inline-flex;
+    }
+
+    .search-body {
+      padding: 12px 14px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .search-section-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent-gold-light);
+      margin-bottom: 8px;
+    }
+
+    .search-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .search-qchip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .search-qchip:hover,
+    .search-qchip:active {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-light);
+    }
+
+    .search-subpage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .search-subpage-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .search-subpage-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--accent-gold);
+    }
+
+    .search-count {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .search-result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-result-item {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #f8fafc;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .search-result-item:hover,
+    .search-result-item:active {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--accent-gold);
+    }
+
+    .sr-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sr-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .sr-cat {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--accent-gold-light);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sr-cat.subpage {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+    }
+
+    .sr-desc {
+      font-size: 0.77rem;
+      color: var(--text-sub);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .search-mark {
+      background: rgba(212, 175, 55, 0.3);
+      color: #fef08a;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    .search-empty {
+      text-align: center;
+      padding: 18px 8px 14px;
+    }
+
+    .search-empty-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .search-empty-hint {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    @keyframes searchHitFlash {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.75); border-color: #f5e7b2; }
+      35% { box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.35); border-color: var(--accent-gold); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+
+    .search-hit-flash {
+      animation: searchHitFlash 1.8s ease-out;
     }
 
     /* Visual Chapter Dividers with Editorial Banner Art */
@@ -2936,6 +3316,21 @@
         line-height: 1.2;
       }
 
+      .now-search-btn {
+        font-size: 0.68rem;
+        padding: 2px 8px;
+      }
+
+      .hero-search-trigger {
+        padding: 9px 11px;
+        font-size: 0.78rem;
+        gap: 7px;
+      }
+
+      .search-subpage-grid {
+        grid-template-columns: 1fr;
+      }
+
       .chapter-banner {
         min-height: 92px;
         padding: 12px 13px;
@@ -3006,12 +3401,31 @@
         <span id="nowDot" class="now-dot"></span>
         <span id="nowCatChip" class="now-cat-chip" data-i18n="nowCatTop">トップ</span>
         <span id="nowSecName" class="now-sec-name" data-i18n="heroTitle">フォルモント住之江 101 へようこそ！</span>
+        <button type="button" id="headerSearchBtn" class="now-search-btn" onclick="openSearchModal()" aria-label="Search guide">🔍 <span data-i18n="btnSearchShort">検索</span></button>
       </div>
     </div>
   </header>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast">コピーしました！ / Copied!</div>
+
+  <!-- Modal: Site-Wide Search (All 6 Pages) -->
+  <div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this)closeSearchModal()">
+    <div class="search-sheet">
+      <div class="search-head">
+        <div class="search-head-top">
+          <span class="search-head-title" data-i18n="searchModalTitle">🔍 ガイド内を検索（全6ページ）</span>
+          <button type="button" class="search-close-btn" onclick="closeSearchModal()" data-i18n="viewerCloseBtn">✕ 閉じる</button>
+        </div>
+        <div class="search-input-wrap">
+          <span aria-hidden="true" style="font-size:1rem;">🔍</span>
+          <input id="siteSearchInput" class="search-input" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="キーワードを入力（例：お湯、鍵、ウォシュレット、USJ）" oninput="handleSearchInput()">
+          <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearSearchInput()" aria-label="Clear search">✕</button>
+        </div>
+      </div>
+      <div id="searchModalBody" class="search-body"></div>
+    </div>
+  </div>
 
   <!-- Modal: Taxi Driver Card -->
   <div id="taxiModal" class="modal-overlay" onclick="if(event.target===this)toggleTaxiModal(false)">
@@ -3256,6 +3670,12 @@
           <span class="hero-meta-pill" data-i18n="heroMetaStation">🚃 住吉大社駅 徒歩5分</span>
           <span class="hero-meta-pill" data-i18n="heroMetaArcade">🏮 粉浜商店街 徒歩2分</span>
         </div>
+
+        <button type="button" id="heroSearchBtn" class="hero-search-trigger" onclick="openSearchModal()">
+          <span class="hs-ico" aria-hidden="true">🔍</span>
+          <span class="hs-text" data-i18n="heroSearchPlaceholder">ガイド内を検索（Wi-Fi・洗濯機・ゴミ・駐車場…）</span>
+          <span class="hs-badge" data-i18n="btnSearchShort">検索</span>
+        </button>
 
         <div class="quick-actions">
           <a href="appliances.html" target="_blank" rel="noopener noreferrer" class="action-btn" style="background: linear-gradient(135deg, rgba(212,175,55,0.25), rgba(184,134,11,0.25)); border: 1px solid var(--accent-gold);">
@@ -4962,6 +5382,15 @@
     "coDoneBanner": "🎉 すべての確認が完了しました！ご滞在ありがとうございました。お気をつけてお帰りください。",
     "coTabletPhotoToggle": "📷 タブレット（maneKEY）のチェックアウト画面を見る",
     "coTabletPhotoCap": "退室前にリビングのタブレット（maneKEY）で「チェックアウト」をタップして完了してください。",
+    "btnSearchShort": "検索",
+    "heroSearchPlaceholder": "ガイド内を検索（Wi-Fi・洗濯機・ゴミ・駐車場…）",
+    "searchModalTitle": "🔍 ガイド内を検索（全6ページ）",
+    "searchInputPlaceholder": "キーワードを入力（例：お湯、鍵、ウォシュレット、USJ）",
+    "searchQuickLabel": "🔥 よく検索されるキーワード（1タップで検索）",
+    "searchSubpagesLabel": "📑 専用ガイドを直接ひらく",
+    "searchEmptyTitle": "該当する情報が見つかりませんでした",
+    "searchEmptyHint": "「鍵」「Wi-Fi」「洗濯」「ゴミ」「駅」など短い言葉で試すか、下の人気キーワードをお選びください。",
+    "searchCountSuffix": "件見つかりました",
     "sosJntoTitle": "JNTO 24時間多言語電話:",
     "sosJntoNote": "(英・中・韓対応)",
     "sosMedicalTitle": "🩺 体調不良・夜間医療相談（24時間）:",
@@ -5362,6 +5791,15 @@
     "coDoneBanner": "🎉 All steps checked! Thank you for staying with us—have a safe trip!",
     "coTabletPhotoToggle": "📷 View Tablet (maneKEY) Check-out Screen",
     "coTabletPhotoCap": "Before leaving, tap 'Check-out' on the living room tablet (maneKEY) to complete your departure.",
+    "btnSearchShort": "Search",
+    "heroSearchPlaceholder": "Search guide (Wi-Fi, washer, trash, parking...)",
+    "searchModalTitle": "🔍 Search Guide (All 6 Pages)",
+    "searchInputPlaceholder": "Type a keyword (e.g. hot water, key, bidet, USJ)",
+    "searchQuickLabel": "🔥 Popular Searches (Tap to search)",
+    "searchSubpagesLabel": "📑 Open Dedicated Guides Directly",
+    "searchEmptyTitle": "No matching results found",
+    "searchEmptyHint": "Try a shorter keyword like \"key\", \"Wi-Fi\", \"washer\", or \"trash\", or tap a popular topic below.",
+    "searchCountSuffix": "results found",
     "sosJntoTitle": "JNTO 24h Tourist Hotline:",
     "sosJntoNote": "(EN / CN / KR / JP)",
     "sosMedicalTitle": "🩺 Medical & Night Clinic Advice (24h):",
@@ -5762,6 +6200,15 @@
     "coDoneBanner": "🎉 已完成所有退房確認！感謝您的入住，祝您旅途愉快！",
     "coTabletPhotoToggle": "📷 查看平板（maneKEY）退房畫面",
     "coTabletPhotoCap": "離開前請於客廳平板（maneKEY）點選「Check-out（退房）」按鈕完成退房手續。",
+    "btnSearchShort": "搜尋",
+    "heroSearchPlaceholder": "搜尋指南內容（Wi-Fi、洗衣機、垃圾、停車…）",
+    "searchModalTitle": "🔍 全站指南搜尋（全 6 頁）",
+    "searchInputPlaceholder": "輸入關鍵字（例：熱水、鑰匙、免治馬桶、USJ）",
+    "searchQuickLabel": "🔥 熱門搜尋關鍵字（點擊即可搜尋）",
+    "searchSubpagesLabel": "📑 直接開啟專屬指南",
+    "searchEmptyTitle": "找不到相符的資訊",
+    "searchEmptyHint": "請改用「鑰匙」「Wi-Fi」「洗衣」「垃圾」「車站」等簡短字詞，或點選下方熱門關鍵字。",
+    "searchCountSuffix": "筆相符結果",
     "sosJntoTitle": "JNTO 24 小時多語言旅遊熱線:",
     "sosJntoNote": "（支援中文・英文・韓文）",
     "sosMedicalTitle": "🩺 身體不適・夜間就醫諮詢（24 小時）:",
@@ -6162,6 +6609,15 @@
     "coDoneBanner": "🎉 已完成所有退房确认！感谢您的入住，祝您旅途愉快！",
     "coTabletPhotoToggle": "📷 查看平板（maneKEY）退房界面",
     "coTabletPhotoCap": "离开前请在客厅平板（maneKEY）点击「Check-out（退房）」按钮完成退房手续。",
+    "btnSearchShort": "搜索",
+    "heroSearchPlaceholder": "搜索指南内容（Wi-Fi、洗衣机、垃圾、停车…）",
+    "searchModalTitle": "🔍 全站指南搜索（全 6 页）",
+    "searchInputPlaceholder": "输入关键词（例：热水、钥匙、智能马桶、USJ）",
+    "searchQuickLabel": "🔥 热门搜索关键词（点击即可搜索）",
+    "searchSubpagesLabel": "📑 直接打开专属指南",
+    "searchEmptyTitle": "未找到相符的信息",
+    "searchEmptyHint": "请改用“钥匙”“Wi-Fi”“洗衣”“垃圾”“车站”等简短词语，或点击下方热门关键词。",
+    "searchCountSuffix": "条相符结果",
     "sosJntoTitle": "JNTO 24小时多语言旅游热线:",
     "sosJntoNote": "(支持中文・英文・韩文)",
     "sosMedicalTitle": "🩺 身体不适·夜间就医咨询（24小时）:",
@@ -6562,6 +7018,15 @@
     "coDoneBanner": "🎉 모든 체크아웃 확인이 완료되었습니다! 이용 감사드리며 안전한 여행 되세요.",
     "coTabletPhotoToggle": "📷 태블릿(maneKEY) 체크아웃 화면 보기",
     "coTabletPhotoCap": "퇴실 전 거실 태블릿(maneKEY)에서 '체크아웃(Check-out)' 버튼을 탭하여 완료해 주세요.",
+    "btnSearchShort": "검색",
+    "heroSearchPlaceholder": "가이드 내 검색 (Wi-Fi·세탁기·쓰레기·주차…)",
+    "searchModalTitle": "🔍 전체 가이드 검색 (6페이지)",
+    "searchInputPlaceholder": "키워드 입력 (예: 온수, 열쇠, 비데, USJ)",
+    "searchQuickLabel": "🔥 자주 찾는 키워드 (탭하여 검색)",
+    "searchSubpagesLabel": "📑 전용 가이드 바로 열기",
+    "searchEmptyTitle": "일치하는 정보를 찾을 수 없습니다",
+    "searchEmptyHint": "'열쇠', 'Wi-Fi', '세탁', '쓰레기', '역' 등 짧은 단어로 검색하거나 아래 인기 키워드를 눌러 보세요.",
+    "searchCountSuffix": "건 검색됨",
     "sosJntoTitle": "JNTO 24시간 다국어 관광 콜센터:",
     "sosJntoNote": "(한국어·영어·중국어 지원)",
     "sosMedicalTitle": "🩺 몸이 아플 때·야간 의료 상담 (24시간):",
@@ -6693,6 +7158,17 @@
       if (typeof updateNowViewing === 'function') {
         updateNowViewing();
       }
+      const searchInputEl = document.getElementById('siteSearchInput');
+      if (searchInputEl && data.searchInputPlaceholder) {
+        searchInputEl.setAttribute('placeholder', data.searchInputPlaceholder);
+      }
+      if (typeof searchIndexCache !== 'undefined') {
+        searchIndexCache = null;
+        const sm = document.getElementById('searchModal');
+        if (sm && sm.classList.contains('active') && typeof renderSearchModalContent === 'function') {
+          renderSearchModalContent();
+        }
+      }
     }
 
     function toggleTaxiModal(show) {
@@ -6764,7 +7240,15 @@
     }
 
     document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 'k') {
+        e.preventDefault();
+        const sm = document.getElementById('searchModal');
+        if (sm && sm.classList.contains('active')) closeSearchModal();
+        else openSearchModal();
+        return;
+      }
       if (e.key === 'Escape') {
+        closeSearchModal();
         toggleTaxiModal(false);
         toggleStationModal(false);
         togglePhraseModal(false);
@@ -7165,6 +7649,656 @@
     function toggleFaq(element, e) {
       if (e && e.target && e.target.closest('a')) return;
       element.classList.toggle('active');
+    }
+
+    // ================= SITE-WIDE SEARCH MODAL (ALL 6 PAGES, 5 LANGUAGES) =================
+    const SUBPAGE_VERSION_SEARCH = '20270101_audit_fix';
+    let searchIndexCache = null;
+    let lastRenderedSearchItems = [];
+
+    const SEARCH_QUICK_CHIPS = {
+      ja: [
+        { label: '🔑 鍵・入室', q: '鍵' },
+        { label: '📶 Wi-Fi', q: 'Wi-Fi' },
+        { label: '🚿 お湯', q: 'お湯' },
+        { label: '👕 洗濯・乾燥', q: '洗濯' },
+        { label: '🚽 トイレ', q: 'トイレ' },
+        { label: '🗑️ ゴミ', q: 'ゴミ' },
+        { label: '🛒 スーパー', q: 'スーパー' },
+        { label: '🅿️ 駐車場', q: '駐車場' },
+        { label: '🧳 荷物', q: '荷物' },
+        { label: '✈️ 関空・路線', q: '関空' }
+      ],
+      en: [
+        { label: '🔑 Key / Check-in', q: 'key' },
+        { label: '📶 Wi-Fi', q: 'Wi-Fi' },
+        { label: '🚿 Hot water', q: 'hot water' },
+        { label: '👕 Washer', q: 'washer' },
+        { label: '🚽 Toilet / Bidet', q: 'toilet' },
+        { label: '🗑️ Trash', q: 'trash' },
+        { label: '🛒 Supermarket', q: 'supermarket' },
+        { label: '🅿️ Parking', q: 'parking' },
+        { label: '🧳 Luggage', q: 'luggage' },
+        { label: '✈️ Airport / USJ', q: 'KIX' }
+      ],
+      'zh-tw': [
+        { label: '🔑 鑰匙・入住', q: '鑰匙' },
+        { label: '📶 Wi-Fi', q: 'Wi-Fi' },
+        { label: '🚿 熱水', q: '熱水' },
+        { label: '👕 洗衣機', q: '洗衣' },
+        { label: '🚽 免治馬桶', q: '馬桶' },
+        { label: '🗑️ 垃圾', q: '垃圾' },
+        { label: '🛒 超市', q: '超市' },
+        { label: '🅿️ 停車', q: '停車' },
+        { label: '🧳 行李', q: '行李' },
+        { label: '✈️ 關空・路線', q: '關空' }
+      ],
+      zh: [
+        { label: '🔑 钥匙·入住', q: '钥匙' },
+        { label: '📶 Wi-Fi', q: 'Wi-Fi' },
+        { label: '🚿 热水', q: '热水' },
+        { label: '👕 洗衣机', q: '洗衣' },
+        { label: '🚽 智能马桶', q: '马桶' },
+        { label: '🗑️ 垃圾', q: '垃圾' },
+        { label: '🛒 超市', q: '超市' },
+        { label: '🅿️ 停车', q: '停车' },
+        { label: '🧳 行李', q: '行李' },
+        { label: '✈️ 关空·路线', q: '关空' }
+      ],
+      ko: [
+        { label: '🔑 열쇠·입실', q: '열쇠' },
+        { label: '📶 Wi-Fi', q: 'Wi-Fi' },
+        { label: '🚿 온수', q: '온수' },
+        { label: '👕 세탁기', q: '세탁' },
+        { label: '🚽 비데·화장실', q: '비데' },
+        { label: '🗑️ 쓰레기', q: '쓰레기' },
+        { label: '🛒 마트', q: '마트' },
+        { label: '🅿️ 주차장', q: '주차' },
+        { label: '🧳 짐 보관', q: '짐' },
+        { label: '✈️ 공항·노선', q: '공항' }
+      ]
+    };
+
+    const SEARCH_SUBPAGE_SHORTCUTS = [
+      { url: 'access.html', ico: '🗺️', t: { ja: 'アクセス ＆ 写真道順', en: 'Access & Photo Directions', 'zh-tw': '交通 ＆ 圖文路線', zh: '交通 ＆ 图文路线', ko: '오시는 길 · 사진 길안내' } },
+      { url: 'checkin.html', ico: '🔑', t: { ja: '鍵の開け方 ＆ 入室手順', en: 'Keybox & Check-in Guide', 'zh-tw': '鑰匙開法 ＆ 入住指南', zh: '钥匙开法 ＆ 入住指南', ko: '열쇠 여는 법 · 입실 안내' } },
+      { url: 'appliances.html', ico: '🔌', t: { ja: '家電・キッチン操作（11種）', en: 'Appliances & Kitchen (11)', 'zh-tw': '家電・廚房操作（11項）', zh: '家电·厨房操作（11项）', ko: '가전·주방 조작 (11종)' } },
+      { url: 'kohama_map.html', ico: '🏮', t: { ja: '粉浜商店街 お散歩マップ', en: 'Kohama Arcade Map', 'zh-tw': '粉濱商店街散步地圖', zh: '粉滨商业街散步地图', ko: '고하마 상점가 지도' } },
+      { url: 'route_map.html', ico: '🚃', t: { ja: '関西路線図 ＆ 乗換ガイド', en: 'Kansai Rail & Transit Map', 'zh-tw': '關西路線圖 ＆ 轉乘指南', zh: '关西路线图 ＆ 换乘指南', ko: '간사이 노선도 · 환승' } }
+    ];
+
+    const SEARCH_SUBPAGE_ENTRIES = [
+      {
+        url: 'access.html#map', cat: { ja: 'アクセス ↗', en: 'Access ↗', 'zh-tw': '交通 ↗', zh: '交通 ↗', ko: '오시는 길 ↗' },
+        title: { ja: '🗺️ 周辺アクセスマップ ＆ 最寄り駅（4路線）', en: '🗺️ Area Access Map & 4 Nearest Stations', 'zh-tw': '🗺️ 周邊交通地圖 ＆ 最近車站', zh: '🗺️ 周边交通地图 ＆ 最近车站', ko: '🗺️ 주변 액세스 맵 ＆ 가까운 역' },
+        desc: { ja: '住吉大社駅(徒歩5分)・粉浜駅(6〜7分)・住吉鳥居前/東粉浜・玉出駅からの徒歩ルート地図', en: 'Walking map from Sumiyoshitaisha (5m), Kohama (6-7m), Hankai Tram & Tamade Sta.', 'zh-tw': '從住吉大社站（5分）、粉濱站、阪堺電車、玉出站前往民宿的路線圖', zh: '从住吉大社站（5分）、粉滨站、阪堺电车、玉出站前往民宿的路线图', ko: '스미요시타이샤역(5분)·고하마역·한카이 전차·다마데역 도보 지도' },
+        kw: '地図 マップ アクセス 駅 住吉大社 粉浜 東粉浜 住吉鳥居前 玉出 エレベーター map station access direction walk elevator 地圖 車站 地图 车站 지도 역 오시는길 엘리베이터'
+      },
+      {
+        url: 'access.html#steps', cat: { ja: 'アクセス ↗', en: 'Access ↗', 'zh-tw': '交通 ↗', zh: '交通 ↗', ko: '오시는 길 ↗' },
+        title: { ja: '📸 住吉大社駅からの写真付き道順（ステップ1〜7）', en: '📸 Photo Walking Directions (Steps 1–7)', 'zh-tw': '📸 從住吉大社站出發的圖文步行導引（步驟 1〜7）', zh: '📸 从住吉大社站出发的图文步行指引（步骤 1〜7）', ko: '📸 스미요시타이샤역 사진 길안내 (1~7단계)' },
+        desc: { ja: '西出口→粉浜商店街→井川とうふ店左折→右折→建物外観・右脇通路まで写真で案内', en: 'West Exit → Kohama Arcade → turn left at Igawa Tofu → turn right → building & right passage.', 'zh-tw': '西出口→粉濱商店街→井川豆腐店左轉→右轉→外觀與右側通道完整圖文', zh: '西出口→粉滨商业街→井川豆腐店左转→右转→外观与右侧通道完整图文', ko: '서쪽 출구→고하마 상점가→이가와 두부점 좌회전→우회전→건물 통로 사진 안내' },
+        kw: '写真 道順 行き方 迷った 徒歩 井川とうふ店 外観 通路 photo directions route walking lost 路線 怎麼走 路线 怎么走 길안내 사진 가는법'
+      },
+      {
+        url: 'access.html#train', cat: { ja: 'アクセス ↗', en: 'Access ↗', 'zh-tw': '交通 ↗', zh: '交通 ↗', ko: '오시는 길 ↗' },
+        title: { ja: '✈️ 関西空港（KIX）からのアクセス ＆ 普通列車の注意点', en: '✈️ From Kansai Airport (KIX) & Local Train Tip', 'zh-tw': '✈️ 從關西機場（KIX）前往方式 ＆ 普通車提醒', zh: '✈️ 从关西机场（KIX）前往方式 ＆ 普通车提醒', ko: '✈️ 간사이 공항(KIX) 오시는 법 ＆ 보통 열차 주의' },
+        desc: { ja: '関空→天下茶屋駅で普通列車に乗換（3駅）→住吉大社駅。急行・ラピートは通過注意', en: 'KIX → transfer at Tengachaya to Local train (3 stops) → Sumiyoshitaisha. Express trains skip NK08.', 'zh-tw': '關空→天下茶屋站轉普通車（3站）→住吉大社站，急行與 Rapi:t 過站不停', zh: '关空→天下茶屋站换乘普通车（3站）→住吉大社站，急行与Rapi:t不停靠', ko: '간사이공항→덴가차야역 보통 열차 환승(3정거장)→스미요시타이샤역. 급행 통과 주의' },
+        kw: '関空 関西空港 kix 空港 ラピート 空港急行 天下茶屋 普通列車 通過 電車 車 駐車場 airport train transfer local express rapit car parking 機場 關空 電車 机场 关空 电车 공항 간사이 전철 라피트 환승'
+      },
+      {
+        url: 'checkin.html#entry', cat: { ja: '入室ガイド ↗', en: 'Check-in ↗', 'zh-tw': '入住指南 ↗', zh: '入住指南 ↗', ko: '입실 안내 ↗' },
+        title: { ja: '🔑 緑のキーボックス開け方 ＆ 101号室への入室手順', en: '🔑 Green Keybox & Entering Room 101 (Photos)', 'zh-tw': '🔑 綠色鑰匙盒開法 ＆ 進入 101 室步驟', zh: '🔑 绿色钥匙盒开法 ＆ 进入 101 室步骤', ko: '🔑 초록색 열쇠 보관함 여는 법 ＆ 101호 입실' },
+        desc: { ja: '右脇通路奥・雨どい横のキーボックス、ダイヤル崩し、エントランス鍵穴解錠、手動施錠', en: 'Keybox by rainpipe in right passage, scramble dials, entrance keyhole, Room 101 manual lock.', 'zh-tw': '右側通道雨水管旁鑰匙盒、撥亂密碼、大門鑰匙孔解鎖、101 室手動上鎖說明', zh: '右侧通道雨水管旁钥匙盒、拨乱密码、大门钥匙孔解锁、101室手动上锁说明', ko: '오른쪽 통로 배수관 옆 열쇠함, 다이얼 섞기, 공동현관 열쇠 구멍, 101호 수동 잠금' },
+        kw: '鍵 カギ キーボックス 暗証番号 ダイヤル オートロック エントランス インターホン 開かない 宅配ボックス key keybox lockbox pin code unlock entrance door intercom 鑰匙 密碼 鑰匙盒 钥匙 密码 钥匙盒 열쇠 비밀번호 키박스 보관함 현관'
+      },
+      {
+        url: 'checkin.html#tablet', cat: { ja: '入室ガイド ↗', en: 'Check-in ↗', 'zh-tw': '入住指南 ↗', zh: '入住指南 ↗', ko: '입실 안내 ↗' },
+        title: { ja: '📱 タブレット（maneKEY）チェックイン登録手順', en: '📱 Living Room Tablet (maneKEY) Registration', 'zh-tw': '📱 客廳平板（maneKEY）入住登記步驟', zh: '📱 客厅平板（maneKEY）入住登记步骤', ko: '📱 거실 태블릿(maneKEY) 체크인 등록 절차' },
+        desc: { ja: '左上電源ボタン→言語選択→チェックイン→QRコード／予約番号→顔写真・パスポート撮影', en: 'Top-left power button → language → Check-in → QR / booking number → face & passport photo.', 'zh-tw': '左上電源鍵→選語言→入住→掃描 QR Code 或輸入預訂編號→拍攝臉部與護照', zh: '左上电源键→选语言→入住→扫描二维码或输入预订号→拍摄面部与护照', ko: '왼쪽 상단 전원→언어→체크인→QR/예약번호→얼굴·여권 촬영' },
+        kw: 'タブレット manekey チェックイン 事前登録 qr 予約番号 パスポート 顔写真 電源 tablet checkin preregistration passport qr code 平板 登記 護照 登记 护照 태블릿 등록 여권 사전등록'
+      },
+      {
+        url: 'appliances.html#ac', cat: { ja: '家電ガイド ↗', en: 'Appliances ↗', 'zh-tw': '家電指南 ↗', zh: '家電指南 ↗', ko: '가전 가이드 ↗' },
+        title: { ja: '❄️ エアコン操作ガイド（リビング SHARP / 寝室 日立）', en: '❄️ Air Conditioner Remote Guide (SHARP / Hitachi)', 'zh-tw': '❄️ 冷氣空調遙控器操作指南（SHARP / 日立）', zh: '❄️ 空调遥控器操作指南（SHARP / 日立）', ko: '❄️ 에어컨 리모컨 사용법 (SHARP / 히타치)' },
+        desc: { ja: '冷房・暖房・除湿・温度設定・停止ボタンの見方をリモコン写真付きで解説', en: 'Cool, Heat, Dry, temperature & stop buttons with remote photos.', 'zh-tw': '附遙控器照片解說冷氣、暖氣、除濕、調溫與關機按鈕', zh: '附遥控器照片解说制冷、制热、除湿、调温与关闭按钮', ko: '냉방·난방·제습·온도 조절 및 정지 버튼 사진 안내' },
+        kw: 'エアコン クーラー 冷房 暖房 除湿 ヒーター リモコン 暑い 寒い ac aircon air conditioner heater cooling heating remote sharp hitachi 冷氣 暖氣 空調 冷气 暖气 空调 에어컨 냉방 난방 히터 리모컨'
+      },
+      {
+        url: 'appliances.html#hotwater', cat: { ja: '家電ガイド ↗', en: 'Appliances ↗', 'zh-tw': '家電指南 ↗', zh: '家电指南 ↗', ko: '가전 가이드 ↗' },
+        title: { ja: '🚿 給湯器（お湯・シャワー・お風呂）操作ガイド', en: '🚿 Hot Water & Bath Control Panel Guide', 'zh-tw': '🚿 熱水器（熱水・淋浴・泡澡）操作指南', zh: '🚿 热水器（热水·淋浴·泡澡）操作指南', ko: '🚿 보일러 (온수·샤워·목욕) 조작 가이드' },
+        desc: { ja: 'お湯が出ない時は「運転」ON！キッチン・浴室リモコンの温度設定と自動お湯はり', en: 'Turn ON power (運転) if no hot water! Temperature control & auto bath fill.', 'zh-tw': '沒熱水時請確認開啟「運転（電源）」！廚房與浴室面板調溫及自動放水', zh: '没热水时请确认开启“運転（电源）”！厨房与浴室面板调温及自动放水', ko: '온수가 안 나오면 「運転(전원)」 ON 확인! 온도 설정 및 자동 급수' },
+        kw: '給湯器 お湯 シャワー お風呂 浴槽 湯はり 追い焚き 出ない 冷たい 運転 電源 hot water heater shower bath cold water boiler 熱水 熱水器 淋浴 泡澡 热水 热水器 보일러 온수 샤워 뜨거운물 목욕'
+      },
+      {
+        url: 'appliances.html#toilet', cat: { ja: '家電ガイド ↗', en: 'Appliances ↗', 'zh-tw': '家電指南 ↗', zh: '家电指南 ↗', ko: '가전 가이드 ↗' },
+        title: { ja: '🚽 温水洗浄便座（ウォシュレット・水の流し方）', en: '🚽 Washlet / Bidet Toilet & Flush Lever Guide', 'zh-tw': '🚽 免治馬桶（溫水洗淨便座 ＆ 沖水桿）指南', zh: '🚽 智能马桶盖（温水洗净 ＆ 冲水把手）指南', ko: '🚽 비데 (온수 세정 변기 ＆ 물 내리는 레버)' },
+        desc: { ja: '水を流すのはタンク横のレバー（パネルに流すボタンなし）。おしり・ビデ・止・強弱ボタン図解', en: 'Flush using the lever on the side of the tank (no flush button on panel). Bidet & stop buttons.', 'zh-tw': '沖水請轉動水箱旁拉桿（面板無沖水鍵），附洗淨・停止・水壓圖解', zh: '冲水请转动水箱旁把手（面板无冲水键），附清洗·停止·水压图解', ko: '물 내림은 물탱크 옆 레버 사용(패널에 버튼 없음). 비데·정지·수압 도해' },
+        kw: 'トイレ ウォシュレット 温水洗浄便座 ビデ 流す レバー 水を流す toto 便座 toilet washlet bidet flush lever bathroom wc 馬桶 免治馬桶 沖水 廁所 马桶 智能马桶 冲水 厕所 화장실 비데 변기 물내림 레버'
+      },
+      {
+        url: 'appliances.html#washer', cat: { ja: '家電ガイド ↗', en: 'Appliances ↗', 'zh-tw': '家電指南 ↗', zh: '家电指南 ↗', ko: '가전 가이드 ↗' },
+        title: { ja: '👕 洗濯乾燥機 ＆ 洗濯物の干し方ガイド', en: '👕 Washer-Dryer & Laundry Drying Guide', 'zh-tw': '👕 洗脫烘衣機 ＆ 晾衣方式指南', zh: '👕 洗烘一体机 ＆ 晾衣方式指南', ko: '👕 세탁건조기 ＆ 빨래 건조 가이드' },
+        desc: { ja: '洗濯8kg／乾燥4.5kg（半分以下）、洗剤・柔軟剤・ジェルボール投入場所、乾燥フィルター清掃、浴室乾燥', en: 'Wash 8kg / Dry 4.5kg (under half), detergent/pods, lint filter cleaning & bathroom dryer.', 'zh-tw': '洗衣 8kg／烘乾 4.5kg（一半以下）、洗劑與洗衣球投入處、濾網清理與浴室乾燥', zh: '洗涤8kg／烘干4.5kg（一半以下）、洗涤剂与凝珠投放处、滤网清理与浴室烘干', ko: '세탁 8kg / 건조 4.5kg(절반 이하), 세제·캡슐세제 투입구, 필터 청소, 욕실 건조' },
+        kw: '洗濯機 洗濯乾燥機 乾燥 乾かない 洗剤 柔軟剤 ジェルボール フィルター 浴室乾燥 物干し 部屋干し washer dryer laundry detergent softener lint filter drying rack 洗衣機 烘衣 洗劑 晾衣 洗衣机 烘干 세탁기 건조기 세제 빨래'
+      },
+      {
+        url: 'appliances.html#dehumidifier', cat: { ja: '家電ガイド ↗', en: 'Appliances ↗', 'zh-tw': '家電指南 ↗', zh: '家电指南 ↗', ko: '가전 가이드 ↗' },
+        title: { ja: '💧 除湿機（部屋干し・湿気対策）操作ガイド', en: '💧 Dehumidifier Guide (Indoor Laundry Drying)', 'zh-tw': '💧 除濕機（室內晾衣・除濕）操作指南', zh: '💧 除湿机（室内晾衣·防潮）操作指南', ko: '💧 제습기 (실내 빨래 건조·습기 제거)' },
+        desc: { ja: 'ウォークインクローゼット内設置。衣類乾燥モード・満水タンクの排水方法', en: 'Located in walk-in closet. Clothes drying mode & emptying the water tank.', 'zh-tw': '置於更衣室內，附衣物乾燥模式與滿水箱倒水說明', zh: '置于步入式衣帽间内，附干衣模式与水箱倒水说明', ko: '워크인 클로젯 비치. 의류 건조 모드 및 물통 비우기 방법' },
+        kw: '除湿機 部屋干し 湿気 衣類乾燥 タンク 排水 dehumidifier humidity clothes dry water tank 除濕機 除濕 除湿机 除湿 제습기 습기 빨래건조'
+      },
+      {
+        url: 'appliances.html#futondryer', cat: { ja: '家電ガイド ↗', en: 'Appliances ↗', 'zh-tw': '家電指南 ↗', zh: '家电指南 ↗', ko: '가전 가이드 ↗' },
+        title: { ja: '🛏️ 布団・くつ乾燥機（三菱 AD-U50）操作ガイド', en: '🛏️ Futon & Shoe Dryer Guide (Mitsubishi AD-U50)', 'zh-tw': '🛏️ 烘被・烘鞋機（三菱 AD-U50）操作指南', zh: '🛏️ 烘被·烘鞋机（三菱 AD-U50）操作指南', ko: '🛏️ 이불·신발 건조기 (미쓰비시 AD-U50)' },
+        desc: { ja: 'ダイヤル操作で布団あたため・乾燥、雨で濡れた靴・スニーカーの乾燥（120 くつ・小物／送風）', en: 'Warm/dry bedding or dry rain-soaked sneakers (Winter 120 Shoe / Fan mode for leather).', 'zh-tw': '旋鈕即可暖被烘被，也可烘乾淋濕球鞋（冬 120／皮革鞋請用送風）', zh: '旋钮即可暖被烘被，也可烘干淋湿运动鞋（冬120／皮鞋请用送风）', ko: '다이얼로 이불 건조·보온 및 비에 젖은 운동화 건조 (가죽 신발은 송풍)' },
+        kw: '布団乾燥機 くつ乾燥機 靴乾燥 スニーカー 雨 濡れた靴 三菱 ダニ あたため futon dryer shoe dryer sneakers wet shoes rain mitsubishi 烘被機 烘鞋 球鞋 烘被机 烘鞋机 이불건조기 신발건조기 운동화'
+      },
+      {
+        url: 'appliances.html#tv', cat: { ja: '家電ガイド ↗', en: 'Appliances ↗', 'zh-tw': '家電指南 ↗', zh: '家电指南 ↗', ko: '가전 가이드 ↗' },
+        title: { ja: '📺 スマートテレビ（Netflix / YouTube / ログアウト）', en: '📺 Smart TV Guide (Netflix, YouTube & Sign Out)', 'zh-tw': '📺 智慧電視（Netflix / YouTube / 退房登出）', zh: '📺 智能电视（Netflix / YouTube / 退房退出登录）', ko: '📺 스마트 TV (Netflix / YouTube / 로그아웃)' },
+        desc: { ja: 'ご自身のアカウントで視聴可能。チェックアウト時は必ずログアウトしてください', en: 'Sign in with your own streaming accounts. Remember to log out before check-out.', 'zh-tw': '可登入個人影音帳號觀看，退房前請務必登出保護隱私', zh: '可登录个人影音账号观看，退房前请务必退出登录保护隐私', ko: '개인 계정으로 시청 가능하며 체크아웃 시 반드시 로그아웃해 주세요' },
+        kw: 'テレビ tv スマートテレビ netflix youtube prime video ネットフリックス ログアウト リモコン smart tv streaming logout remote 電視 登出 电视 退出登录 텔레비전 티비 넷플릭스 유튜브 로그아웃'
+      },
+      {
+        url: 'appliances.html#dishwasher', cat: { ja: '家電ガイド ↗', en: 'Appliances ↗', 'zh-tw': '家電指南 ↗', zh: '家电指南 ↗', ko: '가전 가이드 ↗' },
+        title: { ja: '✨ 食洗機（タンク式・給水カップ）操作ガイド', en: '✨ Countertop Tank Dishwasher Guide', 'zh-tw': '✨ 桌上型水箱洗碗機操作指南', zh: '✨ 台式水箱洗碗机操作指南', ko: '✨ 식기세척기 (물탱크형) 사용 가이드' },
+        desc: { ja: '上部給水口へ付属カップで給水・専用洗剤の投入・スタート手順を写真付きで解説', en: 'Pour water into top tank with cup, add dishwasher detergent & start.', 'zh-tw': '附圖說明上方加水口倒水、專用洗碗劑投入與啟動方式', zh: '附图说明上方加水口倒水、专用洗碗剂投放与启动方式', ko: '전용 컵 급수·전용 세제 투입·시작 버튼 사진 안내' },
+        kw: '食洗機 食器洗い乾燥機 皿洗い 洗剤 タンク 給水 dishwasher dishes wash detergent cup 洗碗機 洗碗机 식기세척기 설거지'
+      },
+      {
+        url: 'appliances.html#microwave', cat: { ja: '家電ガイド ↗', en: 'Appliances ↗', 'zh-tw': '家電指南 ↗', zh: '家电指南 ↗', ko: '가전 가이드 ↗' },
+        title: { ja: '🍱 オーブンレンジ（電子レンジ温め・トースト）', en: '🍱 Microwave & Oven / Toaster Guide', 'zh-tw': '🍱 微波烤箱（加熱・烤土司）操作指南', zh: '🍱 微波烤箱（加热·烤吐司）操作指南', ko: '🍱 전자레인지 · 오븐 (데우기·토스트)' },
+        desc: { ja: 'お惣菜・お弁当のレンジ温め（500W/600W）とオーブン・トースト機能', en: 'Reheating meals (500W/600W) and oven / toast mode.', 'zh-tw': '加熱熟食便當（500W/600W）及烤箱・烤麵包功能說明', zh: '加热熟食便当（500W/600W）及烤箱·烤面包功能说明', ko: '도시락·반찬 데우기(500W/600W) 및 오븐·토스트 기능' },
+        kw: '電子レンジ オーブンレンジ レンジ 温め トースター パン microwave oven toaster warm heat 微波爐 烤箱 微波炉 전자레인지 오븐 데우기'
+      },
+      {
+        url: 'appliances.html#ricecooker', cat: { ja: '家電ガイド ↗', en: 'Appliances ↗', 'zh-tw': '家電指南 ↗', zh: '家电指南 ↗', ko: '가전 가이드 ↗' },
+        title: { ja: '🍚 炊飯器（3合炊き）操作ガイド', en: '🍚 Rice Cooker Guide (3-Cup)', 'zh-tw': '🍚 電子鍋（電飯煲・3合）操作指南', zh: '🍚 电饭煲（3合）操作指南', ko: '🍚 전기밥솥 (3인용) 사용 가이드' },
+        desc: { ja: '白米炊飯・保温・取消ボタンの操作手順を写真付きで解説', en: 'Cooking rice, keep-warm & cancel buttons with photos.', 'zh-tw': '附圖說明煮飯、保溫與取消按鈕操作', zh: '附图说明煮饭、保温与取消按钮操作', ko: '취사·보온·취소 버튼 사진 안내' },
+        kw: '炊飯器 お米 ご飯 炊く rice cooker cook rice 電子鍋 電鍋 电饭煲 밥솥 쌀밥'
+      },
+      {
+        url: 'appliances.html#kitchenware', cat: { ja: '家電ガイド ↗', en: 'Appliances ↗', 'zh-tw': '家電指南 ↗', zh: '家电指南 ↗', ko: '가전 가이드 ↗' },
+        title: { ja: '🍳 調理器具・食器の収納場所 ＆ 片付けルール', en: '🍳 Cookware, Dishes Storage & Cleanup Rules', 'zh-tw': '🍳 廚具與餐具收納位置 ＆ 整理方式', zh: '🍳 厨具与餐具收纳位置 ＆ 整理方式', ko: '🍳 조리기구·식기 수납 위치 ＆ 정리 방법' },
+        desc: { ja: '鍋・フライパン・包丁・食器・カトラリーの場所。使用後は軽くすすいで水切りラックへ', en: 'Where to find pots, pans, knives, plates & cutlery. Rinse & leave on drying rack after use.', 'zh-tw': '鍋具、平底鍋、刀具、餐盤與餐具位置；使用後輕輕沖洗放瀝水架即可', zh: '锅具、平底锅、刀具、餐盘与餐具位置；使用后简单冲洗放沥水架即可', ko: '냄비·프라이팬·칼·접시·수저 위치. 사용 후 헹궈 식기 건조대에 올려두세요' },
+        kw: 'キッチン 調理器具 食器 鍋 フライパン 包丁 カトラリー 箸 フォーク コップ 水切り 電気ケトル kitchen cookware pot pan knife fork spoon chopsticks dish plate kettle 廚房 鍋 餐具 筷子 厨房 锅 餐具 주방 냄비 프라이팬 식기 젓가락 그릇'
+      },
+      {
+        url: 'kohama_map.html', cat: { ja: '商店街マップ ↗', en: 'Arcade Map ↗', 'zh-tw': '商店街地圖 ↗', zh: '商业街地图 ↗', ko: '상점가 지도 ↗' },
+        title: { ja: '🏮 粉浜商店街 お散歩＆グルメマップ（全16スポット）', en: '🏮 Kohama Shopping Arcade Map (16 Spots)', 'zh-tw': '🏮 粉濱商店街散步 ＆ 美食地圖（16 個推薦點）', zh: '🏮 粉滨商业街散步 ＆ 美食地图（16个推荐点）', ko: '🏮 고하마 상점가 산책 ＆ 맛집 지도 (16곳)' },
+        desc: { ja: '徒歩2分の屋根付き商店街全体図・木曜営業フィルター・たこ焼き・お惣菜・温泉・スーパー', en: 'Interactive map 2 min away with Thursday-Open filter, takoyaki, deli, onsen & supermarkets.', 'zh-tw': '步行 2 分鐘有遮雨棚商店街全覽圖，附週四營業篩選、章魚燒、熟食、錢湯與超市', zh: '步行2分钟拱廊商业街全览图，附周四营业筛选、章鱼烧、熟食、钱汤与超市', ko: '도보 2분 아케이드 전체 지도, 목요일 영업 필터, 타코야키·반찬·온천·마트' },
+        kw: '粉浜商店街 商店街 マップ グルメ 食べ歩き 木曜定休 木曜営業 たこ焼き お惣菜 キャベツハウス やろく 魚源水産 バフィット bafit 日之出温泉 銭湯 サンローズ 芋よし 内山 井川とうふ店 寺田園 ヴィドフランス kohama arcade shopping street food restaurant thursday takoyaki onsen 商店街 美食 章魚燒 溫泉 商业街 美食 章鱼烧 상점가 맛집 타코야키 온천 목요일'
+      },
+      {
+        url: 'route_map.html', cat: { ja: '関西路線図 ↗', en: 'Rail Map ↗', 'zh-tw': '關西路線圖 ↗', zh: '关西路线图 ↗', ko: '간사이 노선도 ↗' },
+        title: { ja: '🚃 関西路線図 ＆ 観光乗換ガイド（難波・USJ・京都・関空）', en: '🚃 Kansai Rail Map & Sightseeing Transit Guide', 'zh-tw': '🚃 關西路線圖 ＆ 觀光轉乘指南（難波・USJ・京都・關空）', zh: '🚃 关西路线图 ＆ 观光换乘指南（难波·USJ·京都·关空）', ko: '🚃 간사이 노선도 ＆ 관광 환승 가이드 (난바·USJ·교토·공항)' },
+        desc: { ja: '難波直通10分・通天閣18分・梅田22分・海遊館30分・大阪城35分・USJ40分・関空45分・神戸・奈良・京都', en: 'Namba 10m, Tsutenkaku 18m, Umeda 22m, Kaiyukan 30m, Osaka Castle 35m, USJ 40m, KIX 45m, Kobe/Nara/Kyoto.', 'zh-tw': '難波 10 分、通天閣 18 分、梅田 22 分、海遊館 30 分、大阪城 35 分、USJ 40 分、關空 45 分、神戶奈良京都', zh: '难波10分、通天阁18分、梅田22分、海游馆30分、大阪城35分、USJ40分、关空45分、神户奈良京都', ko: '난바 10분·쓰텐카쿠 18분·우메다 22분·가이유칸 30분·오사카성 35분·USJ 40분·간사이공항 45분·고베·나라·교토' },
+        kw: '路線図 電車 乗換 難波 なんば 道頓堀 黒門市場 心斎橋 通天閣 新世界 天王寺 梅田 大阪駅 新大阪 新幹線 海遊館 大阪城 usj ユニバ 神戸 奈良 京都 伊丹空港 itm 関空 kix 南海 阪堺 四つ橋線 route rail train transit namba dotonbori shinsaibashi umeda tsutenkaku tennoji kaiyukan aquarium osaka castle universal studios kobe nara kyoto shinkansen itami airport 路線 難波 梅田 環球影城 京都 奈良 神戶 路线 难波 环球影城 노선도 난바 우메다 도톤보리 교토 나라 고베 유니버설'
+      }
+    ];
+
+    const SECTION_SYNONYMS = {
+      smartcheckin: '事前登録 スマートチェックイン manekey メール オンラインチェックイン pre registration smart checkin email 事前登記 提前登记 사전등록',
+      access: 'アクセス 住所 所在地 行き方 駅 住吉大社 玉出 関空 kix 電車 駐車場 コインパーキング 荷物 コインロッカー address station train airport car parking luggage locker 地址 車站 停車 行李 주소 역 주차장 짐',
+      checkin: 'チェックイン 入室 鍵 カギ キーボックス 暗証番号 15時 エントランス オートロック インターホン 宅配ボックス タブレット manekey checkin key keybox pin password lock door 15:00 入住 鑰匙 密碼 钥匙 密码 체크인 입실 열쇠 비밀번호',
+      wifi: 'wifi wi-fi ワイファイ ネット インターネット パスワード ssid qr 繋がらない 不安定 5g 2.4g internet network password connection 網路 密碼 网络 密码 와이파이 인터넷 비밀번호',
+      manual: '家電 マニュアル 操作 使い方 キッチン エアコン 給湯器 トイレ ウォシュレット 洗濯機 除湿機 布団乾燥機 テレビ 食洗機 レンジ 炊飯器 食器 appliance manual kitchen guide 家電 操作 家电 가전 사용법',
+      amenities: '備品 アメニティ ドライヤー タオル シャンプー トイレットペーパー 洗剤 物干し 除湿機 サーキュレーター リモコン コンセント 傘 スリッパ アイロン 歯ブラシ 綿棒 ファブリーズ 布団乾燥機 amenities hair dryer towel shampoo toilet paper umbrella slippers iron toothbrush 備品 吹風機 毛巾 雨傘 拖鞋 备品 吹风机 비품 어메니티 드라이어 수건 우산 슬리퍼 칫솔',
+      garbage: 'ゴミ ごみ 捨て方 分別 燃えるゴミ 可燃 生ゴミ ペットボトル 缶 ビン プラスチック ゴミ箱 収集ボックス 日曜 trash garbage waste sorting recycling bin sunday 垃圾 分類 廚餘 垃圾分类 厨余 쓰레기 분리수거 음식물 일요일',
+      rules: 'ハウスルール ルール 規約 禁止 禁煙 タバコ 電子タバコ 騒音 20時 静か パーティー 土足 靴 定員 未登録 違約金 3万円 火災 rules smoking quiet noise party shoes penalty fee 守則 禁菸 噪音 禁烟 违约金 규칙 금연 소음 신발 위약금',
+      culture: '日本 マナー 文化 習慣 靴 静粛 現金 キャッシュ チップ 風呂 温泉 タトゥー japan culture manners cash tip onsen 日本 禮儀 現金 礼仪 일본 매너 현금',
+      'kohama-guide': '粉浜商店街 商店街 グルメ マップ 食べ歩き 木曜定休 現金 指差し 日本語カード kohama arcade shopping street food phrase card 商店街 美食 指差 商业街 상점가 맛집',
+      'morning-course': '朝 散歩 モーニング 住吉大社 ヴィドフランス パン カフェ サンローズ 喫茶 morning walk breakfast cafe bakery shrine 早餐 散步 咖啡 麵包 咖啡馆 아침 산책 모닝 빵 카페',
+      nearby: '周辺 近く 店 コンビニ ローソン スーパー 近商 コノミヤ ドラッグストア ダイコク 100均 薬局 飲食店 夕食 夜 20時以降 深夜 コインパーキング nearby convenience store lawson supermarket drugstore restaurant dinner late night parking 附近 超市 便利商店 藥妝 晚餐 药妆 주변 편의점 마트 식당 저녁 야식',
+      routemap: '観光 路線マップ 電車 所要時間 難波 梅田 通天閣 海遊館 大阪城 usj 神戸 奈良 京都 関空 伊丹空港 sightseeing transit time train namba umeda usj kyoto nara kobe 觀光 路線 景點 观光 관광 노선',
+      checkout: 'チェックアウト 退室 10時 チェックリスト 忘れ物 タオル 食器 シーツ 電源 エアコン テレビ ログアウト タブレット ゴミ 施錠 鍵 返却 キーボックス checkout check out 10:00 leave keys return tablet logout 退房 10點 鑰匙 歸還 10点 归还 체크아웃 퇴실 10시 열쇠 반납',
+      emergency: '緊急 連絡先 警察 110 救急 消防 119 病院 医療 体調不良 7119 jnto 英語 地震 災害 避難 住吉公園 ホスト 問い合わせ トラブル emergency police ambulance fire hospital medical doctor earthquake evacuation host contact help 緊急 醫院 地震 緊急聯絡 紧急 医院 응급 경찰 구급 병원 지진 연락처'
+    };
+
+    const AMENITY_SYNONYMS = {
+      amDryerTitle: 'ヘアドライヤー ドライヤー 髪 乾かす hair dryer hairdryer 吹風機 吹风机 헤어드라이어 드라이어',
+      amTowelTitle: 'タオル バスタオル フェイスタオル 交換 連泊 towel bath towel face towel 毛巾 浴巾 수건 타월',
+      amLaundryTitle: '洗濯 乾燥 洗剤 バスケット 物干しスタンド ピンチハンガー 除湿機 サーキュレーター 部屋干し 浴室乾燥 laundry detergent drying stand hanger dehumidifier 洗衣 晾衣架 除濕機 세탁 세제 건조대 제습기',
+      amToiletriesTitle: '歯ブラシ 歯磨き粉 綿棒 コットン ハンドソープ 洗面台 toothbrush cotton swabs hand soap 牙刷 棉花棒 牙膏 칫솔 면봉 핸드워시',
+      amBathTitle: 'シャンプー コンディショナー ボディソープ お風呂 浴室 石鹸 shampoo conditioner body soap bath 洗髮精 沐浴乳 洗发水 샴푸 린스 바디워시',
+      amPaperTitle: 'トイレットペーパー トイレ 紙 予備 ストック toilet paper tissue 衛生紙 卫生纸 휴지 화장지',
+      amSlippersTitle: 'スリッパ 室内履き 靴 玄関 下駄箱 slippers indoor shoes 拖鞋 슬리퍼',
+      amClosetTitle: 'アイロン アイロン台 消臭スプレー ファブリーズ ハンガー 布団乾燥機 くつ乾燥機 クローゼット iron ironing board febreze hangers futon dryer closet 熨斗 衣架 烘被機 다리미 옷걸이 이불건조기',
+      amRemoteTitle: 'リモコン エアコン テレビ ダイニング remote control ac tv 遙控器 遥控器 리모컨',
+      amKitchenTitle: 'キッチン 食器 鍋 フライパン カトラリー レンジ ケトル 炊飯器 食洗機 水切りラック kitchen dishes pots cutlery kettle microwave rice cooker dishwasher 廚房 餐具 鍋 熱水壺 厨房 餐具 주방 식기 냄비 포트',
+      amPowerTitle: '電源 コンセント usb 充電 ベッドサイド power outlet plug charger 充電 插座 充电 콘센트 충전',
+      amUmbrellaTitle: '傘 雨傘 雨 貸出 無料 玄関 umbrella rain free 雨傘 雨伞 우산 비'
+    };
+
+    const FAQ_SYNONYMS = {
+      faq2Q: '鍵 カギ 開かない キーボックス 暗証番号 ダイヤル key lockbox pin unlock 鑰匙 開不了 钥匙 打不开 열쇠 안열림',
+      faqHotWaterQ: 'お湯 出ない 冷たい シャワー 給湯器 リモコン 運転 電源 お風呂 hot water cold shower heater power 沒熱水 熱水器 没热水 온수 안나옴 보일러',
+      faqWifiQ: 'wifi wi-fi ワイファイ 繋がらない 遅い 不安定 2.4g 5g ネット internet slow unstable 連不上 網路 连不上 와이파이 끊김 느림',
+      faqDryerQ: '洗濯機 乾燥 乾かない 弱い フィルター ホコリ 4.5kg 8kg 浴室乾燥 washer dryer not drying lint filter 烘不乾 洗衣機 烘不干 건조 안됨 필터',
+      faqLuggageQ: '荷物 預かり 預ける チェックイン前 チェックアウト後 コインロッカー スーツケース luggage baggage storage early drop off coin locker 行李 寄放 置物櫃 寄存 짐 보관 코인락커',
+      faq3Q: '夜遅い 20時 深夜 到着 セルフチェックイン 静か スーツケース late night arrival after 20:00 self checkin quiet 晚到 夜間 深夜 야간 늦은 도착',
+      faqParkingQ: '駐車場 車 コインパーキング 駐停車 道路 parking car coin parking lot 停車 停車場 自駕 停车 주차장 차',
+      faqLaundryQ: '洗濯物 干す 乾燥機 物干しスタンド 浴室乾燥 除湿機 hang laundry dry clothes drying stand 晾衣服 曬衣 晾衣 빨래 널기 건조',
+      faq1Q: 'ゴミ ごみ 滞在中 溜まった 外 ボックス 日曜 回収 チェックアウト trash garbage during stay outdoor box sunday 垃圾 週日 周日 쓰레기 일요일',
+      faqFoodWasteQ: '生ゴミ 匂い におい もえるゴミ 可燃ゴミ キッチン food waste smell kitchen burnable 廚餘 厨余 음식물 쓰레기 냄새'
+    };
+
+    const PLACE_SYNONYMS = {
+      placeFoodTitle: 'やろく 弥六 洋食 玉子コロッケ オムライス ランチ 夕食 木曜営業 yaroku croquette omurice restaurant western food 可樂餅 洋食 야로쿠 고로케 맛집',
+      placeShrineTitle: '住吉大社 神社 太鼓橋 反橋 パワースポット 国宝 観光 sumiyoshi taisha shrine bridge 神社 住吉大社 신사 스미요시타이샤',
+      placeTakoTitle: 'たこ焼き キャベツハウス お好み焼き 粉もの 食べ歩き takoyaki okonomiyaki street food 章魚燒 大阪燒 章鱼烧 타코야키 오코노미야키',
+      placeStoreTitle: 'コンビニ ローソン lawson 24時間 atm 現金 深夜 convenience store 24h cash 便利商店 超商 편의점 로손',
+      placeSuperTitle: 'スーパー 近商ストア kinsho 食料品 弁当 惣菜 21:50 supermarket grocery 超市 마트',
+      placeParkTitle: 'コインパーキング 駐車場 車 parking car 停車場 停车场 주차장',
+      placeKonomiyaTitle: 'スーパー コノミヤ 粉浜駅 22時 食料品 惣菜 supermarket konomiya grocery 超市 마트 코노미야',
+      placeDrugTitle: 'ドラッグストア ダイコク 薬 薬局 100均 免税 コスメ お菓子 drugstore pharmacy medicine 100 yen tax free 藥妝 百圓店 药妆 드럭스토어 약국 다이코쿠',
+      placeArcadeTitle: '粉浜商店街 アーケード 商店街 雨の日 食べ歩き kohama shopping street arcade covered 商店街 商业街 상점가',
+      placeCafeTitle: 'サンローズ 喫茶店 カフェ 珈琲 モーニング 喫煙 cafe coffee morning breakfast smoking 咖啡 早餐 咖啡馆 카페 모닝 커피',
+      placeJunTitle: 'おかずのじゅん 惣菜 揚げ物 部屋食 テイクアウト deli side dish takeout fried food 熟食 外帶 반찬 테이크아웃',
+      placeUogenTitle: '魚源水産 海鮮 刺身 マグロ 居酒屋 夕食 23時 夜遅い seafood sashimi tuna izakaya dinner late night 海鮮 居酒屋 晚餐 해산물 이자카야 회 저녁',
+      placeImoyoshiTitle: '芋よし スイーツ さつまいも 大学芋 食べ歩き 甘味 sweet potato dessert snack 地瓜 甜點 甜品 고구마 디저트',
+      placeUchiyamaTitle: 'すし工房 内山 コロッケ 巻き寿司 惣菜 croquette sushi roll deli 可樂餅 壽司 寿司 고로케 김밥',
+      placeIgawaTitle: '井川とうふ店 豆腐 厚揚げ 朝7時 目印 tofu shop landmark 豆腐 豆腐店 두부',
+      placeTeradaTitle: '寺田園 茶舗 日本茶 抹茶 お土産 お茶 tea shop souvenir green tea 日本茶 伴手禮 녹차 기념품',
+      placeBafitTitle: 'bafit バフィット 担担麺 担々麺 ラーメン 麺 木曜営業 20:30 tantanmen ramen noodles open thursday 擔擔麵 拉麵 担担面 탄탄멘 라멘',
+      placeOnsenTitle: '日之出温泉 温泉 銭湯 露天風呂 サウナ 大浴場 お風呂 onsen sento public bath sauna 溫泉 錢湯 泡湯 温泉 온천 목욕탕 사우나'
+    };
+
+    function normSearchText(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/[！-～]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/　/g, ' ')
+        .replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function compactSearchText(str) {
+      return normSearchText(str).replace(/[\s\-_・／\/（）()「」『』【】\[\]＆&,:：、。!?！？]/g, '');
+    }
+
+    function escHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightSnippet(text, rawQuery) {
+      const safe = escHtml(text);
+      const terms = String(rawQuery || '').trim().split(/\s+/).filter(t => t.length >= 1);
+      if (!terms.length) return safe;
+      let out = safe;
+      for (const term of terms.slice(0, 4)) {
+        const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        try {
+          out = out.replace(new RegExp('(' + esc + ')', 'gi'), '<mark class="search-mark">$1</mark>');
+        } catch (e) {}
+      }
+      return out;
+    }
+
+    function buildSearchIndex() {
+      const lang = currentLang || 'ja';
+      const dict = i18nData[lang] || i18nData.ja;
+      const items = [];
+      const catLabels = {
+        arrival:  { ja: 'CH.1 到着', en: 'CH.1 Arrival', 'zh-tw': 'CH.1 抵達', zh: 'CH.1 抵达', ko: 'CH.1 도착' },
+        room:     { ja: 'CH.2 お部屋', en: 'CH.2 Room', 'zh-tw': 'CH.2 房間', zh: 'CH.2 房间', ko: 'CH.2 객실' },
+        explore:  { ja: 'CH.3 周辺', en: 'CH.3 Area', 'zh-tw': 'CH.3 周邊', zh: 'CH.3 周边', ko: 'CH.3 주변' },
+        checkout: { ja: 'CH.4 退室', en: 'CH.4 Out', 'zh-tw': 'CH.4 退房', zh: 'CH.4 退房', ko: 'CH.4 퇴실' },
+        support:  { ja: 'CH.5 サポート', en: 'CH.5 Help', 'zh-tw': 'CH.5 協助', zh: 'CH.5 帮助', ko: 'CH.5 지원' },
+        amenity:  { ja: '備品・アメニティ', en: 'Amenity', 'zh-tw': '備品設施', zh: '备品设施', ko: '비품' },
+        faq:      { ja: '❓ FAQ', en: '❓ FAQ', 'zh-tw': '❓ FAQ', zh: '❓ FAQ', ko: '❓ FAQ' },
+        place:    { ja: '📍 周辺スポット', en: '📍 Nearby', 'zh-tw': '📍 周邊景點', zh: '📍 周边景点', ko: '📍 주변' },
+        tool:     { ja: '便利画面', en: 'Quick Card', 'zh-tw': '便利卡片', zh: '便利卡片', ko: '편의 화면' }
+      };
+
+      // 1. Subpage curated entries (access, checkin, 11 appliances, kohama_map, route_map)
+      SEARCH_SUBPAGE_ENTRIES.forEach(entry => {
+        const title = entry.title[lang] || entry.title.ja;
+        const desc = entry.desc[lang] || entry.desc.ja;
+        items.push({
+          title,
+          desc,
+          cat: entry.cat[lang] || entry.cat.ja,
+          isSubpage: true,
+          kw: entry.kw + ' ' + Object.values(entry.title).join(' '),
+          action: { type: 'subpage', url: entry.url, title }
+        });
+      });
+
+      // 2. Main page sections
+      document.querySelectorAll('main [data-spy-cat]').forEach(sec => {
+        if (!sec.id || sec.id === 'welcome' || sec.id === 'faq') return;
+        const spyCat = sec.getAttribute('data-spy-cat') || 'room';
+        const titleKey = sec.getAttribute('data-spy-title');
+        const title = ((titleKey && dict[titleKey]) || sec.querySelector('.card-title, h2, h3')?.textContent || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
+        if (!title) return;
+        const bodyText = (sec.innerText || '').replace(/\s+/g, ' ').trim();
+        const desc = bodyText.replace(title, '').trim().slice(0, 140);
+        items.push({
+          title,
+          desc,
+          cat: (catLabels[spyCat] && catLabels[spyCat][lang]) || spyCat,
+          isSubpage: false,
+          kw: (SECTION_SYNONYMS[sec.id] || '') + ' ' + bodyText.slice(0, 400),
+          action: { type: 'section', id: sec.id }
+        });
+      });
+
+      // 3. All 12 amenities
+      document.querySelectorAll('#amenitiesGrid .rule-item').forEach((el, idx) => {
+        const titleEl = el.querySelector('.rule-title');
+        const descEl = el.querySelector('.rule-desc');
+        const title = (titleEl?.textContent || '').trim();
+        const desc = (descEl?.textContent || '').replace(/\s+/g, ' ').trim();
+        const i18nKey = titleEl?.getAttribute('data-i18n') || '';
+        if (!title) return;
+        items.push({
+          title,
+          desc,
+          cat: catLabels.amenity[lang] || catLabels.amenity.ja,
+          isSubpage: false,
+          kw: (AMENITY_SYNONYMS[i18nKey] || '') + ' ' + title + ' ' + desc,
+          action: { type: 'amenity', index: idx }
+        });
+      });
+
+      // 4. All 10 FAQ items
+      document.querySelectorAll('#faq .faq-item').forEach((el, idx) => {
+        const qEl = el.querySelector('.faq-header span:first-child');
+        const q = (qEl?.textContent || '').trim();
+        const a = (el.querySelector('.faq-body')?.textContent || '').replace(/\s+/g, ' ').trim();
+        const i18nKey = qEl?.getAttribute('data-i18n') || '';
+        if (!q) return;
+        items.push({
+          title: q,
+          desc: a.slice(0, 140),
+          cat: catLabels.faq[lang] || catLabels.faq.ja,
+          isSubpage: false,
+          kw: (FAQ_SYNONYMS[i18nKey] || '') + ' ' + q + ' ' + a,
+          action: { type: 'faq', index: idx }
+        });
+      });
+
+      // 5. All 18 nearby places
+      document.querySelectorAll('#nearby .place-card').forEach((el, idx) => {
+        const nameEl = el.querySelector('.place-name');
+        const name = (nameEl?.textContent || '').trim();
+        const tag = (el.querySelector('.place-tag')?.textContent || '').trim();
+        const desc = (el.querySelector('.place-desc')?.textContent || '').replace(/\s+/g, ' ').trim();
+        const i18nKey = nameEl?.getAttribute('data-i18n') || '';
+        if (!name) return;
+        items.push({
+          title: name,
+          desc: (tag ? '[' + tag + '] ' : '') + desc.slice(0, 120),
+          cat: catLabels.place[lang] || catLabels.place.ja,
+          isSubpage: false,
+          kw: (PLACE_SYNONYMS[i18nKey] || '') + ' ' + name + ' ' + tag + ' ' + desc,
+          action: { type: 'place', index: idx }
+        });
+      });
+
+      // 6. Utility interactive modals (Taxi / Station Staff / Japanese Phrase Card)
+      items.push(
+        {
+          title: (dict.taxiModalTitle || '🚖 タクシー運転手に見せる画面').replace(/<[^>]+>/g, ''),
+          desc: (dict.taxiModalDesc || '') + ' 〒559-0001 粉浜3-7-20',
+          cat: catLabels.tool[lang] || catLabels.tool.ja,
+          isSubpage: false,
+          kw: 'タクシー 運転手 住所 見せる 画面 taxi driver card address 計程車 出租车 택시 기사',
+          action: { type: 'modal', modal: 'taxi' }
+        },
+        {
+          title: (dict.stationModalTitle || '🚃 駅の係員に見せる画面').replace(/<[^>]+>/g, ''),
+          desc: (dict.stationModalDesc || '') + ' 住吉大社駅 (NK08)',
+          cat: catLabels.tool[lang] || catLabels.tool.ja,
+          isSubpage: false,
+          kw: '駅員 係員 乗り場 普通列車 電車 見せる station staff local train card 站務員 站务员 역무원',
+          action: { type: 'modal', modal: 'station' }
+        },
+        {
+          title: (dict.phraseModalTitle || '🗣️ 指差し日本語カード').replace(/<[^>]+>/g, ''),
+          desc: (dict.phraseModalDesc || ''),
+          cat: catLabels.tool[lang] || catLabels.tool.ja,
+          isSubpage: false,
+          kw: '指差し 日本語 会話 カード 持ち帰り テイクアウト クレジットカード アレルギー 会計 phrase card japanese shop restaurant takeout credit card allergy 日語卡片 日语卡片 일본어 카드 회화',
+          action: { type: 'modal', modal: 'phrase' }
+        }
+      );
+
+      // Precompute normalized search strings
+      items.forEach(it => {
+        it._tNorm = normSearchText(it.title);
+        it._tComp = compactSearchText(it.title);
+        it._dNorm = normSearchText(it.desc);
+        it._kNorm = normSearchText(it.kw);
+        it._allComp = compactSearchText(it.title + ' ' + it.desc + ' ' + it.kw);
+      });
+
+      searchIndexCache = items;
+      return items;
+    }
+
+    function scoreSearchItems(rawQuery) {
+      const qNorm = normSearchText(rawQuery);
+      if (!qNorm) return [];
+      const tokens = qNorm.split(' ').filter(Boolean);
+      const compTokens = tokens.map(t => compactSearchText(t)).filter(Boolean);
+      if (!compTokens.length) return [];
+
+      const items = searchIndexCache || buildSearchIndex();
+      const scored = [];
+      for (const it of items) {
+        let allMatch = true;
+        let score = 0;
+        for (let i = 0; i < tokens.length; i++) {
+          const t = tokens[i];
+          const tc = compTokens[i];
+          if (it._tNorm.includes(t) || (tc && it._tComp.includes(tc))) {
+            score += it._tNorm.startsWith(t) ? 140 : 100;
+          } else if (it._dNorm.includes(t)) {
+            score += 55;
+          } else if (it._kNorm.includes(t) || (tc && it._allComp.includes(tc))) {
+            score += 35;
+          } else {
+            allMatch = false;
+            break;
+          }
+        }
+        if (allMatch) {
+          if (it.isSubpage) score += 8;
+          scored.push({ item: it, score });
+        }
+      }
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, 16).map(x => x.item);
+    }
+
+    function renderQuickChipsHtml(lang) {
+      const chips = SEARCH_QUICK_CHIPS[lang] || SEARCH_QUICK_CHIPS.ja;
+      return '<div class="search-quick-chips">' + chips.map(c =>
+        '<button type="button" class="search-qchip" onclick="applyQuickSearch(' + JSON.stringify(c.q).replace(/"/g, '&quot;') + ')">' + escHtml(c.label) + '</button>'
+      ).join('') + '</div>';
+    }
+
+    function renderSearchModalContent() {
+      const body = document.getElementById('searchModalBody');
+      const input = document.getElementById('siteSearchInput');
+      const clearBtn = document.getElementById('searchClearBtn');
+      if (!body || !input) return;
+
+      const raw = input.value || '';
+      const trimmed = raw.trim();
+      if (clearBtn) clearBtn.classList.toggle('show', trimmed.length > 0);
+
+      const lang = currentLang || 'ja';
+      const dict = i18nData[lang] || i18nData.ja;
+
+      if (!trimmed) {
+        lastRenderedSearchItems = [];
+        const subHtml = SEARCH_SUBPAGE_SHORTCUTS.map(s => {
+          const t = s.t[lang] || s.t.ja;
+          return '<button type="button" class="search-subpage-btn" onclick="openSubpageFromSearch(' + JSON.stringify(s.url).replace(/"/g, '&quot;') + ',' + JSON.stringify(t).replace(/"/g, '&quot;') + ')"><span>' + s.ico + '</span><span>' + escHtml(t) + '</span></button>';
+        }).join('');
+        body.innerHTML =
+          '<div class="search-section-label">' + escHtml(dict.searchQuickLabel || '🔥 よく検索されるキーワード') + '</div>' +
+          renderQuickChipsHtml(lang) +
+          '<div class="search-section-label">' + escHtml(dict.searchSubpagesLabel || '📑 専用ガイドを直接ひらく') + '</div>' +
+          '<div class="search-subpage-grid">' + subHtml + '</div>';
+        return;
+      }
+
+      const hits = scoreSearchItems(trimmed);
+      lastRenderedSearchItems = hits;
+
+      if (!hits.length) {
+        body.innerHTML =
+          '<div class="search-empty">' +
+            '<div class="search-empty-title">' + escHtml(dict.searchEmptyTitle || '該当する情報が見つかりませんでした') + '</div>' +
+            '<div class="search-empty-hint">' + escHtml(dict.searchEmptyHint || '') + '</div>' +
+          '</div>' +
+          '<div class="search-section-label">' + escHtml(dict.searchQuickLabel || '🔥 よく検索されるキーワード') + '</div>' +
+          renderQuickChipsHtml(lang);
+        return;
+      }
+
+      const countText = hits.length + ' ' + (dict.searchCountSuffix || '件見つかりました');
+      const listHtml = hits.map((it, idx) =>
+        '<button type="button" class="search-result-item" onclick="selectSearchResult(' + idx + ')">' +
+          '<div class="sr-top">' +
+            '<span class="sr-title">' + highlightSnippet(it.title, trimmed) + '</span>' +
+            '<span class="sr-cat' + (it.isSubpage ? ' subpage' : '') + '">' + escHtml(it.cat) + '</span>' +
+          '</div>' +
+          (it.desc ? '<div class="sr-desc">' + highlightSnippet(it.desc, trimmed) + '</div>' : '') +
+        '</button>'
+      ).join('');
+      body.innerHTML =
+        '<div class="search-count">' + escHtml(countText) + '</div>' +
+        '<div class="search-result-list">' + listHtml + '</div>';
+    }
+
+    function openSearchModal(initialQuery) {
+      const modal = document.getElementById('searchModal');
+      const input = document.getElementById('siteSearchInput');
+      if (!modal || !input) return;
+      toggleMobileMenu(false);
+      const dict = i18nData[currentLang] || i18nData.ja;
+      if (dict.searchInputPlaceholder) input.setAttribute('placeholder', dict.searchInputPlaceholder);
+      if (typeof initialQuery === 'string') input.value = initialQuery;
+      searchIndexCache = null;
+      buildSearchIndex();
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      renderSearchModalContent();
+      setTimeout(() => { try { input.focus(); } catch (e) {} }, 60);
+    }
+
+    function closeSearchModal() {
+      const modal = document.getElementById('searchModal');
+      if (!modal || !modal.classList.contains('active')) return;
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      const viewerOpen = document.getElementById('viewerModal')?.classList.contains('active');
+      if (!viewerOpen) document.body.style.overflow = '';
+    }
+
+    function handleSearchInput() {
+      renderSearchModalContent();
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById('siteSearchInput');
+      if (!input) return;
+      input.value = '';
+      renderSearchModalContent();
+      try { input.focus(); } catch (e) {}
+    }
+
+    function applyQuickSearch(q) {
+      const input = document.getElementById('siteSearchInput');
+      if (!input) return;
+      input.value = q;
+      renderSearchModalContent();
+    }
+
+    function openSubpageFromSearch(url, titleText) {
+      closeSearchModal();
+      const parts = url.split('#');
+      const base = parts[0];
+      const hash = parts[1] ? ('#' + parts[1]) : '';
+      const sep = base.includes('?') ? '&' : '?';
+      const modalUrl = base + sep + 'lang=' + encodeURIComponent(currentLang) + '&v=' + SUBPAGE_VERSION_SEARCH + hash;
+      openViewerModal(modalUrl, titleText);
+    }
+
+    function flashSearchTarget(el) {
+      if (!el) return;
+      el.classList.remove('search-hit-flash');
+      void el.offsetWidth;
+      el.classList.add('search-hit-flash');
+      setTimeout(() => el.classList.remove('search-hit-flash'), 1900);
+    }
+
+    function scrollAndFlash(el) {
+      if (!el) return;
+      setStayPhase('all', true);
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        flashSearchTarget(el);
+        updateNowViewing();
+        if (typeof checkVisibleReveals === 'function') checkVisibleReveals();
+      }, 90);
+    }
+
+    function selectSearchResult(idx) {
+      const item = lastRenderedSearchItems[idx];
+      if (!item || !item.action) return;
+      const act = item.action;
+      if (act.type === 'subpage') {
+        openSubpageFromSearch(act.url, act.title);
+        return;
+      }
+      closeSearchModal();
+      if (act.type === 'section') {
+        const sec = document.getElementById(act.id);
+        if (sec) {
+          setStayPhase('all', true);
+          setTimeout(() => {
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            flashSearchTarget(sec);
+            updateNowViewing();
+            if (typeof checkVisibleReveals === 'function') checkVisibleReveals();
+          }, 90);
+        }
+      } else if (act.type === 'amenity') {
+        toggleExtraItems('amenities', true);
+        const list = document.querySelectorAll('#amenitiesGrid .rule-item');
+        scrollAndFlash(list[act.index]);
+      } else if (act.type === 'faq') {
+        const list = document.querySelectorAll('#faq .faq-item');
+        const target = list[act.index];
+        if (target) {
+          target.classList.add('active');
+          scrollAndFlash(target);
+        }
+      } else if (act.type === 'place') {
+        const allBtn = document.querySelector('#nearby .filter-btn');
+        if (allBtn) filterPlaces('all', allBtn);
+        toggleExtraItems('places', true);
+        const list = document.querySelectorAll('#nearby .place-card');
+        scrollAndFlash(list[act.index]);
+      } else if (act.type === 'modal') {
+        if (act.modal === 'taxi') toggleTaxiModal(true);
+        else if (act.modal === 'station') toggleStationModal(true);
+        else if (act.modal === 'phrase') togglePhraseModal(true);
+      }
     }
 
     // One-Shot Scroll Reveal for Chapter Banners & Featured Map Previews (Mobile-Reliable)
