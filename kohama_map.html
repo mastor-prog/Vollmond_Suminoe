@@ -2957,6 +2957,20 @@
 
       updateZoomButtonLabel();
       renderSelectedSpot(selectedSpotId);
+
+      document.querySelectorAll('a[href^="index.html"]').forEach(a => {
+        const raw = a.getAttribute('href') || 'index.html';
+        const hashIdx = raw.indexOf('#');
+        const hash = hashIdx >= 0 ? raw.slice(hashIdx) : '';
+        a.setAttribute('href', 'index.html?lang=' + encodeURIComponent(currentLang) + hash);
+      });
+      if (isManual) {
+        try {
+          if (window.parent && window.parent !== window && typeof window.parent.syncLangFromSubpage === 'function') {
+            window.parent.syncLangFromSubpage(currentLang);
+          }
+        } catch (e) {}
+      }
     }
 
     function updateZoomButtonLabel() {
@@ -3109,10 +3123,14 @@
 
     function handleReturn(e) {
       e.preventDefault();
+      if (window.self !== window.top && window.parent && typeof window.parent.closeViewerModal === 'function') {
+        window.parent.closeViewerModal();
+        return;
+      }
       if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
         window.history.back();
       } else {
-        window.location.href = 'index.html#nearby';
+        window.location.href = 'index.html?lang=' + encodeURIComponent(currentLang) + '#nearby';
       }
     }
 

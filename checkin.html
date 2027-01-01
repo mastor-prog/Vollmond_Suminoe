@@ -1197,8 +1197,19 @@
       if (accBtn) accBtn.href = 'access.html?lang=' + encodeURIComponent(lang);
       const appBtn = document.getElementById('goAppliancesBtn');
       if (appBtn) appBtn.href = 'appliances.html?lang=' + encodeURIComponent(lang);
-      const portalBtn = document.getElementById('backPortalBtn');
-      if (portalBtn) portalBtn.href = 'index.html?lang=' + encodeURIComponent(lang);
+      document.querySelectorAll('a[href^="index.html"]').forEach(a => {
+        const raw = a.getAttribute('href') || 'index.html';
+        const hashIdx = raw.indexOf('#');
+        const hash = hashIdx >= 0 ? raw.slice(hashIdx) : '';
+        a.setAttribute('href', 'index.html?lang=' + encodeURIComponent(lang) + hash);
+      });
+      if (isManual) {
+        try {
+          if (window.parent && window.parent !== window && typeof window.parent.syncLangFromSubpage === 'function') {
+            window.parent.syncLangFromSubpage(lang);
+          }
+        } catch (e) {}
+      }
     }
 
     function handleReturn(e) {

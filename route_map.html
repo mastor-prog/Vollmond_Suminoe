@@ -3017,6 +3017,20 @@
 
       // Re-render selected station detail box
       renderStationInfo(activeStationId);
+
+      document.querySelectorAll('a[href^="index.html"]').forEach(a => {
+        const raw = a.getAttribute('href') || 'index.html';
+        const hashIdx = raw.indexOf('#');
+        const hash = hashIdx >= 0 ? raw.slice(hashIdx) : '';
+        a.setAttribute('href', 'index.html?lang=' + encodeURIComponent(lang) + hash);
+      });
+      if (isManual) {
+        try {
+          if (window.parent && window.parent !== window && typeof window.parent.syncLangFromSubpage === 'function') {
+            window.parent.syncLangFromSubpage(lang);
+          }
+        } catch (e) {}
+      }
     }
 
     function updateZoomButtonLabel() {
