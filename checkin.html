@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鍵の開け方 ＆ 入室手順ガイド | フォルモント住之江 101 (Vollmond Suminoe 101)</title>
+  <meta name="description" content="フォルモント住之江 101 のキーボックス開け方、エントランス解錠、101号室入室、maneKEYタブレット登録の写真付きガイド（日・英・繁・簡・韓の5言語対応）。">
+  <meta name="theme-color" content="#0f141c">
+  <meta property="og:title" content="鍵の開け方 ＆ 入室手順ガイド | フォルモント住之江 101">
+  <meta property="og:description" content="キーボックスの場所・開け方から入室、タブレット登録まで写真付きでご案内（5言語対応）。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/checkin/key_box.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f141c' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='34' font-weight='800' fill='%23d4af37'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0f141c;
+      --bg-card: #18202c;
+      --bg-panel: #131a25;
+      --bg-glass: rgba(15, 20, 28, 0.94);
+      --accent-gold: #d4af37;
+      --accent-gold-light: #f5e7b2;
+      --accent-emerald: #34d399;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-gold: rgba(212, 175, 55, 0.32);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --info-bg: rgba(56, 189, 248, 0.1);
+      --info-border: rgba(56, 189, 248, 0.34);
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.38);
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.42);
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 112px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Poppins', 'Noto Sans JP', 'Noto Sans TC', 'Noto Sans SC', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="zh-tw"] body {
+      font-family: 'Poppins', 'Noto Sans TC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[lang="zh"] body {
+      font-family: 'Poppins', 'Noto Sans SC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[lang="ko"] body {
+      font-family: 'Poppins', 'Noto Sans KR', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Sticky Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .top-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .back-btn:hover { background: var(--accent-gold); color: #000; }
+    body.in-iframe .back-btn { display: none !important; }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-gold), #a67c00);
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .top-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-selector {
+      display: flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .lang-btn.active { background: var(--accent-gold); color: #000; }
+
+    /* Jump Bar */
+    .jump-bar {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 6px 14px 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .jump-bar::-webkit-scrollbar { display: none; }
+
+    .jump-pill {
+      flex: 0 0 auto;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-sub);
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .jump-pill:hover, .jump-pill.active {
+      background: linear-gradient(135deg, var(--accent-gold), #a67c00);
+      border-color: var(--accent-gold);
+      color: #000;
+    }
+
+    /* Main Layout */
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 14px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at 88% 12%, rgba(212, 175, 55, 0.18), transparent 48%),
+                  radial-gradient(circle at 12% 90%, rgba(56, 189, 248, 0.12), transparent 46%),
+                  var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 16px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .time-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .time-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pin-notice {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+
+    .pin-notice strong { color: var(--accent-gold-light); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent-gold), #b8860b);
+      color: #000;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-gold);
+      color: var(--accent-gold-light);
+    }
+
+    .btn-outline:hover { background: rgba(212, 175, 55, 0.16); color: #fff; }
+
+    /* Section Card */
+    .sec-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 11px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sec-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .sec-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Alerts */
+    .note-box {
+      padding: 11px 13px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      line-height: 1.58;
+      margin-top: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-sub);
+    }
+
+    .note-box strong { color: #fff; }
+    .note-box.info { background: var(--info-bg); border-color: var(--info-border); }
+    .note-box.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+    .note-box.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+
+    /* Step Cards */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .step-num {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-gold), #a67c00);
+      color: #000;
+      font-size: 0.72rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .step-desc {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .step-desc strong { color: var(--accent-gold-light); }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .photo-grid.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .photo-grid.three-col {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .photo-tile {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0b1017;
+      cursor: zoom-in;
+    }
+
+    .photo-tile img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .photo-grid.two-col .photo-tile img { height: 240px; }
+    .photo-grid.three-col .photo-tile img { height: 220px; }
+    .photo-tile.screen img { object-fit: contain; background: #0b1017; max-height: 320px; }
+
+    .photo-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 9px;
+      background: rgba(15, 20, 28, 0.92);
+      font-size: 0.73rem;
+      color: var(--text-sub);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .photo-cap .tap-ico {
+      color: var(--accent-gold-light);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* CTA Footer Card */
+    .portal-card {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(24, 32, 44, 0.96));
+      border: 1.5px solid var(--accent-gold);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+    }
+
+    .portal-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--accent-gold-light);
+      margin-bottom: 6px;
+    }
+
+    .portal-desc {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 8, 13, 0.94);
+      padding: 18px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      object-fit: contain;
+    }
+
+    .lightbox-cap {
+      color: var(--accent-gold-light);
+      font-size: 0.84rem;
+      text-align: center;
+      max-width: 90%;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px 14px 36px;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    @media (max-width: 640px) {
+      .top-bar-inner { padding: 8px 10px; gap: 6px; }
+      .top-left { gap: 5px; }
+      .back-btn { padding: 5px 8px; font-size: 0.69rem; }
+      .brand-mark { display: none; }
+      .top-title { font-size: 0.78rem; }
+      .lang-selector { padding: 2px; gap: 1px; }
+      .lang-btn { padding: 4px 6px; font-size: 0.68rem; }
+      .jump-bar { padding: 5px 10px 7px; gap: 4px; }
+      .jump-pill { flex: 1 0 auto; text-align: center; padding: 4px 6px; font-size: 0.68rem; }
+      .wrap { padding: 14px 10px 44px; gap: 14px; }
+      .hero-card, .sec-card, .portal-card { padding: 15px 13px; }
+      .hero-title { font-size: 1.12rem; }
+      .photo-grid.two-col, .photo-grid.three-col { grid-template-columns: 1fr; }
+      .photo-grid.two-col .photo-tile img, .photo-grid.three-col .photo-tile img { height: auto; max-height: 360px; }
+      .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <a href="index.html#checkin" class="back-btn" onclick="handleReturn(event)" data-i18n="btnBack">← ガイドに戻る</a>
+        <div class="brand-mark">V</div>
+        <div class="top-title" data-i18n="topTitle">鍵の開け方 ＆ 入室ガイド</div>
+      </div>
+      <div class="lang-selector" role="group" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="ja" onclick="setLang('ja', true)">JP</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en', true)">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh-tw" onclick="setLang('zh-tw', true)">繁</button>
+        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh', true)">簡</button>
+        <button type="button" class="lang-btn" data-lang="ko" onclick="setLang('ko', true)">KR</button>
+      </div>
+    </div>
+    <nav class="jump-bar" aria-label="Section Navigation">
+      <a href="#entry" class="jump-pill active" data-jump="entry" data-i18n="jEntry">🔑 鍵・入室</a>
+      <a href="#tablet" class="jump-pill" data-jump="tablet" data-i18n="jTablet">📱 タブレット</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Hero -->
+    <section class="hero-card">
+      <span class="hero-kicker" data-i18n="heroKicker">Vollmond Suminoe 101 · 公式セルフチェックイン手順書</span>
+      <h1 class="hero-title" data-i18n="heroTitle">🔑 鍵の取り出し方 ＆ 入室手順ガイド</h1>
+      <p class="hero-sub" data-i18n="heroSub">初めての方や夜間の到着でも迷わず入室できるよう、写真付きで手順をまとめました。各写真はタップで拡大できます。</p>
+      <div class="time-pills">
+        <span class="time-pill" data-i18n="pillIn">🕒 チェックイン 15:00〜（24hセルフ入室可）</span>
+        <span class="time-pill" data-i18n="pillOut">🚪 チェックアウト 〜10:00</span>
+      </div>
+      <div class="pin-notice" data-i18n="pinNotice">
+        <strong>🔑 キーボックスの暗証番号について：</strong><br>
+        セキュリティのため暗証番号は本ページには記載しておりません。<strong>【チェックイン前日の朝10:00】</strong>にお送りした予約サイトのメッセージをご確認ください。
+      </div>
+      <div class="btn-row">
+        <a id="goAccessBtn" href="access.html" class="btn btn-outline" data-i18n="btnGoAccess">🗺️ 駅からの写真付き道順を見る</a>
+      </div>
+    </section>
+
+    <!-- 1. Entry Method -->
+    <section id="entry" class="sec-card" data-sec="entry">
+      <div class="sec-head">
+        <div class="sec-ico">🔑</div>
+        <div>
+          <h2 class="sec-title" data-i18n="entryTitle">1. 鍵の取り出し ＆ 入室方法（全3ステップ）</h2>
+          <div class="sec-sub" data-i18n="entrySub">キーボックス → エントランス → 101号室</div>
+        </div>
+      </div>
+
+      <div class="step-list">
+        <!-- Step 1 -->
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">STEP 1</span>
+            <h3 class="step-title" data-i18n="e1Title">建物外のキーボックスから鍵を取り出す</h3>
+          </div>
+          <p class="step-desc" data-i18n="e1Desc">建物右脇の通路奥（雨どい横）にある<strong>緑色のキーボックス（フォルモント 101号室）</strong>のダイヤルを中央ラインに合わせ、フタを手前に開けて鍵を取り出してください。</p>
+          <div class="photo-grid three-col">
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/checkin/keybox_location_01.jpg" alt="Pathway to keybox" width="771" height="1200" decoding="async">
+              <div class="photo-cap"><span data-i18n="e1Cap1">① 右脇の通路を奥へ</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/checkin/keybox_location_02.jpg" alt="Keybox mounted on rainpipe" width="900" height="1200" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="e1Cap2">② 雨どい横の緑のボックス</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/checkin/key_box.jpg" alt="Green keybox close-up" width="900" height="1200" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="e1Cap3">③ 中央ラインに番号を合わせる</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+          <div class="note-box warn" data-i18n="e1Warn">
+            <strong>⚠️ 防犯のお願い：</strong>鍵を取り出した後は、必ずキーボックスのフタをしっかり閉め、<strong>ダイヤルを回して別の数字に崩してください</strong>。
+          </div>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">STEP 2</span>
+            <h3 class="step-title" data-i18n="e2Title">エントランス（オートロック）を解錠する</h3>
+          </div>
+          <p class="step-desc" data-i18n="e2Desc">建物エントランスのインターホンパネルにある<strong>鍵穴</strong>に鍵を差し込み、回してオートロックを解錠してください。</p>
+          <div class="photo-grid two-col">
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/checkin/entrance_lock.jpg" alt="Building entrance lock panel" width="933" height="1177" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="e2Cap1">エントランス操作パネル</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/checkin/entrance_lock_detail.jpg" alt="Keyhole close-up" width="913" height="1200" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="e2Cap2">鍵穴に差し込んで回します</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+          <div class="note-box info" data-i18n="e2Intercom">
+            <strong>💡 室内にお連れ様がいる場合：</strong>インターホンで「101」を呼び出し、室内から解錠してもらうことも可能です。
+          </div>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">STEP 3</span>
+            <h3 class="step-title" data-i18n="e3Title">101号室へ入室する</h3>
+          </div>
+          <p class="step-desc" data-i18n="e3Desc">エントランスを入って1階の<strong>101号室</strong>へ進み、同じ鍵で玄関ドアを開けてご入室ください。</p>
+          <div class="photo-grid">
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/checkin/room101_direction.jpg" alt="Path to Room 101" width="889" height="1200" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="e3Cap">1階・101号室への入口</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+          <div class="note-box warn" data-i18n="e3LockWarn">
+            <strong>🔒 施錠と鍵管理のご注意：</strong><br>
+            ・建物エントランスはオートロックですが、<strong>101号室の玄関ドアは手動施錠</strong>です（就寝時・外出時は必ず施錠してください）。<br>
+            ・ご滞在中の外出時は、防犯のため鍵をキーボックスに戻さず<strong>必ずご自身でお持ち歩きください</strong>（紛失にご注意ください）。<br>
+            ・エントランス付近の<strong>宅配ボックスは居住者専用</strong>のため使用禁止です。
+          </div>
+          <div class="note-box danger" data-i18n="e3NightWarn">
+            <strong>🌙 20:00以降にご到着の方へ：</strong><br>
+            24時間セルフチェックインに対応しているため夜間のご到着も可能ですが、静かな住宅街のため近隣への騒音防止（屋外での私語厳禁・キャリーケースは持ち上げて運ぶ等）に細心の注意をお願いいたします。
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Tablet Check-in (maneKEY) -->
+    <section id="tablet" class="sec-card" data-sec="tablet">
+      <div class="sec-head">
+        <div class="sec-ico">📱</div>
+        <div>
+          <h2 class="sec-title" data-i18n="tabTitle">2. チェックイン登録（事前登録 ＆ タブレット）</h2>
+          <div class="sec-sub" data-i18n="tabSub">入室後、リビングのタブレット（maneKEY）で宿泊者全員の登録が必須です</div>
+        </div>
+      </div>
+
+      <div class="step-list">
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">STEP 1</span>
+            <h3 class="step-title" data-i18n="t1Title">事前登録（ご到着前まで）</h3>
+          </div>
+          <p class="step-desc" data-i18n="t1Desc">到着前にメール等で届いた URL から宿泊者情報を入力しておくと、当日の手続きが大幅に短縮できます（※すでにお済みの方は不要です）。</p>
+          <div class="photo-grid">
+            <div class="photo-tile screen" onclick="openLightboxTile(this)">
+              <img src="assets/checkin/step_01_prereg.jpg" alt="Pre-registration screen" width="1025" height="1200" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="t1Cap">事前登録フォーム（到着前）</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">STEP 2</span>
+            <h3 class="step-title" data-i18n="t2Title">タブレット画面を点灯する</h3>
+          </div>
+          <p class="step-desc" data-i18n="t2Desc">リビングにあるタブレット（maneKEY）の画面が暗い場合は、<strong>端末左上の電源ボタン</strong>を軽く押してください。</p>
+          <div class="photo-grid">
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/checkin/step_02_tablet.jpg" alt="Tablet power button" width="1200" height="1125" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="t2Cap">端末左上の電源ボタン</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">STEP 3</span>
+            <h3 class="step-title" data-i18n="t3Title">言語を選択する</h3>
+          </div>
+          <p class="step-desc" data-i18n="t3Desc">画面上でご希望の言語を選択してください。</p>
+          <div class="photo-grid">
+            <div class="photo-tile screen" onclick="openLightboxTile(this)">
+              <img src="assets/checkin/step_03_language.jpg" alt="Select language" width="1200" height="772" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="t3Cap">言語選択画面</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">STEP 4</span>
+            <h3 class="step-title" data-i18n="t4Title">「チェックイン」をタップ</h3>
+          </div>
+          <p class="step-desc" data-i18n="t4Desc">メニュー画面に表示される<strong>「チェックイン」</strong>ボタンをタップします。</p>
+          <div class="photo-grid">
+            <div class="photo-tile screen" onclick="openLightboxTile(this)">
+              <img src="assets/checkin/step_04_checkin.jpg" alt="Tap Check-in" width="1200" height="776" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="t4Cap">「チェックイン」を選択</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">STEP 5</span>
+            <h3 class="step-title" data-i18n="t5Title">照会方法を選択</h3>
+          </div>
+          <p class="step-desc" data-i18n="t5Desc">事前登録完了メールの QR コードがある場合は<strong>「QRコード照会」</strong>、ない場合は<strong>「予約番号入力」</strong>を選択します。</p>
+          <div class="photo-grid">
+            <div class="photo-tile screen" onclick="openLightboxTile(this)">
+              <img src="assets/checkin/step_05_qrcode.jpg" alt="Choose QR or booking number" width="1200" height="775" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="t5Cap">QRコードまたは予約番号を選択</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">STEP 6</span>
+            <h3 class="step-title" data-i18n="t6Title">予約情報の照会 ＆ 本人確認で完了</h3>
+          </div>
+          <p class="step-desc" data-i18n="t6Desc">QR コードをかざすか予約番号を入力して予約を呼び出し、案内に従って<strong>宿泊者全員の顔写真（海外在住の方はパスポートも）</strong>を撮影すればチェックイン完了です！</p>
+          <div class="photo-grid">
+            <div class="photo-tile screen" onclick="openLightboxTile(this)">
+              <img src="assets/checkin/step_06_booking.jpg" alt="Find reservation" width="1200" height="405" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="t6Cap">予約情報を照会して本人確認を完了</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Portal CTA -->
+    <section class="portal-card">
+      <h2 class="portal-title" data-i18n="portalTitle">📖 滞在中の総合WEBガイドもご活用ください</h2>
+      <p class="portal-desc" data-i18n="portalDesc">Wi-Fi情報、ハウスルール・ゴミ分別、エアコン・洗濯乾燥機・ウォシュレット等の家電操作ガイド、粉浜商店街グルメマップ、退室手順などをすべてまとめています。</p>
+      <div class="btn-row">
+        <a id="backPortalBtn" href="index.html" class="btn btn-gold" onclick="handleReturn(event)" data-i18n="btnGoPortal">📖 総合WEBガイドを開く →</a>
+        <a id="goAppliancesBtn" href="appliances.html" class="btn btn-outline" data-i18n="btnGoApp">🔌 家電・キッチン操作ガイド</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p data-i18n="footerNote">鍵が開かない・入室できない等のトラブル時は、予約サイトのメッセージにてすぐにご連絡ください。</p>
+    <p style="margin-top:4px; opacity:0.75;">&copy; Vollmond Suminoe 101 Official Guest Guide</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()" data-i18n="btnClose">✕ 閉じる</button>
+    <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
+    <div id="lightboxCap" class="lightbox-cap"></div>
+  </div>
+
+  <script>
+    if (window.self !== window.top) {
+      document.body.classList.add('in-iframe');
+    }
+
+    const i18nCheckin = {
+      ja: {
+        pageTitle: "鍵の開け方 ＆ 入室手順ガイド | フォルモント住之江 101",
+        btnBack: "← ガイドに戻る",
+        topTitle: "入室・鍵ガイド",
+        jEntry: "🔑 鍵・入室",
+        jTablet: "📱 タブレット",
+        heroKicker: "Vollmond Suminoe 101 · 公式セルフチェックイン手順書",
+        heroTitle: "🔑 鍵の取り出し方 ＆ 入室手順ガイド",
+        heroSub: "初めての方や夜間の到着でも迷わず入室できるよう、写真付きで手順をまとめました。各写真はタップで拡大できます。",
+        pillIn: "🕒 チェックイン 15:00〜（24hセルフ入室可）",
+        pillOut: "🚪 チェックアウト 〜10:00",
+        pinNotice: "<strong>🔑 キーボックスの暗証番号について：</strong><br>セキュリティのため暗証番号は本ページには記載しておりません。<strong>【チェックイン前日の朝10:00】</strong>にお送りした予約サイトのメッセージをご確認ください。",
+        btnGoAccess: "🗺️ 駅からの写真付き道順を見る",
+        entryTitle: "1. 鍵の取り出し ＆ 入室方法（全3ステップ）",
+        entrySub: "キーボックス → エントランス → 101号室",
+        e1Title: "建物外のキーボックスから鍵を取り出す",
+        e1Desc: "建物右脇の通路奥（雨どい横）にある<strong>緑色のキーボックス（フォルモント 101号室）</strong>のダイヤルを中央ラインに合わせ、フタを手前に開けて鍵を取り出してください。",
+        e1Cap1: "① 右脇の通路を奥へ",
+        e1Cap2: "② 雨どい横の緑のボックス",
+        e1Cap3: "③ 中央ラインに番号を合わせる",
+        e1Warn: "<strong>⚠️ 防犯のお願い：</strong>鍵を取り出した後は、必ずキーボックスのフタをしっかり閉め、<strong>ダイヤルを回して別の数字に崩してください</strong>。",
+        e2Title: "エントランス（オートロック）を解錠する",
+        e2Desc: "建物エントランスのインターホンパネルにある<strong>鍵穴</strong>に鍵を差し込み、回してオートロックを解錠してください。",
+        e2Cap1: "エントランス操作パネル",
+        e2Cap2: "鍵穴に差し込んで回します",
+        e2Intercom: "<strong>💡 室内にお連れ様がいる場合：</strong>インターホンで「101」を呼び出し、室内から解錠してもらうことも可能です。",
+        e3Title: "101号室へ入室する",
+        e3Desc: "エントランスを入って1階の<strong>101号室</strong>へ進み、同じ鍵で玄関ドアを開けてご入室ください。",
+        e3Cap: "1階・101号室への入口",
+        e3LockWarn: "<strong>🔒 施錠と鍵管理のご注意：</strong><br>・建物エントランスはオートロックですが、<strong>101号室の玄関ドアは手動施錠</strong>です（就寝時・外出時は必ず施錠してください）。<br>・ご滞在中の外出時は、防犯のため鍵をキーボックスに戻さず<strong>必ずご自身でお持ち歩きください</strong>（紛失にご注意ください）。<br>・エントランス付近の<strong>宅配ボックスは居住者専用</strong>のため使用禁止です。",
+        e3NightWarn: "<strong>🌙 20:00以降にご到着の方へ：</strong><br>24時間セルフチェックインに対応しているため夜間のご到着も可能ですが、静かな住宅街のため近隣への騒音防止（屋外での私語厳禁・キャリーケースは持ち上げて運ぶ等）に細心の注意をお願いいたします。",
+        tabTitle: "2. チェックイン登録（事前登録 ＆ タブレット）",
+        tabSub: "入室後、リビングのタブレット（maneKEY）で宿泊者全員の登録が必須です",
+        t1Title: "事前登録（ご到着前まで）",
+        t1Desc: "到着前にメール等で届いた URL から宿泊者情報を入力しておくと、当日の手続きが大幅に短縮できます（※すでにお済みの方は不要です）。",
+        t1Cap: "事前登録フォーム（到着前）",
+        t2Title: "タブレット画面を点灯する",
+        t2Desc: "リビングにあるタブレット（maneKEY）の画面が暗い場合は、<strong>端末左上の電源ボタン</strong>を軽く押してください。",
+        t2Cap: "端末左上の電源ボタン",
+        t3Title: "言語を選択する",
+        t3Desc: "画面上でご希望の言語を選択してください。",
+        t3Cap: "言語選択画面",
+        t4Title: "「チェックイン」をタップ",
+        t4Desc: "メニュー画面に表示される<strong>「チェックイン」</strong>ボタンをタップします。",
+        t4Cap: "「チェックイン」を選択",
+        t5Title: "照会方法を選択",
+        t5Desc: "事前登録完了メールの QR コードがある場合は<strong>「QRコード照会」</strong>、ない場合は<strong>「予約番号入力」</strong>を選択します。",
+        t5Cap: "QRコードまたは予約番号を選択",
+        t6Title: "予約情報の照会 ＆ 本人確認で完了",
+        t6Desc: "QR コードをかざすか予約番号を入力して予約を呼び出し、案内に従って<strong>宿泊者全員の顔写真（海外在住の方はパスポートも）</strong>を撮影すればチェックイン完了です！",
+        t6Cap: "予約情報を照会して本人確認を完了",
+        portalTitle: "📖 滞在中の総合WEBガイドもご活用ください",
+        portalDesc: "Wi-Fi情報、ハウスルール・ゴミ分別、エアコン・洗濯乾燥機・ウォシュレット等の家電操作ガイド、粉浜商店街グルメマップ、退室手順などをすべてまとめています。",
+        btnGoPortal: "📖 総合WEBガイドを開く →",
+        btnGoApp: "🔌 家電・キッチン操作ガイド",
+        footerNote: "鍵が開かない・入室できない等のトラブル時は、予約サイトのメッセージにてすぐにご連絡ください。",
+        tapShort: "🔍 拡大",
+        btnClose: "✕ 閉じる"
+      },
+      en: {
+        pageTitle: "Key & Self Check-in Guide | Vollmond Suminoe 101",
+        btnBack: "← Back to Guide",
+        topTitle: "Check-in Guide",
+        jEntry: "🔑 Key & Entry",
+        jTablet: "📱 Tablet",
+        heroKicker: "Vollmond Suminoe 101 · Official Self Check-in Guide",
+        heroTitle: "🔑 Keybox & Step-by-Step Entry Guide",
+        heroSub: "Clear photo instructions so you can enter smoothly even on your first visit or at night. Tap any photo to enlarge.",
+        pillIn: "🕒 Check-in 15:00~ (24h Self Check-in)",
+        pillOut: "🚪 Check-out by 10:00",
+        pinNotice: "<strong>🔑 Keybox PIN Code:</strong><br>For security, the PIN is not listed on this page. Please check the message sent at <strong>10:00 AM the day before check-in</strong> on your booking platform.",
+        btnGoAccess: "🗺️ View Photo Directions from Station",
+        entryTitle: "1. Getting the Key & Entering Room 101 (3 Steps)",
+        entrySub: "Keybox → Building Entrance → Room 101",
+        e1Title: "Take the Key from the Outdoor Keybox",
+        e1Desc: "Walk down the right-side passage to the <strong>green keybox ('フォルモント 101号室')</strong> mounted next to the rainpipe. Align your PIN with the center line and pull the cover open.",
+        e1Cap1: "① Walk down the right-side passage",
+        e1Cap2: "② Green keybox next to the rainpipe",
+        e1Cap3: "③ Align PIN with the center line",
+        e1Warn: "<strong>⚠️ Security Reminder:</strong> After taking out the key, firmly close the lid and <strong>scramble the dials to random numbers</strong>.",
+        e2Title: "Unlock the Building Entrance (Auto-Lock)",
+        e2Desc: "Insert the key into the <strong>keyhole</strong> on the entrance intercom panel and turn it to unlock the main door.",
+        e2Cap1: "Entrance intercom panel",
+        e2Cap2: "Insert key into keyhole and turn",
+        e2Intercom: "<strong>💡 If someone is already inside:</strong> You can also call '101' on the intercom to be buzzed in from inside the room.",
+        e3Title: "Enter Room 101 (1st Floor)",
+        e3Desc: "Proceed inside to <strong>Room 101 on the 1st floor</strong> and unlock the front door using the same key.",
+        e3Cap: "Entrance to Room 101 (1F)",
+        e3LockWarn: "<strong>🔒 Important Lock & Key Rules:</strong><br>• While the building entrance auto-locks, the <strong>Room 101 front door is manual lock only</strong>—please always lock it when sleeping or going out.<br>• During your stay, <strong>always carry the key with you</strong> when going out (do not leave it in the keybox).<br>• The <strong>parcel delivery lockers</strong> near the entrance are for permanent residents only—please do not use them.",
+        e3NightWarn: "<strong>🌙 Arriving After 20:00?</strong><br>24-hour self check-in is available even for late arrivals, but since this is a quiet residential neighborhood, please keep completely quiet outside (no talking, carry rolling suitcases quietly).",
+        tabTitle: "2. Guest Registration (Pre-Reg & Tablet)",
+        tabSub: "Required by Japanese law: please register all guests on the living room tablet (maneKEY) after entering",
+        t1Title: "Pre-Registration (Before Arrival)",
+        t1Desc: "Completing guest registration via the pre-arrival link saves a lot of time on check-in day (*skip if already completed).",
+        t1Cap: "Pre-registration form (before arrival)",
+        t2Title: "Wake Up the Tablet Screen",
+        t2Desc: "If the living room tablet (maneKEY) screen is off, lightly press the <strong>power button on the top-left edge</strong>.",
+        t2Cap: "Power button at top-left",
+        t3Title: "Select Your Language",
+        t3Desc: "Tap your preferred language on the screen.",
+        t3Cap: "Language selection screen",
+        t4Title: "Tap 'Check-in'",
+        t4Desc: "Tap the <strong>'Check-in'</strong> button on the main menu.",
+        t4Cap: "Select 'Check-in'",
+        t5Title: "Choose Search Method",
+        t5Desc: "Tap <strong>'QR Code Inquiry'</strong> if you received a QR code after pre-registration, or <strong>'Enter Booking Number'</strong> otherwise.",
+        t5Cap: "Select QR code or booking number",
+        t6Title: "Find Booking & Verify Identity",
+        t6Desc: "Scan your QR code or enter your booking number, then follow the prompts to take a <strong>face photo of all guests (plus passport photo for international visitors)</strong> to finish!",
+        t6Cap: "Look up booking & complete verification",
+        portalTitle: "📖 Explore the Full Guest Web Guide",
+        portalDesc: "Includes Wi-Fi details, house rules & garbage sorting, photo manuals for all appliances (AC, washer/dryer, Washlet), Kohama Arcade map, Kansai rail map, and check-out guide.",
+        btnGoPortal: "📖 Open Full Guest Guide →",
+        btnGoApp: "🔌 Appliances & Kitchen Guide",
+        footerNote: "If you have any trouble unlocking or entering, please message us immediately on your booking platform.",
+        tapShort: "🔍 Zoom",
+        btnClose: "✕ Close"
+      },
+      "zh-tw": {
+        pageTitle: "鑰匙開法 ＆ 入住步驟指南 | Vollmond Suminoe 101",
+        btnBack: "← 返回指南",
+        topTitle: "入住・鑰匙",
+        jEntry: "🔑 鑰匙・入室",
+        jTablet: "📱 平板報到",
+        heroKicker: "Vollmond Suminoe 101 · 官方自助入住指南",
+        heroTitle: "🔑 鑰匙取出方法 ＆ 入室步驟指南",
+        heroSub: "無論是首次入住或夜間抵達都能順利進門，點擊任一張照片皆可放大查看。",
+        pillIn: "🕒 入住 15:00〜（24 小時自助入室）",
+        pillOut: "🚪 退房 〜10:00",
+        pinNotice: "<strong>🔑 關於鑰匙盒密碼：</strong><br>基於安全考量，本頁不顯示密碼。請查閱我們於<strong>【入住前一天早上 10:00】</strong>透過訂房網站寄送的訊息。",
+        btnGoAccess: "🗺️ 查看從車站出發的圖文路線",
+        entryTitle: "1. 取出鑰匙 ＆ 入室方法（共 3 步）",
+        entrySub: "鑰匙盒 → 大樓入口 → 101 室",
+        e1Title: "從大樓外鑰匙盒取出鑰匙",
+        e1Desc: "走進建築右側通道深處，找到掛在雨水管旁的<strong>綠色鑰匙盒（フォルモント 101号室）</strong>，將密碼對準中央基準線後向前拉開蓋子取出鑰匙。",
+        e1Cap1: "① 沿右側通道往裡走",
+        e1Cap2: "② 雨水管旁的綠色鑰匙盒",
+        e1Cap3: "③ 將密碼對準中央線",
+        e1Warn: "<strong>⚠️ 安全提醒：</strong>取出鑰匙後，請務必將鑰匙盒蓋緊，並<strong>撥亂密碼轉盤成其他數字</strong>。",
+        e2Title: "解鎖大樓入口（自動鎖）",
+        e2Desc: "將鑰匙插入大樓入口對講機面板上的<strong>鑰匙孔</strong>並旋轉，即可開啟大門。",
+        e2Cap1: "大樓入口對講機面板",
+        e2Cap2: "插入鑰匙並旋轉解鎖",
+        e2Intercom: "<strong>💡 若室內已有同行者：</strong>也可在對講機按「101」呼叫，請房內人員協助開門。",
+        e3Title: "進入 101 室（1 樓）",
+        e3Desc: "進入大門後前往 1 樓的<strong> 101 室</strong>，使用同一把鑰匙開啟房門即可入內。",
+        e3Cap: "1 樓・101 室入口方向",
+        e3LockWarn: "<strong>🔒 上鎖與鑰匙保管提醒：</strong><br>・大樓大門為自動鎖，但<strong> 101 室玄關門為手動上鎖</strong>（就寢或外出時請務必手動上鎖）。<br>・住宿期間外出時，請勿將鑰匙放回鑰匙盒，<strong>務必隨身攜帶</strong>（請留意勿遺失）。<br>・入口旁的<strong>宅配箱為住戶專用</strong>，請勿使用。",
+        e3NightWarn: "<strong>🌙 20:00 後抵達的旅客：</strong><br>支援 24 小時自助入住，夜間抵達也沒問題；但本區為安靜住宅區，請務必保持安靜（室外請勿交談、盡量提起行李箱避免拖行聲）。",
+        tabTitle: "2. 入住登記（事前登記 ＆ 平板報到）",
+        tabSub: "依日本法令規定，入室後請務必使用客廳平板（maneKEY）完成全體住客登記",
+        t1Title: "事前登記（抵達前完成）",
+        t1Desc: "抵達前透過通知郵件中的網址預先填寫住客資訊，可大幅縮短當天手續時間（※已完成者無需重複填寫）。",
+        t1Cap: "事前登記表單（抵達前）",
+        t2Title: "喚醒平板螢幕",
+        t2Desc: "若客廳平板（maneKEY）螢幕為暗的，請輕按<strong>機身左上方的電源鍵</strong>。",
+        t2Cap: "機身左上方電源鍵",
+        t3Title: "選擇語言",
+        t3Desc: "在螢幕上選擇您偏好的語言。",
+        t3Cap: "語言選擇畫面",
+        t4Title: "點擊「Check-in（入住）」",
+        t4Desc: "點擊主畫面顯示的<strong>「Check-in（入住）」</strong>按鈕。",
+        t4Cap: "選擇「入住」",
+        t5Title: "選擇查詢方式",
+        t5Desc: "若事前登記後有收到 QR Code 請選擇<strong>「QR 碼查詢」</strong>；沒有則選擇<strong>「輸入預訂編號」</strong>。",
+        t5Cap: "選擇 QR Code 或預訂編號",
+        t6Title: "查詢預訂 ＆ 身分確認即完成",
+        t6Desc: "掃描 QR Code 或輸入預訂編號叫出訂單後，依指示拍攝<strong>全體住客臉部照片（海外旅客亦需拍攝護照）</strong>即可完成入住！",
+        t6Cap: "查詢訂單並完成身分驗證",
+        portalTitle: "📖 歡迎搭配使用完整綜合指南",
+        portalDesc: "內含 Wi-Fi 資訊、住宿守則與垃圾分類、冷氣・洗脫烘衣機・免治馬桶等家電圖文操作手冊、粉濱商店街美食地圖與退房步驟。",
+        btnGoPortal: "📖 開啟綜合指南首頁 →",
+        btnGoApp: "🔌 家電・廚房操作指南",
+        footerNote: "若遇鑰匙無法開啟或入室問題，請立即透過訂房網站訊息與我們聯繫。",
+        tapShort: "🔍 放大",
+        btnClose: "✕ 關閉"
+      },
+      zh: {
+        pageTitle: "钥匙开法 ＆ 入住步骤指南 | Vollmond Suminoe 101",
+        btnBack: "← 返回指南",
+        topTitle: "入住·钥匙",
+        jEntry: "🔑 钥匙·入室",
+        jTablet: "📱 平板登记",
+        heroKicker: "Vollmond Suminoe 101 · 官方自助入住指南",
+        heroTitle: "🔑 钥匙取出方法 ＆ 入室步骤指南",
+        heroSub: "无论是首次入住还是夜间抵达都能顺利进门，点击任意照片均可放大查看。",
+        pillIn: "🕒 入住 15:00〜（24 小时自助入室）",
+        pillOut: "🚪 退房 〜10:00",
+        pinNotice: "<strong>🔑 关于钥匙盒密码：</strong><br>出于安全考虑，本页不显示密码。请查看我们于<strong>【入住前一天早上 10:00】</strong>通过预订平台发送的消息。",
+        btnGoAccess: "🗺️ 查看从车站出发的图文路线",
+        entryTitle: "1. 取出钥匙 ＆ 入室方法（共 3 步）",
+        entrySub: "钥匙盒 → 大楼入口 → 101 室",
+        e1Title: "从大楼外钥匙盒取出钥匙",
+        e1Desc: "走进建筑右侧通道深处，找到挂在雨水管旁的<strong>绿色钥匙盒（フォルモント 101号室）</strong>，将密码对准中央基准线后向前拉开盖子取出钥匙。",
+        e1Cap1: "① 沿右侧通道往里走",
+        e1Cap2: "② 雨水管旁的绿色钥匙盒",
+        e1Cap3: "③ 将密码对准中央线",
+        e1Warn: "<strong>⚠️ 安全提醒：</strong>取出钥匙后，请务必将钥匙盒盖紧，并<strong>拨乱密码转盘成其他数字</strong>。",
+        e2Title: "解锁大楼入口（自动锁）",
+        e2Desc: "将钥匙插入大楼入口对讲机面板上的<strong>钥匙孔</strong>并旋转，即可开启大门。",
+        e2Cap1: "大楼入口对讲机面板",
+        e2Cap2: "插入钥匙并旋转解锁",
+        e2Intercom: "<strong>💡 若室内已有同行人员：</strong>也可在对讲机按「101」呼叫，请房内人员协助开门。",
+        e3Title: "进入 101 室（1 楼）",
+        e3Desc: "进入大门后前往 1 楼的<strong> 101 室</strong>，使用同一把钥匙开启房门即可入内。",
+        e3Cap: "1 楼·101 室入口方向",
+        e3LockWarn: "<strong>🔒 上锁与钥匙保管提醒：</strong><br>・大楼大门为自动锁，但<strong> 101 室玄关门为手动上锁</strong>（就寝或外出时请务必手动上锁）。<br>・住宿期间外出时，请勿将钥匙放回钥匙盒，<strong>务必随身携带</strong>（请注意勿遗失）。<br>・入口旁的<strong>快递柜为住户专用</strong>，请勿使用。",
+        e3NightWarn: "<strong>🌙 20:00 后抵达的客人：</strong><br>支持 24 小时自助入住，夜间抵达也没问题；但本区为安静住宅区，请务必保持安静（室外请勿交谈、尽量提起行李箱避免拖行噪音）。",
+        tabTitle: "2. 入住登记（提前登记 ＆ 平板办理）",
+        tabSub: "依日本法令规定，入室后请务必使用客厅平板（maneKEY）完成全体住客登记",
+        t1Title: "提前登记（抵达前完成）",
+        t1Desc: "抵达前通过通知邮件中的链接预先填写住客信息，可大幅缩短当天办理时间（※已完成者无需重复填写）。",
+        t1Cap: "提前登记表单（抵达前）",
+        t2Title: "点亮平板屏幕",
+        t2Desc: "若客厅平板（maneKEY）屏幕为暗的，请轻按<strong>机身左上方的电源键</strong>。",
+        t2Cap: "机身左上方电源键",
+        t3Title: "选择语言",
+        t3Desc: "在屏幕上选择您偏好的语言。",
+        t3Cap: "语言选择界面",
+        t4Title: "点击「Check-in（入住）」",
+        t4Desc: "点击主界面显示的<strong>「Check-in（入住）」</strong>按钮。",
+        t4Cap: "选择「入住」",
+        t5Title: "选择查询方式",
+        t5Desc: "若提前登记后收到二维码请选择<strong>「二维码查询」</strong>；没有则选择<strong>「输入预订号」</strong>。",
+        t5Cap: "选择二维码或预订号",
+        t6Title: "查询预订 ＆ 身份验证即完成",
+        t6Desc: "扫描二维码或输入预订号调出订单后，按提示拍摄<strong>全体住客面部照片（海外客人亦需拍摄护照）</strong>即可完成入住！",
+        t6Cap: "查询订单并完成身份验证",
+        portalTitle: "📖 欢迎搭配使用完整综合指南",
+        portalDesc: "内含 Wi-Fi 信息、房屋守则与垃圾分类、空调·洗烘一体机·智能马桶盖等家电图文操作手册、粉滨商业街美食地图与退房步骤。",
+        btnGoPortal: "📖 打开综合指南首页 →",
+        btnGoApp: "🔌 家电·厨房操作指南",
+        footerNote: "如遇钥匙无法打开或入室问题，请立即通过预订平台消息联系我们。",
+        tapShort: "🔍 放大",
+        btnClose: "✕ 关闭"
+      },
+      ko: {
+        pageTitle: "열쇠 여는 법 ＆ 입실 안내 | Vollmond Suminoe 101",
+        btnBack: "← 가이드로 돌아가기",
+        topTitle: "입실·열쇠 안내",
+        jEntry: "🔑 열쇠·입실",
+        jTablet: "📱 태블릿",
+        heroKicker: "Vollmond Suminoe 101 · 공식 셀프 체크인 가이드",
+        heroTitle: "🔑 열쇠 꺼내는 법 ＆ 입실 절차 가이드",
+        heroSub: "처음 방문하시거나 밤에 도착하셔도 헤매지 않도록 사진으로 정리했습니다. 각 사진을 탭하면 크게 확대됩니다.",
+        pillIn: "🕒 체크인 15:00~ (24시간 셀프 입실)",
+        pillOut: "🚪 체크아웃 ~10:00",
+        pinNotice: "<strong>🔑 열쇠 보관함 비밀번호 안내:</strong><br>보안을 위해 이 페이지에는 비밀번호가 표시되지 않습니다. <strong>[체크인 전날 오전 10:00]</strong>에 발송된 예약 사이트 메시지를 확인해 주세요.",
+        btnGoAccess: "🗺️ 역에서 오는 사진 길안내 보기",
+        entryTitle: "1. 열쇠 꺼내기 ＆ 입실 방법 (총 3단계)",
+        entrySub: "열쇠 보관함 → 공동현관 → 101호",
+        e1Title: "건물 밖 열쇠 보관함에서 열쇠 꺼내기",
+        e1Desc: "건물 오른쪽 통로 안쪽(배수관 옆)에 있는 <strong>초록색 열쇠 보관함(フォルモント 101号室)</strong>의 다이얼을 중앙 기준선에 맞추고, 커버를 앞으로 당겨 열쇠를 꺼내세요.",
+        e1Cap1: "① 오른쪽 통로 안쪽으로 이동",
+        e1Cap2: "② 배수관 옆 초록색 열쇠 보관함",
+        e1Cap3: "③ 중앙 기준선에 비밀번호 맞추기",
+        e1Warn: "<strong>⚠️ 방범 안내:</strong> 열쇠를 꺼낸 뒤에는 반드시 보관함 뚜껑을 단단히 닫고 <strong>다이얼을 돌려 다른 숫자로 섞어 주세요</strong>.",
+        e2Title: "공동현관(자동 잠금) 해제하기",
+        e2Desc: "건물 입구 인터폰 패널의 <strong>열쇠 구멍에</strong> 열쇠를 넣고 돌려 공동현관 잠금을 해제해 주세요.",
+        e2Cap1: "공동현관 인터폰 패널",
+        e2Cap2: "열쇠 구멍에 넣고 돌려 해제",
+        e2Intercom: "<strong>💡 실내에 일행이 있는 경우:</strong> 인터폰으로 '101'을 호출하여 실내에서 문을 열어줄 수도 있습니다.",
+        e3Title: "101호 입실하기 (1층)",
+        e3Desc: "공동현관을 통과해 1층 <strong>101호</strong>로 이동한 뒤, 같은 열쇠로 현관문을 열고 입실하세요.",
+        e3Cap: "1층 · 101호 입구 방향",
+        e3LockWarn: "<strong>🔒 잠금 및 열쇠 관리 주의:</strong><br>・건물 공동현관은 자동 잠금이지만, <strong>101호 현관문은 수동 잠금</strong>입니다(취침·외출 시 반드시 잠가 주세요).<br>・체류 중 외출 시 방범을 위해 열쇠를 보관함에 두지 마시고 <strong>반드시 직접 휴대</strong>해 주세요(분실 주의).<br>・현관 부근 <strong>택배함은 거주자 전용</strong>이므로 사용 금지입니다.",
+        e3NightWarn: "<strong>🌙 20:00 이후 도착 시:</strong><br>24시간 셀프 체크인이 가능하므로 야간 도착도 문제없습니다. 다만 조용한 주택가이므로 인근 소음 방지(야외 대화 금지·캐리어는 들어서 조용히 이동)에 각별히 주의해 주세요.",
+        tabTitle: "2. 체크인 등록 (사전 등록 ＆ 태블릿)",
+        tabSub: "일본 법령에 따라 입실 후 거실 태블릿(maneKEY)에서 투숙객 전원 등록이 필수입니다",
+        t1Title: "사전 등록 (도착 전까지)",
+        t1Desc: "도착 전 이메일 등으로 받은 URL에서 투숙객 정보를 미리 입력하시면 당일 수속 시간이 크게 줄어듭니다(※이미 완료하신 분은 생략 가능).",
+        t1Cap: "사전 등록 양식 (도착 전)",
+        t2Title: "태블릿 화면 켜기",
+        t2Desc: "거실 태블릿(maneKEY) 화면이 꺼져 있는 경우, <strong>기기 왼쪽 상단의 전원 버튼</strong>을 가볍게 눌러주세요.",
+        t2Cap: "기기 왼쪽 상단 전원 버튼",
+        t3Title: "언어 선택",
+        t3Desc: "화면에서 원하시는 언어를 선택해 주세요.",
+        t3Cap: "언어 선택 화면",
+        t4Title: "'체크인' 탭하기",
+        t4Desc: "메뉴 화면에 표시된 <strong>'체크인(Check-in)'</strong> 버튼을 탭합니다.",
+        t4Cap: "'체크인' 선택",
+        t5Title: "조회 방법 선택",
+        t5Desc: "사전 등록 완료 메일의 QR 코드가 있으면 <strong>'QR 코드 조회'</strong>, 없으면 <strong>'예약 번호 입력'</strong>을 선택합니다.",
+        t5Cap: "QR 코드 또는 예약 번호 선택",
+        t6Title: "예약 조회 ＆ 본인 확인으로 완료",
+        t6Desc: "QR 코드를 스캔하거나 예약 번호를 입력해 예약을 불러온 뒤, 안내에 따라 <strong>투숙객 전원 얼굴 사진(해외 거주자는 여권도 함께)</strong>을 촬영하면 체크인이 완료됩니다!",
+        t6Cap: "예약 조회 및 본인 확인 완료",
+        portalTitle: "📖 체류 중 종합 웹 가이드도 활용해 보세요",
+        portalDesc: "Wi-Fi 정보, 숙소 규칙·쓰레기 분리수거, 에어컨·세탁건조기·비데 등 가전 조작 가이드, 고하마 상점가 맛집 지도, 퇴실 안내가 모두 정리되어 있습니다.",
+        btnGoPortal: "📖 종합 웹 가이드 열기 →",
+        btnGoApp: "🔌 가전·주방 조작 가이드",
+        footerNote: "열쇠가 열리지 않거나 입실에 문제가 있으시면 예약 사이트 메시지로 바로 연락해 주세요.",
+        tapShort: "🔍 확대",
+        btnClose: "✕ 닫기"
+      }
+    };
+
+    let currentLang = 'ja';
+
+    function normalizeLang(raw) {
+      if (!raw) return '';
+      const v = String(raw).toLowerCase().replace(/_/g, '-').trim();
+      if (v === 'tw' || v.startsWith('zh-hant') || v.includes('-hant') || /^zh-(tw|hk|mo)\b/.test(v)) return 'zh-tw';
+      if (v.startsWith('zh')) return 'zh';
+      if (v.startsWith('en')) return 'en';
+      if (v.startsWith('ko')) return 'ko';
+      if (v.startsWith('ja')) return 'ja';
+      return '';
+    }
+
+    function detectBrowserLang() {
+      const list = [];
+      if (Array.isArray(navigator.languages) && navigator.languages.length) {
+        list.push(...navigator.languages);
+      }
+      if (navigator.language) list.push(navigator.language);
+      if (navigator.userLanguage) list.push(navigator.userLanguage);
+      for (const item of list) {
+        const mapped = normalizeLang(item);
+        if (mapped) return mapped;
+      }
+      return list.length ? 'en' : 'ja';
+    }
+
+    function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = normalizeLang(params.get('lang'));
+      const browserLang = detectBrowserLang();
+      let manualLang = '';
+      try {
+        localStorage.removeItem('vollmond_lang');
+        const lastOsLang = localStorage.getItem('vollmond_os_lang') || '';
+        if (lastOsLang && lastOsLang !== browserLang) {
+          localStorage.removeItem('vollmond_lang_manual');
+        }
+        localStorage.setItem('vollmond_os_lang', browserLang);
+        manualLang = normalizeLang(localStorage.getItem('vollmond_lang_manual'));
+      } catch (e) {}
+      let parentLang = '';
+      try {
+        if (window.parent && window.parent !== window && window.parent.currentLang) {
+          parentLang = normalizeLang(window.parent.currentLang);
+        }
+      } catch (e) {}
+      if (qLang && i18nCheckin[qLang]) {
+        setLang(qLang, false);
+      } else if (parentLang && i18nCheckin[parentLang]) {
+        setLang(parentLang, false);
+      } else if (manualLang && i18nCheckin[manualLang]) {
+        setLang(manualLang, false);
+      } else if (browserLang && i18nCheckin[browserLang]) {
+        setLang(browserLang, false);
+      } else {
+        setLang('ja', false);
+      }
+    }
+
+    function setLang(lang, isManual) {
+      if (!i18nCheckin[lang]) lang = 'ja';
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      if (isManual) {
+        try { localStorage.setItem('vollmond_lang_manual', lang); } catch (e) {}
+      }
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      const dict = i18nCheckin[lang];
+      document.title = dict.pageTitle;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      const accBtn = document.getElementById('goAccessBtn');
+      if (accBtn) accBtn.href = 'access.html?lang=' + encodeURIComponent(lang);
+      const appBtn = document.getElementById('goAppliancesBtn');
+      if (appBtn) appBtn.href = 'appliances.html?lang=' + encodeURIComponent(lang);
+      const portalBtn = document.getElementById('backPortalBtn');
+      if (portalBtn) portalBtn.href = 'index.html?lang=' + encodeURIComponent(lang);
+    }
+
+    function handleReturn(e) {
+      if (window.self !== window.top && window.parent && typeof window.parent.closeViewerModal === 'function') {
+        e.preventDefault();
+        window.parent.closeViewerModal();
+      }
+    }
+
+    function openLightboxTile(tile) {
+      const img = tile.querySelector('img');
+      const cap = tile.querySelector('.photo-cap span:first-child');
+      if (!img) return;
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightboxCap').textContent = cap ? cap.textContent : '';
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    let spyRaf = false;
+    let lastActiveId = '';
+    function updateJumpSpy() {
+      const secs = Array.from(document.querySelectorAll('[data-sec]'));
+      if (!secs.length) return;
+      const offset = 135;
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+      const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      let activeId = secs[0].id;
+      if (window.innerHeight + scrollTop >= docH - 24) {
+        activeId = secs[secs.length - 1].id;
+      } else {
+        for (const s of secs) {
+          if (s.getBoundingClientRect().top <= offset) activeId = s.id;
+        }
+      }
+      let activePill = null;
+      document.querySelectorAll('.jump-pill').forEach(p => {
+        const isActive = p.getAttribute('data-jump') === activeId;
+        p.classList.toggle('active', isActive);
+        if (isActive) activePill = p;
+      });
+      if (activePill && activeId !== lastActiveId) {
+        lastActiveId = activeId;
+        const bar = document.querySelector('.jump-bar');
+        if (bar && bar.scrollWidth > bar.clientWidth) {
+          const targetLeft = activePill.offsetLeft - (bar.clientWidth - activePill.offsetWidth) / 2;
+          bar.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!spyRaf) {
+        spyRaf = true;
+        requestAnimationFrame(() => {
+          try { updateJumpSpy(); } finally { spyRaf = false; }
+        });
+      }
+    }, { passive: true });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLang();
+      if (window.location.hash) {
+        const target = document.querySelector(window.location.hash);
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+      }
+      setTimeout(updateJumpSpy, 150);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アクセス ＆ 写真付き道順ガイド | フォルモント住之江 101 (Vollmond Suminoe 101)</title>
+  <meta name="description" content="住吉大社駅から徒歩5分。フォルモント住之江 101 までの写真付き道順、最寄り駅ルート、関西空港からのアクセス案内（日・英・繁・簡・韓の5言語対応）。">
+  <meta name="theme-color" content="#0f141c">
+  <meta property="og:title" content="アクセス ＆ 写真付き道順ガイド | フォルモント住之江 101">
+  <meta property="og:description" content="住吉大社駅からフォルモント住之江 101 までのわかりやすい写真付き道順＆地図ガイド（5言語対応）。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/access/access_map_ja.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f141c' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='34' font-weight='800' fill='%23d4af37'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0f141c;
+      --bg-card: #18202c;
+      --bg-panel: #131a25;
+      --bg-glass: rgba(15, 20, 28, 0.94);
+      --accent-gold: #d4af37;
+      --accent-gold-light: #f5e7b2;
+      --accent-sky: #38bdf8;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-gold: rgba(212, 175, 55, 0.32);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --info-bg: rgba(56, 189, 248, 0.1);
+      --info-border: rgba(56, 189, 248, 0.34);
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.38);
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.42);
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 112px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Poppins', 'Noto Sans JP', 'Noto Sans TC', 'Noto Sans SC', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="zh-tw"] body {
+      font-family: 'Poppins', 'Noto Sans TC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[lang="zh"] body {
+      font-family: 'Poppins', 'Noto Sans SC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[lang="ko"] body {
+      font-family: 'Poppins', 'Noto Sans KR', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Sticky Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .top-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .back-btn:hover { background: var(--accent-gold); color: #000; }
+    body.in-iframe .back-btn { display: none !important; }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-gold), #a67c00);
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .top-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-selector {
+      display: flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .lang-btn.active { background: var(--accent-gold); color: #000; }
+
+    /* Jump Bar */
+    .jump-bar {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 6px 14px 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .jump-bar::-webkit-scrollbar { display: none; }
+
+    .jump-pill {
+      flex: 0 0 auto;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-sub);
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .jump-pill:hover, .jump-pill.active {
+      background: linear-gradient(135deg, var(--accent-gold), #a67c00);
+      border-color: var(--accent-gold);
+      color: #000;
+    }
+
+    /* Main Layout */
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 14px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.16), transparent 46%),
+                  radial-gradient(circle at 12% 90%, rgba(212, 175, 55, 0.12), transparent 46%),
+                  var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 16px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #7dd3fc;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .address-box {
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .address-jp {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .address-local {
+      font-size: 0.8rem;
+      color: var(--accent-gold-light);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent-gold), #b8860b);
+      color: #000;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-gold);
+      color: var(--accent-gold-light);
+    }
+
+    .btn-outline:hover { background: rgba(212, 175, 55, 0.16); color: #fff; }
+
+    /* Section Card */
+    .sec-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 11px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sec-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .sec-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Route Map Preview */
+    .map-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: #0d121a;
+      cursor: zoom-in;
+      margin-bottom: 10px;
+    }
+
+    .map-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .pin-jump-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pin-jump-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 9px;
+      background: rgba(206, 46, 46, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      color: #fecaca;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .pin-jump-chip:hover {
+      background: rgba(206, 46, 46, 0.34);
+      color: #fff;
+    }
+
+    .pin-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #ce2e2e;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .step-pin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ce2e2e;
+      border: 1.5px solid #fff;
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 20, 28, 0.86);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* Station Grid */
+    .station-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .station-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .station-card.primary {
+      border-color: var(--border-gold);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.08), rgba(19, 26, 37, 0.96));
+    }
+
+    .st-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .st-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+    }
+
+    .station-card.primary .st-badge {
+      background: rgba(212, 175, 55, 0.22);
+      color: var(--accent-gold-light);
+      border-color: var(--border-gold);
+    }
+
+    .st-walk {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    .st-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .st-note {
+      font-size: 0.77rem;
+      color: var(--text-sub);
+      line-height: 1.48;
+      flex: 1;
+    }
+
+    .st-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold-light);
+      font-size: 0.77rem;
+      font-weight: 700;
+      transition: var(--transition);
+      margin-top: 2px;
+    }
+
+    .st-link:hover { background: var(--accent-gold); color: #000; }
+
+    /* Alerts */
+    .note-box {
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      line-height: 1.58;
+      margin-bottom: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-sub);
+    }
+
+    .note-box:last-child { margin-bottom: 0; }
+    .note-box strong { color: #fff; }
+    .note-box.info { background: var(--info-bg); border-color: var(--info-border); }
+    .note-box.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+    .note-box.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+
+    /* Photo Route Steps */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .step-num {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-gold), #a67c00);
+      color: #000;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .step-desc {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 11px;
+      line-height: 1.6;
+    }
+
+    .step-desc strong { color: var(--accent-gold-light); }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .photo-grid.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .photo-tile {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0b1017;
+      cursor: zoom-in;
+    }
+
+    .photo-tile img {
+      display: block;
+      width: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .photo-grid.two-col .photo-tile img {
+      height: 240px;
+    }
+
+    .photo-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background: rgba(15, 20, 28, 0.92);
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .photo-cap .tap-ico {
+      color: var(--accent-gold-light);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Next Step CTA Card */
+    .next-card {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(24, 32, 44, 0.96));
+      border: 1.5px solid var(--accent-gold);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+    }
+
+    .next-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-gold-light);
+      margin-bottom: 6px;
+    }
+
+    .next-desc {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 8, 13, 0.94);
+      padding: 18px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      object-fit: contain;
+    }
+
+    .lightbox-cap {
+      color: var(--accent-gold-light);
+      font-size: 0.84rem;
+      text-align: center;
+      max-width: 90%;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 20px);
+      background: var(--accent-gold);
+      color: #000;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 9000;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    footer {
+      text-align: center;
+      padding: 10px 14px 36px;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    @media (max-width: 640px) {
+      .top-bar-inner { padding: 8px 10px; gap: 6px; }
+      .top-left { gap: 5px; }
+      .back-btn { padding: 5px 8px; font-size: 0.69rem; }
+      .brand-mark { display: none; }
+      .top-title { font-size: 0.78rem; }
+      .lang-selector { padding: 2px; gap: 1px; }
+      .lang-btn { padding: 4px 6px; font-size: 0.68rem; }
+      .jump-bar { padding: 5px 10px 7px; gap: 4px; }
+      .jump-pill { flex: 1 0 auto; text-align: center; padding: 4px 6px; font-size: 0.68rem; }
+      .wrap { padding: 14px 10px 44px; gap: 14px; }
+      .hero-card, .sec-card, .next-card { padding: 15px 13px; }
+      .hero-title { font-size: 1.12rem; }
+      .station-grid { grid-template-columns: 1fr; }
+      .pin-jump-row { gap: 4px; }
+      .pin-jump-chip { padding: 5px 2px; font-size: 0.65rem; gap: 3px; }
+      .pin-dot { width: 15px; height: 15px; font-size: 0.62rem; }
+      .photo-grid.two-col { grid-template-columns: 1fr; }
+      .photo-grid.two-col .photo-tile img { height: auto; max-height: 360px; }
+      .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <a href="index.html#access" class="back-btn" onclick="handleReturn(event)" data-i18n="btnBack">← ガイドに戻る</a>
+        <div class="brand-mark">V</div>
+        <div class="top-title" data-i18n="topTitle">アクセス ＆ 写真付き道順</div>
+      </div>
+      <div class="lang-selector" role="group" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="ja" onclick="setLang('ja', true)">JP</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en', true)">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh-tw" onclick="setLang('zh-tw', true)">繁</button>
+        <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh', true)">簡</button>
+        <button type="button" class="lang-btn" data-lang="ko" onclick="setLang('ko', true)">KR</button>
+      </div>
+    </div>
+    <nav class="jump-bar" aria-label="Section Navigation">
+      <a href="#map" class="jump-pill active" data-jump="map" data-i18n="jMap">🗺️ 地図・駅</a>
+      <a href="#steps" class="jump-pill" data-jump="steps" data-i18n="jSteps">📸 写真道順</a>
+      <a href="#next-checkin" class="jump-pill" data-jump="next-checkin" data-i18n="jNext">🔑 入室へ</a>
+      <a href="#train" class="jump-pill" data-jump="train" data-i18n="jTrain">✈️ 関空・電車</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Hero & Address -->
+    <section class="hero-card">
+      <span class="hero-kicker" data-i18n="heroKicker">Vollmond Suminoe 101 · 公式アクセスガイド</span>
+      <h1 class="hero-title" data-i18n="heroTitle">🚶 住吉大社駅から施設までの写真付き道順</h1>
+      <p class="hero-sub" data-i18n="heroSub">南海本線「住吉大社駅（西出口）」から粉浜商店街を通って徒歩約5分。各写真はタップすると大きく拡大できます。</p>
+      <div class="address-box">
+        <div class="address-jp">〒559-0001 大阪府大阪市住之江区粉浜3丁目7-20 フォルモント住之江 101号室</div>
+        <div class="address-local" data-i18n="addressLocal">Vollmond Suminoe Room 101, 3-7-20 Kohama, Suminoe-ku, Osaka 559-0001</div>
+      </div>
+      <div class="btn-row">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3%E4%B8%81%E7%9B%AE7-20&travelmode=walking" target="_blank" rel="noopener noreferrer" class="btn btn-gold" data-i18n="btnWalkNavi">📍 Googleマップで現在地から徒歩ナビ ↗</a>
+        <button type="button" class="btn btn-outline" onclick="copyAddress()" data-i18n="btnCopyAddr">📋 住所をコピー</button>
+      </div>
+    </section>
+
+    <!-- Map & Nearest Stations (Merged from legacy map + access_guide) -->
+    <section id="map" class="sec-card" data-sec="map">
+      <div class="sec-head">
+        <div class="sec-ico">🗺️</div>
+        <div>
+          <h2 class="sec-title" data-i18n="mapTitle">ルート全体マップ ＆ 最寄り駅</h2>
+          <div class="sec-sub" data-i18n="mapSub">住吉大社駅「西出口」から粉浜商店街経由のルート（①〜⑤）</div>
+        </div>
+      </div>
+
+      <div class="map-frame" onclick="openLightboxEl(document.getElementById('accessMapImg').src, i18nAccess[currentLang].mapCap)">
+        <img id="accessMapImg" src="assets/access/access_map_ja.jpg" alt="Area Access Map from Sumiyoshitaisha Station" width="1200" height="860" decoding="async">
+        <span class="zoom-hint" data-i18n="tapZoom">🔍 タップで拡大</span>
+      </div>
+
+      <div class="pin-jump-row" aria-label="Jump to photo step">
+        <a href="#step-1" class="pin-jump-chip"><span class="pin-dot">1</span><span data-i18n="pin1">駅出口</span></a>
+        <a href="#step-2" class="pin-jump-chip"><span class="pin-dot">2</span><span data-i18n="pin2">商店街</span></a>
+        <a href="#step-3" class="pin-jump-chip"><span class="pin-dot">3</span><span data-i18n="pin3">左折</span></a>
+        <a href="#step-4" class="pin-jump-chip"><span class="pin-dot">4</span><span data-i18n="pin4">右折</span></a>
+        <a href="#step-5" class="pin-jump-chip"><span class="pin-dot">5</span><span data-i18n="pin5">到着</span></a>
+      </div>
+
+      <div class="station-grid">
+        <article class="station-card primary">
+          <div class="st-top">
+            <span class="st-badge" data-i18n="st1Badge">おすすめ・最短</span>
+            <span class="st-walk" data-i18n="st1Walk">🚶 徒歩5分 (0.4km)</span>
+          </div>
+          <div class="st-name" data-i18n="st1Name">南海本線「住吉大社駅 (NK08)」</div>
+          <p class="st-note" data-i18n="st1Note"><strong>西出口</strong>から粉浜商店街経由で徒歩5分。🛗 エレベーター完備（スーツケースも安心）。※普通列車のみ停車。</p>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE%E9%A7%85&destination=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&waypoints=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-9&travelmode=walking" target="_blank" rel="noopener noreferrer" class="st-link" data-i18n="btnGmapRoute">📍 Googleマップでルートを見る ↗</a>
+        </article>
+
+        <article class="station-card">
+          <div class="st-top">
+            <span class="st-badge" data-i18n="st2Badge">南海本線</span>
+            <span class="st-walk" data-i18n="st2Walk">🚶 徒歩6〜7分 (0.5km)</span>
+          </div>
+          <div class="st-name" data-i18n="st2Name">南海本線「粉浜駅 (NK07)」</div>
+          <p class="st-note" data-i18n="st2Note">商店街の北側入口に直結。スーパーや飲食店を通ってお越しいただけます。※普通列車のみ停車。</p>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=%E7%B2%89%E6%B5%9C%E9%A7%85&destination=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&travelmode=walking" target="_blank" rel="noopener noreferrer" class="st-link" data-i18n="btnGmapRoute">📍 Googleマップでルートを見る ↗</a>
+        </article>
+
+        <article class="station-card">
+          <div class="st-top">
+            <span class="st-badge" data-i18n="st3Badge">路面電車</span>
+            <span class="st-walk" data-i18n="st3Walk">🚶 徒歩5〜7分</span>
+          </div>
+          <div class="st-name" data-i18n="st3Name">阪堺電車「住吉鳥居前 (HN12) / 東粉浜 (HN61)」</div>
+          <p class="st-note" data-i18n="st3Note">天王寺駅前からは<strong>住吉鳥居前 (HN12)</strong>（徒歩5分）、恵美須町（通天閣）からは<strong>東粉浜 (HN61)</strong>（徒歩7分）が直通で便利です。</p>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=%E4%BD%8F%E5%90%89%E9%B3%A5%E5%B1%85%E5%89%8D%E9%A7%85&destination=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&travelmode=walking" target="_blank" rel="noopener noreferrer" class="st-link" data-i18n="btnGmapRoute">📍 Googleマップでルートを見る ↗</a>
+        </article>
+
+        <article class="station-card">
+          <div class="st-top">
+            <span class="st-badge" data-i18n="st4Badge">地下鉄・四つ橋線</span>
+            <span class="st-walk" data-i18n="st4Walk">🚶 徒歩11分 (0.8km)</span>
+          </div>
+          <div class="st-name" data-i18n="st4Name">Osaka Metro「玉出駅 (Y19)」</div>
+          <p class="st-note" data-i18n="st4Note">西梅田・四ツ橋・なんばへ直通。大きなお荷物がある場合は🛗 エレベーターのある<strong>3番出口</strong>をご利用ください。</p>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=%E7%8E%89%E5%87%BA%E9%A7%85&destination=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20&travelmode=walking" target="_blank" rel="noopener noreferrer" class="st-link" data-i18n="btnGmapRoute">📍 Googleマップでルートを見る ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Photo Route Steps 1-7 -->
+    <section id="steps" class="sec-card" data-sec="steps">
+      <div class="sec-head">
+        <div class="sec-ico">📸</div>
+        <div>
+          <h2 class="sec-title" data-i18n="stepsTitle">住吉大社駅からの写真付き道順（全7ステップ）</h2>
+          <div class="sec-sub" data-i18n="stepsSub">各写真をタップすると大きく拡大表示できます</div>
+        </div>
+      </div>
+
+      <div class="step-list">
+        <!-- Step 1 -->
+        <article id="step-1" class="step-card">
+          <div class="step-head">
+            <span class="step-pin">1</span>
+            <span class="step-num">STEP 1</span>
+            <h3 class="step-title" data-i18n="s1Title">🚉 住吉大社駅（西出口）を出発</h3>
+          </div>
+          <p class="step-desc" data-i18n="s1Desc">南海本線「住吉大社駅」の改札を出て、<strong>西出口（粉浜商店街側）</strong>へ進みます。</p>
+          <div class="photo-grid">
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/access/step_1.jpg" alt="Sumiyoshitaisha Station Exit" width="905" height="1200" decoding="async">
+              <div class="photo-cap"><span data-i18n="s1Cap">住吉大社駅 出口付近</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 2 -->
+        <article id="step-2" class="step-card">
+          <div class="step-head">
+            <span class="step-pin">2</span>
+            <span class="step-num">STEP 2</span>
+            <h3 class="step-title" data-i18n="s2Title">🏮 粉浜商店街（アーケード）を直進</h3>
+          </div>
+          <p class="step-desc" data-i18n="s2Desc">駅を出て屋根のある<strong>「粉浜商店街」アーケード</strong>に入り、そのまままっすぐ北へ直進します。</p>
+          <div class="photo-grid">
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/access/step_2.jpg" alt="Kohama Shopping Street" width="902" height="1200" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="s2Cap">粉浜商店街アーケードを直進</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 3 -->
+        <article id="step-3" class="step-card">
+          <div class="step-head">
+            <span class="step-pin">3</span>
+            <span class="step-num">STEP 3</span>
+            <h3 class="step-title" data-i18n="s3Title">↩️ 「井川とうふ店」を目印に左折</h3>
+          </div>
+          <p class="step-desc" data-i18n="s3Desc">商店街を直進すると右側に<strong>「井川とうふ店」</strong>が見えてきます。その角を<strong>左に曲がります</strong>。</p>
+          <div class="photo-grid two-col">
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/access/step_3_turn.jpg" alt="Turn Left Corner" width="1200" height="1192" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="s3Cap1">この角を左折します</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/access/step_3_arcade.jpg" alt="Igawa Tofu Shop Landmark" width="1200" height="914" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="s3Cap2">右側の「井川とうふ店」が目印</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 4 -->
+        <article id="step-4" class="step-card">
+          <div class="step-head">
+            <span class="step-pin">4</span>
+            <span class="step-num">STEP 4</span>
+            <h3 class="step-title" data-i18n="s4Title">↪️ 住宅街の角を右折</h3>
+          </div>
+          <p class="step-desc" data-i18n="s4Desc">左折後そのまま直進し、突き当たりの曲がり角（住宅街の交差点）を<strong>右に曲がります</strong>。</p>
+          <div class="photo-grid two-col">
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/access/step_4_turn.jpg" alt="Turn Right Intersection" width="784" height="1200" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="s4Cap1">この角を右折します</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/access/step_4_after.jpg" alt="Street After Turning Right" width="905" height="1200" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="s4Cap2">右折後の通りの風景</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 5 -->
+        <article id="step-5" class="step-card">
+          <div class="step-head">
+            <span class="step-pin">5</span>
+            <span class="step-num">STEP 5</span>
+            <h3 class="step-title" data-i18n="s5Title">👀 直進すると右側に建物が見えます</h3>
+          </div>
+          <p class="step-desc" data-i18n="s5Desc">そのまま少し直進すると、<strong>右側に「フォルモント住之江」の建物</strong>が見えてきます。</p>
+          <div class="photo-grid">
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/access/step_5.jpg" alt="Building in Sight" width="900" height="1200" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="s5Cap">右前方に見える建物が目的地です</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 6 -->
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">STEP 6</span>
+            <h3 class="step-title" data-i18n="s6Title">🏠 建物の外観（1階が101号室）</h3>
+          </div>
+          <p class="step-desc" data-i18n="s6Desc"><strong>黒と茶色の外壁の建物</strong>に到着です！<strong>1階が宿泊施設（101号室）</strong>となります。</p>
+          <div class="photo-grid">
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/access/step_6.jpg" alt="Vollmond Suminoe Exterior" width="900" height="1200" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="s6Cap">フォルモント住之江 外観（黒と茶色の建物）</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 7 -->
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">STEP 7</span>
+            <h3 class="step-title" data-i18n="s7Title">🚶 建物右脇の通路を奥へ進む</h3>
+          </div>
+          <p class="step-desc" data-i18n="s7Desc">建物向かって右脇の通路を<strong>奥へと進みます</strong>。奥の壁面（雨どい横）に101号室のキーボックス、その先にエントランスがあります。</p>
+          <div class="photo-grid">
+            <div class="photo-tile" onclick="openLightboxTile(this)">
+              <img src="assets/access/step_7.jpg" alt="Pathway to Entrance" width="771" height="1200" loading="lazy" decoding="async">
+              <div class="photo-cap"><span data-i18n="s7Cap">建物右脇の通路を奥へ進みます</span><span class="tap-ico" data-i18n="tapShort">🔍 拡大</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Next Step: Check-in Guide -->
+    <section id="next-checkin" class="next-card" data-sec="next-checkin">
+      <h2 class="next-title" data-i18n="nextTitle">🔑 到着されたら：鍵の開け方 ＆ 入室手順ガイド</h2>
+      <p class="next-desc" data-i18n="nextDesc">キーボックスの設置場所・開け方、エントランスの解錠、101号室への入室とタブレット登録手順を写真付きでご案内しています。</p>
+      <div class="note-box danger" style="margin-bottom: 14px;" data-i18n="nightArrivalNote">
+        <strong>🌙 20:00以降にご到着の方へ：</strong><br>
+        静かな住宅街のため、夜間到着時は建物周辺での会話をお控えいただき、スーツケースはなるべく持ち上げて静かにお進みください。
+      </div>
+      <div class="btn-row">
+        <a id="nextCheckinBtn" href="checkin.html" class="btn btn-gold" data-i18n="btnGoCheckin">🔑 鍵の開け方・入室手順ガイドを開く →</a>
+        <a id="backGuideBottomBtn" href="index.html" class="btn btn-outline" onclick="handleReturn(event)" data-i18n="btnGoPortal">📖 総合WEBガイドへ</a>
+      </div>
+    </section>
+
+    <!-- KIX & Important Transport Tips -->
+    <section id="train" class="sec-card" data-sec="train">
+      <div class="sec-head">
+        <div class="sec-ico">✈️</div>
+        <div>
+          <h2 class="sec-title" data-i18n="trainTitle">関西空港（KIX）からのアクセス ＆ 注意点</h2>
+          <div class="sec-sub" data-i18n="trainSub">電車のお乗り換え・お車でお越しの方へ</div>
+        </div>
+      </div>
+
+      <div class="map-frame" style="margin-bottom:12px;" onclick="openLightboxEl('assets/access/kix_route_map.jpg', i18nAccess[currentLang].kixMapCap)">
+        <img src="assets/access/kix_route_map.jpg" alt="KIX Airport to Vollmond Suminoe 101 Route Map" width="1152" height="864" loading="lazy" decoding="async">
+        <span class="zoom-hint" data-i18n="tapZoom">🔍 タップで拡大</span>
+      </div>
+
+      <div class="note-box info" data-i18n="kixBox">
+        <strong>✈️ 関西国際空港（KIX）から（約45分）：</strong><br>
+        南海電鉄「ラピート」または「空港急行」で<strong>「天下茶屋駅 (NK05)」</strong>へ行き、同じホームまたは連絡通路で<strong>普通列車（各駅停車）</strong>に乗り換えて<strong>「住吉大社駅 (NK08)」</strong>でお降りください。
+      </div>
+      <div class="note-box warn" data-i18n="localTrainWarn">
+        <strong>⚠️ 停車駅にご注意ください：</strong><br>
+        急行・空港急行・ラピート・サザンは「住吉大社駅」および「粉浜駅」を通過します。必ず<strong>普通列車（各駅停車）</strong>をご利用ください。
+      </div>
+      <div class="note-box" data-i18n="carNote">
+        <strong>🚗 お車でお越しの方へ：</strong><br>
+        専用駐車場はなく、施設前面の道路は狭く駐停車厳禁となっております。必ず近隣の有料コインパーキングをご利用ください。
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p data-i18n="footerNote">道に迷われた際は、予約サイトのメッセージにてお気軽にご連絡ください。</p>
+    <p style="margin-top:4px; opacity:0.75;">&copy; Vollmond Suminoe 101 Official Guest Guide</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()" data-i18n="btnClose">✕ 閉じる</button>
+    <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
+    <div id="lightboxCap" class="lightbox-cap"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">コピーしました</div>
+
+  <script>
+    if (window.self !== window.top) {
+      document.body.classList.add('in-iframe');
+    }
+
+    const i18nAccess = {
+      ja: {
+        pageTitle: "アクセス ＆ 写真付き道順ガイド | フォルモント住之江 101",
+        btnBack: "← ガイドに戻る",
+        topTitle: "アクセス・道順",
+        jMap: "🗺️ 地図・駅",
+        jTrain: "✈️ 関空・電車",
+        jSteps: "📸 写真道順",
+        jNext: "🔑 入室へ",
+        heroKicker: "Vollmond Suminoe 101 · 公式アクセスガイド",
+        heroTitle: "🚶 住吉大社駅から施設までの写真付き道順",
+        heroSub: "南海本線「住吉大社駅（西出口）」から粉浜商店街を通って徒歩約5分。各写真はタップすると大きく拡大できます。",
+        addressLocal: "Vollmond Suminoe Room 101, 3-7-20 Kohama, Suminoe-ku, Osaka 559-0001",
+        btnWalkNavi: "📍 Googleマップで現在地から徒歩ナビ ↗",
+        btnCopyAddr: "📋 住所をコピー",
+        mapTitle: "ルート全体マップ ＆ 最寄り駅",
+        mapSub: "住吉大社駅「西出口」から粉浜商店街経由のルート（①〜⑤）",
+        mapCap: "住吉大社駅（西出口）からフォルモント住之江 101 までの周辺アクセスマップ（①〜⑤は下の写真ステップに対応）",
+        kixMapCap: "関西国際空港（KIX）→ 天下茶屋駅（普通へ1回乗換）→ 住吉大社駅 → フォルモント住之江 101",
+        pin1: "駅出口",
+        pin2: "商店街",
+        pin3: "左折",
+        pin4: "右折",
+        pin5: "到着",
+        tapZoom: "🔍 タップで拡大",
+        tapShort: "🔍 拡大",
+        st1Badge: "おすすめ・最短",
+        st1Walk: "🚶 徒歩5分 (0.4km)",
+        st1Name: "南海本線「住吉大社駅 (NK08)」",
+        st1Note: "<strong>西出口</strong>から粉浜商店街経由で徒歩5分。🛗 エレベーター完備（スーツケースも安心）。※普通列車のみ停車。",
+        st2Badge: "南海本線",
+        st2Walk: "🚶 徒歩6〜7分 (0.5km)",
+        st2Name: "南海本線「粉浜駅 (NK07)」",
+        st2Note: "商店街の北側入口に直結。スーパーや飲食店を通ってお越しいただけます。※普通列車のみ停車。",
+        st3Badge: "路面電車",
+        st3Walk: "🚶 徒歩5〜7分",
+        st3Name: "阪堺電車「住吉鳥居前 (HN12) / 東粉浜 (HN61)」",
+        st3Note: "天王寺駅前からは<strong>住吉鳥居前 (HN12)</strong>（徒歩5分）、恵美須町（通天閣）からは<strong>東粉浜 (HN61)</strong>（徒歩7分）が直通で便利です。",
+        st4Badge: "地下鉄・四つ橋線",
+        st4Walk: "🚶 徒歩11分 (0.8km)",
+        st4Name: "Osaka Metro「玉出駅 (Y19)」",
+        st4Note: "西梅田・四ツ橋・なんばへ直通。大きなお荷物がある場合は🛗 エレベーターのある<strong>3番出口</strong>をご利用ください。",
+        btnGmapRoute: "📍 Googleマップでルートを見る ↗",
+        trainTitle: "関西空港（KIX）からのアクセス ＆ 注意点",
+        trainSub: "電車のお乗り換え・お車でお越しの方へ",
+        kixBox: "<strong>✈️ 関西国際空港（KIX）から（約45分）：</strong><br>南海電鉄「ラピート」または「空港急行」で<strong>「天下茶屋駅 (NK05)」</strong>へ行き、<strong>普通列車（各駅停車）</strong>に乗り換えて<strong>「住吉大社駅 (NK08)」</strong>でお降りください。",
+        localTrainWarn: "<strong>⚠️ 停車駅にご注意ください：</strong><br>急行・空港急行・ラピート・サザンは「住吉大社駅」および「粉浜駅」を通過します。必ず<strong>普通列車（各駅停車）</strong>をご利用ください。",
+        carNote: "<strong>🚗 お車でお越しの方へ：</strong><br>専用駐車場はなく、施設前面の道路は狭く駐停車厳禁となっております。必ず近隣の有料コインパーキングをご利用ください。",
+        stepsTitle: "住吉大社駅からの写真付き道順（全7ステップ）",
+        stepsSub: "各写真をタップすると大きく拡大表示できます",
+        s1Title: "🚉 住吉大社駅（西出口）を出発",
+        s1Desc: "南海本線「住吉大社駅」の改札を出て、<strong>西出口（粉浜商店街側）</strong>へ進みます。",
+        s1Cap: "住吉大社駅 出口付近",
+        s2Title: "🏮 粉浜商店街（アーケード）を直進",
+        s2Desc: "駅を出て屋根のある<strong>「粉浜商店街」アーケード</strong>に入り、そのまままっすぐ北へ直進します。",
+        s2Cap: "粉浜商店街アーケードを直進",
+        s3Title: "↩️ 「井川とうふ店」を目印に左折",
+        s3Desc: "商店街を直進すると右側に<strong>「井川とうふ店」</strong>が見えてきます。その角を<strong>左に曲がります</strong>。",
+        s3Cap1: "この角を左折します",
+        s3Cap2: "右側の「井川とうふ店」が目印",
+        s4Title: "↪️ 住宅街の角を右折",
+        s4Desc: "左折後そのまま直進し、突き当たりの曲がり角（住宅街の交差点）を<strong>右に曲がります</strong>。",
+        s4Cap1: "この角を右折します",
+        s4Cap2: "右折後の通りの風景",
+        s5Title: "👀 直進すると右側に建物が見えます",
+        s5Desc: "そのまま少し直進すると、<strong>右側に「フォルモント住之江」の建物</strong>が見えてきます。",
+        s5Cap: "右前方に見える建物が目的地です",
+        s6Title: "🏠 建物の外観（1階が101号室）",
+        s6Desc: "<strong>黒と茶色の外壁の建物</strong>に到着です！<strong>1階が宿泊施設（101号室）</strong>となります。",
+        s6Cap: "フォルモント住之江 外観（黒と茶色の建物）",
+        s7Title: "🚶 建物右脇の通路を奥へ進む",
+        s7Desc: "建物向かって右脇の通路を<strong>奥へと進みます</strong>。奥の壁面（雨どい横）に101号室のキーボックス、その先にエントランスがあります。",
+        s7Cap: "建物右脇の通路を奥へ進みます",
+        nextTitle: "🔑 到着されたら：鍵の開け方 ＆ 入室手順ガイド",
+        nextDesc: "キーボックスの設置場所・開け方、エントランスの解錠、101号室への入室とタブレット登録手順を写真付きでご案内しています。",
+        nightArrivalNote: "<strong>🌙 20:00以降にご到着の方へ：</strong><br>静かな住宅街のため、夜間到着時は建物周辺での会話をお控えいただき、スーツケースはなるべく持ち上げて静かにお進みください。",
+        btnGoCheckin: "🔑 鍵の開け方・入室手順ガイドを開く →",
+        btnGoPortal: "📖 総合WEBガイドへ",
+        footerNote: "道に迷われた際は、予約サイトのメッセージにてお気軽にご連絡ください。",
+        btnClose: "✕ 閉じる",
+        toastCopied: "住所をコピーしました！"
+      },
+      en: {
+        pageTitle: "Access & Photo Walking Guide | Vollmond Suminoe 101",
+        btnBack: "← Back to Guide",
+        topTitle: "Access Guide",
+        jMap: "🗺️ Map",
+        jTrain: "✈️ Train",
+        jSteps: "📸 Steps 1–7",
+        jNext: "🔑 Check-in",
+        heroKicker: "Vollmond Suminoe 101 · Official Access Guide",
+        heroTitle: "🚶 Photo Walking Guide from Sumiyoshitaisha Station",
+        heroSub: "About a 5-minute walk from Nankai Sumiyoshitaisha Station (West Exit) through Kohama Shopping Arcade. Tap any photo to zoom in.",
+        addressLocal: "Vollmond Suminoe Room 101, 3-7-20 Kohama, Suminoe-ku, Osaka 559-0001",
+        btnWalkNavi: "📍 Walking Directions in Google Maps ↗",
+        btnCopyAddr: "📋 Copy Address",
+        mapTitle: "Route Overview Map & Nearest Stations",
+        mapSub: "Walking route from Sumiyoshitaisha Station West Exit via Kohama Arcade (①–⑤)",
+        mapCap: "Area Access Map from Sumiyoshitaisha Station (West Exit) to Vollmond Suminoe 101 (Markers 1–5 match the photo steps below)",
+        kixMapCap: "Kansai Airport (KIX) → Tengachaya Sta. (1 transfer to Local) → Sumiyoshitaisha Sta. → Vollmond Suminoe 101",
+        pin1: "Exit",
+        pin2: "Arcade",
+        pin3: "Left",
+        pin4: "Right",
+        pin5: "Arrive",
+        tapZoom: "🔍 Tap to Zoom",
+        tapShort: "🔍 Zoom",
+        st1Badge: "Recommended · Closest",
+        st1Walk: "🚶 5 min walk (0.4 km)",
+        st1Name: "Nankai Main Line: Sumiyoshitaisha Sta. (NK08)",
+        st1Note: "5 min walk from the <strong>West Exit</strong> via Kohama Arcade. 🛗 Elevator available (luggage friendly). *Local trains only.",
+        st2Badge: "Nankai Main Line",
+        st2Walk: "🚶 6–7 min walk (0.5 km)",
+        st2Name: "Nankai Main Line: Kohama Sta. (NK07)",
+        st2Note: "Directly connected to the north entrance of the shopping arcade with supermarkets and local eateries. *Local trains only.",
+        st3Badge: "Tramway",
+        st3Walk: "🚶 5–7 min walk",
+        st3Name: "Hankai Tram: Sumiyoshitoriimae (HN12) / Higashi-Kohama (HN61)",
+        st3Note: "Direct retro tram from Tennoji-Ekimae to <strong>Sumiyoshitoriimae (HN12)</strong> (5 min walk), or from Ebisucho/Tsutenkaku to <strong>Higashi-Kohama (HN61)</strong> (7 min walk).",
+        st4Badge: "Osaka Metro Yotsubashi",
+        st4Walk: "🚶 11 min walk (0.8 km)",
+        st4Name: "Osaka Metro: Tamade Sta. (Y19)",
+        st4Note: "Direct to Namba, Yotsubashi & Nishi-Umeda. Use <strong>Exit 3</strong> for the 🛗 elevator if you have heavy luggage.",
+        btnGmapRoute: "📍 View Route on Google Maps ↗",
+        trainTitle: "From Kansai Airport (KIX) & Important Tips",
+        trainSub: "Train transfer tips & parking information",
+        kixBox: "<strong>✈️ From Kansai International Airport (KIX) (~45 min):</strong><br>Take the Nankai <strong>Rapi:t</strong> or <strong>Airport Express</strong> to <strong>Tengachaya Station (NK05)</strong>, then transfer to a <strong>Local train</strong> and get off at <strong>Sumiyoshitaisha Station (NK08)</strong>.",
+        localTrainWarn: "<strong>⚠️ Important Train Note:</strong><br>Express, Airport Express, Rapi:t, and Southern trains do NOT stop at Sumiyoshitaisha or Kohama stations. Please be sure to board a <strong>Local (普通)</strong> train.",
+        carNote: "<strong>🚗 Arriving by Car:</strong><br>There is no private parking, and stopping/parking on the narrow street in front of the building is strictly prohibited. Please use a nearby paid coin parking lot.",
+        stepsTitle: "Step-by-Step Photo Directions (Steps 1–7)",
+        stepsSub: "Tap any photo to enlarge for details",
+        s1Title: "🚉 Exit Sumiyoshitaisha Station (West Exit)",
+        s1Desc: "Pass through the ticket gate at Nankai Sumiyoshitaisha Station and head out the <strong>West Exit (Kohama Arcade side)</strong>.",
+        s1Cap: "Sumiyoshitaisha Station Exit",
+        s2Title: "🏮 Walk Straight Through Kohama Arcade",
+        s2Desc: "Enter the covered <strong>Kohama Shopping Arcade</strong> right outside the station and walk straight north.",
+        s2Cap: "Walk straight through Kohama Arcade",
+        s3Title: "↩️ Turn Left at 'Igawa Tofu Shop'",
+        s3Desc: "Continue straight until you see <strong>'Igawa Tofu Shop' (井川とうふ店)</strong> on your right. <strong>Turn left</strong> at that corner.",
+        s3Cap1: "Turn left at this corner",
+        s3Cap2: "Landmark: Igawa Tofu Shop on the right",
+        s4Title: "↪️ Turn Right at the Residential Corner",
+        s4Desc: "After turning left, walk straight to the residential intersection/corner and <strong>turn right</strong>.",
+        s4Cap1: "Turn right at this corner",
+        s4Cap2: "Street view after turning right",
+        s5Title: "👀 The Building Appears on Your Right",
+        s5Desc: "Walk straight ahead for a short distance and you will see <strong>Vollmond Suminoe on your right</strong>.",
+        s5Cap: "Destination building visible ahead on the right",
+        s6Title: "🏠 Building Exterior (Room 101 is on 1F)",
+        s6Desc: "You have arrived at the <strong>black and brown building</strong>! Your room (<strong>Room 101</strong>) is on the <strong>1st floor</strong>.",
+        s6Cap: "Vollmond Suminoe Exterior (Black & brown building)",
+        s7Title: "🚶 Walk Down the Right-Side Passage",
+        s7Desc: "<strong>Walk down the narrow passage</strong> on the right side of the building. The Room 101 keybox is mounted on the wall/rainpipe ahead, followed by the main entrance.",
+        s7Cap: "Walk to the back of the right-side passage",
+        nextTitle: "🔑 Once You Arrive: Keybox & Check-in Guide",
+        nextDesc: "See step-by-step photos for finding and opening the keybox, unlocking the entrance, entering Room 101, and completing tablet check-in.",
+        nightArrivalNote: "<strong>🌙 Arriving After 20:00?</strong><br>This is a quiet residential neighborhood. Please avoid talking outside and carry your rolling luggage quietly at night.",
+        btnGoCheckin: "🔑 Open Key & Check-in Guide →",
+        btnGoPortal: "📖 Back to Main Guest Guide",
+        footerNote: "If you get lost at any point, please feel free to message us on your booking platform.",
+        btnClose: "✕ Close",
+        toastCopied: "Address copied!"
+      },
+      "zh-tw": {
+        pageTitle: "交通路線 ＆ 圖文導引指南 | Vollmond Suminoe 101",
+        btnBack: "← 返回指南",
+        topTitle: "交通・路線",
+        jMap: "🗺️ 地圖・車站",
+        jTrain: "✈️ 機場・電車",
+        jSteps: "📸 圖文路線",
+        jNext: "🔑 入住",
+        heroKicker: "Vollmond Suminoe 101 · 官方交通指南",
+        heroTitle: "🚶 從住吉大社站出發的圖文步行導引",
+        heroSub: "從南海本線「住吉大社站（西出口）」經粉濱商店街步行約 5 分鐘。點擊任一張照片即可放大檢視。",
+        addressLocal: "大阪府大阪市住之江區粉濱 3-7-20 Vollmond Suminoe 101 室（〒559-0001）",
+        btnWalkNavi: "📍 開啟 Google 地圖步行導航 ↗",
+        btnCopyAddr: "📋 複製地址",
+        mapTitle: "路線總覽地圖 ＆ 最近車站",
+        mapSub: "住吉大社站「西出口」經粉濱商店街前往民宿的路線（①〜⑤）",
+        mapCap: "從住吉大社站（西出口）前往 Vollmond Suminoe 101 的周邊交通地圖（①〜⑤ 對應下方圖文步驟）",
+        kixMapCap: "關西國際機場（KIX）→ 天下茶屋站（轉乘普通車 1 次）→ 住吉大社站 → Vollmond Suminoe 101",
+        pin1: "站出口",
+        pin2: "商店街",
+        pin3: "左轉",
+        pin4: "右轉",
+        pin5: "抵達",
+        tapZoom: "🔍 點擊放大",
+        tapShort: "🔍 放大",
+        st1Badge: "最推薦・最近",
+        st1Walk: "🚶 步行 5 分鐘 (0.4km)",
+        st1Name: "南海本線「住吉大社站 (NK08)」",
+        st1Note: "從<strong>西出口</strong>經粉濱商店街步行 5 分鐘。🛗 設有電梯（攜帶行李箱也輕鬆）。※僅停靠普通車。",
+        st2Badge: "南海本線",
+        st2Walk: "🚶 步行 6〜7 分鐘 (0.5km)",
+        st2Name: "南海本線「粉濱站 (NK07)」",
+        st2Note: "直通商店街北側入口，沿途有超市與餐廳。※僅停靠普通車。",
+        st3Badge: "路面電車",
+        st3Walk: "🚶 步行 5〜7 分鐘",
+        st3Name: "阪堺電車「住吉鳥居前 (HN12) / 東粉濱 (HN61)」",
+        st3Note: "從天王寺站前直達<strong>住吉鳥居前 (HN12)</strong>（步行 5 分鐘）；從惠美須町（通天閣）直達<strong>東粉濱 (HN61)</strong>（步行 7 分鐘）。",
+        st4Badge: "地下鐵・四橋線",
+        st4Walk: "🚶 步行 11 分鐘 (0.8km)",
+        st4Name: "Osaka Metro「玉出站 (Y19)」",
+        st4Note: "直達西梅田・四橋・難波。若有大型行李，請使用設有🛗 電梯的<strong>3 號出口</strong>。",
+        btnGmapRoute: "📍 在 Google 地圖查看路線 ↗",
+        trainTitle: "從關西機場（KIX）前往方式 ＆ 注意事項",
+        trainSub: "電車轉乘提醒・自駕停車說明",
+        kixBox: "<strong>✈️ 從關西國際機場（KIX）出發（約 45 分鐘）：</strong><br>搭乘南海電鐵「Rapi:t」或「機場急行」至<strong>「天下茶屋站 (NK05)」</strong>，轉乘<strong>普通列車（各站皆停）</strong>於<strong>「住吉大社站 (NK08)」</strong>下車。",
+        localTrainWarn: "<strong>⚠️ 請留意停靠站別：</strong><br>急行、機場急行、Rapi:t、Southern 皆過站不停「住吉大社站」與「粉濱站」。請務必搭乘<strong>普通列車（各站皆停）</strong>。",
+        carNote: "<strong>🚗 自駕旅客注意：</strong><br>本民宿無專屬停車位，且門前道路狹窄嚴禁臨停。請務必停放於附近的付費投幣停車場。",
+        stepsTitle: "從住吉大社站出發的圖文步行步驟（共 7 步）",
+        stepsSub: "點擊照片可放大查看細節",
+        s1Title: "🚉 從住吉大社站（西出口）出發",
+        s1Desc: "走出南海本線「住吉大社站」驗票口，前往<strong>西出口（粉濱商店街方向）</strong>。",
+        s1Cap: "住吉大社站出口附近",
+        s2Title: "🏮 沿著粉濱商店街（有遮雨棚）直走",
+        s2Desc: "出站後進入有遮雨棚的<strong>「粉濱商店街」</strong>，直接一路向北直行。",
+        s2Cap: "沿著粉濱商店街拱廊直走",
+        s3Title: "↩️ 看到「井川豆腐店」時左轉",
+        s3Desc: "沿商店街直走，右側會出現<strong>「井川とうふ店（井川豆腐店）」</strong>，請在該路口<strong>向左轉</strong>。",
+        s3Cap1: "在此路口向左轉",
+        s3Cap2: "右側「井川豆腐店」為地標",
+        s4Title: "↪️ 在住宅區轉角右轉",
+        s4Desc: "左轉後繼續直行，到前方的住宅區轉角（十字路口）時<strong>向右轉</strong>。",
+        s4Cap1: "在此轉角向右轉",
+        s4Cap2: "右轉後的街道景觀",
+        s5Title: "👀 直走即可在右側看到建築物",
+        s5Desc: "繼續直行一小段路，<strong>右側就會看到「Vollmond Suminoe」建築物</strong>。",
+        s5Cap: "右前方即為民宿建築",
+        s6Title: "🏠 建築物外觀（1 樓為 101 室）",
+        s6Desc: "抵達這棟<strong>黑與棕色外牆的建築</strong>！<strong>1 樓即為住宿空間（101 室）</strong>。",
+        s6Cap: "Vollmond Suminoe 外觀（黑棕外牆建築）",
+        s7Title: "🚶 沿建築右側通道往內走",
+        s7Desc: "面對建築物，沿著右側通道<strong>往內直走</strong>。通道內側牆壁（雨水管旁）掛有 101 室鑰匙盒，再往前即為入口大門。",
+        s7Cap: "沿建築右側通道往裡走",
+        nextTitle: "🔑 抵達後請看：鑰匙盒開法 ＆ 入住手續指南",
+        nextDesc: "以圖文詳細說明鑰匙盒位置與開啟方法、大樓入口解鎖、進入 101 室及平板報到步驟。",
+        nightArrivalNote: "<strong>🌙 20:00 後抵達的旅客：</strong><br>本區為安靜住宅區，夜間抵達請勿在建築周圍交談，並盡量提起行李箱輕聲通行。",
+        btnGoCheckin: "🔑 開啟鑰匙與入住步驟指南 →",
+        btnGoPortal: "📖 返回綜合指南首頁",
+        footerNote: "若於途中迷路或有任何疑問，請隨時透過訂房網站訊息與我們聯繫。",
+        btnClose: "✕ 關閉",
+        toastCopied: "已複製地址！"
+      },
+      zh: {
+        pageTitle: "交通路线 ＆ 图文指引指南 | Vollmond Suminoe 101",
+        btnBack: "← 返回指南",
+        topTitle: "交通·路线",
+        jMap: "🗺️ 地图·车站",
+        jTrain: "✈️ 机场·电车",
+        jSteps: "📸 图文路线",
+        jNext: "🔑 入住",
+        heroKicker: "Vollmond Suminoe 101 · 官方交通指南",
+        heroTitle: "🚶 从住吉大社站出发的图文步行指引",
+        heroSub: "从南海本线「住吉大社站（西出口）」经粉滨商业街步行约 5 分钟。点击任意照片均可放大查看。",
+        addressLocal: "大阪府大阪市住之江区粉滨 3-7-20 Vollmond Suminoe 101室（〒559-0001）",
+        btnWalkNavi: "📍 打开 Google 地图步行导航 ↗",
+        btnCopyAddr: "📋 复制地址",
+        mapTitle: "路线总览地图 ＆ 最近车站",
+        mapSub: "住吉大社站「西出口」经粉滨商业街前往民宿的路线（①〜⑤）",
+        mapCap: "从住吉大社站（西出口）前往 Vollmond Suminoe 101 的周边交通地图（①〜⑤ 对应下方图文步骤）",
+        kixMapCap: "关西国际机场（KIX）→ 天下茶屋站（换乘普通车 1 次）→ 住吉大社站 → Vollmond Suminoe 101",
+        pin1: "站出口",
+        pin2: "商业街",
+        pin3: "左转",
+        pin4: "右转",
+        pin5: "抵达",
+        tapZoom: "🔍 点击放大",
+        tapShort: "🔍 放大",
+        st1Badge: "最推荐·最近",
+        st1Walk: "🚶 步行 5 分钟 (0.4km)",
+        st1Name: "南海本线「住吉大社站 (NK08)」",
+        st1Note: "从<strong>西出口</strong>经粉滨商业街步行 5 分钟。🛗 配备电梯（携带行李箱也方便）。※仅停靠普通列车。",
+        st2Badge: "南海本线",
+        st2Walk: "🚶 步行 6〜7 分钟 (0.5km)",
+        st2Name: "南海本线「粉滨站 (NK07)」",
+        st2Note: "直通商业街北侧入口，沿途有超市与餐饮店。※仅停靠普通列车。",
+        st3Badge: "路面电车",
+        st3Walk: "🚶 步行 5〜7 分钟",
+        st3Name: "阪堺电车「住吉鸟居前 (HN12) / 东粉滨 (HN61)」",
+        st3Note: "从天王寺站前直达<strong>住吉鸟居前 (HN12)</strong>（步行5分钟）；从惠美须町（通天阁）直达<strong>东粉滨 (HN61)</strong>（步行7分钟）。",
+        st4Badge: "地铁·四桥线",
+        st4Walk: "🚶 步行 11 分钟 (0.8km)",
+        st4Name: "Osaka Metro「玉出站 (Y19)」",
+        st4Note: "直达西梅田·四桥·难波。如携带大件行李，请使用带🛗 电梯的<strong>3 号出口</strong>。",
+        btnGmapRoute: "📍 在 Google 地图查看路线 ↗",
+        trainTitle: "从关西机场（KIX）前往方式 ＆ 注意事项",
+        trainSub: "电车换乘提醒·自驾停车说明",
+        kixBox: "<strong>✈️ 从关西国际机场（KIX）出发（约 45 分钟）：</strong><br>乘坐南海电铁「Rapi:t」或「机场急行」至<strong>「天下茶屋站 (NK05)」</strong>，换乘<strong>普通列车（各站停车）</strong>在<strong>「住吉大社站 (NK08)」</strong>下车。",
+        localTrainWarn: "<strong>⚠️ 请注意停靠站：</strong><br>急行、机场急行、Rapi:t、Southern 均不停靠「住吉大社站」和「粉滨站」。请务必乘坐<strong>普通列车（各站停车）</strong>。",
+        carNote: "<strong>🚗 自驾客人注意：</strong><br>本民宿无专用停车场，且门前道路狭窄严禁停靠。请务必停放在附近的收费投币停车场。",
+        stepsTitle: "从住吉大社站出发的图文步行步骤（共 7 步）",
+        stepsSub: "点击照片可放大查看细节",
+        s1Title: "🚉 从住吉大社站（西出口）出发",
+        s1Desc: "走出南海本线「住吉大社站」检票口，前往<strong>西出口（粉滨商业街方向）</strong>。",
+        s1Cap: "住吉大社站出口附近",
+        s2Title: "🏮 沿着粉滨商业街（拱廊）直行",
+        s2Desc: "出站后进入有屋顶的<strong>「粉滨商业街」拱廊</strong>，一路向北直行。",
+        s2Cap: "沿着粉滨商业街拱廊直行",
+        s3Title: "↩️ 看到「井川豆腐店」时左转",
+        s3Desc: "沿商业街直行，右侧会出现<strong>「井川とうふ店（井川豆腐店）」</strong>，请在该路口<strong>向左转</strong>。",
+        s3Cap1: "在此路口向左转",
+        s3Cap2: "右侧「井川豆腐店」为地标",
+        s4Title: "↪️ 在住宅区拐角右转",
+        s4Desc: "左转后继续直行，到前方的住宅区拐角（十字路口）时<strong>向右转</strong>。",
+        s4Cap1: "在此拐角向右转",
+        s4Cap2: "右转后的街道景观",
+        s5Title: "👀 直行即可在右侧看到建筑",
+        s5Desc: "继续直行一小段，<strong>右侧就会看到「Vollmond Suminoe」建筑</strong>。",
+        s5Cap: "右前方即为民宿建筑",
+        s6Title: "🏠 建筑外观（1 楼为 101 室）",
+        s6Desc: "抵达这栋<strong>黑褐色外墙的建筑</strong>！<strong>1 楼即为住宿空间（101 室）</strong>。",
+        s6Cap: "Vollmond Suminoe 外观（黑褐外墙建筑）",
+        s7Title: "🚶 沿建筑右侧通道往里走",
+        s7Desc: "面向建筑物，沿着右侧通道<strong>往里直走</strong>。通道深处墙面（雨水管旁）挂有 101 室钥匙盒，再往前即为入口大门。",
+        s7Cap: "沿建筑右侧通道往里走",
+        nextTitle: "🔑 抵达后请看：钥匙盒开法 ＆ 入住手续指南",
+        nextDesc: "图文详解钥匙盒位置与开锁方法、大门解锁、进入 101 室及平板登记步骤。",
+        nightArrivalNote: "<strong>🌙 20:00 后抵达的客人：</strong><br>本区为安静住宅区，夜间抵达请勿在建筑周围交谈，并尽量提起行李箱轻声通行。",
+        btnGoCheckin: "🔑 打开钥匙与入住步骤指南 →",
+        btnGoPortal: "📖 返回综合指南首页",
+        footerNote: "如途中迷路或有任何疑问，请随时通过预订平台消息联系我们。",
+        btnClose: "✕ 关闭",
+        toastCopied: "已复制地址！"
+      },
+      ko: {
+        pageTitle: "오시는 길 ＆ 사진 길안내 | Vollmond Suminoe 101",
+        btnBack: "← 가이드로 돌아가기",
+        topTitle: "오시는 길",
+        jMap: "🗺️ 지도·역",
+        jTrain: "✈️ 공항·전철",
+        jSteps: "📸 사진 길안내",
+        jNext: "🔑 입실",
+        heroKicker: "Vollmond Suminoe 101 · 공식 오시는 길 가이드",
+        heroTitle: "🚶 스미요시타이샤역에서 숙소까지 사진 길안내",
+        heroSub: "난카이 본선 '스미요시타이샤역(서쪽 출구)'에서 고하마 상점가를 지나 도보 약 5분. 각 사진을 탭하면 크게 확대됩니다.",
+        addressLocal: "오사카부 오사카시 스미노에구 고하마 3-7-20 볼몬드 스미노에 101호 (〒559-0001)",
+        btnWalkNavi: "📍 구글 지도에서 현재 위치 도보 길찾기 ↗",
+        btnCopyAddr: "📋 주소 복사",
+        mapTitle: "전체 경로 지도 ＆ 가까운 역",
+        mapSub: "스미요시타이샤역 '서쪽 출구' → 고하마 상점가 경유 경로 (①~⑤)",
+        mapCap: "스미요시타이샤역(서쪽 출구)에서 볼몬드 스미노에 101까지의 주변 액세스 맵 (①~⑤는 아래 사진 단계와 연동)",
+        kixMapCap: "간사이 국제공항(KIX) → 덴가차야역(보통 열차 1회 환승) → 스미요시타이샤역 → 볼몬드 스미노에 101",
+        pin1: "역 출구",
+        pin2: "상점가",
+        pin3: "좌회전",
+        pin4: "우회전",
+        pin5: "도착",
+        tapZoom: "🔍 탭하여 확대",
+        tapShort: "🔍 확대",
+        st1Badge: "추천·최단거리",
+        st1Walk: "🚶 도보 5분 (0.4km)",
+        st1Name: "난카이 본선 '스미요시타이샤역 (NK08)'",
+        st1Note: "<strong>서쪽 출구</strong>에서 고하마 상점가 경유 도보 5분. 🛗 엘리베이터 완비(캐리어 이동 편리). ※보통 열차만 정차.",
+        st2Badge: "난카이 본선",
+        st2Walk: "🚶 도보 6~7분 (0.5km)",
+        st2Name: "난카이 본선 '고하마역 (NK07)'",
+        st2Note: "상점가 북쪽 입구와 바로 연결. 마트와 식당가를 지나 숙소로 이동할 수 있습니다. ※보통 열차만 정차.",
+        st3Badge: "노면전차",
+        st3Walk: "🚶 도보 5~7분",
+        st3Name: "한카이 전차 '스미요시토리이마에 (HN12) / 히가시고하마 (HN61)'",
+        st3Note: "덴노지역 앞에서는 <strong>스미요시토리이마에(HN12)</strong>(도보 5분), 에비스초(쓰텐카쿠)에서는 <strong>히가시고하마(HN61)</strong>(도보 7분) 직통 이용이 편리합니다.",
+        st4Badge: "지하철·요쓰바시선",
+        st4Walk: "🚶 도보 11분 (0.8km)",
+        st4Name: "Osaka Metro '다마데역 (Y19)'",
+        st4Note: "니시우메다·요쓰바시·난바 직통. 큰 캐리어가 있으시면 🛗 엘리베이터가 있는 <strong>3번 출구</strong>를 이용하세요.",
+        btnGmapRoute: "📍 구글 지도에서 경로 보기 ↗",
+        trainTitle: "간사이 공항(KIX)에서 오시는 법 ＆ 주의사항",
+        trainSub: "전철 환승 안내 및 차량 이용 시 주의사항",
+        kixBox: "<strong>✈️ 간사이 국제공항(KIX)에서 (약 45분):</strong><br>난카이 전철 '라피트' 또는 '공항 급행'으로 <strong>'덴가차야역 (NK05)'</strong>까지 이동한 뒤, <strong>보통 열차(각역정차)</strong>로 환승하여 <strong>'스미요시타이샤역 (NK08)'</strong>에서 하차하세요.",
+        localTrainWarn: "<strong>⚠️ 정차역 주의:</strong><br>급행·공항 급행·라피트·사잔 열차는 '스미요시타이샤역'과 '고하마역'에 정차하지 않습니다. 반드시 <strong>보통 열차(普通)</strong>를 이용해 주세요.",
+        carNote: "<strong>🚗 차량으로 오시는 분께:</strong><br>전용 주차장이 없으며 건물 앞 도로가 좁아 주정차가 엄격히 금지되어 있습니다. 반드시 인근 유료 코인 주차장을 이용해 주세요.",
+        stepsTitle: "스미요시타이샤역에서 사진 길안내 (총 7단계)",
+        stepsSub: "각 사진을 탭하면 크게 확대하여 볼 수 있습니다",
+        s1Title: "🚉 스미요시타이샤역 (서쪽 출구) 출발",
+        s1Desc: "난카이 본선 '스미요시타이샤역' 개찰구를 나와 <strong>서쪽 출구(고하마 상점가 방면)</strong>로 나옵니다.",
+        s1Cap: "스미요시타이샤역 출구 부근",
+        s2Title: "🏮 고하마 상점가(아케이드) 직진",
+        s2Desc: "역을 나와 지붕이 있는 <strong>'고하마 상점가' 아케이드</strong>로 들어가 북쪽으로 계속 직진합니다.",
+        s2Cap: "고하마 상점가 아케이드 직진",
+        s3Title: "↩️ '이가와 두부점'에서 좌회전",
+        s3Desc: "상점가를 직진하다가 오른쪽에 <strong>'井川とうふ店(이가와 두부점)'</strong>이 보이면 그 모퉁이에서 <strong>좌회전</strong>합니다.",
+        s3Cap1: "이 모퉁이에서 좌회전",
+        s3Cap2: "오른쪽 '이가와 두부점'이 표지",
+        s4Title: "↪️ 주택가 모퉁이에서 우회전",
+        s4Desc: "좌회전 후 그대로 직진하여 막다른 주택가 교차로(모퉁이)에서 <strong>우회전</strong>합니다.",
+        s4Cap1: "이 모퉁이에서 우회전",
+        s4Cap2: "우회전 후 골목 풍경",
+        s5Title: "👀 직진하면 오른쪽에 건물이 보입니다",
+        s5Desc: "그대로 조금 더 직진하면 <strong>오른쪽에 '볼몬드 스미노에' 건물</strong>이 보입니다.",
+        s5Cap: "오른쪽 전방의 건물이 숙소입니다",
+        s6Title: "🏠 건물 외관 (1층이 101호)",
+        s6Desc: "<strong>검정색과 갈색 외벽 건물</strong>에 도착했습니다! <strong>1층이 숙박 시설(101호)</strong>입니다.",
+        s6Cap: "볼몬드 스미노에 외관 (검정·갈색 건물)",
+        s7Title: "🚶 건물 오른쪽 통로 안쪽으로 진입",
+        s7Desc: "건물 정면 기준 오른쪽 통로를 따라 <strong>안쪽으로 들어갑니다</strong>. 안쪽 벽면(배수관 옆)에 101호 열쇠 보관함이 있고, 그 안쪽에 현관이 있습니다.",
+        s7Cap: "건물 오른쪽 통로를 따라 안쪽으로 이동",
+        nextTitle: "🔑 도착 후 안내: 열쇠 보관함 ＆ 입실 방법 가이드",
+        nextDesc: "열쇠 보관함 위치 및 여는 법, 공동현관 해제, 101호 입실과 태블릿 체크인 절차를 사진으로 안내합니다.",
+        nightArrivalNote: "<strong>🌙 20:00 이후 도착 시 안내:</strong><br>조용한 주택가이므로 야간 도착 시 건물 주변 대화를 삼가주시고, 캐리어는 가급적 들어서 조용히 이동해 주세요.",
+        btnGoCheckin: "🔑 열쇠·입실 방법 가이드 열기 →",
+        btnGoPortal: "📖 종합 웹 가이드로",
+        footerNote: "길을 찾지 못하신 경우 예약 사이트 메시지로 언제든지 연락해 주세요.",
+        btnClose: "✕ 닫기",
+        toastCopied: "주소를 복사했습니다!"
+      }
+    };
+
+    let currentLang = 'ja';
+
+    function normalizeLang(raw) {
+      if (!raw) return '';
+      const v = String(raw).toLowerCase().replace(/_/g, '-').trim();
+      if (v === 'tw' || v.startsWith('zh-hant') || v.includes('-hant') || /^zh-(tw|hk|mo)\b/.test(v)) return 'zh-tw';
+      if (v.startsWith('zh')) return 'zh';
+      if (v.startsWith('en')) return 'en';
+      if (v.startsWith('ko')) return 'ko';
+      if (v.startsWith('ja')) return 'ja';
+      return '';
+    }
+
+    function detectBrowserLang() {
+      const list = [];
+      if (Array.isArray(navigator.languages) && navigator.languages.length) {
+        list.push(...navigator.languages);
+      }
+      if (navigator.language) list.push(navigator.language);
+      if (navigator.userLanguage) list.push(navigator.userLanguage);
+      for (const item of list) {
+        const mapped = normalizeLang(item);
+        if (mapped) return mapped;
+      }
+      return list.length ? 'en' : 'ja';
+    }
+
+    function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = normalizeLang(params.get('lang'));
+      const browserLang = detectBrowserLang();
+      let manualLang = '';
+      try {
+        localStorage.removeItem('vollmond_lang');
+        const lastOsLang = localStorage.getItem('vollmond_os_lang') || '';
+        if (lastOsLang && lastOsLang !== browserLang) {
+          localStorage.removeItem('vollmond_lang_manual');
+        }
+        localStorage.setItem('vollmond_os_lang', browserLang);
+        manualLang = normalizeLang(localStorage.getItem('vollmond_lang_manual'));
+      } catch (e) {}
+      let parentLang = '';
+      try {
+        if (window.parent && window.parent !== window && window.parent.currentLang) {
+          parentLang = normalizeLang(window.parent.currentLang);
+        }
+      } catch (e) {}
+      if (qLang && i18nAccess[qLang]) {
+        setLang(qLang, false);
+      } else if (parentLang && i18nAccess[parentLang]) {
+        setLang(parentLang, false);
+      } else if (manualLang && i18nAccess[manualLang]) {
+        setLang(manualLang, false);
+      } else if (browserLang && i18nAccess[browserLang]) {
+        setLang(browserLang, false);
+      } else {
+        setLang('ja', false);
+      }
+    }
+
+    const accessMapSrcByLang = {
+      ja: 'assets/access/access_map_ja.jpg',
+      en: 'assets/access/access_map_en.jpg',
+      'zh-tw': 'assets/access/access_map_zh_tw.jpg',
+      zh: 'assets/access/access_map_zh_tw.jpg',
+      ko: 'assets/access/access_map_ko.jpg'
+    };
+
+    function setLang(lang, isManual) {
+      if (!i18nAccess[lang]) lang = 'ja';
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      if (isManual) {
+        try { localStorage.setItem('vollmond_lang_manual', lang); } catch (e) {}
+      }
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      const dict = i18nAccess[lang];
+      document.title = dict.pageTitle;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      const mapImg = document.getElementById('accessMapImg');
+      if (mapImg) mapImg.src = accessMapSrcByLang[lang] || accessMapSrcByLang.ja;
+      const nextBtn = document.getElementById('nextCheckinBtn');
+      if (nextBtn) nextBtn.href = 'checkin.html?lang=' + encodeURIComponent(lang);
+      const backBottom = document.getElementById('backGuideBottomBtn');
+      if (backBottom) backBottom.href = 'index.html?lang=' + encodeURIComponent(lang);
+    }
+
+    function handleReturn(e) {
+      if (window.self !== window.top && window.parent && typeof window.parent.closeViewerModal === 'function') {
+        e.preventDefault();
+        window.parent.closeViewerModal();
+      }
+    }
+
+    function copyAddress() {
+      const addr = '〒559-0001 大阪府大阪市住之江区粉浜3丁目7-20 フォルモント住之江 101号室';
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(addr).then(showToast).catch(() => fallbackCopy(addr));
+      } else {
+        fallbackCopy(addr);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast() {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = (i18nAccess[currentLang] || i18nAccess.ja).toastCopied;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function openLightboxEl(src, cap) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCap').textContent = cap || '';
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openLightboxTile(tile) {
+      const img = tile.querySelector('img');
+      const cap = tile.querySelector('.photo-cap span:first-child');
+      if (!img) return;
+      openLightboxEl(img.src, cap ? cap.textContent : '');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    let spyRaf = false;
+    let lastActiveId = '';
+    function updateJumpSpy() {
+      const secs = Array.from(document.querySelectorAll('[data-sec]'));
+      if (!secs.length) return;
+      const offset = 135;
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+      const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      let activeId = secs[0].id;
+      if (window.innerHeight + scrollTop >= docH - 24) {
+        activeId = secs[secs.length - 1].id;
+      } else {
+        for (const s of secs) {
+          if (s.getBoundingClientRect().top <= offset) activeId = s.id;
+        }
+      }
+      let activePill = null;
+      document.querySelectorAll('.jump-pill').forEach(p => {
+        const isActive = p.getAttribute('data-jump') === activeId;
+        p.classList.toggle('active', isActive);
+        if (isActive) activePill = p;
+      });
+      if (activePill && activeId !== lastActiveId) {
+        lastActiveId = activeId;
+        const bar = document.querySelector('.jump-bar');
+        if (bar && bar.scrollWidth > bar.clientWidth) {
+          const targetLeft = activePill.offsetLeft - (bar.clientWidth - activePill.offsetWidth) / 2;
+          bar.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!spyRaf) {
+        spyRaf = true;
+        requestAnimationFrame(() => {
+          try { updateJumpSpy(); } finally { spyRaf = false; }
+        });
+      }
+    }, { passive: true });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLang();
+      if (window.location.hash) {
+        const target = document.querySelector(window.location.hash);
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+      }
+      setTimeout(updateJumpSpy, 150);
+    });
+  </script>
+</body>
+</html>

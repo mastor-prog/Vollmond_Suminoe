@@ -3330,11 +3330,11 @@
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
               <span data-i18n="btnNavi">🚶 現在地からの徒歩ナビ</span>
             </a>
-            <a href="https://mastor-prog.github.io/map/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <a href="access.html#map" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
               <span data-i18n="btnOpenMap">マップを表示</span>
             </a>
-            <a href="https://mastor-prog.github.io/access_guide/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <a href="access.html#steps" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
               <span data-i18n="btnPhotoGuide">写真付き道順ガイド</span>
             </a>
@@ -3411,7 +3411,7 @@
           鍵の取り出しから入室、タブレットでのチェックイン手続きまで、写真付きで分かりやすくまとめたオンライン手順書をご用意しています。
         </p>
         <div style="margin-bottom:20px;">
-          <a href="https://mastor-prog.github.io/checkin_guide/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:linear-gradient(135deg, var(--accent-gold), #b8860b); color:#000; font-weight:700; display:inline-flex; align-items:center; gap:8px;">
+          <a href="checkin.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:linear-gradient(135deg, var(--accent-gold), #b8860b); color:#000; font-weight:700; display:inline-flex; align-items:center; gap:8px;">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
             <span data-i18n="btnCheckinGuide">📷 写真付きチェックイン＆入室手順ガイド ↗</span>
           </a>
@@ -4419,7 +4419,18 @@
           </li>
           <li class="co-check-item" data-co-step="4" onclick="toggleCheckoutStep(4)">
             <span class="co-check-box" aria-hidden="true">✓</span>
-            <span class="co-step-text" data-i18n="coStep3"><strong>タブレット操作:</strong> リビングのタブレットで「チェックアウト」操作を完了。</span>
+            <div style="flex:1; min-width:0;">
+              <span class="co-step-text" data-i18n="coStep3"><strong>タブレット操作:</strong> リビングのタブレットで「チェックアウト」操作を完了。</span>
+              <details class="photo-guide-details" style="margin-top:8px;" onclick="event.stopPropagation()">
+                <summary class="photo-guide-summary">
+                  <span data-i18n="coTabletPhotoToggle">📷 タブレット（maneKEY）のチェックアウト画面を見る</span>
+                </summary>
+                <div class="photo-guide-body">
+                  <img src="assets/checkin/step_07_checkout.jpg" alt="maneKEY Tablet Check-out Screen" width="1200" height="763" loading="lazy" decoding="async">
+                  <div class="photo-guide-caption" data-i18n="coTabletPhotoCap">退室前にリビングのタブレット（maneKEY）で「チェックアウト」をタップして完了してください。</div>
+                </div>
+              </details>
+            </div>
           </li>
           <li class="co-check-item" data-co-step="5" onclick="toggleCheckoutStep(5)">
             <span class="co-check-box" aria-hidden="true">✓</span>
@@ -4454,39 +4465,39 @@
         </div>
 
         <div class="faq-list">
-          <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-item" onclick="toggleFaq(this, event)">
             <div class="faq-header">
               <span data-i18n="faq2Q">Q. 鍵が開かない・キーボックスの使い方がわからない</span>
               <span class="faq-toggle">▼</span>
             </div>
-            <div class="faq-body" data-i18n="faq2A">メッセージでお送りした暗証番号をダイヤル中央のラインに合わせ、手前にフタを開けて鍵を取り出してください。<br>詳しい写真付き説明は「<a href="https://mastor-prog.github.io/checkin_guide/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold); text-decoration:underline;">チェックインガイド</a>」をご確認ください。</div>
+            <div class="faq-body" data-i18n="faq2A">メッセージでお送りした暗証番号をダイヤル中央のラインに合わせ、手前にフタを開けて鍵を取り出してください。<br>詳しい写真付き説明は「<a href="checkin.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold); text-decoration:underline;">チェックインガイド</a>」をご確認ください。</div>
           </div>
 
-          <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-item" onclick="toggleFaq(this, event)">
             <div class="faq-header">
               <span data-i18n="faqHotWaterQ">Q. お湯が出ません。どうすればよいですか？</span>
               <span class="faq-toggle">▼</span>
             </div>
-            <div class="faq-body" data-i18n="faqHotWaterA">キッチンまたは浴室にある給湯器リモコンの<strong>「運転（電源）」ボタンが ON になっているか</strong>ご確認ください。電源が切れている状態ではお湯が出ません。解決しない場合は予約サイトのメッセージよりご連絡ください。<br>👉 <a href="appliances.html#hotwater" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:var(--accent-gold); text-decoration:underline; font-weight:600;">給湯器の写真付き操作ガイドを見る ↗</a></div>
+            <div class="faq-body" data-i18n="faqHotWaterA">キッチンまたは浴室にある給湯器リモコンの<strong>「運転（電源）」ボタンが ON になっているか</strong>ご確認ください。電源が切れている状態ではお湯が出ません。解決しない場合は予約サイトのメッセージよりご連絡ください。<br>👉 <a href="appliances.html#hotwater" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold); text-decoration:underline; font-weight:600;">給湯器の写真付き操作ガイドを見る ↗</a></div>
           </div>
 
-          <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-item" onclick="toggleFaq(this, event)">
             <div class="faq-header">
               <span data-i18n="faqWifiQ">Q. Wi-Fi が繋がらない・途中で不安定になります</span>
               <span class="faq-toggle">▼</span>
             </div>
-            <div class="faq-body" data-i18n="faqWifiA">基本は自動最適接続の <strong><code>Guest_Room101</code></strong> をご利用ください。お部屋の奥などで不安定になる場合は、壁や障害物に強い <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> または高速な <strong>5GHz（<code>Guest_Room101_5G</code>）</strong> への手動切替をお試しください（パスワードは共通です）。改善しない場合は端末の Wi-Fi を一度 OFF → ON にして再接続してください。<br>👉 <a href="#wifi" onclick="event.stopPropagation()" style="color:var(--accent-gold); text-decoration:underline; font-weight:600;">Wi-Fi 接続情報を見る ↑</a></div>
+            <div class="faq-body" data-i18n="faqWifiA">基本は自動最適接続の <strong><code>Guest_Room101</code></strong> をご利用ください。お部屋の奥などで不安定になる場合は、壁や障害物に強い <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> または高速な <strong>5GHz（<code>Guest_Room101_5G</code>）</strong> への手動切替をお試しください（パスワードは共通です）。改善しない場合は端末の Wi-Fi を一度 OFF → ON にして再接続してください。<br>👉 <a href="#wifi" style="color:var(--accent-gold); text-decoration:underline; font-weight:600;">Wi-Fi 接続情報を見る ↑</a></div>
           </div>
 
-          <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-item" onclick="toggleFaq(this, event)">
             <div class="faq-header">
               <span data-i18n="faqDryerQ">Q. 洗濯乾燥機で衣類がなかなか乾きません（乾燥が弱い）</span>
               <span class="faq-toggle">▼</span>
             </div>
-            <div class="faq-body" data-i18n="faqDryerA">以下の 2 点をご確認ください。<br>① <strong>衣類の量（最大 4.5kg）</strong>：洗濯は 8kg まで可能ですが、乾燥は<strong>ドラムの半分以下</strong>が目安です。詰め込みすぎると乾きにくくなります。<br>② <strong>乾燥フィルターのホコリ清掃</strong>：連泊で複数回ご使用になるとフィルターにホコリが溜まり、乾燥力が低下します。フィルターのホコリを取り除いてから再度お試しください。<br>※厚手の衣類やお急ぎの場合は、<strong>浴室乾燥機</strong>またはウォークインクローゼット内の<strong>物干しスタンド・除湿機・サーキュレーター</strong>も併用いただけます。<br>👉 <a href="appliances.html#washer" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:var(--accent-gold); text-decoration:underline; font-weight:600;">洗濯乾燥機の写真付き操作ガイドを見る ↗</a></div>
+            <div class="faq-body" data-i18n="faqDryerA">以下の 2 点をご確認ください。<br>① <strong>衣類の量（最大 4.5kg）</strong>：洗濯は 8kg まで可能ですが、乾燥は<strong>ドラムの半分以下</strong>が目安です。詰め込みすぎると乾きにくくなります。<br>② <strong>乾燥フィルターのホコリ清掃</strong>：連泊で複数回ご使用になるとフィルターにホコリが溜まり、乾燥力が低下します。フィルターのホコリを取り除いてから再度お試しください。<br>※厚手の衣類やお急ぎの場合は、<strong>浴室乾燥機</strong>またはウォークインクローゼット内の<strong>物干しスタンド・除湿機・サーキュレーター</strong>も併用いただけます。<br>👉 <a href="appliances.html#washer" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold); text-decoration:underline; font-weight:600;">洗濯乾燥機の写真付き操作ガイドを見る ↗</a></div>
           </div>
 
-          <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-item" onclick="toggleFaq(this, event)">
             <div class="faq-header">
               <span data-i18n="faqLuggageQ">Q. チェックイン前やチェックアウト後に荷物を預けられますか？</span>
               <span class="faq-toggle">▼</span>
@@ -4494,7 +4505,7 @@
             <div class="faq-body" data-i18n="faqLuggageA">申し訳ございませんが、清掃作業のため室内でのお荷物のお預かりは承っておりません。住吉大社駅構内やなんば駅・関西国際空港のコインロッカー・手荷物預かり所をご利用ください。</div>
           </div>
 
-          <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-item" onclick="toggleFaq(this, event)">
             <div class="faq-header">
               <span data-i18n="faq3Q">Q. 夜遅く（20:00以降）に到着する場合は？</span>
               <span class="faq-toggle">▼</span>
@@ -4502,7 +4513,7 @@
             <div class="faq-body" data-i18n="faq3A">24時間セルフチェックインに対応しておりますので、遅い時間のご到着でも問題ございません。住宅街のため、近隣住民の皆様の睡眠の妨げにならないよう、屋外（建物周辺や道路）での会話はお控えいただき、スーツケースを持ち上げて運ぶなど静かな移動をお願いいたします。</div>
           </div>
 
-          <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-item" onclick="toggleFaq(this, event)">
             <div class="faq-header">
               <span data-i18n="faqParkingQ">Q. 専用駐車場はありますか？</span>
               <span class="faq-toggle">▼</span>
@@ -4510,7 +4521,7 @@
             <div class="faq-body" data-i18n="faqParkingA">専用駐車場はございませんが、<strong>周辺には有料コインパーキングが多数ございます</strong>。前面道路は非常に狭く駐停車厳禁となっておりますので、お車でお越しの際は必ず近隣の有料コインパーキングをご利用ください。<br>👉 <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E4%B9%8B%E6%B1%9F%E5%8C%BA%E7%B2%89%E6%B5%9C3-7-20" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold); text-decoration:underline; font-weight:600;">近隣のコインパーキングをGoogleマップで探す ↗</a></div>
           </div>
 
-          <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-item" onclick="toggleFaq(this, event)">
             <div class="faq-header">
               <span data-i18n="faqLaundryQ">Q. 洗濯物はどこで干せますか？乾燥機はありますか？</span>
               <span class="faq-toggle">▼</span>
@@ -4524,7 +4535,7 @@
             </div>
           </div>
 
-          <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-item" onclick="toggleFaq(this, event)">
             <div class="faq-header">
               <span data-i18n="faq1Q">Q. 滞在中のゴミが溜まった場合はどうすればいいですか？</span>
               <span class="faq-toggle">▼</span>
@@ -4532,7 +4543,7 @@
             <div class="faq-body" data-i18n="faq1A"><strong>滞在中に溜まったゴミ</strong>は袋にまとめて【建物前の専用ゴミ収集ボックス】にお出しください。（※日曜日の回収はございませんので、日曜日の排出はお控えください。なお、<strong>チェックアウト時のゴミは室内にまとめたままでOK</strong>です。）<br>※分別ルールや収集ボックスの写真は <a href="#garbage" style="color:var(--accent-gold); text-decoration:underline; font-weight:600;">ゴミの分別 &amp; 出し方ガイド ↑</a> をご確認ください。</div>
           </div>
 
-          <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-item" onclick="toggleFaq(this, event)">
             <div class="faq-header">
               <span data-i18n="faqFoodWasteQ">Q. 生ゴミを捨てる場所は別にありますか？</span>
               <span class="faq-toggle">▼</span>
@@ -4768,13 +4779,13 @@
     "faqFoodWasteQ": "Q. 生ゴミを捨てる場所は別にありますか？",
     "faqFoodWasteA": "生ゴミ専用のゴミ箱は設けておりませんので、<strong>「もえるゴミ（Burnable / General Waste）」</strong>のゴミ箱へお捨ていただけます。<br>室内に放置するとにおいの原因になりますので、袋の口を固く縛ったうえで、定期的に【建物前の専用ゴミ収集ボックス】へお出しください。（※日曜日の回収はございませんので、日曜日の排出はお控えください。）",
     "faq2Q": "Q. 鍵が開かない・キーボックスの使い方がわからない",
-    "faq2A": "メッセージでお送りした暗証番号をダイヤル中央のラインに合わせ、手前にフタを開けて鍵を取り出してください。<br/>詳しい写真付き説明は「<a href=\"https://mastor-prog.github.io/checkin_guide/\" style=\"color:var(--accent-gold); text-decoration:underline;\" target=\"_blank\">チェックインガイド</a>」をご確認ください。",
+    "faq2A": "メッセージでお送りした暗証番号をダイヤル中央のラインに合わせ、手前にフタを開けて鍵を取り出してください。<br/>詳しい写真付き説明は「<a href=\"checkin.html\" style=\"color:var(--accent-gold); text-decoration:underline;\" target=\"_blank\" rel=\"noopener noreferrer\">チェックインガイド</a>」をご確認ください。",
     "faqHotWaterQ": "Q. お湯が出ません。どうすればよいですか？",
-    "faqHotWaterA": "キッチンまたは浴室にある給湯器リモコンの<strong>「運転（電源）」ボタンが ON になっているか</strong>ご確認ください。電源が切れている状態ではお湯が出ません。解決しない場合は予約サイトのメッセージよりご連絡ください。<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">給湯器の写真付き操作ガイドを見る ↗</a>",
+    "faqHotWaterA": "キッチンまたは浴室にある給湯器リモコンの<strong>「運転（電源）」ボタンが ON になっているか</strong>ご確認ください。電源が切れている状態ではお湯が出ません。解決しない場合は予約サイトのメッセージよりご連絡ください。<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">給湯器の写真付き操作ガイドを見る ↗</a>",
     "faqWifiQ": "Q. Wi-Fi が繋がらない・途中で不安定になります",
-    "faqWifiA": "基本は自動最適接続の <strong><code>Guest_Room101</code></strong> をご利用ください。お部屋の奥などで不安定になる場合は、壁や障害物に強い <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> または高速な <strong>5GHz（<code>Guest_Room101_5G</code>）</strong> への手動切替をお試しください（パスワードは共通です）。改善しない場合は端末の Wi-Fi を一度 OFF → ON にして再接続してください。<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Wi-Fi 接続情報を見る ↑</a>",
+    "faqWifiA": "基本は自動最適接続の <strong><code>Guest_Room101</code></strong> をご利用ください。お部屋の奥などで不安定になる場合は、壁や障害物に強い <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> または高速な <strong>5GHz（<code>Guest_Room101_5G</code>）</strong> への手動切替をお試しください（パスワードは共通です）。改善しない場合は端末の Wi-Fi を一度 OFF → ON にして再接続してください。<br>👉 <a href=\"#wifi\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Wi-Fi 接続情報を見る ↑</a>",
     "faqDryerQ": "Q. 洗濯乾燥機で衣類がなかなか乾きません（乾燥が弱い）",
-    "faqDryerA": "以下の 2 点をご確認ください。<br>① <strong>衣類の量（最大 4.5kg）</strong>：洗濯は 8kg まで可能ですが、乾燥は<strong>ドラムの半分以下</strong>が目安です。詰め込みすぎると乾きにくくなります。<br>② <strong>乾燥フィルターのホコリ清掃</strong>：連泊で複数回ご使用になるとフィルターにホコリが溜まり、乾燥力が低下します。フィルターのホコリを取り除いてから再度お試しください。<br>※厚手の衣類やお急ぎの場合は、<strong>浴室乾燥機</strong>またはウォークインクローゼット内の<strong>物干しスタンド・除湿機・サーキュレーター</strong>も併用いただけます。<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">洗濯乾燥機の写真付き操作ガイドを見る ↗</a>",
+    "faqDryerA": "以下の 2 点をご確認ください。<br>① <strong>衣類の量（最大 4.5kg）</strong>：洗濯は 8kg まで可能ですが、乾燥は<strong>ドラムの半分以下</strong>が目安です。詰め込みすぎると乾きにくくなります。<br>② <strong>乾燥フィルターのホコリ清掃</strong>：連泊で複数回ご使用になるとフィルターにホコリが溜まり、乾燥力が低下します。フィルターのホコリを取り除いてから再度お試しください。<br>※厚手の衣類やお急ぎの場合は、<strong>浴室乾燥機</strong>またはウォークインクローゼット内の<strong>物干しスタンド・除湿機・サーキュレーター</strong>も併用いただけます。<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">洗濯乾燥機の写真付き操作ガイドを見る ↗</a>",
     "faq3Q": "Q. 夜遅く（20:00以降）に到着する場合は？",
     "faq3A": "24時間セルフチェックインに対応しておりますので、遅い時間のご到着でも問題ございません。住宅街のため、近隣住民の皆様の睡眠の妨げにならないよう、屋外（建物周辺や道路）での会話はお控えいただき、スーツケースを持ち上げて運ぶなど静かな移動をお願いいたします。",
     "faqParkingQ": "Q. 専用駐車場はありますか？",
@@ -4949,6 +4960,8 @@
     "phrase6Trans": "お会計をお願いします。",
     "btnResetChecklist": "リセット",
     "coDoneBanner": "🎉 すべての確認が完了しました！ご滞在ありがとうございました。お気をつけてお帰りください。",
+    "coTabletPhotoToggle": "📷 タブレット（maneKEY）のチェックアウト画面を見る",
+    "coTabletPhotoCap": "退室前にリビングのタブレット（maneKEY）で「チェックアウト」をタップして完了してください。",
     "sosJntoTitle": "JNTO 24時間多言語電話:",
     "sosJntoNote": "(英・中・韓対応)",
     "sosMedicalTitle": "🩺 体調不良・夜間医療相談（24時間）:",
@@ -5166,13 +5179,13 @@
     "faqFoodWasteQ": "Q. Is there a separate bin for food waste?",
     "faqFoodWasteA": "There is no separate food waste bin. Please dispose of food scraps in the <strong>Burnable / General Waste (もえるゴミ)</strong> bin.<br>To prevent odors indoors, please tie the bag tightly and take it out regularly to the dedicated trash box in front of the building (except Sundays, as there is no Sunday collection).",
     "faq2Q": "Q. Key lockbox doesn't open",
-    "faq2A": "Align the passcode sent in your check-in message with the center line on the lockbox, and pull the front cover down toward you to retrieve the key.<br>For step-by-step photos, please check the <a href=\"https://mastor-prog.github.io/checkin_guide/\" target=\"_blank\" style=\"color:var(--accent-gold); text-decoration:underline;\">Check-in Photo Guide</a>.",
+    "faq2A": "Align the passcode sent in your check-in message with the center line on the lockbox, and pull the front cover down toward you to retrieve the key.<br>For step-by-step photos, please check the <a href=\"checkin.html\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">Check-in Photo Guide</a>.",
     "faqHotWaterQ": "Q. There is no hot water. What should I do?",
-    "faqHotWaterA": "Please check whether the <strong>「運転 (Power)」 button is turned ON</strong> on the hot water control panel in the kitchen or bathroom — hot water will not run if the panel is turned off. If the issue persists, please message us via your booking platform.<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Open Hot Water Photo Guide ↗</a>",
+    "faqHotWaterA": "Please check whether the <strong>「運転 (Power)」 button is turned ON</strong> on the hot water control panel in the kitchen or bathroom — hot water will not run if the panel is turned off. If the issue persists, please message us via your booking platform.<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Open Hot Water Photo Guide ↗</a>",
     "faqWifiQ": "Q. Wi-Fi won't connect or feels unstable",
-    "faqWifiA": "First, please connect to our main auto-band network <strong><code>Guest_Room101</code></strong>. If the signal feels weak in far corners of the room, try manually switching to <strong>2.4GHz (<code>Guest_Room101_2_4G</code>)</strong> for better wall penetration or <strong>5GHz (<code>Guest_Room101_5G</code>)</strong> (same password). If needed, toggle your device's Wi-Fi OFF and back ON to reconnect.<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">View Wi-Fi Details ↑</a>",
+    "faqWifiA": "First, please connect to our main auto-band network <strong><code>Guest_Room101</code></strong>. If the signal feels weak in far corners of the room, try manually switching to <strong>2.4GHz (<code>Guest_Room101_2_4G</code>)</strong> for better wall penetration or <strong>5GHz (<code>Guest_Room101_5G</code>)</strong> (same password). If needed, toggle your device's Wi-Fi OFF and back ON to reconnect.<br>👉 <a href=\"#wifi\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">View Wi-Fi Details ↑</a>",
     "faqDryerQ": "Q. The washer-dryer isn't drying clothes well",
-    "faqDryerA": "Please check these 2 points:<br>1. <strong>Load size (max 4.5kg):</strong> Washing holds up to 8kg, but drying works best at <strong>under half the drum</strong>. Overloading prevents proper drying.<br>2. <strong>Clean the lint filter:</strong> During multi-night stays, lint builds up in the drying filter and weakens airflow. Please remove the lint and try again.<br>*For heavy fabrics or faster drying, you can also use the <strong>bathroom dryer</strong> or the <strong>drying stand, dehumidifier &amp; circulator fan</strong> in the walk-in closet.<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Open Washer-Dryer Photo Guide ↗</a>",
+    "faqDryerA": "Please check these 2 points:<br>1. <strong>Load size (max 4.5kg):</strong> Washing holds up to 8kg, but drying works best at <strong>under half the drum</strong>. Overloading prevents proper drying.<br>2. <strong>Clean the lint filter:</strong> During multi-night stays, lint builds up in the drying filter and weakens airflow. Please remove the lint and try again.<br>*For heavy fabrics or faster drying, you can also use the <strong>bathroom dryer</strong> or the <strong>drying stand, dehumidifier &amp; circulator fan</strong> in the walk-in closet.<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Open Washer-Dryer Photo Guide ↗</a>",
     "faq3Q": "Q. Late arrival after 20:00?",
     "faq3A": "Self check-in is available 24 hours so late arrival is not a problem. As this is a residential area, please refrain from talking outside (around the building or street) so as not to disturb neighbors' sleep, and handle your luggage quietly.",
     "faqParkingQ": "Q. Is there dedicated parking available?",
@@ -5347,6 +5360,8 @@
     "phrase6Trans": "Check / bill, please.",
     "btnResetChecklist": "Reset",
     "coDoneBanner": "🎉 All steps checked! Thank you for staying with us—have a safe trip!",
+    "coTabletPhotoToggle": "📷 View Tablet (maneKEY) Check-out Screen",
+    "coTabletPhotoCap": "Before leaving, tap 'Check-out' on the living room tablet (maneKEY) to complete your departure.",
     "sosJntoTitle": "JNTO 24h Tourist Hotline:",
     "sosJntoNote": "(EN / CN / KR / JP)",
     "sosMedicalTitle": "🩺 Medical & Night Clinic Advice (24h):",
@@ -5564,13 +5579,13 @@
     "faqFoodWasteQ": "Q. 有專門丟棄廚餘（生垃圾）的地方嗎？",
     "faqFoodWasteA": "室內沒有獨立廚餘桶，請直接投入<strong>「可燃垃圾（Burnable / General Waste）」</strong>垃圾桶即可。<br>為避免室內產生異味，請將垃圾袋口綁緊，並定期丟棄至【大樓前的專用垃圾箱】（※週日不回收，請勿於週日丟棄）。",
     "faq2Q": "Q. 鑰匙盒打不開怎麼辦？",
-    "faq2A": "請將入住訊息中收到的密碼對準鑰匙盒正中央的基準線，再向前拉開蓋子取出鑰匙。<br>詳細圖文說明請查看「<a href=\"https://mastor-prog.github.io/checkin_guide/\" target=\"_blank\" style=\"color:var(--accent-gold); text-decoration:underline;\">入住指引（附照片）</a>」。",
+    "faq2A": "請將入住訊息中收到的密碼對準鑰匙盒正中央的基準線，再向前拉開蓋子取出鑰匙。<br>詳細圖文說明請查看「<a href=\"checkin.html\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">入住指引（附照片）</a>」。",
     "faqHotWaterQ": "Q. 沒有熱水怎麼辦？",
-    "faqHotWaterA": "請先確認廚房或浴室的熱水器控制面板上，<strong>「運転（電源）」按鈕是否已開啟（ON）</strong>。電源關閉時將不會供應熱水。若仍無法解決，請透過訂房平台站內訊息聯絡我們。<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看熱水器圖文操作指南 ↗</a>",
+    "faqHotWaterA": "請先確認廚房或浴室的熱水器控制面板上，<strong>「運転（電源）」按鈕是否已開啟（ON）</strong>。電源關閉時將不會供應熱水。若仍無法解決，請透過訂房平台站內訊息聯絡我們。<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看熱水器圖文操作指南 ↗</a>",
     "faqWifiQ": "Q. Wi-Fi 連不上或訊號不穩定怎麼辦？",
-    "faqWifiA": "建議優先連線自動最佳化的主要網路 <strong><code>Guest_Room101</code></strong>。若於房間深處訊號較弱，請嘗試手動切換至穿透力強的 <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> 或高速的 <strong>5GHz（<code>Guest_Room101_5G</code>）</strong>（密碼相同）。若仍未改善，請將裝置的 Wi-Fi 關閉後重新開啟再連線。<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看 Wi-Fi 連線資訊 ↑</a>",
+    "faqWifiA": "建議優先連線自動最佳化的主要網路 <strong><code>Guest_Room101</code></strong>。若於房間深處訊號較弱，請嘗試手動切換至穿透力強的 <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> 或高速的 <strong>5GHz（<code>Guest_Room101_5G</code>）</strong>（密碼相同）。若仍未改善，請將裝置的 Wi-Fi 關閉後重新開啟再連線。<br>👉 <a href=\"#wifi\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看 Wi-Fi 連線資訊 ↑</a>",
     "faqDryerQ": "Q. 洗脫烘衣機烘不乾（烘乾效果較弱）怎麼辦？",
-    "faqDryerA": "請確認以下 2 點：<br>① <strong>衣物量（上限 4.5kg）</strong>：洗衣最多 8kg，但烘衣建議控制在<strong>滾筒一半以下</strong>，塞太滿會難以烘乾。<br>② <strong>清理烘乾濾網棉絮</strong>：連續入住多次使用後，濾網累積棉絮會降低烘乾效率，請先清除濾網棉絮後再試。<br>※厚重衣物或急著穿時，也可搭配使用<strong>浴室乾燥機</strong>，或更衣室（Walk-in Closet）內的<strong>折疊晾衣架、除濕機與循環扇</strong>。<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看洗脫烘衣機圖文操作指南 ↗</a>",
+    "faqDryerA": "請確認以下 2 點：<br>① <strong>衣物量（上限 4.5kg）</strong>：洗衣最多 8kg，但烘衣建議控制在<strong>滾筒一半以下</strong>，塞太滿會難以烘乾。<br>② <strong>清理烘乾濾網棉絮</strong>：連續入住多次使用後，濾網累積棉絮會降低烘乾效率，請先清除濾網棉絮後再試。<br>※厚重衣物或急著穿時，也可搭配使用<strong>浴室乾燥機</strong>，或更衣室（Walk-in Closet）內的<strong>折疊晾衣架、除濕機與循環扇</strong>。<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看洗脫烘衣機圖文操作指南 ↗</a>",
     "faq3Q": "Q. 20:00 以後較晚抵達可以入住嗎？",
     "faq3A": "支援 24 小時自助入住，深夜抵達也沒有問題。由於位於住宅區，為避免打擾鄰居，請勿在戶外（大樓周邊及馬路）交談，並請輕拿輕放行李。",
     "faqParkingQ": "Q. 有專用停車場嗎？",
@@ -5745,6 +5760,8 @@
     "phrase6Trans": "麻煩幫我結帳。",
     "btnResetChecklist": "重設",
     "coDoneBanner": "🎉 已完成所有退房確認！感謝您的入住，祝您旅途愉快！",
+    "coTabletPhotoToggle": "📷 查看平板（maneKEY）退房畫面",
+    "coTabletPhotoCap": "離開前請於客廳平板（maneKEY）點選「Check-out（退房）」按鈕完成退房手續。",
     "sosJntoTitle": "JNTO 24 小時多語言旅遊熱線:",
     "sosJntoNote": "（支援中文・英文・韓文）",
     "sosMedicalTitle": "🩺 身體不適・夜間就醫諮詢（24 小時）:",
@@ -5962,13 +5979,13 @@
     "faqFoodWasteQ": "Q. 有专门丢弃厨余垃圾（生垃圾）的地方吗？",
     "faqFoodWasteA": "室内没有单独的厨余垃圾桶，请直接投入<strong>“可燃垃圾（Burnable / General Waste）”</strong>垃圾桶即可。<br>为避免室内产生异味，请将垃圾袋口系紧，并定期丢弃至【楼前的专属垃圾箱】（※周日不回收，请勿在周日丢弃）。",
     "faq2Q": "Q. 钥匙盒无法打开怎么办？",
-    "faq2A": "请将入住消息中收到的密码对准密码盒正中央的基准线，然后向前拉开盖子取出钥匙。<br>详细图文说明请查看“<a href=\"https://mastor-prog.github.io/checkin_guide/\" target=\"_blank\" style=\"color:var(--accent-gold); text-decoration:underline;\">入住指引（带照片）</a>”。",
+    "faq2A": "请将入住消息中收到的密码对准密码盒正中央的基准线，然后向前拉开盖子取出钥匙。<br>详细图文说明请查看“<a href=\"checkin.html\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">入住指引（带照片）</a>”。",
     "faqHotWaterQ": "Q. 没有热水怎么办？",
-    "faqHotWaterA": "请先确认厨房或浴室的热水器控制面板上，<strong>「運転（电源）」按钮是否处于开启（ON）状态</strong>。电源关闭时无法出水加热。如仍未解决，请通过预订平台站内消息联系房东。<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看热水器图文操作指南 ↗</a>",
+    "faqHotWaterA": "请先确认厨房或浴室的热水器控制面板上，<strong>「運転（电源）」按钮是否处于开启（ON）状态</strong>。电源关闭时无法出水加热。如仍未解决，请通过预订平台站内消息联系房东。<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看热水器图文操作指南 ↗</a>",
     "faqWifiQ": "Q. Wi-Fi 连不上或信号不稳定怎么办？",
-    "faqWifiA": "建议优先连接自动优选频段的主网络 <strong><code>Guest_Room101</code></strong>。如在房间深处信号偏弱，可尝试手动切换至穿墙能力更强的 <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> 或高速的 <strong>5GHz（<code>Guest_Room101_5G</code>）</strong>（密码相同）。如仍无改善，请将设备的 Wi-Fi 关闭后再重新打开连接。<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看 Wi-Fi 连接信息 ↑</a>",
+    "faqWifiA": "建议优先连接自动优选频段的主网络 <strong><code>Guest_Room101</code></strong>。如在房间深处信号偏弱，可尝试手动切换至穿墙能力更强的 <strong>2.4GHz（<code>Guest_Room101_2_4G</code>）</strong> 或高速的 <strong>5GHz（<code>Guest_Room101_5G</code>）</strong>（密码相同）。如仍无改善，请将设备的 Wi-Fi 关闭后再重新打开连接。<br>👉 <a href=\"#wifi\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看 Wi-Fi 连接信息 ↑</a>",
     "faqDryerQ": "Q. 洗衣烘干机烘不干（烘干效果弱）怎么办？",
-    "faqDryerA": "请确认以下2点：<br>① <strong>衣物量（上限4.5kg）</strong>：洗涤最多8kg，但烘干请控制在<strong>滚筒一半以下</strong>，塞得太满会难以烘干。<br>② <strong>清理烘干滤网绒毛</strong>：连住期间多次使用后，滤网堆积灰尘绒毛会导致烘干变弱，请清理滤网后再试。<br>※厚重衣物或急需穿着时，还可配合使用<strong>浴室烘干机</strong>，或步入式衣帽间内的<strong>折叠晾衣架、除湿机与循环扇</strong>。<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看洗衣烘干机图文操作指南 ↗</a>",
+    "faqDryerA": "请确认以下2点：<br>① <strong>衣物量（上限4.5kg）</strong>：洗涤最多8kg，但烘干请控制在<strong>滚筒一半以下</strong>，塞得太满会难以烘干。<br>② <strong>清理烘干滤网绒毛</strong>：连住期间多次使用后，滤网堆积灰尘绒毛会导致烘干变弱，请清理滤网后再试。<br>※厚重衣物或急需穿着时，还可配合使用<strong>浴室烘干机</strong>，或步入式衣帽间内的<strong>折叠晾衣架、除湿机与循环扇</strong>。<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">查看洗衣烘干机图文操作指南 ↗</a>",
     "faq3Q": "Q. 20:00以后晚到怎么办？",
     "faq3A": "支持24小时自助入住，深夜到达也没问题。由于位于住宅区，为避免影响邻居休息，请勿在户外（大楼周边及道路）交谈，并请轻拿轻放行李。",
     "faqParkingQ": "Q. 有专用停车场吗？",
@@ -6143,6 +6160,8 @@
     "phrase6Trans": "麻烦结账。",
     "btnResetChecklist": "重置",
     "coDoneBanner": "🎉 已完成所有退房确认！感谢您的入住，祝您旅途愉快！",
+    "coTabletPhotoToggle": "📷 查看平板（maneKEY）退房界面",
+    "coTabletPhotoCap": "离开前请在客厅平板（maneKEY）点击「Check-out（退房）」按钮完成退房手续。",
     "sosJntoTitle": "JNTO 24小时多语言旅游热线:",
     "sosJntoNote": "(支持中文・英文・韩文)",
     "sosMedicalTitle": "🩺 身体不适·夜间就医咨询（24小时）:",
@@ -6360,13 +6379,13 @@
     "faqFoodWasteQ": "Q. 음식물 쓰레기를 버리는 곳이 따로 있나요?",
     "faqFoodWasteA": "음식물 쓰레기 전용 통은 따로 마련되어 있지 않으므로, <strong>'타는 쓰레기(もえるゴミ / Burnable Waste)'</strong> 쓰레기통에 함께 버려주시면 됩니다.<br>실내에 오래 두면 냄새가 날 수 있으니 봉투 입구를 단단히 묶어 정기적으로 【건물 앞 전용 쓰레기 수거함】에 버려주시기 바랍니다. (※일요일은 수거가 없으므로 일요일 배출은 삼가 주세요.)",
     "faq2Q": "Q. 키박스가 열리지 않습니다",
-    "faq2A": "메시지로 안내받으신 비밀번호를 다이얼 중앙 기준선에 맞춘 후, 커버를 앞으로 당겨 열어 열쇠를 꺼내주세요.<br>자세한 사진 설명은 '<a href=\"https://mastor-prog.github.io/checkin_guide/\" target=\"_blank\" style=\"color:var(--accent-gold); text-decoration:underline;\">체크인 사진 가이드</a>'를 확인해 주세요.",
+    "faq2A": "메시지로 안내받으신 비밀번호를 다이얼 중앙 기준선에 맞춘 후, 커버를 앞으로 당겨 열어 열쇠를 꺼내주세요.<br>자세한 사진 설명은 '<a href=\"checkin.html\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">체크인 사진 가이드</a>'를 확인해 주세요.",
     "faqHotWaterQ": "Q. 따뜻한 물(온수)이 나오지 않아요",
-    "faqHotWaterA": "주방 또는 욕실에 있는 보일러 리모컨의 <strong>「運転(전원)」 버튼이 켜져(ON) 있는지</strong> 확인해 주세요. 전원이 꺼져 있으면 온수가 나오지 않습니다. 해결되지 않으면 예약 사이트 메시지로 연락해 주세요.<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">보일러 사진 사용 가이드 보기 ↗</a>",
+    "faqHotWaterA": "주방 또는 욕실에 있는 보일러 리모컨의 <strong>「運転(전원)」 버튼이 켜져(ON) 있는지</strong> 확인해 주세요. 전원이 꺼져 있으면 온수가 나오지 않습니다. 해결되지 않으면 예약 사이트 메시지로 연락해 주세요.<br>👉 <a href=\"appliances.html#hotwater\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">보일러 사진 사용 가이드 보기 ↗</a>",
     "faqWifiQ": "Q. Wi-Fi 연결이 안 되거나 자꾸 끊겨요",
-    "faqWifiA": "기본적으로 자동 최적 연결되는 <strong><code>Guest_Room101</code></strong>을 이용해 주세요. 방 안쪽 등에서 신호가 약할 경우 벽 투과력이 좋은 <strong>2.4GHz(<code>Guest_Room101_2_4G</code>)</strong> 또는 고속 <strong>5GHz(<code>Guest_Room101_5G</code>)</strong>로 수동 전환해 보세요(비밀번호 동일). 개선되지 않으면 기기의 Wi-Fi를 껐다가 다시 켜서 재연결해 주세요.<br>👉 <a href=\"#wifi\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Wi-Fi 연결 정보 보기 ↑</a>",
+    "faqWifiA": "기본적으로 자동 최적 연결되는 <strong><code>Guest_Room101</code></strong>을 이용해 주세요. 방 안쪽 등에서 신호가 약할 경우 벽 투과력이 좋은 <strong>2.4GHz(<code>Guest_Room101_2_4G</code>)</strong> 또는 고속 <strong>5GHz(<code>Guest_Room101_5G</code>)</strong>로 수동 전환해 보세요(비밀번호 동일). 개선되지 않으면 기기의 Wi-Fi를 껐다가 다시 켜서 재연결해 주세요.<br>👉 <a href=\"#wifi\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">Wi-Fi 연결 정보 보기 ↑</a>",
     "faqDryerQ": "Q. 세탁건조기 건조가 약하거나 잘 마르지 않아요",
-    "faqDryerA": "아래 2가지를 확인해 주세요.<br>① <strong>세탁물 양 (최대 4.5kg)</strong>: 세탁은 8kg까지 가능하지만 건조는 <strong>드럼의 절반 이하</strong>가 적정합니다. 너무 많이 넣으면 잘 마르지 않습니다.<br>② <strong>건조 필터 먼지 청소</strong>: 연박 중 여러 번 사용하면 필터에 먼지가 쌓여 건조력이 떨어집니다. 필터 먼지를 제거한 뒤 다시 시도해 주세요.<br>※두꺼운 옷이나 급한 경우에는 <strong>욕실 건조기</strong> 또는 워크인 클로젯 안의 <strong>빨래 건조대·제습기·서큘레이터</strong>를 함께 이용해 주세요.<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">세탁건조기 사진 사용 가이드 보기 ↗</a>",
+    "faqDryerA": "아래 2가지를 확인해 주세요.<br>① <strong>세탁물 양 (최대 4.5kg)</strong>: 세탁은 8kg까지 가능하지만 건조는 <strong>드럼의 절반 이하</strong>가 적정합니다. 너무 많이 넣으면 잘 마르지 않습니다.<br>② <strong>건조 필터 먼지 청소</strong>: 연박 중 여러 번 사용하면 필터에 먼지가 쌓여 건조력이 떨어집니다. 필터 먼지를 제거한 뒤 다시 시도해 주세요.<br>※두꺼운 옷이나 급한 경우에는 <strong>욕실 건조기</strong> 또는 워크인 클로젯 안의 <strong>빨래 건조대·제습기·서큘레이터</strong>를 함께 이용해 주세요.<br>👉 <a href=\"appliances.html#washer\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline; font-weight:600;\">세탁건조기 사진 사용 가이드 보기 ↗</a>",
     "faq3Q": "Q. 20:00 이후 늦은 도착 시?",
     "faq3A": "24시간 셀프 체크인이 가능하므로 늦은 시간 도착하셔도 괜찮습니다. 주택가이므로 이웃 주민의 수면에 방해가 되지 않도록 야외(건물 주변 및 도로)에서의 대화는 자제해 주시고, 수하물을 들어서 이동하는 등 조용히 이동해 주시기 바랍니다.",
     "faqParkingQ": "Q. 전용 주차장이 있나요?",
@@ -6541,6 +6560,8 @@
     "phrase6Trans": "계산 부탁드립니다.",
     "btnResetChecklist": "초기화",
     "coDoneBanner": "🎉 모든 체크아웃 확인이 완료되었습니다! 이용 감사드리며 안전한 여행 되세요.",
+    "coTabletPhotoToggle": "📷 태블릿(maneKEY) 체크아웃 화면 보기",
+    "coTabletPhotoCap": "퇴실 전 거실 태블릿(maneKEY)에서 '체크아웃(Check-out)' 버튼을 탭하여 완료해 주세요.",
     "sosJntoTitle": "JNTO 24시간 다국어 관광 콜센터:",
     "sosJntoNote": "(한국어·영어·중국어 지원)",
     "sosMedicalTitle": "🩺 몸이 아플 때·야간 의료 상담 (24시간):",
@@ -6981,6 +7002,25 @@
     window.addEventListener('resize', scheduleNowViewingUpdate, { passive: true });
     window.addEventListener('hashchange', () => setTimeout(updateNowViewing, 120));
 
+    function syncViewerFromFrame() {
+      const modal = document.getElementById('viewerModal');
+      const frame = document.getElementById('viewerFrame');
+      const titleEl = document.getElementById('viewerTitle');
+      const extLink = document.getElementById('viewerExtLink');
+      if (!modal || !modal.classList.contains('active') || !frame) return;
+      try {
+        const loc = frame.contentWindow && frame.contentWindow.location ? frame.contentWindow.location.href : '';
+        if (!loc || loc.startsWith('about:')) return;
+        if (extLink) extLink.href = loc;
+        const doc = frame.contentDocument;
+        if (doc && titleEl) {
+          const topTitle = doc.querySelector('.top-title');
+          const subTitle = ((topTitle && topTitle.textContent) || doc.title || '').split('|')[0].trim();
+          if (subTitle) titleEl.textContent = subTitle;
+        }
+      } catch (e) {}
+    }
+
     function openViewerModal(url, titleText) {
       const modal = document.getElementById('viewerModal');
       const frame = document.getElementById('viewerFrame');
@@ -6989,6 +7029,10 @@
 
       titleEl.textContent = (titleText || '').replace(/↗/g, '').trim() || 'Vollmond Suminoe 101';
       extLink.href = url;
+      if (!frame.dataset.syncBound) {
+        frame.dataset.syncBound = '1';
+        frame.addEventListener('load', syncViewerFromFrame);
+      }
       frame.src = url;
       modal.classList.add('active');
       modal.setAttribute('aria-hidden', 'false');
@@ -7046,13 +7090,13 @@
       }
       if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:')) return;
 
-      // Open Appliances Manual, Route Map, Kohama Map and other subpages in the fullscreen viewer with Close button
-      if (href.includes('appliances.html') || href.includes('route_map.html') || href.includes('kohama_map.html') || href.includes('mastor-prog.github.io')) {
+      // Open Appliances Manual, Route Map, Kohama Map, Access, Check-in and other subpages in the fullscreen viewer with Close button
+      if (href.includes('appliances.html') || href.includes('route_map.html') || href.includes('kohama_map.html') || href.includes('access.html') || href.includes('checkin.html') || href.includes('mastor-prog.github.io')) {
         e.preventDefault();
         const label = link.innerText || link.getAttribute('title') || 'Guide';
         let modalUrl = href;
-        if (href.includes('kohama_map.html') || href.includes('appliances.html') || href.includes('route_map.html')) {
-          const SUBPAGE_VERSION = '20261231_langfix';
+        if (href.includes('kohama_map.html') || href.includes('appliances.html') || href.includes('route_map.html') || href.includes('access.html') || href.includes('checkin.html')) {
+          const SUBPAGE_VERSION = '20270101_audit_fix';
           const parts = href.split('#');
           const base = parts[0];
           const hash = parts[1] ? ('#' + parts[1]) : '';
@@ -7118,7 +7162,8 @@
       }, 2500);
     }
 
-    function toggleFaq(element) {
+    function toggleFaq(element, e) {
+      if (e && e.target && e.target.closest('a')) return;
       element.classList.toggle('active');
     }
 
