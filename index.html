@@ -584,6 +584,7 @@
       display: block;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: zoom-in;
     }
 
     .photo-guide-caption {
@@ -591,6 +592,305 @@
       font-size: 0.76rem;
       color: var(--text-sub);
       line-height: 1.48;
+    }
+
+    /* Floorplan Compact Preview Card */
+    .floorplan-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.09), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .floorplan-card:hover {
+      border-color: var(--accent-gold);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(255, 255, 255, 0.04));
+    }
+
+    .floorplan-thumb-wrap {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: #fff;
+    }
+
+    .floorplan-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .floorplan-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .floorplan-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--accent-gold-light);
+      margin-bottom: 4px;
+    }
+
+    .floorplan-desc {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .floorplan-zoom-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--accent-gold-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* Kids & Baby Photo Grid inside Details */
+    .kids-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .amenity-full-span {
+      grid-column: 1 / -1;
+    }
+
+    .kids-photo-tile {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.32);
+      cursor: zoom-in;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .kids-photo-tile:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .kids-photo-tile img {
+      width: 100%;
+      max-width: 100%;
+      height: 112px;
+      object-fit: cover;
+      border: none;
+      border-radius: 0;
+      display: block;
+    }
+
+    .kids-photo-tile.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .kids-photo-tile.full-span img {
+      height: 148px;
+      object-position: center 45%;
+    }
+
+    .kids-photo-cap {
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      line-height: 1.35;
+    }
+
+    .kids-photo-tile.full-span .kids-photo-cap {
+      color: #fde68a;
+    }
+
+    /* Nearby Spot Card Thumbnail */
+    .place-photo-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin-top: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0a1019;
+      cursor: zoom-in;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .place-photo-btn:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .place-photo-btn img {
+      width: 100%;
+      height: 138px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .place-photo-zoom {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(8, 12, 20, 0.82);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--accent-gold-light);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    /* Tram Info Box with Thumbnail */
+    .tram-info-layout {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .tram-info-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tram-photo-btn {
+      flex-shrink: 0;
+      width: 148px;
+      padding: 0;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0a1019;
+      cursor: zoom-in;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .tram-photo-btn:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .tram-photo-btn img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Garbage Dual Photos */
+    .garbage-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 268px;
+      flex-shrink: 0;
+    }
+
+    .garbage-photo-card {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.35);
+      cursor: zoom-in;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .garbage-photo-card:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .garbage-photo-card img {
+      width: 100%;
+      height: 128px;
+      object-fit: cover;
+      border: none;
+      border-radius: 0;
+      display: block;
+    }
+
+    .garbage-photo-cap {
+      padding: 5px 7px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent-gold-light);
+      line-height: 1.3;
+    }
+
+    /* Shared Image Lightbox */
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2600;
+      background: rgba(4, 8, 15, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 12px;
+    }
+
+    .img-lightbox.active {
+      display: flex;
+    }
+
+    .img-lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(15, 23, 36, 0.94);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .img-lightbox img {
+      max-width: min(94vw, 960px);
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      background: #0d131d;
+    }
+
+    .img-lightbox-cap {
+      font-size: 0.85rem;
+      color: var(--accent-gold-light);
+      text-align: center;
+      max-width: min(92vw, 720px);
+      line-height: 1.5;
     }
 
     .photo-pair {
@@ -706,8 +1006,15 @@
     @media (max-width: 640px) {
       .photo-pair { grid-template-columns: 1fr; }
       .garbage-box-flex { flex-direction: column; align-items: flex-start; }
-      .garbage-box-flex img { width: 100%; max-width: 240px; height: auto; }
+      .garbage-box-flex > img { width: 100%; max-width: 240px; height: auto; }
+      .garbage-photos-grid { width: 100%; }
+      .garbage-photo-card img { height: 136px; }
       .garbage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .floorplan-card { flex-direction: column; align-items: stretch; }
+      .floorplan-thumb-wrap { width: 100%; max-width: 220px; height: 220px; margin: 0 auto; }
+      .tram-info-layout { flex-direction: column; align-items: stretch; }
+      .tram-photo-btn { width: 100%; }
+      .tram-photo-btn img { height: 140px; }
     }
 
     /* Quick Action Grid */
@@ -4014,12 +4321,33 @@
           「あれはどこにある？」と思った際にご確認ください。主な備品やお部屋のアメニティの保管場所です。
         </p>
 
+        <!-- Room Floorplan Preview Card -->
+        <div id="floorplanCard" class="floorplan-card" role="button" tabindex="0" onclick="openImageLightbox('assets/room_floorplan.jpg', 'floorplanCap')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageLightbox('assets/room_floorplan.jpg', 'floorplanCap');}">
+          <div class="floorplan-thumb-wrap">
+            <img src="assets/room_floorplan.jpg" alt="Room 101 Floor Plan (JP / EN)" width="1200" height="1200" loading="lazy" decoding="async">
+          </div>
+          <div class="floorplan-meta">
+            <div class="floorplan-title" data-i18n="floorplanTitle">🗺️ お部屋の間取り図（日英併記）</div>
+            <div class="floorplan-desc" data-i18n="floorplanDesc">ウォークインクローゼット（WIC）・洗面所・洗濯機・バスルーム・トイレ・各ベッドの配置をひと目で確認できます。</div>
+            <span class="floorplan-zoom-pill" data-i18n="floorplanZoomBtn">🔍 タップして間取り図を拡大</span>
+          </div>
+        </div>
+
         <div class="rules-grid amenities-grid" id="amenitiesGrid">
           <div class="rule-item">
             <div class="rule-icon" style="font-size:1.5rem;">💇</div>
             <div>
-              <div class="rule-title" data-i18n="amDryerTitle">ヘアドライヤー</div>
-              <div class="rule-desc" data-i18n="amDryerDesc">洗濯機上ランドリーラックの右側フック（黒いポーチ内）に掛けております。</div>
+              <div class="rule-title" data-i18n="amDryerTitle">ヘアドライヤー ＆ ヘアアイロン（SALONIA）</div>
+              <div class="rule-desc" data-i18n="amDryerDesc">洗濯機上ランドリーラックの右側フック（黒いポーチ内）に、SALONIAのヘアドライヤーとヘアアイロンを掛けております。</div>
+              <details class="photo-guide-details">
+                <summary class="photo-guide-summary">
+                  <span data-i18n="amHairPhotoToggle">📷 アメニティ実物写真を見る</span>
+                </summary>
+                <div class="photo-guide-body">
+                  <img src="assets/amenities_hair.jpg" alt="SALONIA Hair Dryer, Hair Iron, Cleansing Face Wash, Cotton Swabs and Pads" width="1000" height="666" loading="lazy" decoding="async" onclick="openImageLightbox('assets/amenities_hair.jpg', 'amHairPhotoCaption')">
+                  <div class="photo-guide-caption" data-i18n="amHairPhotoCaption">SALONIAヘアドライヤー・ヘアアイロン、クレンジング洗顔、綿棒・コットンをご用意しています（タップで拡大）。</div>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -4041,7 +4369,7 @@
                   <span data-i18n="amLaundryPhotoToggle">📷 保管場所の写真を見る（ウォークインクローゼット）</span>
                 </summary>
                 <div class="photo-guide-body">
-                  <img src="assets/laundry_stand.jpg" alt="Walk-in closet laundry drying stand, pinch hanger, dehumidifier, and circulator" width="720" height="960" loading="eager" decoding="async">
+                  <img src="assets/laundry_stand.jpg" alt="Walk-in closet laundry drying stand, pinch hanger, dehumidifier, and circulator" width="720" height="960" loading="eager" decoding="async" onclick="openImageLightbox('assets/laundry_stand.jpg', 'amLaundryPhotoCaption')">
                   <div class="photo-guide-caption" data-i18n="amLaundryPhotoCaption">ウォークインクローゼット内：黒の物干しスタンド・ピンチハンガー（左上）・除湿機・サーキュレーターをご自由にお使いいただけます。</div>
                 </div>
               </details>
@@ -4085,6 +4413,15 @@
             <div>
               <div class="rule-title" data-i18n="amClosetTitle">アイロン & 消臭スプレー</div>
               <div class="rule-desc" data-i18n="amClosetDesc">ウォークインクローゼット内にファブリーズ、アイロン、アイロン台、ハンガー、布団・くつ乾燥機がございます。</div>
+              <details class="photo-guide-details">
+                <summary class="photo-guide-summary">
+                  <span data-i18n="amClosetPhotoToggle">📷 洗濯洗剤・アイロン等の写真を見る</span>
+                </summary>
+                <div class="photo-guide-body">
+                  <img src="assets/amenities_laundry.jpg" alt="Laundry detergent, softener, Febreze spray, iron, and laundry nets" width="1000" height="666" loading="lazy" decoding="async" onclick="openImageLightbox('assets/amenities_laundry.jpg', 'amClosetPhotoCaption')">
+                  <div class="photo-guide-caption" data-i18n="amClosetPhotoCaption">洗濯洗剤・柔軟剤・洗濯ネット（洗面所ラック）、ファブリーズ・アイロン・アイロン台（WIC内）をご用意しています（タップで拡大）。</div>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -4119,8 +4456,45 @@
               <div class="rule-desc" data-i18n="amUmbrellaDesc">玄関スペースに雨天用の傘をご用意しております。ご自由にご利用ください。</div>
             </div>
           </div>
+
+          <div class="rule-item extra-amenity extra-item-collapsed amenity-full-span">
+            <div class="rule-icon" style="font-size:1.5rem;">👶</div>
+            <div>
+              <div class="rule-title" data-i18n="amKidsTitle">キッズ・ベビー用品（無料）</div>
+              <div class="rule-desc" data-i18n="amKidsDesc"><strong>子ども用補助便座＆踏み台</strong>（トイレ上部棚）、<strong>子ども用食器</strong>（キッチン・シンク下右側）、<strong>絵本・積み木・おもちゃ・UNO</strong>（観光ガイド本ラック下段）を常備しています。<strong>ベビーベッド（1台）</strong>はウォークインクローゼット内に格納しており、<strong>ご利用には事前申告が必要です（スタッフが設置します）</strong>。</div>
+              <details class="photo-guide-details">
+                <summary class="photo-guide-summary">
+                  <span data-i18n="amKidsPhotoToggle">📷 キッズ・ベビー用品の写真を見る（5枚）</span>
+                </summary>
+                <div class="photo-guide-body">
+                  <div class="kids-photo-grid">
+                    <button type="button" class="kids-photo-tile" onclick="openImageLightbox('assets/kids_toilet_seat.jpg', 'amKidsCapSeat')">
+                      <img src="assets/kids_toilet_seat.jpg" alt="Kids toilet seat and step stool installed" width="1000" height="667" loading="lazy" decoding="async">
+                      <span class="kids-photo-cap" data-i18n="amKidsCapSeat">補助便座＆踏み台（設置時）</span>
+                    </button>
+                    <button type="button" class="kids-photo-tile" onclick="openImageLightbox('assets/kids_toilet_shelf.jpg', 'amKidsCapShelf')">
+                      <img src="assets/kids_toilet_shelf.jpg" alt="Kids toilet seat and step stool stored on upper toilet shelf" width="1000" height="1000" loading="lazy" decoding="async">
+                      <span class="kids-photo-cap" data-i18n="amKidsCapShelf">保管場所：トイレ上部棚</span>
+                    </button>
+                    <button type="button" class="kids-photo-tile" onclick="openImageLightbox('assets/kids_tableware.jpg', 'amKidsCapDish')">
+                      <img src="assets/kids_tableware.jpg" alt="Kids pastel plates, bowls, cups, and cutlery" width="1000" height="667" loading="lazy" decoding="async">
+                      <span class="kids-photo-cap" data-i18n="amKidsCapDish">子ども用食器（シンク下右側）</span>
+                    </button>
+                    <button type="button" class="kids-photo-tile" onclick="openImageLightbox('assets/kids_toys_rack.jpg', 'amKidsCapToys')">
+                      <img src="assets/kids_toys_rack.jpg" alt="Picture books, wooden blocks, stacking cups, and UNO on guidebook rack" width="750" height="1000" loading="lazy" decoding="async">
+                      <span class="kids-photo-cap" data-i18n="amKidsCapToys">絵本・積み木・UNO（棚下段）</span>
+                    </button>
+                    <button type="button" class="kids-photo-tile full-span" onclick="openImageLightbox('assets/kids_baby_bed.jpg', 'amKidsCapBed')">
+                      <img src="assets/kids_baby_bed.jpg" alt="Foldable baby crib available upon advance request" width="1000" height="666" loading="lazy" decoding="async">
+                      <span class="kids-photo-cap" data-i18n="amKidsCapBed">⚠️ ベビーベッド（1台）：WIC格納・要事前申告（スタッフが設置します）</span>
+                    </button>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
         </div>
-        <button type="button" id="toggleAmenitiesBtn" class="collapse-toggle-btn" onclick="toggleExtraItems('amenities')" data-i18n="btnShowAllAmenities">▼ すべての備品・アメニティを見る（全12項目）</button>
+        <button type="button" id="toggleAmenitiesBtn" class="collapse-toggle-btn" onclick="toggleExtraItems('amenities')" data-i18n="btnShowAllAmenities">▼ すべての備品・アメニティを見る（全13項目）</button>
 
         <div id="notProvidedBox" class="alert-box" style="margin-top:12px; background:rgba(255,255,255,0.03); border-color:var(--border-subtle); align-items:flex-start;">
           <div class="alert-icon" style="font-size:1.1rem;">📌</div>
@@ -4142,8 +4516,18 @@
         </div>
 
         <div class="garbage-box-flex">
-          <img src="assets/appliances/garbage_box.jpg" alt="Outdoor Garbage Collection Box" width="720" height="960" loading="eager" decoding="async">
+          <div class="garbage-photos-grid">
+            <button type="button" class="garbage-photo-card" onclick="openImageLightbox('assets/indoor_trash_bins.jpg', 'garbageCapIndoor')">
+              <img src="assets/indoor_trash_bins.jpg" alt="Indoor 3-bin sorting pedal trash cans beside refrigerator" width="750" height="1000" loading="lazy" decoding="async">
+              <span class="garbage-photo-cap" data-i18n="garbageCapIndoor">🏠 室内（冷蔵庫横・3台）</span>
+            </button>
+            <button type="button" class="garbage-photo-card" onclick="openImageLightbox('assets/appliances/garbage_box.jpg', 'garbageCapOutdoor')">
+              <img src="assets/appliances/garbage_box.jpg" alt="Outdoor Garbage Collection Box" width="720" height="960" loading="eager" decoding="async">
+              <span class="garbage-photo-cap" data-i18n="garbageCapOutdoor">🏢 建物前ゴミ収集ボックス</span>
+            </button>
+          </div>
           <div style="font-size:0.86rem; color:var(--text-sub); line-height:1.6;">
+            <p style="margin-bottom:8px;" data-i18n="garbageRuleIndoor"><strong>🏠 室内の分別ゴミ箱（冷蔵庫横・3台）：</strong>赤＝もえるゴミ ／ 緑＝空きビン・空き缶 ／ 青＝ペットボトル のペダル式ゴミ箱へ分別してください。</p>
             <p style="margin-bottom:8px;" data-i18n="garbageRuleStay"><strong>🗓️ 滞在中（長期滞在・生ゴミ）：</strong>袋の口を固く縛って<strong>【建物前の専用ゴミ収集ボックス】</strong>へお出しください。（月〜土収集 ／ <span style="color:#ff8a80; font-weight:700;">日曜日の排出は不可</span>）</p>
             <p style="margin:0;" data-i18n="garbageRuleOut"><strong>🚪 チェックアウト時：</strong>外の収集ボックスへ出さず、<strong>室内のゴミ箱・袋にまとめたままでOK</strong>です（清掃スタッフが回収します）。</p>
           </div>
@@ -4405,6 +4789,10 @@
                   <span class="place-tag" data-i18n="placeFoodTag">洋食・名物玉子コロッケ</span>
                 </div>
               </div>
+              <button type="button" class="place-photo-btn" onclick="openImageLightbox('assets/spot_yaroku_menu.jpg', 'placeFoodPhotoCap')">
+                <img src="assets/spot_yaroku_menu.jpg" alt="Yaroku Western Restaurant food display showcase" width="750" height="1000" loading="lazy" decoding="async" style="object-position:center 45%;">
+                <span class="place-photo-zoom" data-i18n="btnTapZoomShort">🔍 拡大</span>
+              </button>
               <p class="place-desc" style="margin-top:8px;" data-i18n="placeFoodDesc">ホストも何度も通うお気に入りの老舗洋食店（創業昭和10年）。名物の玉子コロッケやオムライスが絶品です。（営業時間 11:00-13:30, 17:00-19:30 ※売切次第終了 ／ <span style="color:#ff5252; font-weight:bold;">火曜はランチのみ・水曜定休日</span> ／ 徒歩約5分）</p>
             </div>
             <a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B4%8B%E9%A3%9F%E3%82%84%E3%82%8D%E3%81%8F+%E6%9C%AC%E5%BA%97+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%BD%8F%E5%90%89%E5%8C%BA%E6%9D%B1%E7%B2%89%E6%B5%9C3-30-16" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnMapOpen">Googleマップで見る ↗</a>
@@ -4421,6 +4809,10 @@
                   <span class="place-tag" data-i18n="placeShrineTag">国宝・神社・太鼓橋</span>
                 </div>
               </div>
+              <button type="button" class="place-photo-btn" onclick="openImageLightbox('assets/spot_sumiyoshi_bridge.jpg', 'placeShrinePhotoCap')">
+                <img src="assets/spot_sumiyoshi_bridge.jpg" alt="Sumiyoshi Taisha iconic red Sorihashi bridge" width="1000" height="750" loading="lazy" decoding="async">
+                <span class="place-photo-zoom" data-i18n="btnTapZoomShort">🔍 拡大</span>
+              </button>
               <p class="place-desc" style="margin-top:8px;" data-i18n="placeShrineDesc">宿から徒歩5分の必訪スポット！全国住吉神社の総本社で、急勾配の「反橋（太鼓橋）」での写真撮影や「おもかる石」が大人気です。（開門 6:00［10〜3月は6:30］〜17:00 ／ 徒歩約5分）</p>
             </div>
             <a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BD%8F%E5%90%89%E5%A4%A7%E7%A4%BE" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="btnMapOpen">Googleマップで見る ↗</a>
@@ -4523,6 +4915,10 @@
                   <span class="place-tag" data-i18n="placeArcadeTag">商店街・雨の日安心・下町散策</span>
                 </div>
               </div>
+              <button type="button" class="place-photo-btn" onclick="openImageLightbox('assets/spot_kohama_arcade.jpg', 'placeArcadePhotoCap')">
+                <img src="assets/spot_kohama_arcade.jpg" alt="Covered Kohama Shopping Arcade street view" width="1000" height="750" loading="lazy" decoding="async">
+                <span class="place-photo-zoom" data-i18n="btnTapZoomShort">🔍 拡大</span>
+              </button>
               <p class="place-desc" style="margin-top:8px;" data-i18n="placeArcadeDesc">粉浜駅〜住吉大社駅を結ぶ屋根付きアーケード商店街（1番街〜5番街）。雨の日でも濡れずに買い物や食べ歩き、お惣菜めぐりが楽しめます。（徒歩約2分 ※木曜定休の店舗多め）</p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -4709,10 +5105,18 @@
             <li data-i18n="routeLineMetro"><strong>③ Osaka Metro 四つ橋線「玉出駅 (Y19)」徒歩11分</strong><br><span style="font-size:0.84rem;">👉 <strong>梅田（西梅田まで直通22分）</strong>・心斎橋（四ツ橋）・USJ・海遊館・大阪城・京都方面へ、地下鉄ネットワークでスムーズにアクセスできます。</span></li>
           </ul>
           <div class="alert-box alert-info" style="margin-top:12px;">
-            <div class="alert-icon" style="font-size:1.2rem;">🚋</div>
-            <div>
-              <strong data-i18n="cul4Title">阪堺電車（路面電車）の乗り方</strong><br>
-              <span data-i18n="cul4Desc"><strong>後ろのドア</strong>から乗車し、降りる際に<strong>前の運賃箱</strong>でお支払いください（全区間均一運賃・ICカードまたは現金利用可）。</span>
+            <div class="tram-info-layout">
+              <div style="display:flex; gap:10px; align-items:flex-start; flex:1; min-width:0;">
+                <div class="alert-icon" style="font-size:1.2rem;">🚋</div>
+                <div class="tram-info-text">
+                  <strong data-i18n="cul4Title">阪堺電車（路面電車）の乗り方</strong><br>
+                  <span data-i18n="cul4Desc"><strong>後ろのドア</strong>から乗車し、降りる際に<strong>前の運賃箱</strong>でお支払いください（全区間均一運賃・ICカードまたは現金利用可）。</span>
+                </div>
+              </div>
+              <button type="button" class="tram-photo-btn" onclick="openImageLightbox('assets/spot_hankai_tram.jpg', 'cul4PhotoCap')">
+                <img src="assets/spot_hankai_tram.jpg" alt="Hankai Retro Streetcar near Sumiyoshi Taisha" width="1000" height="750" loading="lazy" decoding="async">
+                <span class="place-photo-zoom" data-i18n="btnTapZoomShort">🔍 拡大</span>
+              </button>
             </div>
           </div>
         </div>
@@ -4996,6 +5400,13 @@
     </main>
   </div>
 
+  <!-- Shared Image Lightbox -->
+  <div id="imgLightbox" class="img-lightbox" role="dialog" aria-modal="true" onclick="closeImageLightbox()">
+    <button type="button" class="img-lightbox-close" onclick="closeImageLightbox()" data-i18n="viewerCloseBtn">✕ 閉じる</button>
+    <img id="imgLightboxEl" src="" alt="" onclick="event.stopPropagation()">
+    <div id="imgLightboxCap" class="img-lightbox-cap"></div>
+  </div>
+
   <!-- Footer -->
   <footer>
     <p>© フォルモント住之江 101 / Vollmond Suminoe 101. All rights reserved.</p>
@@ -5031,6 +5442,9 @@
     "garbBurnSub": "一般・生ゴミ",
     "garbBurn": "可燃ゴミ",
     "garbageRuleOut": "<strong>🚪 チェックアウト時：</strong>外の収集ボックスへ出さず、<strong>室内のゴミ箱・袋にまとめたままでOK</strong>です（清掃スタッフが回収します）。",
+    "garbageRuleIndoor": "<strong>🏠 室内の分別ゴミ箱（冷蔵庫横・3台）：</strong>赤＝もえるゴミ ／ 緑＝空きビン・空き缶 ／ 青＝ペットボトル のペダル式ゴミ箱へ分別してください。",
+    "garbageCapIndoor": "🏠 室内（冷蔵庫横・3台）",
+    "garbageCapOutdoor": "🏢 建物前ゴミ収集ボックス",
     "garbageRuleStay": "<strong>🗓️ 滞在中（長期滞在・生ゴミ）：</strong>袋の口を固く縛って<strong>【建物前の専用ゴミ収集ボックス】</strong>へお出しください。（月〜土収集 ／ <span style=\"color:#ff8a80; font-weight:700;\">日曜日の排出は不可</span>）",
     "garbageSub": "Garbage Sorting &amp; Disposal Guide",
     "garbageTitle": "ゴミの分別 &amp; 出し方ガイド",
@@ -5249,8 +5663,14 @@
     "amenitiesTitle": "お部屋の設備 &amp; アメニティ早見表",
     "amenitiesSub": "Where to Find Room Amenities",
     "amenitiesDesc": "「あれはどこにある？」と思った際にご確認ください。主な備品やお部屋のアメニティの保管場所です。",
-    "amDryerTitle": "ヘアドライヤー",
-    "amDryerDesc": "洗濯機上ランドリーラックの右側フック（黒いポーチ内）に掛けております。",
+    "floorplanTitle": "🗺️ お部屋の間取り図（日英併記）",
+    "floorplanDesc": "ウォークインクローゼット（WIC）・洗面所・洗濯機・バスルーム・トイレ・各ベッドの配置をひと目で確認できます。",
+    "floorplanZoomBtn": "🔍 タップして間取り図を拡大",
+    "floorplanCap": "フォルモント住之江 101 間取り図（WIC・水回り・ベッド配置）",
+    "amDryerTitle": "ヘアドライヤー ＆ ヘアアイロン（SALONIA）",
+    "amDryerDesc": "洗濯機上ランドリーラックの右側フック（黒いポーチ内）に、SALONIAのヘアドライヤーとヘアアイロンを掛けております。",
+    "amHairPhotoToggle": "📷 アメニティ実物写真を見る",
+    "amHairPhotoCaption": "SALONIAヘアドライヤー・ヘアアイロン、クレンジング洗顔、綿棒・コットンをご用意しています（タップで拡大）。",
     "amBathTitle": "シャンプー・ソープ類",
     "amBathDesc": "浴室内の専用ラックにシャンプー、コンディショナー、ボディソープを常備しております。",
     "amTowelTitle": "タオル類（バス / フェイス）",
@@ -5313,6 +5733,21 @@
     "amSlippersDesc": "玄関の下駄箱（シューズボックス）内に人数分ご用意しております。",
     "amClosetTitle": "アイロン &amp; 消臭スプレー",
     "amClosetDesc": "ウォークインクローゼット内にファブリーズ、アイロン、アイロン台、ハンガー、布団・くつ乾燥機がございます。",
+    "amClosetPhotoToggle": "📷 洗濯洗剤・アイロン等の写真を見る",
+    "amClosetPhotoCaption": "洗濯洗剤・柔軟剤・洗濯ネット（洗面所ラック）、ファブリーズ・アイロン・アイロン台（WIC内）をご用意しています（タップで拡大）。",
+    "amKidsTitle": "キッズ・ベビー用品（無料）",
+    "amKidsDesc": "<strong>子ども用補助便座＆踏み台</strong>（トイレ上部棚）、<strong>子ども用食器</strong>（キッチン・シンク下右側）、<strong>絵本・積み木・おもちゃ・UNO</strong>（観光ガイド本ラック下段）を常備しています。<strong>ベビーベッド（1台）</strong>はウォークインクローゼット内に格納しており、<strong>ご利用には事前申告が必要です（スタッフが設置します）</strong>。",
+    "amKidsPhotoToggle": "📷 キッズ・ベビー用品の写真を見る（5枚）",
+    "amKidsCapSeat": "補助便座＆踏み台（設置時）",
+    "amKidsCapShelf": "保管場所：トイレ上部棚",
+    "amKidsCapDish": "子ども用食器（シンク下右側）",
+    "amKidsCapToys": "絵本・積み木・UNO（棚下段）",
+    "amKidsCapBed": "⚠️ ベビーベッド（1台）：WIC格納・要事前申告（スタッフが設置します）",
+    "btnTapZoomShort": "🔍 拡大",
+    "placeFoodPhotoCap": "老舗洋食「やろく」店頭の料理サンプル（名物玉子コロッケ・洋食定食）",
+    "placeShrinePhotoCap": "住吉大社の名物「反橋（太鼓橋）」",
+    "placeArcadePhotoCap": "雨の日も安心な屋根付き「粉浜商店街」アーケード",
+    "cul4PhotoCap": "住吉大社前を走る大阪唯一の路面電車「阪堺電車」",
     "amKitchenTitle": "キッチン備品 &amp; 調理家電",
     "amKitchenDesc": "シンク下に食器・鍋、引き出しにカトラリー、家電ラックにレンジ・ケトル・炊飯器・食洗機がございます。使用後の食器は軽くすすいで水切りラックへ置くだけでOKです（<a href=\"appliances.html#kitchenware\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">収納写真を見る ↗</a>）。",
     "viewerBackBtn": "← ガイドに戻る",
@@ -5346,7 +5781,7 @@
     "cul4Desc": "<strong>後ろのドア</strong>から乗車し、降りる際に<strong>前の運賃箱</strong>でお支払いください（全区間均一運賃・ICカードまたは現金利用可）。",
     "phaseArrival": "🛫 到着・入室",
     "phaseCheckout": "🚪 退室・FAQ",
-    "btnShowAllAmenities": "▼ すべての備品・アメニティを見る（全12項目）",
+    "btnShowAllAmenities": "▼ すべての備品・アメニティを見る（全13項目）",
     "btnHideAmenities": "▲ 備品リストを折りたたむ",
     "btnShowAllPlaces": "▼ 周辺スポットをすべて表示（全18件）",
     "btnHidePlaces": "▲ 周辺スポットを折りたたむ",
@@ -5442,6 +5877,9 @@
     "garbBurnSub": "General / Food",
     "garbBurn": "Burnable",
     "garbageRuleOut": "<strong>🚪 At Check-out:</strong> Do NOT take trash outside — simply <strong>leave bagged trash inside the room</strong> (our cleaning staff will collect it).",
+    "garbageRuleIndoor": "<strong>🏠 Indoor Sorting Bins (3 Pedal Bins beside Fridge):</strong> Please sort into Red = Burnable / Green = Cans &amp; Bottles / Blue = PET Bottles.",
+    "garbageCapIndoor": "🏠 Indoor (Beside Fridge)",
+    "garbageCapOutdoor": "🏢 Outdoor Collection Box",
     "garbageRuleStay": "<strong>🗓️ During Your Stay (Long Stays / Food Waste):</strong> Tie bags tightly and place them in the <strong>[Outdoor Garbage Box in front of the building]</strong>. (Mon–Sat collection / <span style=\"color:#ff8a80; font-weight:700;\">No disposal on Sundays</span>)",
     "garbageSub": "Garbage Sorting &amp; Disposal Guide",
     "garbageTitle": "Garbage Sorting &amp; Disposal Guide",
@@ -5660,8 +6098,14 @@
     "amenitiesTitle": "Room Amenities & Equipment Guide",
     "amenitiesSub": "Where to Find Room Amenities",
     "amenitiesDesc": "Wondering where something is? Here is a quick guide to common items and amenities in Room 101.",
-    "amDryerTitle": "Hair Dryer",
-    "amDryerDesc": "Hanging in a black pouch on the right side of the laundry rack above the washing machine.",
+    "floorplanTitle": "🗺️ Room 101 Floor Plan (JP / EN)",
+    "floorplanDesc": "See the layout of the walk-in closet (WIC), washroom, washer, bathroom, toilet, and beds at a glance.",
+    "floorplanZoomBtn": "🔍 Tap to Zoom Floor Plan",
+    "floorplanCap": "Vollmond Suminoe 101 Floor Plan (WIC, Bath/Washroom &amp; Bed Layout)",
+    "amDryerTitle": "Hair Dryer &amp; Hair Iron (SALONIA)",
+    "amDryerDesc": "A SALONIA hair dryer and hair straightener iron are hanging in a black pouch on the right side of the rack above the washer.",
+    "amHairPhotoToggle": "📷 View Beauty Amenities Photo",
+    "amHairPhotoCaption": "SALONIA hair dryer &amp; hair iron, cleansing face wash, cotton swabs, and cotton pads are provided (tap to zoom).",
     "amBathTitle": "Shampoo & Body Soap",
     "amBathDesc": "Shampoo, conditioner, and body soap are provided inside the bathroom.",
     "amTowelTitle": "Bath & Face Towels",
@@ -5724,6 +6168,21 @@
     "amSlippersDesc": "Stored inside the shoe cabinet (getabako) at the entrance.",
     "amClosetTitle": "Iron & Fabric Freshener",
     "amClosetDesc": "Febreze spray, iron, ironing board, clothes hangers, and a futon/shoe dryer are inside the walk-in closet.",
+    "amClosetPhotoToggle": "📷 View Laundry &amp; Ironing Set Photo",
+    "amClosetPhotoCaption": "Laundry detergent, softener &amp; wash nets (washroom rack); Febreze, iron &amp; ironing board (walk-in closet) — tap to zoom.",
+    "amKidsTitle": "Kids &amp; Baby Items (Free)",
+    "amKidsDesc": "We provide a <strong>kids toilet seat &amp; step stool</strong> (upper toilet shelf), <strong>kids tableware</strong> (under kitchen sink, right side), and <strong>picture books, wooden blocks, toys &amp; UNO</strong> (lower shelf of the guidebook rack). A <strong>baby crib (1 unit)</strong> is stored in the walk-in closet — <strong>advance request is required (our staff will set it up)</strong>.",
+    "amKidsPhotoToggle": "📷 View Kids &amp; Baby Items Photos (5)",
+    "amKidsCapSeat": "Kids Toilet Seat &amp; Step Stool (In Use)",
+    "amKidsCapShelf": "Stored on Upper Toilet Shelf",
+    "amKidsCapDish": "Kids Tableware (Under Sink, Right)",
+    "amKidsCapToys": "Books, Blocks &amp; UNO (Guidebook Rack)",
+    "amKidsCapBed": "⚠️ Baby Crib (1 unit): Stored in WIC — Advance Request Required (Staff Setup)",
+    "btnTapZoomShort": "🔍 Zoom",
+    "placeFoodPhotoCap": "Yaroku Western Restaurant food showcase (famous egg croquettes &amp; sets)",
+    "placeShrinePhotoCap": "Iconic red Sorihashi (Taiko) Bridge at Sumiyoshi-taisha Shrine",
+    "placeArcadePhotoCap": "Covered Kohama Shopping Arcade — great even on rainy days",
+    "cul4PhotoCap": "Hankai Retro Streetcar passing Sumiyoshi-taisha Shrine",
     "amKitchenTitle": "Kitchenware & Appliances",
     "amKitchenDesc": "Dishes &amp; pots under the sink, cutlery in the drawer, and microwave, kettle, rice cooker &amp; dishwasher on the rack. Simply rinse used dishes and leave them on the drying rack (<a href=\"appliances.html#kitchenware\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">View storage photos ↗</a>).",
     "viewerBackBtn": "← Back to Guide",
@@ -5757,7 +6216,7 @@
     "cul4Desc": "Board from the <strong>REAR door</strong>, and pay the flat fare at the <strong>FRONT fare box</strong> near the driver when getting off (IC cards like ICOCA/Suica or cash accepted).",
     "phaseArrival": "🛫 Arrival & Key",
     "phaseCheckout": "🚪 Check-out & FAQ",
-    "btnShowAllAmenities": "▼ Show All 12 Room Amenities",
+    "btnShowAllAmenities": "▼ Show All 13 Room Amenities",
     "btnHideAmenities": "▲ Collapse Amenities List",
     "btnShowAllPlaces": "▼ Show All 18 Nearby Spots",
     "btnHidePlaces": "▲ Collapse Nearby Spots",
@@ -5853,6 +6312,9 @@
     "garbBurnSub": "一般・廚餘",
     "garbBurn": "可燃垃圾",
     "garbageRuleOut": "<strong>🚪 退房時：</strong>不需拿到室外，<strong>整理裝袋留在室內垃圾桶即可</strong>（清潔人員將統一回收）。",
+    "garbageRuleIndoor": "<strong>🏠 室內分類垃圾桶（冰箱旁・3 個）：</strong>請依蓋上標籤分類投入腳踏垃圾桶：紅＝可燃垃圾 ／ 綠＝空瓶・空罐 ／ 藍＝寶特瓶。",
+    "garbageCapIndoor": "🏠 室內（冰箱旁・3 個）",
+    "garbageCapOutdoor": "🏢 大樓前專用垃圾收集箱",
     "garbageRuleStay": "<strong>🗓️ 入住期間（長住・廚餘生垃圾）：</strong>請綁緊袋口放至<strong>【大樓前的專用垃圾收集箱】</strong>。（週一至週六回收 ／ <span style=\"color:#ff8a80; font-weight:700;\">週日禁止丟棄</span>）",
     "garbageSub": "Garbage Sorting &amp; Disposal Guide",
     "garbageTitle": "垃圾分類與丟棄指南",
@@ -6071,8 +6533,14 @@
     "amenitiesTitle": "客房用品與設備速查表",
     "amenitiesSub": "Where to Find Room Amenities",
     "amenitiesDesc": "找不到東西時請查看這裡。以下為 101 室主要日常用品與設備的放置位置。",
-    "amDryerTitle": "吹風機",
-    "amDryerDesc": "掛在洗衣機上方置物架右側掛鉤的黑色專用收納袋內。",
+    "floorplanTitle": "🗺️ 客房平面配置圖（日英雙語）",
+    "floorplanDesc": "一眼掌握更衣室（WIC）、洗面台、洗衣機、浴室、廁所與各床鋪的配置位置。",
+    "floorplanZoomBtn": "🔍 點擊放大檢視平面圖",
+    "floorplanCap": "Vollmond Suminoe 101 平面配置圖（更衣室・衛浴・床位配置）",
+    "amDryerTitle": "吹風機 ＆ 離子夾（SALONIA）",
+    "amDryerDesc": "洗衣機上方置物架右側掛鉤的黑色收納袋內，備有 SALONIA 吹風機與直髮離子夾。",
+    "amHairPhotoToggle": "📷 查看美髮與洗顏備品照片",
+    "amHairPhotoCaption": "房內提供 SALONIA 吹風機、直髮離子夾、卸妝洗面乳、棉花棒與化妝棉（點擊放大）。",
     "amBathTitle": "洗沐用品",
     "amBathDesc": "浴室內專用置物架上常備洗髮精、潤髮乳與沐浴乳。",
     "amTowelTitle": "浴巾與毛巾",
@@ -6135,6 +6603,21 @@
     "amSlippersDesc": "整齊擺放於玄關鞋櫃內。",
     "amClosetTitle": "熨斗與衣物消臭噴霧",
     "amClosetDesc": "更衣室（Walk-in Closet）內備有除菌消臭噴霧（Febreze）、熨斗、燙衣板、衣架及烘被烘鞋機。",
+    "amClosetPhotoToggle": "📷 查看洗衣精・熨斗等實景照",
+    "amClosetPhotoCaption": "洗衣精・柔軟精・洗衣袋（洗衣機上方架）、Febreze 消臭噴霧・熨斗・燙衣板（更衣室內）（點擊放大）。",
+    "amKidsTitle": "兒童與嬰幼兒用品（免費）",
+    "amKidsDesc": "房內常備<strong>兒童輔助便座與腳凳</strong>（廁所上方層架）、<strong>兒童餐具組</strong>（廚房水槽下方右側）、<strong>繪本・積木・玩具與 UNO</strong>（觀光指南架下層）。<strong>嬰兒床（1 張）</strong>收納於更衣室內，<strong>如需使用請務必提前告知（將由工作人員協助組裝設置）</strong>。",
+    "amKidsPhotoToggle": "📷 查看兒童與嬰幼兒用品照片（5 張）",
+    "amKidsCapSeat": "兒童輔助便座與腳凳（使用示意）",
+    "amKidsCapShelf": "存放處：廁所上方層架",
+    "amKidsCapDish": "兒童餐具組（水槽下方右側）",
+    "amKidsCapToys": "繪本・積木・UNO（指南架下層）",
+    "amKidsCapBed": "⚠️ 嬰兒床（1 張）：更衣室收納・需提前告知（工作人員設置）",
+    "btnTapZoomShort": "🔍 放大",
+    "placeFoodPhotoCap": "老字號洋食「彌六（やろく）」店外餐點模型（招牌雞蛋可樂餅・定食）",
+    "placeShrinePhotoCap": "住吉大社著名的紅色拱橋「反橋（太鼓橋）」",
+    "placeArcadePhotoCap": "雨天也能安心逛街的「粉濱商店街」拱廊實景",
+    "cul4PhotoCap": "行駛於住吉大社前的大阪復古路面電車「阪堺電車」",
     "amKitchenTitle": "廚房用具與家電",
     "amKitchenDesc": "水槽下備有餐具鍋具，抽屜內有刀叉餐具，電器架備有微波爐、快煮壺、電子鍋及洗碗機。使用後的餐具簡單沖洗後放於瀝水架上即可（<a href=\"appliances.html#kitchenware\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">查看收納照片 ↗</a>）。",
     "viewerBackBtn": "← 返回指南",
@@ -6168,7 +6651,7 @@
     "cul4Desc": "請從<strong>後門上車</strong>，下車時於司機旁的<strong>前門收費箱</strong>付款（全線統一票價，支援 ICOCA / Suica 等交通 IC 卡或現金）。",
     "phaseArrival": "🛫 抵達・入住",
     "phaseCheckout": "🚪 退房・FAQ",
-    "btnShowAllAmenities": "▼ 查看全部 12 項客房用品與設備",
+    "btnShowAllAmenities": "▼ 查看全部 13 項客房用品與設備",
     "btnHideAmenities": "▲ 收起客房用品清單",
     "btnShowAllPlaces": "▼ 查看全部 18 處周邊推薦地點",
     "btnHidePlaces": "▲ 收起周邊推薦清單",
@@ -6264,6 +6747,9 @@
     "garbBurnSub": "一般・厨余",
     "garbBurn": "可燃垃圾",
     "garbageRuleOut": "<strong>🚪 退房时：</strong>无需拿到室外，<strong>整理装袋留在室内即可</strong>（清扫人员会统一回收）。",
+    "garbageRuleIndoor": "<strong>🏠 室内分类垃圾桶（冰箱旁・3个）：</strong>请按盖子标签分类投入脚踏垃圾桶：红＝可燃垃圾 ／ 绿＝空瓶・空罐 ／ 蓝＝塑料瓶。",
+    "garbageCapIndoor": "🏠 室内（冰箱旁・3个）",
+    "garbageCapOutdoor": "🏢 大楼前专用垃圾收集箱",
     "garbageRuleStay": "<strong>🗓️ 入住期间（连住・厨余生垃圾）：</strong>请扎紧袋口放至<strong>【大楼前的专用垃圾收集箱】</strong>。（周一至周六回收 ／ <span style=\"color:#ff8a80; font-weight:700;\">周日禁止投放</span>）",
     "garbageSub": "Garbage Sorting &amp; Disposal Guide",
     "garbageTitle": "垃圾分类与投放指南",
@@ -6482,8 +6968,14 @@
     "amenitiesTitle": "客房用品与设施速查表",
     "amenitiesSub": "Where to Find Room Amenities",
     "amenitiesDesc": "想找东西时请看这里。以下是101号房主要日常用品和设施的放置位置。",
-    "amDryerTitle": "吹风机",
-    "amDryerDesc": "挂在洗衣机上方置物架右侧挂钩的黑色专用收纳袋中。",
+    "floorplanTitle": "🗺️ 客房平面户型图（日英双语）",
+    "floorplanDesc": "一眼看清步入式衣帽间（WIC）、洗漱台、洗衣机、浴室、卫生间及各床铺位置。",
+    "floorplanZoomBtn": "🔍 点击放大查看户型图",
+    "floorplanCap": "Vollmond Suminoe 101 平面户型图（衣帽间・卫浴・床铺布局）",
+    "amDryerTitle": "吹风机 ＆ 直发夹（SALONIA）",
+    "amDryerDesc": "洗衣机上方置物架右侧挂钩的黑色收纳袋内，备有 SALONIA 吹风机与直发夹。",
+    "amHairPhotoToggle": "📷 查看美发与洁面用品照片",
+    "amHairPhotoCaption": "房内备有 SALONIA 吹风机、直发夹、卸妆洁面乳、棉签与化妆棉（点击放大）。",
     "amBathTitle": "洗浴洗发用品",
     "amBathDesc": "浴室内部专放置物架上常备有洗发水、护发素和沐浴露。",
     "amTowelTitle": "浴巾与毛巾",
@@ -6546,6 +7038,21 @@
     "amSlippersDesc": "整齐摆放在玄关鞋柜（下驮箱）内。",
     "amClosetTitle": "熨斗与衣物消臭喷雾",
     "amClosetDesc": "步入式衣帽间内备有除菌消臭喷雾（风倍清）、熨斗、烫衣板、衣架及烘被烘鞋机。",
+    "amClosetPhotoToggle": "📷 查看洗衣液・熨斗等实景照",
+    "amClosetPhotoCaption": "洗衣液・柔顺剂・洗衣袋（洗衣机上方架）、风倍清除味喷雾・熨斗・烫衣板（步入式衣帽间）（点击放大）。",
+    "amKidsTitle": "儿童与婴幼儿用品（免费）",
+    "amKidsDesc": "房内常备<strong>儿童辅助马桶座与脚凳</strong>（卫生间上方搁板）、<strong>儿童餐具套装</strong>（厨房水槽下方右侧）、<strong>绘本・积木・玩具与 UNO</strong>（旅游指南架下层）。<strong>婴儿床（1张）</strong>收纳于步入式衣帽间内，<strong>如需使用请务必提前告知（由工作人员负责安装）</strong>。",
+    "amKidsPhotoToggle": "📷 查看儿童与婴幼儿用品照片（5张）",
+    "amKidsCapSeat": "儿童辅助马桶座与脚凳（使用示意）",
+    "amKidsCapShelf": "存放处：卫生间上方搁板",
+    "amKidsCapDish": "儿童餐具（水槽下方右侧）",
+    "amKidsCapToys": "绘本・积木・UNO（指南架下层）",
+    "amKidsCapBed": "⚠️ 婴儿床（1张）：衣帽间收纳・需提前告知（工作人员安装）",
+    "btnTapZoomShort": "🔍 放大",
+    "placeFoodPhotoCap": "老字号洋食“弥六（やろく）”店外菜品模型（招牌鸡蛋可乐饼・套餐）",
+    "placeShrinePhotoCap": "住吉大社著名的红色拱桥“反桥（太鼓桥）”",
+    "placeArcadePhotoCap": "雨天也能安心逛街的“粉滨商业街”拱廊实景",
+    "cul4PhotoCap": "行驶于住吉大社前的大阪复古路面电车“阪堺电车”",
     "amKitchenTitle": "厨房用具与家电",
     "amKitchenDesc": "水槽下备有餐具锅具，抽屉内有餐具刀叉，电器架备有微波炉、烧水壶、电饭煲及洗碗机。使用后的餐具简单冲洗后放在沥水架上即可（<a href=\"appliances.html#kitchenware\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">查看收纳照片 ↗</a>）。",
     "viewerBackBtn": "← 返回指南",
@@ -6579,7 +7086,7 @@
     "cul4Desc": "请从<strong>后门上车</strong>，下车时在靠近司机的<strong>前门投币箱</strong>付费（全线统一票价，支持ICOCA/Suica等交通卡或现金）。",
     "phaseArrival": "🛫 到达·入住",
     "phaseCheckout": "🚪 退房·FAQ",
-    "btnShowAllAmenities": "▼ 查看全部12项客房用品与设施",
+    "btnShowAllAmenities": "▼ 查看全部13项客房用品与设施",
     "btnHideAmenities": "▲ 收起客房用品列表",
     "btnShowAllPlaces": "▼ 查看全部18处周边推荐地点",
     "btnHidePlaces": "▲ 收起周边推荐列表",
@@ -6675,6 +7182,9 @@
     "garbBurnSub": "일반·음식물",
     "garbBurn": "가연성 쓰레기",
     "garbageRuleOut": "<strong>🚪 체크아웃 시:</strong> 밖에 내놓지 마시고 <strong>실내 쓰레기통·봉투에 모아두시면 됩니다</strong> (청소 직원이 수거합니다).",
+    "garbageRuleIndoor": "<strong>🏠 실내 분리수거 휴지통 (냉장고 옆·3대):</strong> 뚜껑 라벨에 맞춰 페달 휴지통에 분리해 주세요 (빨강=일반·타는 쓰레기 / 초록=캔·병 / 파랑=페트병).",
+    "garbageCapIndoor": "🏠 실내 (냉장고 옆·3대)",
+    "garbageCapOutdoor": "🏢 건물 앞 쓰레기 수거함",
     "garbageRuleStay": "<strong>🗓️ 투숙 중 (연박·음식물 쓰레기):</strong> 봉투 입구를 단단히 묶어 <strong>【건물 앞 전용 쓰레기 수거함】</strong>에 버려주세요. (월~토 수거 / <span style=\"color:#ff8a80; font-weight:700;\">일요일 배출 금지</span>)",
     "garbageSub": "Garbage Sorting &amp; Disposal Guide",
     "garbageTitle": "쓰레기 분리배출 &amp; 버리는 곳",
@@ -6893,8 +7403,14 @@
     "amenitiesTitle": "객실 비품 및 어메니티 위치 안내",
     "amenitiesSub": "Where to Find Room Amenities",
     "amenitiesDesc": "물건을 찾으실 때 확인해 주세요. 101호실의 주요 비품 및 어메니티 보관 위치입니다.",
-    "amDryerTitle": "헤어드라이어",
-    "amDryerDesc": "세탁기 위 선반 오른쪽 걸이에 걸린 검은색 전용 파우치 안에 있습니다.",
+    "floorplanTitle": "🗺️ 객실 평면도 (일본어·영어 병기)",
+    "floorplanDesc": "워크인 클로젯(WIC)·세면대·세탁기·욕실·화장실·침대 배치를 한눈에 확인할 수 있습니다.",
+    "floorplanZoomBtn": "🔍 탭하여 평면도 크게 보기",
+    "floorplanCap": "Vollmond Suminoe 101 객실 평면도 (WIC·욕실·침대 배치)",
+    "amDryerTitle": "헤어드라이어 ＆ 고데기 (SALONIA)",
+    "amDryerDesc": "세탁기 위 선반 오른쪽 걸이의 검은색 파우치 안에 SALONIA 헤어드라이어와 매직기(고데기)가 함께 들어 있습니다.",
+    "amHairPhotoToggle": "📷 헤어·세안 어메니티 사진 보기",
+    "amHairPhotoCaption": "SALONIA 헤어드라이어·고데기, 클렌징 폼, 면봉·화장솜이 준비되어 있습니다 (탭하여 확대).",
     "amBathTitle": "샴푸·바디워시",
     "amBathDesc": "욕실 내 전용 거치대에 샴푸, 린스, 바디워시가 상시 비치되어 있습니다.",
     "amTowelTitle": "타월류 (바스 / 페이스)",
@@ -6957,6 +7473,21 @@
     "amSlippersDesc": "현관 신발장(게타바코) 안에 인원수에 맞게 정돈되어 있습니다.",
     "amClosetTitle": "다리미 & 섬유탈취제",
     "amClosetDesc": "워크인 클로젯 안에 페브리즈, 다리미, 다리미판, 옷걸이, 이불·신발 건조기가 구비되어 있습니다.",
+    "amClosetPhotoToggle": "📷 세탁세제·다리미 등 사진 보기",
+    "amClosetPhotoCaption": "세탁세제·유연제·세탁망(세탁기 위 선반), 페브리즈·다리미·다리미판(워크인 클로젯)이 구비되어 있습니다 (탭하여 확대).",
+    "amKidsTitle": "유아·어린이 용품 (무료)",
+    "amKidsDesc": "<strong>유아용 보조변기 ＆ 발판</strong>(화장실 상단 선반), <strong>어린이 식기 세트</strong>(주방 싱크대 아래 오른쪽), <strong>그림책·원목 블록·장난감·UNO</strong>(관광 가이드북 선반 아래칸)가 상시 비치되어 있습니다. <strong>아기 침대(1대)</strong>는 워크인 클로젯에 보관되어 있으며 <strong>이용 시 사전 신청이 필요합니다(스태프가 설치해 드립니다)</strong>.",
+    "amKidsPhotoToggle": "📷 유아·어린이 용품 사진 보기 (5장)",
+    "amKidsCapSeat": "유아용 보조변기 ＆ 발판 (설치 예시)",
+    "amKidsCapShelf": "보관 위치: 화장실 상단 선반",
+    "amKidsCapDish": "어린이 식기 (싱크대 아래 오른쪽)",
+    "amKidsCapToys": "그림책·블록·UNO (가이드북 선반 아래칸)",
+    "amKidsCapBed": "⚠️ 아기 침대(1대): WIC 보관 · 사전 신청 필수 (스태프 설치)",
+    "btnTapZoomShort": "🔍 확대",
+    "placeFoodPhotoCap": "노포 양식당 '야로쿠' 매장 앞 메뉴 모형 (명물 달걀 고로케·정식)",
+    "placeShrinePhotoCap": "스미요시타이샤 신사의 명물 붉은 아치교 '소리하시(태고교)'",
+    "placeArcadePhotoCap": "비 오는 날에도 편한 지붕 있는 '고하마 상점가' 아케이드",
+    "cul4PhotoCap": "스미요시타이샤 앞을 달리는 오사카 유일의 노면전차 '한카이 전차'",
     "amKitchenTitle": "주방 비품 & 가전",
     "amKitchenDesc": "싱크대 아래 식기·냄비, 서랍에 커트러리, 가전 선반에 전자레인지·포트·밥솥·식기세척기가 있습니다. 사용하신 식기는 가볍게 헹궈 건조대 위에 올려두시면 됩니다 (<a href=\"appliances.html#kitchenware\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent-gold); text-decoration:underline;\">수납 사진 보기 ↗</a>).",
     "viewerBackBtn": "← 가이드로 돌아가기",
@@ -6990,7 +7521,7 @@
     "cul4Desc": "<strong>뒷문으로 승차</strong>하시고, 내리실 때 기관사 옆 <strong>앞문 요금함</strong>에서 지불해 주세요 (전 구간 단일 요금·ICOCA/Suica 등 교통카드 및 현금 사용 가능).",
     "phaseArrival": "🛫 도착·체크인",
     "phaseCheckout": "🚪 퇴실·FAQ",
-    "btnShowAllAmenities": "▼ 객실 비품 12종 모두 보기",
+    "btnShowAllAmenities": "▼ 객실 비품 13종 모두 보기",
     "btnHideAmenities": "▲ 비품 목록 접기",
     "btnShowAllPlaces": "▼ 주변 추천 스팟 18곳 모두 보기",
     "btnHidePlaces": "▲ 주변 스팟 접기",
@@ -7865,7 +8396,7 @@
       checkin: 'チェックイン 入室 鍵 カギ キーボックス 暗証番号 15時 エントランス オートロック インターホン 宅配ボックス タブレット manekey アーリーチェックイン 早期入室 15時前 checkin key keybox pin password lock door 15:00 early check-in early checkin 入住 鑰匙 密碼 提早入住 钥匙 密码 提前入住 체크인 입실 열쇠 비밀번호 얼리 체크인 조기 입실',
       wifi: 'wifi wi-fi ワイファイ ネット インターネット パスワード ssid qr 繋がらない 不安定 5g 2.4g internet network password connection 網路 密碼 网络 密码 와이파이 인터넷 비밀번호',
       manual: '家電 マニュアル 操作 使い方 キッチン エアコン 給湯器 トイレ ウォシュレット 洗濯機 除湿機 布団乾燥機 テレビ 食洗機 レンジ 炊飯器 食器 appliance manual kitchen guide 家電 操作 家电 가전 사용법',
-      amenities: '備品 アメニティ ドライヤー タオル シャンプー トイレットペーパー 洗剤 物干し 除湿機 サーキュレーター リモコン コンセント 傘 スリッパ アイロン 歯ブラシ 綿棒 ファブリーズ 布団乾燥機 amenities hair dryer towel shampoo toilet paper umbrella slippers iron toothbrush 備品 吹風機 毛巾 雨傘 拖鞋 备品 吹风机 비품 어메니티 드라이어 수건 우산 슬리퍼 칫솔',
+      amenities: '備品 アメニティ 間取り 間取り図 図面 ドライヤー ヘアアイロン タオル シャンプー トイレットペーパー 洗剤 物干し 除湿機 サーキュレーター リモコン コンセント 傘 スリッパ アイロン 歯ブラシ 綿棒 ファブリーズ 布団乾燥機 キッズ ベビー ベビーベッド 補助便座 踏み台 子供食器 おもちゃ 絵本 uno amenities floorplan layout hair dryer hair iron towel shampoo toilet paper umbrella slippers iron toothbrush kids baby crib toys books 備品 平面圖 吹風機 離子夾 嬰兒床 兒童 备品 平面图 吹风机 直发夹 婴儿床 儿童 비품 평면도 드라이어 고데기 아기침대 어린이 유아',
       garbage: 'ゴミ ごみ 捨て方 分別 燃えるゴミ 可燃 生ゴミ ペットボトル 缶 ビン プラスチック ゴミ箱 収集ボックス 日曜 trash garbage waste sorting recycling bin sunday 垃圾 分類 廚餘 垃圾分类 厨余 쓰레기 분리수거 음식물 일요일',
       rules: 'ハウスルール ルール 規約 禁止 禁煙 タバコ 電子タバコ 騒音 20時 静か パーティー 土足 靴 定員 未登録 違約金 3万円 火災 rules smoking quiet noise party shoes penalty fee 守則 禁菸 噪音 禁烟 违约金 규칙 금연 소음 신발 위약금',
       culture: '日本 マナー 文化 習慣 靴 静粛 現金 キャッシュ チップ 風呂 温泉 タトゥー japan culture manners cash tip onsen 日本 禮儀 現金 礼仪 일본 매너 현금',
@@ -7878,7 +8409,7 @@
     };
 
     const AMENITY_SYNONYMS = {
-      amDryerTitle: 'ヘアドライヤー ドライヤー 髪 乾かす hair dryer hairdryer 吹風機 吹风机 헤어드라이어 드라이어',
+      amDryerTitle: 'ヘアドライヤー ドライヤー ヘアアイロン ストレートアイロン コテ サロニア salonia 髪 乾かす hair dryer hairdryer hair iron straightener curler 吹風機 離子夾 電棒 吹风机 直发夹 卷发棒 헤어드라이어 드라이어 고데기 매직기',
       amTowelTitle: 'タオル バスタオル フェイスタオル 交換 連泊 towel bath towel face towel 毛巾 浴巾 수건 타월',
       amLaundryTitle: '洗濯 乾燥 洗剤 バスケット 物干しスタンド ピンチハンガー 除湿機 サーキュレーター 部屋干し 浴室乾燥 laundry detergent drying stand hanger dehumidifier 洗衣 晾衣架 除濕機 세탁 세제 건조대 제습기',
       amToiletriesTitle: '歯ブラシ 歯磨き粉 クレンジング 洗顔 洗顔フォーム メイク落とし 綿棒 コットン ハンドソープ 洗面台 toothbrush cleansing face wash makeup remover facial cleanser cotton swabs hand soap 牙刷 卸妝 洗面乳 棉花棒 牙膏 卸妆 洁面乳 칫솔 클렌징 클렌징폼 세안제 면봉 핸드워시',
@@ -7889,7 +8420,8 @@
       amRemoteTitle: 'リモコン エアコン テレビ ダイニング remote control ac tv 遙控器 遥控器 리모컨',
       amKitchenTitle: 'キッチン 食器 鍋 フライパン カトラリー レンジ ケトル 炊飯器 食洗機 水切りラック kitchen dishes pots cutlery kettle microwave rice cooker dishwasher 廚房 餐具 鍋 熱水壺 厨房 餐具 주방 식기 냄비 포트',
       amPowerTitle: '電源 コンセント usb 充電 充電器 変換プラグ アダプター 電圧 100v ベッドサイド power outlet plug charger adapter voltage 充電 插座 轉接頭 充電器 充电 转接头 콘센트 충전 충전기 어댑터',
-      amUmbrellaTitle: '傘 雨傘 雨 貸出 無料 玄関 umbrella rain free 雨傘 雨伞 우산 비'
+      amUmbrellaTitle: '傘 雨傘 雨 貸出 無料 玄関 umbrella rain free 雨傘 雨伞 우산 비',
+      amKidsTitle: 'キッズ ベビー 子供 子ども 赤ちゃん 幼児 ファミリー 子連れ ベビーベッド 補助便座 踏み台 ステップ 子供食器 子ども食器 食器 おもちゃ 絵本 積み木 uno ウノ カードゲーム 事前申告 kids baby child toddler family crib baby bed potty toilet seat step stool tableware toys books blocks uno 兒童 嬰兒 嬰兒床 輔助便座 腳凳 兒童餐具 玩具 繪本 積木 儿童 婴儿 婴儿床 辅助马桶座 脚凳 儿童餐具 玩具 绘本 积木 어린이 유아 아기 아기침대 보조변기 발판 유아식기 장난감 그림책 블록 우노'
     };
 
     const FAQ_SYNONYMS = {
@@ -8082,8 +8614,17 @@
         });
       });
 
-      // 6. Utility interactive modals (Taxi / Station Staff / Japanese Phrase Card)
+      // 6. Utility interactive modals & Room Floorplan
       items.push(
+        {
+          title: (dict.floorplanTitle || '🗺️ お部屋の間取り図（日英併記）').replace(/<[^>]+>/g, ''),
+          desc: (dict.floorplanDesc || ''),
+          cat: catLabels.amenity[lang] || catLabels.amenity.ja,
+          isSubpage: false,
+          primaryKw: '間取り 間取り図 図面 フロアプラン floorplan floor plan layout 平面圖 平面配置圖 平面图 户型图 평면도',
+          kw: '間取り 間取り図 図面 レイアウト 配置 wic ウォークインクローゼット ベッド クイーン ダブル ソファベッド 部屋 floorplan floor plan layout bedroom wic queen double sofa bed 平面圖 配置圖 平面图 户型图 평면도 구조 침대',
+          action: { type: 'element', id: 'floorplanCard' }
+        },
         {
           title: (dict.taxiModalTitle || '🚖 タクシー運転手に見せる画面').replace(/<[^>]+>/g, ''),
           desc: (dict.taxiModalDesc || '') + ' 〒559-0001 粉浜3-7-20',
@@ -8344,12 +8885,44 @@
         toggleExtraItems('places', true);
         const list = document.querySelectorAll('#nearby .place-card');
         scrollAndFlash(list[act.index]);
+      } else if (act.type === 'element') {
+        const el = document.getElementById(act.id);
+        scrollAndFlash(el);
       } else if (act.type === 'modal') {
         if (act.modal === 'taxi') toggleTaxiModal(true);
         else if (act.modal === 'station') toggleStationModal(true);
         else if (act.modal === 'phrase') togglePhraseModal(true);
       }
     }
+
+    // Shared Image Lightbox (Floorplan / Amenities / Nearby Spots / Garbage)
+    function openImageLightbox(src, captionKeyOrText) {
+      const lb = document.getElementById('imgLightbox');
+      const img = document.getElementById('imgLightboxEl');
+      const cap = document.getElementById('imgLightboxCap');
+      if (!lb || !img) return;
+      const dict = i18nData[currentLang] || i18nData.ja;
+      const rawCap = (captionKeyOrText && dict[captionKeyOrText]) ? dict[captionKeyOrText] : (captionKeyOrText || '');
+      const cleanCap = rawCap.replace(/<[^>]+>/g, '');
+      img.src = src;
+      img.alt = cleanCap;
+      if (cap) cap.textContent = cleanCap;
+      lb.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeImageLightbox() {
+      const lb = document.getElementById('imgLightbox');
+      if (!lb || !lb.classList.contains('active')) return;
+      lb.classList.remove('active');
+      const viewerOpen = document.getElementById('viewerModal')?.classList.contains('active');
+      const searchOpen = document.getElementById('searchModal')?.classList.contains('active');
+      if (!viewerOpen && !searchOpen) document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeImageLightbox();
+    });
 
     // One-Shot Scroll Reveal for Chapter Banners & Featured Map Previews (Mobile-Reliable)
     let revealObserver = null;

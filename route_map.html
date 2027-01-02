@@ -360,6 +360,92 @@
     .line-card.hn { border-top-color: var(--c-hankai); }
     .line-card.y  { border-top-color: var(--c-yotsubashi); }
 
+    .line-photo-thumb {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0a1019;
+      cursor: pointer;
+      position: relative;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .line-photo-thumb:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .line-photo-thumb img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+    }
+
+    .line-photo-cap {
+      display: block;
+      padding: 6px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #a7f3d0;
+      background: rgba(8, 16, 28, 0.9);
+      line-height: 1.35;
+    }
+
+    .photo-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(4, 8, 15, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 12px;
+    }
+
+    .photo-lightbox.active {
+      display: flex;
+    }
+
+    .photo-lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 36, 0.92);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .photo-lightbox img {
+      max-width: min(94vw, 960px);
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .photo-lightbox-cap {
+      font-size: 0.84rem;
+      color: var(--accent-gold-light);
+      text-align: center;
+      max-width: 90vw;
+    }
+
     .line-card-head {
       display: flex;
       align-items: flex-start;
@@ -1095,6 +1181,10 @@
             <span class="mini-tag" data-i18n="l2Direct">🚋 天王寺・恵美須町へ直通</span>
           </div>
           <p class="line-desc" data-i18n="l2Desc"><strong>通天閣・新世界（恵美須町 HN51）</strong>や<strong>天王寺駅前 (HN01)</strong>へ直通約18分。天王寺行きは<strong>住吉鳥居前 (HN12)</strong>からの乗車が直通で便利です。</p>
+          <button type="button" class="line-photo-thumb" onclick="openPhotoLightbox('assets/spot_hankai_tram.jpg', i18nRoute[currentLang].l2TramCap)">
+            <img src="assets/spot_hankai_tram.jpg" alt="Hankai Retro Tram at Sumiyoshitoriimae" width="1000" height="750" loading="lazy" decoding="async" onerror="retryImg(this)">
+            <span class="line-photo-cap" data-i18n="l2TramCap">🚋 住吉鳥居前を走る阪堺電車（タップで拡大）</span>
+          </button>
           <a class="map-link-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E5%A0%BA%E9%9B%BB%E8%BB%8A+%E4%BD%8F%E5%90%89%E9%B3%A5%E5%B1%85%E5%89%8D%E9%A7%85" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenStationMap">📍 駅をGoogleマップで見る</a>
         </article>
 
@@ -1805,6 +1895,12 @@
     </footer>
   </main>
 
+  <div id="photoLightbox" class="photo-lightbox" onclick="closePhotoLightbox()">
+    <button type="button" class="photo-lightbox-close" onclick="closePhotoLightbox()" data-i18n="btnCloseLightbox">✕ 閉じる</button>
+    <img id="photoLightboxImg" src="" alt="" onclick="event.stopPropagation()">
+    <div id="photoLightboxCap" class="photo-lightbox-cap"></div>
+  </div>
+
   <script>
     if (window.self !== window.top) {
       document.body.classList.add('in-iframe');
@@ -1825,6 +1921,26 @@
       const base = img.src.split('?')[0];
       img.src = base + '?r=' + Date.now();
     }
+
+    function openPhotoLightbox(src, caption) {
+      const lb = document.getElementById('photoLightbox');
+      const img = document.getElementById('photoLightboxImg');
+      const cap = document.getElementById('photoLightboxCap');
+      if (!lb || !img) return;
+      img.src = src;
+      img.alt = caption || '';
+      if (cap) cap.textContent = caption || '';
+      lb.classList.add('active');
+    }
+
+    function closePhotoLightbox() {
+      const lb = document.getElementById('photoLightbox');
+      if (lb) lb.classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePhotoLightbox();
+    });
 
     /* ==================== 4-LANGUAGE DICTIONARY (UI & CONTENT) ==================== */
     const i18nRoute = {
@@ -1858,6 +1974,8 @@
         l2JpHint: "大阪唯一のレトロ路面電車",
         l2Direct: "🚋 天王寺・恵美須町へ直通",
         l2Desc: "<strong>通天閣・新世界（恵美須町 HN51）</strong>や<strong>天王寺駅前 (HN01)</strong>へ直通約18分。天王寺行きは<strong>住吉鳥居前 (HN12)</strong>からの乗車が直通で便利です。",
+        l2TramCap: "🚋 住吉鳥居前を走る阪堺電車（タップで拡大）",
+        btnCloseLightbox: "✕ 閉じる",
         l3Badge: "③ 四つ橋線 Y",
         l3Walk: "徒歩 11分",
         l3Station: "玉出駅 (Y19)",
@@ -1989,6 +2107,8 @@
         l2JpHint: "住吉鳥居前 / 東粉浜 · Retro Streetcar",
         l2Direct: "🚋 Direct to Tennoji &amp; Shinsekai",
         l2Desc: "Direct (~18 min) to <strong>Tsutenkaku / Shinsekai (Ebisucho HN51)</strong> and <strong>Tennoji-ekimae (HN01)</strong>. Board at <strong>Sumiyoshitoriimae (HN12)</strong> for direct trams to Tennoji.",
+        l2TramCap: "🚋 Hankai Tram at Sumiyoshitoriimae (Tap to zoom)",
+        btnCloseLightbox: "✕ Close",
         l3Badge: "③ Yotsubashi Line Y",
         l3Walk: "11 min walk",
         l3Station: "Tamade Sta. (Y19)",
@@ -2120,6 +2240,8 @@
         l2JpHint: "住吉鳥居前 / 東粉浜 · 復古路面電車",
         l2Direct: "🚋 直達天王寺・新世界",
         l2Desc: "直達<strong>通天閣・新世界（惠美須町 HN51）</strong>與<strong>天王寺站前 (HN01)</strong> 約 18 分鐘。前往天王寺建議從<strong>住吉鳥居前 (HN12)</strong> 上車直達。",
+        l2TramCap: "🚋 行駛於住吉鳥居前的阪堺電車（點擊放大）",
+        btnCloseLightbox: "✕ 關閉",
         l3Badge: "③ 四橋線 Y",
         l3Walk: "步行 11 分鐘",
         l3Station: "玉出站 (Y19)",
@@ -2251,6 +2373,8 @@
         l2JpHint: "住吉鳥居前 / 東粉浜 · 复古有轨电车",
         l2Direct: "🚋 直达天王寺·新世界",
         l2Desc: "直达<strong>通天阁·新世界（惠美须町 HN51）</strong>与<strong>天王寺站前 (HN01)</strong>约18分钟。前往天王寺建议从<strong>住吉鸟居前 (HN12)</strong>乘车直达。",
+        l2TramCap: "🚋 行驶于住吉鸟居前的阪堺电车（点击放大）",
+        btnCloseLightbox: "✕ 关闭",
         l3Badge: "③ 四桥线 Y",
         l3Walk: "步行 11分钟",
         l3Station: "玉出站 (Y19)",
@@ -2382,6 +2506,8 @@
         l2JpHint: "住吉鳥居前 / 東粉浜 · 레트로 노면전차",
         l2Direct: "🚋 텐노지·신세카이 직통",
         l2Desc: "<strong>쓰텐카쿠·신세카이(에비스초 HN51)</strong> 및 <strong>텐노지역 앞(HN01)</strong>까지 직통 약 18분. 텐노지 방면은 <strong>스미요시토리이마에(HN12)</strong> 승차가 직통입니다.",
+        l2TramCap: "🚋 스미요시토리이마에를 달리는 한카이 전차 (탭하여 확대)",
+        btnCloseLightbox: "✕ 닫기",
         l3Badge: "③ 요쓰바시선 Y",
         l3Walk: "도보 11분",
         l3Station: "다마데역 (Y19)",

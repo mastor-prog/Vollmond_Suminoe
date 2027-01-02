@@ -492,6 +492,8 @@
       font-size: 0.68rem;
       color: var(--text-muted);
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .two-col-info {
@@ -733,6 +735,13 @@
         <span class="app-model">TOTO WASHLET</span>
       </div>
 
+      <div class="photo-grid" style="grid-template-columns: minmax(0, 420px);">
+        <figure class="photo-tile" onclick="openLightbox(this)">
+          <div class="photo-img-box cover"><img src="assets/appliances/toilet.jpg" alt="Toilet and TOTO Washlet Overview" width="1200" height="800" loading="lazy" decoding="async"></div>
+          <figcaption class="photo-cap"><span data-i18n="wlCapToilet">トイレ全体（右手側パネル・タンク横レバー・便器横ゴミ箱）</span><span class="zoom-hint" data-i18n="tapZoom">🔍 拡大</span></figcaption>
+        </figure>
+      </div>
+
       <div class="diagram-box">
         <svg viewBox="0 0 720 350" role="img" aria-label="TOTO Washlet Side Control Panel and Tank Flush Lever Guide">
           <!-- Left Header -->
@@ -817,7 +826,7 @@
 
           <!-- Bottom Paper Rule Strip -->
           <rect x="16" y="298" width="688" height="38" rx="10" fill="rgba(16,185,129,0.13)" stroke="rgba(52,211,153,0.45)" stroke-width="1.2"/>
-          <text x="360" y="321" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="800" data-i18n="wlSvgPaperRule">✅ トイレットペーパーは便器へ流せます ／ 🚫 ティッシュ・ウェットシート等は右横のゴミ箱へ</text>
+          <text x="360" y="321" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="800" data-i18n="wlSvgPaperRule">✅ トイレットペーパーは便器へ流せます ／ 🚫 ティッシュ・ウェットシート等は便器横のゴミ箱へ</text>
         </svg>
       </div>
 
@@ -836,7 +845,7 @@
         </div>
       </div>
 
-      <div class="alert danger" style="margin-bottom:0;" data-i18n="wlPaperWarn"><strong>⚠️ 詰まり防止のお願い：</strong><strong>トイレットペーパーはそのまま便器に流してOK</strong>です（ゴミ箱に捨てる必要はありません）。ただし、ティッシュペーパー・ウェットシート・おしりふき・生理用品等は詰まりの原因となるため、絶対に流さず右横の専用ゴミ箱へお捨て下さい。</div>
+      <div class="alert danger" style="margin-bottom:0;" data-i18n="wlPaperWarn"><strong>⚠️ 詰まり防止のお願い：</strong><strong>トイレットペーパーはそのまま便器に流してOK</strong>です（ゴミ箱に捨てる必要はありません）。ただし、ティッシュペーパー・ウェットシート・おしりふき・生理用品等は詰まりの原因となるため、絶対に流さず便器横の専用ゴミ箱へお捨て下さい。</div>
     </section>
 
     <!-- 3. Washer & Dryer -->
@@ -1246,6 +1255,7 @@
         hwWarn: "<strong>⚠️ 空焚き厳禁：</strong>浴槽にお湯が入っていない状態で「おいだき」を押さないでください。",
         fireWarn: "<strong>🔥 火災防止のお願い：</strong>ヘアアイロンや調理家電は使用後、必ずコンセントを抜いてください。",
         wlTitle: "温水洗浄便座（ウォシュレット）",
+        wlCapToilet: "トイレ全体（右手側パネル・タンク横レバー・便器横ゴミ箱）",
         wlSvgPanelTitle: "座って右手側の操作パネル（TOTO）",
         wlSvgFlushTitle: "水を流すレバー（タンク横）",
         wlKeyStop: "止める",
@@ -1255,11 +1265,11 @@
         wlSvgSensor: "※着座センサー付き（座っていないと水は出ません）",
         wlSvgLeverMain: "タンク横レバーで流す",
         wlSvgLeverSub: "※パネルに「流す」ボタンなし",
-        wlSvgPaperRule: "✅ トイレットペーパーは便器へ流せます ／ 🚫 ティッシュ・ウェットシート等は右横のゴミ箱へ",
+        wlSvgPaperRule: "✅ トイレットペーパーは便器へ流せます ／ 🚫 ティッシュ・ウェットシート等は便器横のゴミ箱へ",
         wlStep1: "<strong>水を流す（Flush）：</strong>操作パネルではなく、<strong>タンク横のレバー</strong>を回して流します（大＝しっかり流す / 小＝少量）。",
         wlStep2: "<strong>洗浄する：</strong>便座に座った状態で右手側パネルの <span class=\"jp-key cool\">おしり</span> または <span class=\"jp-key\">ビデ</span> を押します。止めるときは <span class=\"jp-key stop\">止</span> を押してください。（※着座センサー付きのため、座っていないと水は出ません）",
         wlStep3: "<strong>水圧・ノズル調整：</strong><span class=\"jp-key\">水勢 − / ＋</span> で水圧の強さ、<span class=\"jp-key\">位置 前 / 後</span> でノズル位置、<span class=\"jp-key\">ムーブ</span> で前後移動洗浄を調整できます。",
-        wlPaperWarn: "<strong>⚠️ 詰まり防止のお願い：</strong><strong>トイレットペーパーはそのまま便器に流してOK</strong>です（ゴミ箱に捨てる必要はありません）。ただし、ティッシュペーパー・ウェットシート・おしりふき・生理用品等は詰まりの原因となるため、絶対に流さず右横の専用ゴミ箱へお捨て下さい。",
+        wlPaperWarn: "<strong>⚠️ 詰まり防止のお願い：</strong><strong>トイレットペーパーはそのまま便器に流してOK</strong>です（ゴミ箱に捨てる必要はありません）。ただし、ティッシュペーパー・ウェットシート・おしりふき・生理用品等は詰まりの原因となるため、絶対に流さず便器横の専用ゴミ箱へお捨て下さい。",
         washTitle: "洗濯乾燥機 &amp; 洗濯物の干し方",
         washCapWarn: "<strong>⚠️ 乾燥容量の注意：</strong>洗濯は8kgまでですが、<strong>乾燥は4.5kg（半分以下）</strong>までです。詰め込みすぎると乾かずシワや故障の原因になります。",
         washCapBody: "洗濯機本体",
@@ -1361,6 +1371,7 @@
         hwWarn: "<strong>⚠️ Never Heat Empty Tub:</strong> Do NOT press おいだき (Reheat) when there is no water in the bathtub.",
         fireWarn: "<strong>🔥 Fire Safety:</strong> Always unplug hair irons and small appliances immediately after use.",
         wlTitle: "Bidet Toilet (TOTO Washlet)",
+        wlCapToilet: "Toilet Overview (Right-Side Panel · Tank Lever · Small Trash Bin)",
         wlSvgPanelTitle: "Right-Side Control Panel (TOTO)",
         wlSvgFlushTitle: "Flush Lever (Tank Side)",
         wlKeyStop: "STOP",
@@ -1476,6 +1487,7 @@
         hwWarn: "<strong>⚠️ 嚴禁空燒：</strong>浴缸內沒有水時，切勿按下「おいだき（再加熱）」。",
         fireWarn: "<strong>🔥 防火安全：</strong>使用完電棒捲、離子夾等電器後，請務必立即拔除插頭。",
         wlTitle: "免治馬桶（TOTO 溫水洗淨便座）",
+        wlCapToilet: "廁所實景（右側操作面板・水箱沖水拉桿・專用垃圾桶）",
         wlSvgPanelTitle: "入座右手側操作面板（TOTO）",
         wlSvgFlushTitle: "沖水拉桿（水箱側邊）",
         wlKeyStop: "停止",
@@ -1485,11 +1497,11 @@
         wlSvgSensor: "※附著座感應（未入座時不會出水）",
         wlSvgLeverMain: "轉動水箱旁拉桿沖水",
         wlSvgLeverSub: "※面板上沒有沖水鍵",
-        wlSvgPaperRule: "✅ 衛生紙可直接沖入馬桶 ／ 🚫 面紙、濕紙巾與衛生棉請丟右側垃圾桶（切勿沖入）",
+        wlSvgPaperRule: "✅ 衛生紙可直接沖入馬桶 ／ 🚫 面紙、濕紙巾與衛生棉請丟馬桶旁垃圾桶（切勿沖入）",
         wlStep1: "<strong>如何沖水（Flush）：</strong>操作面板上沒有沖水鍵，請轉動<strong>水箱側邊的金屬拉桿</strong>（大＝大水量 / 小＝小水量）。",
         wlStep2: "<strong>洗淨功能：</strong>入座後按下右手側面板的 <span class=\"jp-key cool\">おしり（臀部）</span> 或 <span class=\"jp-key\">ビデ（女性）</span>，停止請按 <span class=\"jp-key stop\">止（停止）</span>。（※附著座感應功能，未坐下時不會噴水）",
         wlStep3: "<strong>水壓與噴嘴調整：</strong>按 <span class=\"jp-key\">水勢 − / ＋</span> 調整水壓強弱，<span class=\"jp-key\">位置 前 / 後</span> 調整噴嘴位置，<span class=\"jp-key\">ムーブ</span> 開啟前後移動洗淨。",
-        wlPaperWarn: "<strong>⚠️ 防止馬桶阻塞：</strong><strong>廁所捲筒衛生紙可直接沖入馬桶</strong>（不需丟進垃圾桶）。但面紙、濕紙巾、嬰兒濕巾、衛生棉等物品極易造成阻塞，請絕對不要沖入馬桶，務必丟進右側專用垃圾桶。",
+        wlPaperWarn: "<strong>⚠️ 防止馬桶阻塞：</strong><strong>廁所捲筒衛生紙可直接沖入馬桶</strong>（不需丟進垃圾桶）。但面紙、濕紙巾、嬰兒濕巾、衛生棉等物品極易造成阻塞，請絕對不要沖入馬桶，務必丟進馬桶旁專用垃圾桶。",
         washTitle: "洗脫烘衣機 &amp; 衣物晾曬",
         washCapWarn: "<strong>⚠️ 烘乾容量注意：</strong>洗衣最多 8kg，但<strong>烘衣上限為 4.5kg（請勿超過滾筒一半）</strong>。放太滿會導致烘不乾或衣物起皺。",
         washCapBody: "洗衣機外觀",
@@ -1591,6 +1603,7 @@
         hwWarn: "<strong>⚠️ 严禁空烧：</strong>浴缸内无水时切勿按下「おいだき（再加热）」。",
         fireWarn: "<strong>🔥 防火安全：</strong>使用完卷发棒、直发器等电器后请务必及时拔掉插头。",
         wlTitle: "智能马桶盖（TOTO 卫洗丽）",
+        wlCapToilet: "卫生间实景（右侧操作面板・水箱冲水拉杆・专用垃圾桶）",
         wlSvgPanelTitle: "入座右侧操作面板（TOTO）",
         wlSvgFlushTitle: "冲水拉杆（水箱侧面）",
         wlKeyStop: "停止",
@@ -1600,11 +1613,11 @@
         wlSvgSensor: "※带入座感应（未入座时不会出水）",
         wlSvgLeverMain: "转动水箱旁拉杆冲水",
         wlSvgLeverSub: "※面板上没有冲水键",
-        wlSvgPaperRule: "✅ 厕纸可直接冲入马桶 ／ 🚫 面巾纸、湿巾与卫生巾请投入右侧垃圾桶（切勿冲入）",
+        wlSvgPaperRule: "✅ 厕纸可直接冲入马桶 ／ 🚫 面巾纸、湿巾与卫生巾请投入马桶旁垃圾桶（切勿冲入）",
         wlStep1: "<strong>如何冲水（Flush）：</strong>操作面板上没有冲水键，请转动<strong>水箱侧面的金属拉杆</strong>（大＝大水量 / 小＝小水量）。",
         wlStep2: "<strong>冲洗功能：</strong>入座后按下右侧面板的 <span class=\"jp-key cool\">おしり（臀部）</span> 或 <span class=\"jp-key\">ビデ（女性）</span>，停止请按 <span class=\"jp-key stop\">止（停止）</span>。（※带入座感应，未坐下时不会喷水）",
         wlStep3: "<strong>水压与喷嘴调节：</strong>按 <span class=\"jp-key\">水勢 − / ＋</span> 调节水压，<span class=\"jp-key\">位置 前 / 後</span> 调节喷嘴位置，<span class=\"jp-key\">ムーブ</span> 开启往复移动清洗。",
-        wlPaperWarn: "<strong>⚠️ 防止马桶堵塞：</strong><strong>卫生间卷纸可直接冲入马桶</strong>（无需扔进垃圾桶）。但面巾纸、湿巾、卫生巾等物品会导致严重堵塞，切勿冲入马桶，请投入右侧专用垃圾桶。",
+        wlPaperWarn: "<strong>⚠️ 防止马桶堵塞：</strong><strong>卫生间卷纸可直接冲入马桶</strong>（无需扔进垃圾桶）。但面巾纸、湿巾、卫生巾等物品会导致严重堵塞，切勿冲入马桶，请投入马桶旁专用垃圾桶。",
         washTitle: "洗烘一体机 &amp; 衣物晾晒",
         washCapWarn: "<strong>⚠️ 烘干容量注意：</strong>洗涤最多8kg，但<strong>烘干上限为4.5kg（不到一半）</strong>。装得太满会导致无法烘干或起皱。",
         washCapBody: "洗衣机外观",
@@ -1706,6 +1719,7 @@
         hwWarn: "<strong>⚠️ 빈 욕조 가열 금지:</strong> 욕조에 물이 없는 상태에서 「おいだき(재가열)」를 누르지 마세요.",
         fireWarn: "<strong>🔥 화재 예방:</strong> 고데기 등 전열기구는 사용 후 반드시 콘센트를 뽑아주세요.",
         wlTitle: "비데 변기 (TOTO 워시렛)",
+        wlCapToilet: "화장실 전체 (우측 조작 패널 · 물탱크 레버 · 옆 휴지통)",
         wlSvgPanelTitle: "착석 시 우측 조작 패널 (TOTO)",
         wlSvgFlushTitle: "물 내림 레버 (물탱크 옆)",
         wlKeyStop: "정지",
